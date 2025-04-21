@@ -1,0 +1,99 @@
+\subsection{Introduction}
+While automatic control can be traced back to the seventeenth century with such brilliant examples as the Christiaan Huygens' centrifugal governor, and arguably even further back into the ancient Greece, Rome and other prominent and ingenious civilizations, the advent of the modern control theory is commonly put in the pre-war period, with significant advancements occurred after World War II.
+One of the most notable figures in this field is Alexandr Mikhailovich Lyapunov with his seminal work on the theory of stability of general nonlinear differential equations \cite{Mawhin2005AlexandrMikhai}.
+The vast majority of formal guarantee analyses in control theory are based on Lyapunov functions and their incalculable variations.
+
+Early advances in automatic control were driven by military needs and the increasing complexity of industrial processes.
+Bennett's work \cite{Bennett1996Historyautomat} provided an overview of the evolution of automatic control systems up to 1960, highlighting the shift from practical control systems with predominance of empirical evidence of work to rigorously built theoretical frameworks.
+Bissell's \cite{Bissell2009historyautomat} work further expanded on this by documenting the technical and theoretical developments that emerged during this period.
+Early control systems were based on feedback mechanisms, and the foundation of modern control theory was built on these concepts.
+By the mid-20th century, the mathematical rigor underlying control theory began to mature.
+As Bergbreiter \cite{Bergbreiter2005Movingpractice} noted, the post-war era saw the shift from empirical control practices toward a more structured, theoretical understanding of control systems.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Rise of Optimal Control}
+Optimal control theory, which seeks to determine the best possible control strategy for a given system, became a significant area of focus in the mid-20th century.
+Bryson's work \cite{Bryson1996Optimalcontrol} marked the early development of optimal control from 1950 to 1985, laying the foundation for modern applications.
+The fundamental principle of optimal control is to find optimal policies for the given value function.
+The latter in turn may refer to energy, labor or another resource.
+Or, in case of rewards, it may be \eg total profits.
+As Pesch and Plail \cite{Pesch2009maximumprincip} emphasized, the Pontryagin's maximum principle was one of the most ingenious ideas in optimal control, though it initially faced challenges in gaining widespread acceptance.
+Nowadays, it found applications even in the field of artificial intelligence \eg in adversarial robustness \cite{Zhang2019Youonlypropag}.
+
+Speaking of prominent textbooks in optimal control, Frank Lewis deserves exceptional credit for his seminal works \cite{Lewis1995OptimalControl,Lewis2012Optimalcontrol}.
+Notable contributions are also due to Richard Vinter \cite{Vinter2010OptimalControl} who further developed optimal control theory, while focusing particularly on optimal control problems in engineering applications.
+Vinter's contributions are significant in expanding the understanding of control in nonlinear systems, which had previously posed significant challenges.
+Alekseev \cite{Alekseev2013Optimalcontrol} advanced the theory of optimal control by formalizing methods for handling time-optimal and control-constrained problems, which are critical in engineering.
+Sethi \cite{Sethi2021WhatIsOptimal}, on the other hand, provided a clear, foundational explanation of optimal control theory, with particular focus on its applications in economics and management science, thus broadening its relevance beyond traditional engineering fields.
+Nowadays, optimal control expanded vastly into human economy, dealing not only with engineering, finance or logistics, but also medical therapy, video games, traffic planning etc.
+As noted by Becerra \cite{Becerra2008Optimalcontrol}, optimal control theory became de facto standard in aerospace engineering and robotics, where precision and efficiency are paramount.
+We now proceed to a historical overview of dynamic programming, a technique whose role in reinforcement learning is hard to overestimate.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Dynamic Programming}
+Dynamic programming is arguably the primary inspiration for reinforcement learning, at least in its so-called adaptive dynamic programming hypostasis.
+It is an optimal control and decision technique based on the idea of divide-and-conquer.
+Namely, dynamic programming seeks to split the original control problem into parts and solve them recursively.
+The method was first formalized by David Blackwell and Richard Bellman in the 1950s and has since become an essential tool in various fields, such as economics, engineering, and computer science.
+Bellman and Blackwell notwithstanding, Abraham Wald should be given special recognition for his work \cite{Wald1947Foundationsgen} which may arguably be considered as the earliest root of dynamic programming.
+At its core, dynamic programming is used to solve complex decision-making problems by considering the future consequences of present choices.
+In other words, it studies how solutions at current steps affect the optimal value afterwards.
+
+The roots of dynamic programming can be traced back to the work of Abraham Wald, who developed the foundational ideas of sequential decision-making in the context of statistical theory \cite{Wald1947Foundationsgen}.
+Wald’s approach to sequential decision functions laid the groundwork for subsequent developments in dynamic programming, which Bellman would formalize a decade later.
+
+In his seminal work, Bellman introduced the idea of dividing a complex problem into smaller, interrelated subproblems, with the principle of optimality being central.
+The core of this method is: the optimal solution to any problem contains within it optimal solutions to its subproblems \cite{Bellman1957DynamicProgram}.
+This recursive breakdown of problems allows for efficient computational strategies, especially in cases where traditional optimization methods would be computationally prohibitive.
+
+One key aspect of dynamic programming is its ability to handle problems over multiple stages, where decisions at each stage influence the outcomes of future stages.
+David Blackwell's contribution to the field expanded dynamic programming into the domain of discounted decision processes \cite{Blackwell1965Discounteddyna}, which are essential in economics and operations research, where future rewards are valued less than immediate ones.
+
+Eric Denardo’s work in 1967 introduced contraction mappings as a fundamental concept in dynamic programming, particularly for proving the existence and uniqueness of optimal policies in certain classes of dynamic programming problems \cite{Denardo1967Contractionmap}.
+His work helped establish the theoretical foundations of dynamic programming, ensuring that iterative methods converge to the optimal solution under specific conditions (cf. Blackwell's conditions).
+
+Today, dynamic programming is widely used in a variety of fields and is frequently what is essentially under the hood of so-called tabular reinforcement learning.
+It plays a crucial role in optimization problems where decisions must be made sequentially, such as inventory management, network optimization, and even algorithms for shortest path problems in computer science.
+Game bots, such as those for chess, Chinese go and even Starcraft II, widely exploit discrete action spaces.
+The latter game has \eg an action space of size $10^{26}$ which is non-tractable by brute force, whereas reinforcement learning addresses it fine.
+
+Above, we mentioned adaptive dynamic programming as a hypostasis of reinforcement learning that was primarily inspired by classical dynamic programming.
+Its main feature is the replacement of large optimal action and value tables with compact models, most commonly neural nets.
+The neural net weights are adapted in an iterative manner in reinforcement learning.
+In this regard, reinforcement learning is akin to adaptive control whose history sketch we give in the next section.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Emergence of Adaptive Control}
+While optimal control theory focused on finding optimal policies, adaptive control addressed a different challenge: how to handle systems with uncertainties or changing parameters.
+The development of adaptive control emerged from the need to maintain system performance in the face of these uncertainties, and Karl Åström's work \cite{Aastroem2021Historyadaptiv} is seminal in this regard.
+
+Åström traced the history of adaptive control, noting its origins in the 1950s and 60s when systems became more complex, and traditional control methods struggled to maintain stability in the face of varying system dynamics.
+His contributions, alongside those of Mirosalv Krstic and others, have made adaptive control a cornerstone of modern control theory.
+Krstic's work \cite{KrstiC1994Nonlineardesig}, particularly on the nonlinear design of adaptive controllers, represents a significant leap in the field.
+This book offered a great menu of controller synthesis techniques for various systems with linearly parametrized uncertainties.
+In other words, when the uncertainty is a multiple of a known function and unknown parameters, there is a great deal of techniques to control the system while adapting to the said uncertainty on the fly.
+
+Model reference Adaptive control (MRAC) is one of the key areas of adaptive control.
+Shekhar and Sharma \cite{Shekhar2018Reviewmodelre} provided an excellent review of MRAC, discussing how controllers can adapt their parameters in real-time to match a reference model, even when system parameters are unknown and changing.
+
+Alexandr Lyapunov's famous tool is the cornerstone of adaptive control which gave such beautiful modifications as so-called adaptive Lyapunov functions, complemented Lyapunov functions, that account for uncertain parameter estimation mismatch, etc.
+The ideas and techniques of adaptive control are ubiquitous in adaptive dynamic programming as we will also demonstrate in \Cref{sec_sota}.
+In the modern era, the distinction between adaptive and optimal control has blurred somewhat, with many control systems employing a combination of both techniques.
+For example, adaptive optimal control has emerged as a field that leverages the strengths of both methodologies to handle real-world systems with high levels of uncertainty and complexity \cite{Lv2016Onlineadaptive,Bitmead1990Adaptiveoptima,Vrabie2009Adaptiveoptima,Witten1977adaptiveoptima,Sutton1992Reinforcementl}.
+Bakshi \cite{Bakshi2020Moderncontrol} and Shinners \cite{Shinners1998Moderncontrol} discussed how modern control theory integrates adaptive and optimal control techniques in a range of applications, from aerospace systems to industrial automation.
+The flexibility of these methods allows for greater system stability and efficiency, even in highly dynamic environments.
+Even such a prominent figure in reinforcement learning as Richard Sutton already in the 90s considered reinforcement learning as a form of adaptive optimal control \cite{Sutton1992Reinforcementl}.
+
+\subsection{Historical Outlook}
+The history of modern automatic control is marked by significant theoretical advances that have led to its widespread application in various industries. From the early feedback systems described by Bennett \cite{Bennett1996Historyautomat} to the sophisticated adaptive and optimal control frameworks developed by Åström \cite{Aastroem2021Historyadaptiv}, Krstic \cite{KrstiC1994Nonlineardesig}, and Vinter \cite{Vinter2010OptimalControl}, the field has evolved into a robust and essential area of engineering.
+Both adaptive and optimal control will continue to be at the forefront of innovation, driving advancements in industries ranging from aerospace to robotics.
+As these control methodologies continue to develop, they will remain crucial in solving increasingly complex dynamic systems in the future.
+Despite the vast development and integration of artificial intelligence into ever more areas of human economy, automatic control is like the Second Law of Newton: it is with us forever and nothing can fully dismiss it, no matter how deep we go into the intricate details of quantum physics, the Second Law of Newton will always be a foundation of mechanical system design.
+Perhaps the strongest perk of modern automatic control is it \underline{guarantees}.
+Modern control design almost always begins on a sheet of paper with formal analyses of stabilization, constraint satisfaction etc., mostly using the good old Lyapunov function apparatus.
+Unlike modern control, reinforcement learning is oftentimes doomed to lack such guarantees unless much care is taken.
+\Cref{sec_sota} provides a great list of works all of which sought to amend reinforcement learning so as to provide guarantees.
+We conclude this section with a powerful quote by Draguna Vrabie and Frank Lewis \cite{Lewis2009Reinforcementl}:
+
+\textit{``\dots not specifically considering the dynamics also makes it impossible to provide explicit proofs of stability and performance such as are required for acceptance by the Control Systems Community.''}
+

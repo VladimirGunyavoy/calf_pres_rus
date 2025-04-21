@@ -1,0 +1,40 @@
+\noindent
+\begin{xltabular}{0.99\textwidth}{ |p{0.3\textwidth}|p{0.625\textwidth}| }  
+	\hline
+	System or environment & A mathematical object that describes a virtual or physical entity which exhibits dynamical behavior \ie nontrivial evolution in time \\\hline
+	State & Mathematical object (usually a vector, may be random) that describes the persistent part of the system that features memory \\\hline
+	Action or (control) input & A mathematical object (usually a vector, may be random) that describes exogenous effect on the system; action is commonly controlled by a regulator (see below) \\\hline
+	Output or observation & Mathematical object (usually a vector, may be random) that depends on the system's state (less often also action) and which can immediately be perceived by a regulator (see below) \\\hline
+	Disturbance & Same as action, but not subject to control by the regulator \\\hline
+	State space, action space etc. & A mathematical object \eg a set, comprising of all possible states, actions etc. \\\hline
+	Step or time step & An integer number referring to a discrete moment in time \\\hline
+	Episode or run & A sequence of steps from the start of the system until termination, with the latter being understood rather widely \eg reaching a goal, a failure or just reaching a pre-defined final time \\\hline
+	Policy or control (law) & A law (a function or probability distribution) that generates actions from states or observations, may be probabilistic \\\hline
+	Controller or regulator & A routine (finite algorithm) that computes policy; sometimes, refers to a physical entity that bears and realizes the routine \eg a micro-controller \\\hline
+	Policy space & A mathematical object \eg a set, comprising of all admissible (for the given domain of discourse) policies \\\hline
+	Agent & Contextual entity, sometimes a synonym for controller, sometimes a reference to an acting entity \eg a robot or video game protagonist; to avoid confusion, we refer to agent as a synonym for controller\\\hline	
+	Stabilizer (stabilizing policy) & A policy that stabilizes the system's state in some suitable sense \eg guarantees its boundedness or drives it into a desired goal state, or a goal set \\\hline
+	Model & Essentially, a just a parametrized function, whose role is emphasized in a particular context \eg as a mapping from some data to some targets, labels etc. \\\hline
+	Parameter & Mathematical object (usually a tensor) comprising of numbers in the mathematical description of some base object, usually a model; in neural nets, parameters are commonly referred to as \textit{weights} \\\hline
+	(Learning) iteration & In the context of agent learning, an integer (an index) referring to an update of agent parameters if the latter comprises a model; an iteration may be just a step, a number of steps, an episode, a number of episode etc. and should thus be understood widely, yet immutably in the given context; in some literature, the term ``epoch'' is used \\\hline 
+	Reward or cost & A random variable or a definite number that describes the quality of the current operation of the system \\\hline
+	Reward/cost rate & A (random) function that yields reward or cost given the state (or observation) and action; reward or cost rate is defined by human \\\hline	
+	Value & A number assigned to the given policy and state commonly in the form of accumulated-over-time reward or cost; usually taken as expectation when dealing with random variables; the time period of accumulation may be finite or right open-ended; in case of costs, value is also called cost-to-go \\\hline
+	Objective (equivalently, value) function & A functional that assigns value; sometimes, the word ``function'' is omitted and the meaning should be inferred from the context \\\hline
+	Optimal value & An extremal point (minimal or maximal) of value (function), commonly with respect to policy taken from some admissible policy space \\\hline
+	q-value (or action-value) & Same as value, but assigned not only to the given policy and state, but also to the action, here treated as the initial action; q-value is essentially a sum of the immediate reward/cost with the value of the subsequent state which emerged upon application of the given action \\\hline
+	q-function & Same seen as a functional of policy with two extra arguments -- state and action \\\hline
+	Discount (factor) & A number that describes prioritization of immediate rewards/costs relative to the future ones \\\hline
+	Optimal policy & A policy that attains an extremal value (minimal or maximal) \\\hline
+	Optimizer & A routine (a finite algorithm) that calculates optima \\\hline 
+	Optimal control (or decision) problem & A problem of finding an optimal policy for the given system and value function \\\hline
+	Replay buffer & A mathematical object, commonly an ordered set, consisting of tuples of states or observations, actions, possibly also rewards or costs; these tuples render some past data recorded from the system \\\hline
+	Exploration & Term referring to agent's probing of the environment in order to enrich the replay buffer with valuable data \\\hline
+	Policy/value iteration & Learning schemes of sequential updates of policy/value table or models \\\hline
+	Policy gradient & A technique to update policy parameters via a gradient ascent (or descent) rule applied to the value; the gradient is taken with respect to the said parameters; policy gradient may be stochastic or deterministic; still, even in the deterministic setting, at least a probing noise is employed for exploration \\\hline
+	Tabular reinforcement learning & A menu of methods which base on tables of actions and values which are commonly learned in a sequential manner (cf. policy/value iteration) so as to approach optimal actions, respectively, optimal values \\\hline
+	Actor & Usually a synonym for the policy model \\\hline
+	Critic & Usually a synonym for the model of value \\\hline
+	Model-free and model-based agents & Refer to regulators which either explicitly employ the system model, or do not do it \\\hline
+	Online/offline method & An online method is the one which is ready to be deployed right after its design and implementation; an offline method, in contrast, requires multiple episode tuning before deployment; typically a method that needs at least one full episode per learning iteration is considered offline; such is the case \eg for policy gradient \\\hline
+\end{xltabular}

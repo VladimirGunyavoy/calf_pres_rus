@@ -1,0 +1,74 @@
+This is BibTeX, Version 0.99d (TeX Live 2020)
+Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
+The top-level auxiliary file: Osinenko2018__selector_thm.aux
+The style file: IEEEtran.bst
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated wiz_functions (elt_size=4) to 6000 items from 3000.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Database file #1: bib/constr-math.bib
+Database file #2: bib/Osinenko.bib
+Database file #3: bib/set-thr.bib
+Database file #4: bib/analysis.bib
+Database file #5: bib/viability.bib
+Database file #6: bib/nonlin-ctrl.bib
+Database file #7: bib/diff-games.bib
+Database file #8: bib/opt-ctrl.bib
+Database file #9: bib/topology.bib
+Database file #10: bib/computable.bib
+Database file #11: bib/TAC.bib
+Database file #12: bib/selector-misc.bib
+Database file #13: bib/Filippov-sol.bib
+Database file #14: bib/sliding-mode.bib
+Database file #15: bib/non-smooth-analysis.bib
+Database file #16: bib/DP.bib
+Database file #17: bib/stabilization.bib
+Database file #18: bib/semiconcave.bib
+Database file #19: bib/form-ver-ctrl.bib
+-- IEEEtran.bst version 1.14 (2015/08/26) by Michael Shell.
+-- http://www.michaelshell.org/tex/ieeetran/bibtex/
+-- See the "IEEEtran_bst_HOWTO.pdf" manual for usage information.
+
+Done.
+You've used 45 entries,
+            4087 wiz_defined-function locations,
+            1107 strings with 15049 characters,
+and the built_in function-call counts, 29971 in all, are:
+= -- 2476
+> -- 575
+< -- 269
++ -- 320
+- -- 88
+* -- 1360
+:= -- 4618
+add.period$ -- 92
+call.type$ -- 45
+change.case$ -- 29
+chr.to.int$ -- 585
+cite$ -- 45
+duplicate$ -- 2150
+empty$ -- 2528
+format.name$ -- 116
+if$ -- 7019
+int.to.chr$ -- 0
+int.to.str$ -- 45
+missing$ -- 348
+newline$ -- 158
+num.names$ -- 45
+pop$ -- 767
+preamble$ -- 1
+purify$ -- 0
+quote$ -- 2
+skip$ -- 2418
+stack$ -- 0
+substring$ -- 1382
+swap$ -- 1738
+text.length$ -- 74
+text.prefix$ -- 0
+top$ -- 5
+type$ -- 45
+warning$ -- 0
+while$ -- 142
+width$ -- 47
+write$ -- 439

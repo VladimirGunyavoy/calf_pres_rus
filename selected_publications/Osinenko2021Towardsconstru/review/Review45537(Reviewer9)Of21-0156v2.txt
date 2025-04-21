@@ -1,0 +1,24 @@
+The clarity of paper has been improved, the author offered additional
+explanations and answered questions. This is a motivational work for a
+reader. I would not have any further major questions, just to note a
+couple of minor details.
+
+Section V
+
+The paragraph above Definition 1, please direct a reader where to find
+a strict definition of "well contained". How does it differ from
+"contained"? (It seems not given in [28] neither). The paragraph is
+clear other than that. 
+
+There is a typo in the same paragraph "closure{\E}" instead of
+"closure{\varepsilon}". (where "closure" here stands for "boundary"
+marked with "\partial" in the paragraph).
+
+typos:
+- Introduction, under summary and contributions: "the is" instead of
+"there is"
+- Section III, Corollary 1: "oder" instead of "order"
+
+maybe a proof read would help for any other details. 
+
+Thank you. 

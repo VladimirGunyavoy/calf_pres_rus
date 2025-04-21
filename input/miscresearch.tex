@@ -1,0 +1,40 @@
+In this section, we skim through the miscellaneous theoretical and practical research which is a vital part of the current dissertation and without which, no proper account of CALF and stacked reinforcement learning could have been provided.
+
+Perhaps, the most important foundation for building formal analyses of the major two tracks of this dissertation is the works dedicated to the stabilization theory, especially its stochastic hypostasis, and constructive framework developed in \cite{Osinenko2021constructiveex,Osinenko2021Towardsconstru,Osinenko2018constructiveve,Osinenko2018Analysisextrem}.
+
+Let the environment be time-continuous drive by digital control (see \Cref{fig_shcontrol}):
+\[
+\begin{aligned}
+	& \diff \State_t = \transit(\State_t, \Action_t) \dt + \underbrace{\sigma( \State_t, \Action_t )}_{\text{Mixing matrix}} \diff \underbrace{B_t}_{\text{Noise}} \\
+	& \Action_t \equiv \policy(\State_{t - t \mod \Delta t}) \qquad \qquad \text{(sample-and-hold actions)}
+\end{aligned}
+\]
+
+Here, we used $t$ to denote ``physical'' time in contrast to the controller time step index $k$, unlike in other chapters where we used $t$ to denote the time step.
+
+This is a fairly general description which realistically reflects the nature of physical control systems driven by micro-controllers and similar digital devices.
+
+\begin{figure}
+	\label{fig_shcontrol}
+	\centering
+	\input{gfx/sample-and-hold.pdf_tex}
+	\caption{Digital control illustration.}
+\end{figure}
+
+It was shown, for the first time, in \cite{Osinenko2022stochasticstab,Osinenko2021stochasticstab} that stochastic sample-and-hold stabilization follows from the existence of a control Lyapunov function.
+Namely, let there exist a function $\lyap: \states \ra \R_{\ge 0}$ with the properties:
+\begin{itemize}
+\item there exist two functions $\kappa_\low, \kappa_\up \in \Kinf \sut \forall \state \in \states \spc \kappa_\low(\nrm{\state}) \le \lyap(\state) \le \kappa_\up(\nrm{\state})$
+\item there exists a function $\dkappa \in \Kinf \spc \forall \state \in \states \spc \inf_{\action \in \actions} \D_{\transit( \state, \action )} \lyap( \state ) \le -\dkappa(\nrm{\state}) $
+\end{itemize}
+Let, furthermore, the noise $B$ be a Lipschitz continuous random process and the mixing matrix be uniformly bounded.
+Then, the system can be stabilized \cite{Osinenko2022stochasticstab} \ie there exists a policy $\eta$ which, when applied in sample-and-hold mode with a sufficiently small $\Delta t$, ensures stability and attraction of the state\footnote{The basin $\B$ can be chosen arbitrarily, whereas the goal set $\G$ in general depends on the noise Lipschitz constant and mixing matrix bounds}.
+The operator $\D$ is a suitable generalized derivative.
+In fact, \cite{Osinenko2022stochasticstab} allowed nonsmooth control Lyapunov functions.
+
+Speaking of the constructive framework \cite{Osinenko2021Towardsconstru} particular noteworthy, in the context of optimal control, are the works \cite{Osinenko2018constructiveve,Osinenko2018Analysisextrem}.
+Constructive theorems were proven on the existence of approximate extrema for fairly general optimal control problems.
+That means, in the essence, that up to any finite computational precision, a near-optimal policy can be calculated via a computer, which is in high contrast to the classical foundations of control where existence of optimal policies was mostly claimed without a method of actually computing them.
+These results were used, in particular, in \cite{Osinenko2018Practicalsampl,Schmidt2021infconvolution}.
+
+Practical works associated with this dissertation include not only mobile robotics, but also droplet generators \cite{Vulf2024ModelFreeCont}, power systems \cite{Morozov2024OptimalFlowFa} and under-actuated mechanical systems \cite{SinanIbrahim2024RewardPlanning}.

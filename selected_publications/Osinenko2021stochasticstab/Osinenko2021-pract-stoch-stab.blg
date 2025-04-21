@@ -1,0 +1,95 @@
+This is BibTeX, Version 0.99d (TeX Live 2020)
+Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
+The top-level auxiliary file: Osinenko2021-pract-stoch-stab.aux
+Reallocated bib_list (elt_size=4) to 40 items from 20.
+Reallocated bib_file (elt_size=8) to 40 items from 20.
+Reallocated s_preamble (elt_size=4) to 40 items from 20.
+The style file: IEEEtran.bst
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated wiz_functions (elt_size=4) to 6000 items from 3000.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Database file #1: bib/adversarial.bib
+Database file #2: bib/analysis.bib
+Database file #3: bib/automated-reasoning.bib
+Database file #4: bib/computable.bib
+Database file #5: bib/constr-math.bib
+Database file #6: bib/ctrl-history.bib
+Database file #7: bib/diff-games.bib
+Database file #8: bib/discont-DE.bib
+Database file #9: bib/Filippov-sol.bib
+Database file #10: bib/formal-ctrl.bib
+Database file #11: bib/lin-ctrl.bib
+Database file #12: bib/logic.bib
+Database file #13: bib/model-reduction.bib
+Database file #14: bib/MPC.bib
+Database file #15: bib/nonlin-ctrl.bib
+Database file #16: bib/nonsmooth-analysis.bib
+Database file #17: bib/opt-ctrl.bib
+Database file #18: bib/Osinenko.bib
+Database file #19: bib/perturb-thr.bib
+Database file #20: bib/selector-misc.bib
+Database file #21: bib/semiconcave.bib
+Database file #22: bib/sensitivity.bib
+Database file #23: bib/set-thr.bib
+Database file #24: bib/sliding-mode.bib
+Database file #25: bib/soft.bib
+Database file #26: bib/stabilization.bib
+Database file #27: bib/stochastic.bib
+Database file #28: bib/topology.bib
+Database file #29: bib/uncertainty.bib
+Database file #30: bib/verified-integration.bib
+Database file #31: bib/viability.bib
+Database file #32: bib/metric-spaces.bib
+Database file #33: bib/DP.bib
+Database file #34: bib/constructing-LFs.bib
+Database file #35: bib/Kalman-filter.bib
+-- IEEEtran.bst version 1.14 (2015/08/26) by Michael Shell.
+-- http://www.michaelshell.org/tex/ieeetran/bibtex/
+-- See the "IEEEtran_bst_HOWTO.pdf" manual for usage information.
+Warning--missing institution in McAllister2003-stochastic
+
+Done.
+You've used 33 entries,
+            4087 wiz_defined-function locations,
+            1065 strings with 13975 characters,
+and the built_in function-call counts, 24567 in all, are:
+= -- 2014
+> -- 519
+< -- 227
++ -- 302
+- -- 81
+* -- 1157
+:= -- 3684
+add.period$ -- 69
+call.type$ -- 33
+change.case$ -- 28
+chr.to.int$ -- 513
+cite$ -- 34
+duplicate$ -- 1753
+empty$ -- 1973
+format.name$ -- 105
+if$ -- 5766
+int.to.chr$ -- 0
+int.to.str$ -- 33
+missing$ -- 288
+newline$ -- 122
+num.names$ -- 33
+pop$ -- 626
+preamble$ -- 1
+purify$ -- 0
+quote$ -- 2
+skip$ -- 1939
+stack$ -- 0
+substring$ -- 1223
+swap$ -- 1466
+text.length$ -- 56
+text.prefix$ -- 0
+top$ -- 5
+type$ -- 33
+warning$ -- 1
+while$ -- 108
+width$ -- 35
+write$ -- 338
+(There was 1 warning)

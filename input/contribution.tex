@@ -1,0 +1,52 @@
+Throughout the course of the author's research work featured in the current dissertation, the following key achievements have been made:
+
+\begin{itemize}
+	\item A series of works was created on integration of the Lyapunov stability into reinforcement learning agents thus guaranteeing stabilization of the subject system.
+	This track originated in \cite{Goehrt2019Adaptiveactor}, where the author suggested an adaptive dynamic programming approach based on parametrized controllers for which there is a common parameter-uniform Lyapunov function.
+	Later approaches relied on a known Lyapunov function.
+	The track greatly evolved throughout the years and matured into what was named CALF (``\textbf{C}ritic as a \textbf{L}yapunov \textbf{F}unction'').
+	CALF is a model-free agent, or better said, a framework that can be wrapped over practically any reinforcement learning agent that comprises a critic.
+	CALF does not need a known Lyapunov function and is applicable to any system, whether time-continuous, time-discrete, stochastic or deterministic.
+	It only relies on a known stabilizer (also called nominal policy) which in turn may be synthesized by standard automatic control, of which there is a plenty of methods.
+	The main theoretical result about CALF, in brief, lies in qualitative retaining of whatever stabilization properties the nominal policy possessed.
+	CALF is featured in \cite{Osinenko2023actorcriticfr,Osinenko2024CriticasLyapua}.
+	A stabilizer-free version of CALF, titled SARSA-m (``modified State-action-reward-state-action''), was also suggested in \cite{Osinenko2024CriticasLyapua} and showed some potential outperforming its baseline counterpart.
+	\item A research track was developed devoted to predictive reinforcement learning with stability and constraint satisfaction guarantees.
+	The original work \cite{Osinenko2017Stackedadaptiv} proposed what was called ``stacked adaptive dynamic programming'' (SADP) where cost rate along a sequence of predicted states was substituted for learned Q-function.
+	The prediction was carried out using an online learned system model via a Kalman filter.
+	Later works greatly advanced and generalized SADP, while providing it with rigorous formal guarantees.
+	The apex work in this track as of \the\year is \cite{Osinenko2023generalizedsta} where the system was considered time-continuous and extended optimality analysis was given.
+	\item A research track was developed on formal analyses of control systems, with a special focus on stabilization and optimal control under computational uncertainty.
+	This track bares value in and of itself, but for the above two it offers a useful tool set.
+	Indeed, such works as \cite{Beckenbach2024stabilizingrei} and \cite{Osinenko2020reinforcementl} rely on the results on stabilization under computational uncertainty featured in \cite{Osinenko2018Practicalsampl}.
+	The latter also underwent an evolution throughout several extensions, finally giving rise to novel results on stochastic practical stabilization \cite{Osinenko2022stochasticstab,Osinenko2021stochasticstab}.
+	An important role in the analyses of precursors to CALF played the author's results on extreme value theorems for functional spaces \cite{Osinenko2018constructiveve}, which are at the foundation of optimal control.
+	A summary of the described analysis techniques is given in \cite{Osinenko2021Towardsconstru}.
+\end{itemize}
+
+The listed contributions were featured in such reputable venues as:
+
+\begin{itemize}
+	\item IEEE Transactions on Automatic Control (top-10\% Scimago ranking in subject category)
+	\item Journal of Intelligent Manufacturing (top-10\% Scimago ranking in subject category)
+	\item International Journal of Robust and Nonlinear Control (top-10\% Scimago ranking in subject category)
+	\item European Journal of Control (top-10\% Scimago ranking in subject category)
+	\item IEEE Control Systems Letters (top-10\% Scimago ranking in subject category)
+	\item IEEE Conference on Decision and Control (the number 1 in automatic control, also CORE-A rank in the years of publications)
+\end{itemize}
+
+\Cref{fig_contribdiag} shows a flowchart and logical connections of various key works featured in this dissertation.
+
+\begin{figure}[H]
+	\centering
+	\scalebox{.625}{{\normalsize\input{gfx/contribution/contrib_diag.pdf_tex}}}
+	\caption{
+		\textbf{Flowchart of key contributions}.
+		Abbreviations: RL -- reinforcement learning, ADP -- adaptive dynamic programming, EVT -- extreme value theorems.
+		Track notation: ordinary boxes -- stabilization track, rounded corners -- Lyapunov track, double edge -- MPC track, dotted edge -- constructive control track.
+%		Best works are shaded yellow.\\
+		Best venues per track: stabilization track -- IEEE Transactions on Automatic Control, rounded corners -- IEEE Conference on Decision and Control, double edge -- IEEE Transactions on Automatic Control, dotted edge -- IEEE Transactions on Automatic Control.
+	}
+	\label{fig_contribdiag}
+\end{figure}
+

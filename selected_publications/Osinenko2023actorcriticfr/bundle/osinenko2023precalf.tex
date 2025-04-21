@@ -1,0 +1,1208 @@
+\documentclass{ieeeaccess}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% IMPORTS
+\usepackage{amsmath,amsfonts,amssymb}
+\usepackage{algorithmic}
+\usepackage{algorithm}
+\usepackage{array}
+\usepackage[caption=false,font=normalsize,labelfont=sf,textfont=sf]{subfig}
+\usepackage{textcomp}
+\usepackage{stfloats}
+\usepackage{url}
+\usepackage{verbatim}
+\usepackage{graphicx}
+\usepackage{cite}
+
+\usepackage{tabularx}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% COMMANDS
+\providecommand{\oset}{{\mathbb{O}}}
+\providecommand{\bset}{{\mathbb{B}}}
+\providecommand{\W}{{\mathbb{W}}}
+\newcommand{\lip}[1]{\text{Lip}_{#1}}
+\DeclareMathOperator*{\esssup}{ess\,sup}
+\newcommand{\K}{\ensuremath{\mathcal{K}}\xspace}					% Capital kappa
+\newcommand{\KL}{\ensuremath{\mathcal{KL}}\xspace}					% Kappa-ell
+\newcommand{\Kinf}{\ensuremath{\mathcal{K}_{\infty}}\xspace}		% Kappa-infinity
+\newcommand{\KLinf}{\ensuremath{\mathcal{KL}_{\infty}}\xspace}		% Kappa-ell-infinity
+\newcommand{\alphalow}{\alpha_{\text{low}}}
+\newcommand{\alphaup}{\alpha_{\text{up}}}
+\newcommand{\halphalow}{\hat \alpha_{\text{low}}}
+\newcommand{\halphaup}{\hat \alpha_{\text{up}}}
+\newcommand{\jcrit}{\mathfrak{J}_{\text{critic}}}
+\newcommand{\jact}{\mathfrak{J}_{\text{actor}}}
+\newcommand{\inv}{\ensuremath{^{-1}}}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% ENVIRONMENTS
+\newtheorem{dfn}{Definition}
+\newtheorem{asm}{Assumption}
+\newtheorem{prp}{Proposition}
+\newtheorem{lem}{Lemma}
+\newtheorem{thm}{Theorem}
+\newtheorem{crl}{Corollary}
+\newtheorem{rem}{Remark}
+\newenvironment{prf}{\textbf{Proof.}}{\hfill$\blacksquare$}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
+    T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
+ 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% PREAMBLE 
+\include{preambleAIDA__Jun2023}
+ 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% DOCUMENT 
+\begin{document}
+\history{Date of publication xxxx 00, 0000, date of current version xxxx 00, 0000.}
+\doi{10.1109/ACCESS.2023.0322000}
+
+\title{An actor-critic framework for online control with environment stability guarantee}
+\author{\uppercase{Pavel Osinenko}\authorrefmark{1}, \uppercase{Grigory Yaremenko}\authorrefmark{1},
+\uppercase{Georgy Malaniya}\authorrefmark{1}, and \uppercase{Anton Bolychev}\authorrefmark{1}}
+
+\address[1]{Skolkovo Institute of Science and Technology, Moscow, 121205 RF}
+
+\markboth
+{Author \headeretal: Preparation of Papers for IEEE TRANSACTIONS and JOURNALS}
+{Author \headeretal: Preparation of Papers for IEEE TRANSACTIONS and JOURNALS}
+
+\corresp{Corresponding author: Pavel Osinenko (e-mail: p.osinenko@gmail.com).}
+
+\begin{abstract}
+Online actor-critic reinforcement learning is concerned with training an agent on-the-fly via dynamic interaction with the environment.
+Due to the specifics of the application, it is not generally possible to perform long pre-training, as it is commonly done in off-line, tabular or Monte-Carlo mode.
+Such applications may be found more frequently in industry, rather than in pure digital fields, such as cloud services, video games, database management, etc., where reinforcement learning has been demonstrating success.
+Stability of the closed-loop of the agent plus the environment is a major challenge here, and not only in terms of the environment safety and integrity, but also in terms of sparing resources on failed training episodes. 
+In this paper, we tackle the problem of environment stability under an actor-critic reinforcement learning agent by integration of the Lyapunov stability theory tools.
+Under the presented approach, the closed-loop stability is secured in all episodes without pre-training.
+It was observed in a case study with a mobile robot that the suggested agent could always successfully achieve the control goal, while significantly reducing the cost.
+While many approaches may be exploited for mobile robot control, we suggest that the experiments showed the promising potential of actor-critic reinforcement learning agents based on Lyapunov-like constraints.
+The presented methodology may be utilized in safety-critical, industrial applications where stability is necessary.
+\end{abstract}
+
+\begin{keywords}
+Control, stabilization, reinforcement learning, Lyapunov function
+\end{keywords}
+
+\titlepgskip=-21pt
+
+\maketitle
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Introduction}
+\label{sec_intro}
+
+\IEEEPARstart{R}{einforcement} learning is an optimal control method that uses imitates leaving beings in environments behaving upon received rewards or punishment \cite{Sutton2018ReinforcementL,Bertsekas2019Reinforcementl,Lewis2013Reinforcementl,Vrabie2012OptimalAdaptiv}.
+Its applications range from robotics \cite{Kumar2016Optimalcontrol,Borno2013TrajectoryOpti,Tassa2012Synthesisstabi,Surmann2020DeepReinforcem,Akkaya2019Solvingrubiks} to games such as Go, chess, shogi (also known as Japanese chess) \cite{Silver2016Masteringgame,Silver2018generalreinfor}, and even complex video games such as StarCraft II \cite{Vinyals2019Grandmasterlev}.
+Reinforcement learning bears data-driven character based on experience to infer an optimal policy of actions.
+The policy seeks to optimize an objective over a (possibly infinite) period of time.
+%This objective   
+%the character \ie features a sum or an integral of \textit{running objectives} (which may in turn be rewards, utilities, stage or instantaneous costs etc. depending on the application).
+
+Commonly, reinforcement learning implies extensive training of agents to learn an optimal policy sufficiently precisely.
+This can be done, for instance, via so-called roll-outs of action-state pairs up to a possibly infinite horizon.
+Such is the case in some policy gradient methods (see \eg \cite{Baxter2001Infinitehorizo,Kakade2001naturalpolicy,Peters2006Policygradient}).
+It may in turn mean repeated episodes of environment Monte-Carlo runs \cite{Bouzy2006MonteCarloGo,Lazaric2007Reinforcementl,Vodopivec2017montecarlotre}.
+In tabular, dynamic-programming-like reinforcement learning, each value or policy update needs to be done over each node of a mesh in a (compact domain of) state space (see \eg \cite[Section~3]{Ernst2005ApproximateVal} and \cite{Tavares2018TabularReinfor,Zhao2018Asynchronousre,Yin2020Asymptotically}).
+Temporal difference methods, in contrast, can operate without full-episode runs \cite{Thomas1997Reinforcementl,VanSeijen2016Trueonlinetem,Sutton2005Temporaldiffer,Silver2012Temporaldiffer,Grzes2010Onlinelearning,Box2013automatedsigna,Konen2015Reinforcementl}.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Notation}
+\label{sub_notation}
+
+The following table summarizes the notation used throughout the article.
+
+\vspace{\baselineskip}
+{
+\begin{tabularx}{0.96\columnwidth}{ |p{1.5cm}|p{5.8cm}| }  
+\hline
+$\R_{\ge 0}$ & Set of nonnegative reals \\ 
+$\X$ & State space $\subseteq \R^n$ \\ 
+$\U$ & Action space $\subseteq \R^m$ \\
+$\PP{\cdot}$ & Probability measure \\
+% $\K_\infty$ & Class of kappa-infinity functions \cite{Khalil1996-nonlin-sys}\\
+$\ball_s$ & Closed ball of radius $s$ centered \\ & at the origin \\
+$\lip{h}(s)$ & Lipschitz constant of $h(\cdot)$ in $\ball_s$ \\  
+ & (just $\lip{h}$ in global case) \\
+$\nrm{\bullet}_{\text{op}}$ & Operator norm of a matrix \\
+%  $a\land b$ & $\min(a, b)$ \\
+%%  $a\lor b$ & $\max(a, b)$ \\ 
+%  $\scal{\cdot, \cdot}$ & Scalar product \\
+$\jcrit$ & Critic loss \\
+$\jact$ & Actor loss \\
+$\hat{J}$ & Critic model \\
+$J^*$ & Objective optimum \\
+\hline
+\end{tabularx}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Work structure}
+\label{sub_struct}
+
+The current work is structured as shown in the following table.
+
+\vspace{\baselineskip}
+\begin{tabularx}{0.98\columnwidth}{ |p{2.5cm}|p{5.29cm}| }  
+\hline
+Section \ref{sub_problstatem} & General control problem of \\ 
+& reinforcement learning \\
+\hline
+Section \ref{sub_stab} & Stabilizability assumptions \\ 
+\hline
+Section \ref{sec_relwork} & Related work in \\ 
+& stabilizing reinforcement learning \\
+\hline
+Section \ref{sub_contrib} & Summary of contribution \\
+\hline
+Section \ref{sec_approach} & New approach \\
+\hline
+Section \ref{sec_experim} & Experimental results \\
+\hline
+Appendix & Proofs, auxiliary materials \\
+\hline
+\end{tabularx}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Control problem of reinforcement learning}
+\label{sub_problstatem}
+
+Commonly, the starting point in reinforcement learning is the following infinite-horizon optimal control and/or decision problem:
+\begin{equation}
+	\label{eqn_optctrl_problem}
+	\begin{aligned}
+	& \, \min_{\rho \in \mathcal U} \; J^\rho (x) = \\
+	& \, \min_{\rho \in \mathcal U} \; \E[U_t \sim \rho]{\int\limits_0^{\infty} e^{-\gamma t} r(X_t, U_t) \, \diff t \vert X_0=x},
+	\end{aligned}
+\end{equation}
+where $X_t \in \X$ at a time $t \in \T := \R_{\ge0}$ is the environment's state with values in the state-space $\X$, $r$ is the running objective (cost or reward in minimization, respectively, maximization problems) function or rate, $\gamma$ is the discount factor, $\rho$ is the agent's policy of some function class $\mathcal U$.
+The running objective may be taken as a random variable $R_t$ whose probability distribution depends on the state and action.
+It is a function hereafter for simplicity.
+The policy may be taken as a probability distribution or a plain function (hence a Markov policy).
+We will assume the latter from now on.
+Next, we consider the agent-environment\footnote{In classical terminology, ``controller-system'' loop} loop dynamics to be modeled via the following transition law:
+\begin{equation}
+	\label{eqn_sys}
+	\begin{aligned}
+		& \diff X_t = f(X_t, U_t)\diff t + \sigma(X_t, U_t)\diff Z_t,
+		& \PP{X_0 = \text{const}} = 1,
+	\end{aligned}
+\end{equation}
+where an unknown noise $Z_t \in \R^d$ is modeled by an arbitrary Lipschitz-continuous random process with a fixed Lipschitz constant $\lip{Z}$, and $\sigma: \X \times \U \ra \R^{n \times d}$ is a bounded mixing matrix \ie  $\nrm{\sigma(x, u)}_{\text{op}} \leq \sigma_{\max}, \sigma_{\max} > 0$. 
+Here, $X_0 = \text{const}$ implies that $X_0$ has a degenerate distribution.
+
+In the following, when claims are made about sections of random processes, the respective conditions are meant to hold almost surely.
+We assume that $f$ and $\sigma$ are locally Lipschitz continuous with respect to $X_t$ and $U_t$.
+Notice requiring $Z_t$ to be Lipschitz-continuous  with $\lip{Z} = \text{const}$ is equivalent to asserting:
+\begin{equation}
+	\diff Z_t \equiv H_{t} \diff t, \text{ where } \esssup\limits_{t \in \T} \nrm{H_{t}} \leq \text{const}.
+\end{equation}
+Thus, $\diff Z_{t}$ corresponds to an arbitrary perturbation of magnitude no greater than $\lip{Z}$.
+
+For the problem \eqref{eqn_optctrl_problem}, one can state an important recursive property of the objective optimum $J^*(x)$ in the form of the Hamilton-Jacobi-Bellman (HJB) equation as follows:
+\begin{equation}
+    \label{eqn_hjb}
+    \min_{u \in \U}{\{ \mathcal A^u J^*(x) + r(x,u) - \gamma J^*(x)\}} = 0, \forall x \in \X,
+\end{equation}
+where $\mathcal{A}^u J^*(x):=\nabla J^*(x)^T \left( f(x,u) + \sigma^T(x,u) H_t \right)$.
+The common approaches to \eqref{eqn_optctrl_problem} are dynamic programming \cite{Bertsekas2019Reinforcementl,Lewis2009Reinforcementl} and model-predictive control \cite{Garcia1989Modelpredictiv,Borrelli2011PredictiveCont,Darby2012MPCCurrentpra,Mayne2014Modelpredictiv}.
+The latter cuts the infinite horizon to some finite value $T>0$ thus considering effectively a finite-time optimal control problem.
+Dynamic programming aims directly at the HJB \eqref{eqn_hjb} and solves it iteratively over a mesh in the state space $\X$ and thus belongs to the category of tabular methods.
+The most significant problem with such a discretization is the curse of dimensionality, since the number of nodes in the said mesh grows exponentially with the dimension of the state space.
+Evidently, dynamic programming is in general only applicable when the state-space is compact.
+Furthermore, state-space discretization should be fine enough to avoid undesirable effects that may lead to a loss of stability of the agent-environment closed loop.
+
+Reinforcement learning essentially approximates the optimum objective $J^*$ via a (deep) neural network.
+The core problem with such an approach is that one cannot know how well the chosen neural network topology is capable of approximating the optimum objective.
+Although it is known that the extremizer (the optimal policy) has nice properties \eg it keeps the environment stable, an extremizer resulting from an approximate optimum objective has in general no such guarantees.
+
+We consider the policy to be implemented in a digital, sampled manner \ie the state is measured every $\delta$ seconds and an action is computed at every $k \delta, k \in \Z_{\ge 0}$ seconds and held for $\delta$ seconds accordingly:
+\begin{dfn}[Sampled policy]
+The agent-environment \eqref{eqn_sys} is said to obey a sampled policy $\rho : \X \times \T \ra \U$ with a sampling time $\delta$ if:
+\begin{equation}
+	\label{eqn_shpol}
+	U_t \equiv \rho(X_{t \ - \ t \ \text{mod} \ \delta}).
+\end{equation}
+\end{dfn}
+The sampled setting reflects the discrete-time limitations of reinforcement learning.
+Although ways of training continuous-time policies are known \cite{Yildiz2021ContinuousTime,Doya2000Reinforcementl}, a digital device \eg a microcontroller or a computer, is required anyway to implement the policy, hence the above description.
+Thus, we can formulate the task of reinforcement learning as finding a sampled policy $\rho^{*}$ that minimizes the expected total cost
+\begin{equation}
+	\label{eqn_optctrl_problem_sh}
+	J^\rho = \E{\int \limits_0^{\infty} r(X_t, U_t) \diff t} \text{ under } U_{t} \equiv \rho(X_{t \ - \ t \ \text{mod} \ \delta}).
+\end{equation}
+The discount factor was omitted for simplicity as it is non-essential for future derivations.
+Speaking of the environment, we may require such a policy to achieve the property that the state of the environment be driven into a neighborhood $\oset$ of the origin:
+\begin{equation}
+	\label{eqn_probstab}
+	\PP{\lim\limits_{t \ra \infty}\inf\limits_{s \in \oset}\nrm{X_{t} - s} = 0}  = 1.
+\end{equation}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Stabilizability}
+\label{sub_stab}
+
+In should be noted that many reinforcement learning analyses require that \eqref{eqn_sys} be stabilizable \cite{AlTamimi2008Discretetimen,Heydari2014Revisitingappr,Lewis2013Reinforcementl,Liu2013Policyiteratio,Jiang2015Globaladaptive}.
+We consider here the following stabilizability property.
+
+\begin{dfn}[Asymptotic stabilizability under sampled policy]
+\label{dfn_asymstab}
+Let $\oset$ (an \textit{attractor}) be a compact neighborhood of the origin and let $\bset$ (a \textit{basin}) be a compact set containing $\oset$.
+The origin of the environment is said to be stabilizable under a sample policy if for any such $\oset$ and $\bset$, there exists $\eta : \X \ra \U$ (a \textit{stabilizer}) that uniformly drives the states in $\bset$ to $\oset$ given that $\delta > 0$, $\sigma_{\max} > 0$ are sufficiently small \ie
+\begin{equation}
+	\label{eqn_ugas}
+	\begin{aligned}
+		& U_{t} \equiv \eta(X_{t \ - \ t \ \text{mod} \ \delta}) \implies \\
+		& \qquad \exists \ \delta > 0, \sigma_{\max} > 0 \ :  \\
+		& \qquad \lim\limits_{\tau \ra \infty}\sup\limits_{X_{0} \in \bset, Z_{(\cdot)}}\inf\limits_{s \in \oset}\nrm{X_{\tau} - s} = 0.
+	\end{aligned}
+\end{equation}
+\end{dfn}
+In equation \eqref{eqn_ugas}, $X_{t}$ is a part of $\{X_{t}\}_t$, the environment trajectory, that depends on $X_{0}$ and $Z_{(\cdot)}$.
+We will assume, following \cite{AlTamimi2008Discretetimen,Heydari2014Revisitingappr,Lewis2013Reinforcementl,Liu2013Policyiteratio,Jiang2015Globaladaptive}:
+
+\begin{asm}
+\label{asm_stab}
+The origin of \eqref{eqn_sys} is asymptotically stabilizable under a sampled policy. 
+\end{asm}
+
+There are numerous ways to design a stabilizer: PID, sliding-mode, flatness-based, energy-based control etc.
+Such stabilizers explicitly do not take any account of the cost.
+The latter is addressed by optimal control specifically.
+Thus, reinforcement learning falls into that category.
+However, a learned policy is not necessarily a stabilizer.
+Measures must be taken for this sake.
+In the next section, we overview selected existing approaches that tackle the environment stability.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Related work in stabilizing reinforcement learning}
+\label{sec_relwork}
+
+For various safety-critical applications it is important that the environment eventually reach some neighborhood of the target state or avoids leaving said neighborhood.
+Though, there are other kinds of problems that regard enforcing safe behavior \cite{Zhang2023}, this paper focuses on those that pertain to stability.
+
+Three general groups of approaches to stabilizing reinforcement learning can be distinguished: shield-based reinforcement learning, fusion of model-predictive control and reinforcement learning and Lyapunov-based reinforcement learning.
+The first group of approaches suggests to directly discard unsafe actions via, generally speaking, a filter which, depending on the context, may be called a shield, an overseer, a supervisor etc.
+These algorithms vary in the way of how exactly the shield checks actions for safety and issues an emergency solution.
+The actual design of the shield may be as simple as human-based \ie manual \cite{Saunders2017TrialerrorTow}, or as complex as using formal verification software \cite{Tan2020DeductiveStabi,Platzer2008Keymaerahybrid,Platzer2009EuropeanTrain,Fulton2018Safereinforcem}.
+Unlike a human overseer, formal-logic-based supervisors are correct by definition and thus are not prone to errors.
+Yet, their design is highly application-specific and might turn tedious (some hints may be found in \cite{Koenighofer2020Shieldsynthesi}).
+Extensions and applications of supervisory safe reinforcement learning are known.
+For instance, probabilistic shielding was done in \cite{Koenighofer2020Safereinforcem,Koenighofer2020Shieldsynthesi}.
+Masking unsafe actions via an anticipative supervisor was tried in autonomous driving \cite{Isele2018Safereinforcem}.
+The agent was trained on a real car data and tested in a T-junction.
+Robotic manipulation under safe emergency policies (also called recovery policies) was studied in \cite{Thananjeyan2021RecoveryrlSaf}.
+Unfortunately, human-based overseers in reinforcement learning are inevitably subjective which may harm their correctness.
+Shields based on formal logic may be difficult to design and highly specialized whence it is not straightforward to judge their inference property.
+
+Fusion with model-predictive control is an active subfield in stabilizing reinforcement learning (see \eg \cite{Zanon2020SafeReinforcem,Zanon2019Practicalreinf,Koller2018LearningBased,Berkenkamp2017SafeModelbase,Berkenkamp2019Safeexploratio}).
+Various ways of fusion are present, some of which concentrate more on the model learning whereas others look into safety constraints specifically \cite{Karnchanachari2020PracticalReinf,Lowrey2018Planonlinelea,Amos2018Differentiable,Hoeller2020DeepValueMode,East2020InfiniteHorizo,Reddy2019LearningHuman,Finn2017Deepvisualfor,Karnchanachari2020PracticalReinf,Asis2020FixedHorizonT}.
+The famous reinforcement dreamer effectively utilizes the predictive philosophy of model-predictive control \cite{Hafner2020DreamControlL} (with a term ``imagination'' used instead of the classical ``prediction'').
+In fact, the dreamer can be seen as a variation of adaptive model-predictive control.
+It is important to highlight the reliance on a local backup policy here \cite{Koehler2021Computationally,Nubert2020SafeFastTrack}.
+There is no wonder that such a fusion has potential since model-predictive control possesses an established machinery for guaranteeing stability of the closed loop, such as terminal costs, terminal constraints, contraction tools etc.
+For instance, Zanon et al. \cite{Zanon2020SafeReinforcem,Zanon2019Practicalreinf} suggested to use robust model-predictive control to ensure safety of reinforcement learning.
+The policy parameters were updated to optimize a finite-horizon objective subject to safety constraints.
+The work \cite{Zanon2020SafeReinforcem} implemented the approach only in linear systems though.
+Some issues remained open, such as safe exploration, model estimation and temporary loss of safety.
+A methodology more focused on the model-predictive control side was studied in \cite{Koller2018LearningBased,Berkenkamp2017SafeModelbase}.
+This one can rather be classified as learning-based predictive control.
+Starting with a safe set and a safe policy, this work constructs a predictive agent that solves a model-predictive control optimization problem, if it is feasible, or, otherwise, resorts to the safe policy.
+The optimization itself was suggested via interior-point methods.
+The overall method required a well-calibrated model and solving a generalized eigenvalue problem at each time step to function.
+A hybrid approach based on learning stage costs in model-predictive control was studied in \cite{Osinenko2022generalizedsta,Beckenbach2019Modelpredictiv,Beckenbach2018Addressinginfi,Beckenbach2022stabilizingrei,Beckenbach2018ConstrainedSta,Beckenbach2019Modelpredictiv,Beckenbach2020closedloopsta,Osinenko2022generalizedsta}.
+Conditions on learning so as to guarantee the closed-loop stability were derived.
+Generally, the approach of fusion of reinforcement learning with model-predictive control offers correctness via the established safety and stability theory of model-predictive control.
+On the other hand, the analyses of infinite-horizon performance
+\cite{Gruene2008InfiniteHorizo,Gruene2009AnalysisDesign,Boccia2014Stabilityfeasi,Worthmann2012EstimatesPredi,Reble2012Unconstrainedm,Lorenzen2019Stochasticmode,Hewing2020Recursivelyfea} can help assess interference of the stabilizing tools with learning.
+Yet, the field of safe reinforcement learning based on model-predictive control needs future work, especially in terms of elaboration of methods for continuous-time, stochastic environments.
+
+The Lyapunov stability theory was recognized in reinforcement learning already by Perkins \& Barto \cite{Perkins2002LyapunovDesign,Perkins2001Lyapunovconstr}.
+Advancements were made since \cite{Chow2018Lyapunovbased,Berkenkamp2017SafeModelbase}, although such approaches to stabilizing reinforcement learning were offline and required checking a Lyapunov decay property over a region in the state space during Monte-Carlo agent runs.
+For instance, \cite{Chow2018Lyapunovbased} suggested a safe Bellman operator to ensure the current optimum objective estimate satisfy a Lyapunov condition.
+Berkenkamp et al. \cite{Berkenkamp2017SafeModelbase} used state space splitting to verify a Lyapunov condition in each cell.
+The approach needed certain confidence intervals on the statistical model of the environment.
+It should be noted that offline Monte-Carlo runs are not always feasible in industrial applications, such as robotics.
+To this Lyapunov-based stabilizing reinforcement learning, agent design based on stabilization techniques of adaptive control can be categorized (approaches can be traced back to the early 2010s \eg \cite{Zhang2011Datadrivenrob}).
+An elaborate approach was suggested by \cite{vamvoudakis2015asymptotically}, whose elements found application in later works \eg \cite{Yang2019Provablyglobal,wei2020ImpulsiveADP,su2020decentralized,zang2020robustNonlinear,Jha2019LTIsystems,Kontoudis2019Kinodynamic,jha2018LTIwithoutPEcondition,Luy2018Machine}.
+The key idea was to use robustifying controls inspired by \cite{Polycarpou2003lineapproximat}.
+Unfortunately, robustifying controls interfere with learning and do not guarantee stability unless some suitable property such boundedness away from zero of input coupling is satisfied.
+In \cite{vamvoudakis2015asymptotically} and \cite{Kamalapurkar2016Modelbasedrei}, the optimum objective was effectively used as the Lyapunov function candidate for the state.
+The drift was assumed linear in unknown parameters and the input-coupling function was assumed uniformly bounded.
+An overview of such techniques, that employ adaptive control in reinforcement learning, can be found in \cite{Kamalapurkar2018Reinforcementl}.
+Early works of (robustly) stabilizing reinforcement learning include \eg \cite{Kretchmar2001Robustreinforc} in which integral quadratic constraints (IQCs) were introduced to inspect closed loop stability properties.
+Integral quadratic constraints, that allow learning errors in the closed loop as bounded (input) uncertainty, found application in early robustly stabilizing reinforcement learning approaches  \cite{Kretchmar2001Robustreinforc}.
+Such constraints appeared in recent stability analyses \cite{Jin2020StabilityCerti}.
+It should be said that also control barrier functions can be integrated along with (control) Lyapunov functions into reinforcement learning.
+So \eg \cite{Choi2020Reinforcementl} combined those in a fusion of a safety-critical controller with a learning agent.
+The approach was tested in a simulation with a bipedal robot in full episodes until success or failure.
+Another application of control barrier functions is due to \cite{Cheng2019Endendsafe}, where a safe controller was coupled with a model-free reinforcement learning agent.
+The learning was also episode-based.
+Comparing a Lyapunov function involved with the optimum objective might give a hint to sub-optimality bounds, which allows assessing interference.
+Correctness may in turn be achieved by the rigor of the stochastic stability theory \cite{Khasminskii2011StochasticStab}.
+Unfortunately, existing approaches of this category are rarely capable of online functioning without pre-training or Monte-Carlo agent runs.
+Furthermore, oftentimes, certain assumptions on the environment dynamics are posed in Lyapunov-based stabilizing reinforcement learning such as \eg second-order differentiability \cite{Bhasin2013novelactorcri}, linearity \cite{Vamvoudakis2017Qlearningcont} or global Lipschitzness \cite{Vrabie2012OptimalAdaptiv} of the drift.
+For a detailed survey on the state of the safe and stabilizing reinforcement learning, refer \eg to \cite{Osinenko2022Reinforcementl}.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Contribution}
+\label{sub_contrib}
+
+From the analysis of the existing approaches to reinforcement learning with stability guarantees, a conclusion may be drawn that classical control techniques, such as model-predictive control, Lyapunov-based control and adaptive control, are currently more technically elaborate than supervisor-based safe approaches.
+This indicates that the connection between classical control theory and vanguard machine learning strengthens.
+Yet, reinforcement learning with guarantees is rather in its emerging phase and the variety of concrete approaches needs to grow before a unifying and widely recognized framework can be formulated.
+This paper adds to the state of the art of Lyapunov techniques in stabilizing reinforcement learning.
+The proposed method introduces specially designed Lyapunov-like constraints on the agent learning so that the environment be stabilized in a suitable sense.
+It is shown that the critic becomes effectively a (time-varying) Lyapunov function for the closed loop with a suitable decay rate.
+The environment is considered influenced by bounded stochastic disturbance under sampled policies \ie we assume the environment dynamics continuous, whereas the actions are taken at discrete moments in time.
+The inter-sample behavior of the environment is addressed explicitly in the stability analysis.
+The reason to assume a bounded noise is because, otherwise, no guarantees can be made on the inter-sample behavior of the state trajectories and this is independent of the agent design (a detailed analysis and justification may be found in the recent stochastic stabilization results under sampled policies \cite{Osinenko2021stochasticstab,Osinenko2022stochasticstab}).
+Also, a bounded noise is physically meaningful and some respective stochastic models are provided in the appendix.
+Unlike many existing Lyapunov-based approaches, the currently presented one is purely online and needs no agent pre-training to achieve environment stability.
+Also, it should be noted that the derived stability guarantees do not require persistence of excitation. 
+The proposed approach applies to environments with general nonlinear dynamics, not necessarily control-affine, nor does it need the input-coupling to be bounded or bounded away from zero.
+Experiments with a mobile robot showed failure of plain actor-critic to stabilize the environment online, whereas the suggested approach beat a baseline stabilizer by far under different running objective functions.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Approach}
+\label{sec_approach}
+
+We consider first a state valued critic model $\hat J  : \X \times \W \ra \R$ as a (deep) neural network with weights $w \in \W$, where $\W$ is compact and $0 \notin \W$.
+The presented approach does not restrict the user in the choice of a model.
+Thus, the common recommendations of not-too-rich and not-too-poor structures apply to achieve a trade-off between complexity and avoidance of over-fitting.
+The environment stability guarantee presented is independent of the critic structure.
+The ambient idea of the presented approach is motivated by the fact that an ideal critic, which captures the optimum objective sufficiently close, is a actually a Lyapunov function under a policy, which is in turn sufficiently close to the optimizer.
+The approach resembles this by Lyapunov-like constraints.
+We fix $\bar \nu > 0$, a desirable Lyapunov decay rate.
+This parameter is arbitrary and independent of the environment, although one might want to set it so that the effective decay do not exceed the running objective.
+Notice that by the virtue of the HJB, the decay rate of the optimum objective is precisely the running objective.
+Furthermore, one may pick a learning rate $\beta > 0$.
+A scheduler, momentum optimization routine parameters or other sophisticated hyper-parameters, found in such methods as ADAM, are omitted as non-essential for the derivations that follow.
+The user is free to configure the optimization routine however desired.
+Moreover, we stress here that an optimization routine needs not to actually respect the posed stabilizing constraints.
+The fact is, that if they happen to be satisfied, the computed critic weights are accepted, otherwise they are not.
+Explicit account of the constraints may help the actor fire more frequently though.
+Now, let $\jcrit$ and $\jact$ denote the critic and actor loss, respectively.
+The optimization of the critic is performed subject to stabilizing constraints as discussed further.
+The said optimization problem will not necessarily be feasible, whence a stabilizer is invoked in case of a failure.
+If a suitable minimizer is found, the actor fires instead.
+The essential part here is to record a successful state-weight pair $x^\circ$, $w^\circ$.
+Notice that an arbitrary switching between two stabilizers does not necessarily result in closed-loop stability.
+A careful addressing of the switching mechanism is needed.
+This is precisely what is done in the presented approach.
+The resulting critic of the recorded state $x^\circ$ becomes effectively a multi-step Lyapunov function (details are in the appendix).
+
+Fix a pair $\hat \alpha_{\text{low}}$, $\hat \alpha_{\text{up}}$ of $\Kinf$ functions \ie monotone increasing, unbounded functions. 
+In other words, $\hat \alpha_{\text{low}}$, $\hat \alpha_{\text{up}}$ satisfy:
+\begin{align*}
+	& \halphalow(0) = \halphaup(0) = 0, \\
+	& \lim\limits_{s \ra \infty} \halphalow(s) = \lim\limits_{s \ra \infty} \halphaup(s) = \infty.
+\end{align*}
+It should be noted that the stabilizing properties of the proposed approach will hold regardless of which $\hat \alpha_{\text{low}}$, $\hat \alpha_{\text{up}}$ are chosen as long as they belong to $\Kinf$.
+For instance, a reasonable choice of $\hat \alpha_{\text{low}}$, $\hat \alpha_{\text{up}}$ would be 
+\begin{equation}
+	\halphalow(s) = a_{\text{low}}s^{2}, \ \halphaup(s) = a_{\text{up}}s^{2}, \spc 0< a_{\text{low}} < a_{\text{up}}.
+\end{equation}
+The hyper-parameters $a_{\text{low}}$, $a_{\text{up}}$ and $\bar \nu$ determine a trade-off between freedom of learning and worst-case-scenario reaching time of the attractor.
+If $\frac{a_{\text{low}}}{a_{\text{up}}}$ and $\bar \nu$ are chosen to be sufficiently small, the weights of the critic will not be prevented from converging to their ideal values, however if the critic is underfitted, smaller values of $\frac{a_{\text{low}}}{a_{\text{up}}}$, $\bar \nu$ may entail slower stabilization accordingly.
+Summarizing, the stabilizing constraints read at time step $k$:
+\begin{equation}
+	\label{eqn_stabconstr}
+	\begin{aligned}
+		& \hat J^w(x_k) - \hat J^{w^\circ}(x^\circ) \le -\bar \nu \delta,\\
+		& \halphalow(\nrm{x_k}) \leq \hat J^{w}(x_k) \le \halphaup(\nrm{x_k}).
+	\end{aligned}
+\end{equation}
+
+The critic loss $\jcrit$ may be taken in various forms.
+In this regard, the presented approach does not restrict the user.
+For instance, consider the following ``deferred temporal difference loss'' at time step $k$:
+\begin{equation}
+	\label{eqn_deferredTD}
+	\begin{aligned}
+		\jcrit(w) = & \Big( \hat{J}^{w}(x^\circ) - \sum_{k' = 1}^{N^\circ} r(x_{k - k'}, u_{k - k'}) - \\
+		& \qquad \hat{J}^{w^\circ}(x_k) \Big)^2 + \beta^{-2}\nrm{w - w^\circ}^2,
+	\end{aligned}
+\end{equation}
+where $N^\circ$ denotes the number of steps since the last successful critic update and $\beta$ is a regularization coefficient that is roughly equivalent to the learning rate in gradient descent based minimization.
+%The said deferred temporal difference loss makes for a natural approach to transferring the knowledge of the stabilizing baseline to the critic. 
+Alternatively, instead of performing a TD(N)-like update, one may do the update via TD(1) with a batch of size $N$:
+\begin{equation}
+	\label{eqn_TD1}
+	\begin{aligned}
+		\jcrit(w) = & \sum_{k' = 1}^N \big(\hat{J}^{w}(x_{k - k'}) - r(x_{k - k'}, u_{k - k'}) - \\ 
+		& \quad \hat{J}^{w^\circ}(x_{k - k' + 1})\big)^2 + \beta^{-2}\nrm{w - w^\circ}^2.
+	\end{aligned}
+\end{equation}
+The regularization term $\beta^{-2}\nrm{w - w^\circ}^2$ is redundant if gradient descent based minimization is used, since one could simply set a learning rate as opposed to penalizing the displacement of weights.
+Notice the choice of the critic loss (or learning rate) does not prevent environment stabilization, although the quality of the learning may be affected.
+Another possible choice of the critic model is state-action valued $\hat Q: \X \times \U \times \W \ra \R$.
+In this case, besides $x^\circ, w^\circ$, the last successful action $u^\circ$ is also stored.
+The stabilizing constraints read:
+\begin{equation}
+	\label{eqn_qstabconstr}
+	\begin{aligned}
+		& \hat Q^w(x_k, u_{k}) - \hat Q^{w^\circ}(x^\circ, u^\circ) \leq -{\bar \nu} \delta, \\
+		& \halphalow(\nrm{x_k}) \leq \hat Q^{w}(x_k, u_k) \le \halphaup(\nrm{x_k}).
+	\end{aligned}
+\end{equation}
+The actor loss at time step $k$ may be taken as usual in reinforcement learning, considering last successful critic updates \eg
+\begin{equation}
+	\label{eqn_actloss}
+	\jact(u) = r(x^\circ, u) + \hat J^{w^\circ}_+,
+\end{equation}
+or
+\begin{equation}
+	\label{eqn_qactloss}
+	\jact(u) = \hat Q^{w^\circ}(x^\circ, u).
+\end{equation}
+Here, $\hat J^{w^\circ}_+$ is \eg the state valued critic or a statistic thereof \eg expectation, at the next state under the action $u$.
+An exploration action may be introduced.
+A basic variant of the algorithm is given in the listing \ref{alg_calfstate}.
+
+\begin{algorithm}	
+	\caption{Online stabilizing actor-critic.}
+	\begin{algorithmic}[1]
+	\STATE {\bfseries Input:} ${\bar \nu} > 0, \beta > 0, \eta(\cdot) \text{ -- stabilizer}$
+	 
+	\STATE $x_{0} \gets X_{0}$;\\
+	\STATE $w_{0} \gets $ arbitrary in $\W$;\\
+	\STATE $u_{0} \gets  \eta(x_{0})$;\\
+	\STATE $w^\circ \gets w_{0}$;\\
+	\STATE $x^\circ \gets x_{0}$;\\
+	
+	\FOR {$k := 1...\infty$}
+	\STATE    \textbf{perform} $u_{k -1}$;\\
+	\STATE $x_k \gets$ observed $X_{k\delta}$;\\
+		\STATE Try critic update: \\
+		\[
+		\begin{array}{lrl}
+		 w^* \gets & \argmin \limits_{w \in \mathbb W} & \jcrit(w) \\
+					& \sut & \hat J^w(x_k) - \hat J^{w^\circ}(x^\circ) \leq -{\bar \nu} \delta, \\
+					& & \halphalow(\nrm{x_k}) \leq \hat J^{w}(x_k) \leq \halphaup(\nrm{x_k});
+		\end{array}
+		\]
+		\IF{ solution $w^*$ found}	
+		\STATE $x^\circ \gets x_k$;\\
+		\STATE $w^\circ \gets w^*$;\\
+		\STATE	Update action: 
+		\[
+			u_k \la \argmin\limits_{u \in \U} \jact(u);
+		\] 
+		\ELSE
+		\STATE Call stabilizer: $u_k \la \eta(x_k)$; \\	
+		\ENDIF
+	\ENDFOR
+	\end{algorithmic}
+\label{alg_calfstate}	
+\end{algorithm}
+
+The main environment stability result is formulated in Theorem \ref{thm_calfsstab}.
+
+\begin{thm}
+	\label{thm_calfsstab}
+	Let $\oset,\bset,\eta$ be an attractor, a basin and a sampled stabilizer, respectively.
+	Then, the sampled policy generated by Algorithm \ref{alg_calfstate} drives the state of \eqref{eqn_sys} to $\oset$ given that the basin $\bset$ is sufficiently large and $\delta > 0$, $\sigma_{\max} > 0$ are sufficiently small \ie 
+	\begin{equation}
+	\label{eqn_stabclaim}
+		\begin{aligned}
+			& X_{0} \in \bset  \implies \ \exists \ \delta > 0, \sigma_{\max} > 0 \sut \\
+			& \PP{\lim\limits_{k \ra \infty}\inf\limits_{s \in \oset} \nrm{X_{k\delta} - s} = 0 \mid U_{k\delta} \text{ set by Algorithm \ref{alg_calfstate}}} = 1.
+		\end{aligned}
+	\end{equation}
+\end{thm}
+
+\begin{prf}
+See Appendix.
+\end{prf}
+
+The equation \eqref{eqn_stabclaim} basically implies that $X_t$ will eventually reach any open superset of $\oset$ and stay there permanently.
+In general, under noise and finite sampling rate, it is only possible to ensure stabilization up to a certain vicinity of the equilibrium, which is why the theoretical result in this paper is formulated in terms of asymptotic stability of neighborhoods rather than asymptotic stability of equilibria themselves.
+This is due to the fact that a neighborhood of the equilibrium exists by the nature of noise, where it is no longer possible to reliably reduce the distance to the equilibrium.
+While disturbance attenuation methods could potentially be used to reduce the noise effect, this is out of scope.
+Notice how Algorithm \ref{alg_calfstate} retains the basin and the attractor of the stabilizer.
+
+In simpler terms Theorem \ref{thm_calfsstab} states that Algorithm \ref{alg_calfstate} computes a policy that is guaranteed to stabilize the environment.
+This result is valuable, because it indicates that even a poorly trained reinforcement learning agent is still guaranteed to stabilize the environment as long as it is applied according to Algorithm \ref{alg_calfstate}.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Experimental study}
+\label{sec_experim}
+
+In this section, we present an evaluation of the presented approach in an optimal mobile robot parking control problem\footnote{The authors thank Ksenia Makarova and Dmitrii Dobriborsci for supporting the experiments}.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Experimental setup}
+\label{sub_experimprelims}
+
+The experiments were performed with a mobile robot under Algorithm \ref{alg_calfstate}.
+The Robotis TurtlBot3 was used as the experimental medium.
+Here, a pair of actuated wheels and a ball-wheel are attached to a platform that moves on a the surface.
+Robotis TurtleBot 3 was equipped with a lidar, an inertia measurement unit (IMU) for implementation of the linear and angular speed control, as well as for dead reckoning, which is also fused with the lidar data for position determination.
+The experiments were run on a test polygon with concrete floor with markings of coordinate axes and 20 cm step nodes.
+The robot started in the center with a fixed orientation and drove to one of the target positions as shown in Fig. \ref{fig_experimsetup} (a).
+
+\begin{figure*}
+	\centering
+	\includegraphics[width=0.95\columnwidth]{gfx/exp_sch}
+	\includegraphics[width=0.95\columnwidth]{gfx/TurtleBot3-testbed.pdf}
+	\caption{Left: target positions and orientations (marked \red{red}) for the robot. The initial orientation is marked \green{green}. The units are meters. Right: Robotis TurtleBot3 and its key components on the experiment polygon.}
+	\label{fig_experimsetup}
+\end{figure*}
+
+%The wheels roll without slipping.
+The pair of control signals for the respective actuators is decomposed into the forward velocity $U^{1}_t$ that is aligned with the direction in which the robot is facing and the angular velocity $U^{2}_{t}$ applied to the center of mass of the robot and directed perpendicular to the platform.
+%The goal is to park the robot at the origin and facing the negative horizontal coordinate axis.
+%The simulation duration was set to $120$ seconds, while the sampling rate of the controller was set to 100 Hz.
+The dynamics of the robot read:
+\begin{equation}
+	\label{eqn_3wrobot}
+	\diff X_{t} = \diff \begin{pmatrix}
+	x_{\text{rob}} \\ y_{\text{rob}}  \\ \theta_{\text{rob}} 
+	\end{pmatrix}_t = \begin{pmatrix} U_t^1 \cos \theta_{\text{rob},t}    \\[4pt] U_t^1 \sin \theta_{\text{rob},t}    \\[4pt] U^2_t  \end{pmatrix} \diff t.
+\end{equation}
+We took the running objective in the following form:
+\begin{equation}
+	\label{eqn_rcost3wrobot}
+	\begin{aligned}
+		& r(x, u) = \zeta^\top H \zeta, \\
+	\end{aligned}
+\end{equation}
+where $\zeta := [x-x^*, u]$, and $H$ is a diagonal, positive-definite, running objective matrix and $x^*$ is the target position. 
+The running objective matrices were taken in several variants, to differently prioritize the state and action components of the cost, namely:
+\begin{equation}
+\label{eqn_rcostmatrs}
+	\begin{aligned}
+		& H_1 = \diag{10, 10, 10, 0, 0}, H_2 = \diag{10, 10, 10, 1, 1}, \\
+		& H_3 = \diag{10, 10, 100, 0, 0}, H_4 = \diag{10, 100, 10, 0, 0}, \\
+		& H_5 = \diag{100, 10, 10, 0, 0}. \\
+	\end{aligned}
+\end{equation}
+A full-feedback proportional controller was taken for a stabilizer.
+The agent was implemented in Python using  PyTorch and CasADi modules (see the flowchart in Fig. \ref{fig_rcognitaros}).
+The goal of the experimental validation was to physically demonstrate the capabilities of Algorithm \ref{alg_calfstate} to achieve superiority in the accumulated cost compared to the stabilizer under various $H$ matrices.
+\begin{figure}
+	\centering
+	\includegraphics[width=0.99\columnwidth]{gfx/rcognita_ros_turtlebot3}
+	\caption{Communication flowchart of the agent in Python and Robotis TurtleBot 3 via ROS.}
+	\label{fig_rcognitaros}
+\end{figure}
+For each running objective matrix $H$, 32 runs were performed \ie for each target position and, respectively, the stabilizer and the benchmarked agent.
+The agent performance was evaluated by the accumulated running cost of 120 seconds, the total run time.
+The agent sampling frequency was set to 20 Hz which was fairly sufficient for the real-time robot control.
+The results are presented in the next section.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Results and discussion}
+\label{sub_results}
+
+\begin{figure}
+	\centering
+	\includegraphics[width=0.99\columnwidth]{gfx/calf_vs_nominal_acc_cost}
+	\caption{The accumulated running objective of the agent vs. the stabilizer \ie $\int_0^{120} \zeta^\top H \zeta \diff t$.
+	The box bounds are, respectively, the first and third quartiles Q1, Q3.
+	The whiskers are the same quartiles plus/minus one and a half interquartile range Q3-Q1.
+	The y-axis scale is split for better reading.}
+	\label{fig_calfboxplot}
+\end{figure}
+
+The statistics of the accumulated running cost as per $\int_0^{120} \zeta^\top H \zeta \diff t$ for different running objective matrices are shown in Fig. \ref{fig_calfboxplot}.
+Each statistic was computed over multiple runs for each agent type and running cost matrix (see Fig. \ref{fig_experimsetup}).
+We observed that the policy by Algorithm \ref{alg_calfstate} yielded considerably lower accumulated running cost showing statistically significant improvement under all selected running cost matrices.
+In our experiments, we tested several actor-critic baselines but none could park the robot in a meaningful number of episodes.
+We did not consider policy gradient agents specifically due to their Monte-Carlo learning nature whence no stabilization could have been achieved within few episodes either.
+For demonstration purposes, we present an exemplary simulation run of parking into the origin using the stabilizer, Algorithm \ref{alg_calfstate} and a plain actor-critic agent without stabilizing constraints.
+One can see that, as expected, the plain actor-critic agent missed the stabilization goal, whereas the stabilizer fulfilled this task significantly better (see Fig. \ref{fig_nominal3wrob}, \ref{fig_plainac3wrob}, \ref{fig_calf3wrob}).
+However, it was the policy by Algorithm \ref{alg_calfstate} that could both achieve the stabilization goal and improve the cost of the stabilizer (see Table \ref{tab_miscresults}).
+
+To conclude, the outcomes of the experiment are consistent with the theoretical findings manifested by Theorem \ref{thm_calfsstab}, thus verifying that the formally derived guarantees hold in practice.
+About four-fold reduction in average accumulated cost demonstrated the significant impact of the proposed approach on performance.
+Furthermore, as seen in Table \ref{tab_miscresults}, the score of the stabilizing baseline is strongly inferior to both actor-critic and the proposed algorithm, which indicates that the superior performance is not merely due to ``stealing'' a known stabilizer, but rather is the consequence of knowledge being extracted from the stabilizing baseline during learning.
+
+
+\begin{table}
+	\caption{Average accumulated cost}
+	\renewcommand{\arraystretch}{1.5}
+	\begin{tabular}{|p{0.6\columnwidth}|p{0.3\columnwidth}|}
+	\hline
+	\textbf{Policy} & \textbf{Accumulated cost} \\
+	\hline
+	{Algorithm \ref{alg_calfstate}} & 88.0 \\
+	\hline
+	Actor-critic without stabilizing constraints & 152.0 \\
+	\hline
+	Stabilizer (priorly known) & 252.0 \\
+	\hline
+	\end{tabular}
+	\label{tab_miscresults}
+\end{table}
+
+\begin{figure*}
+\centering
+\includegraphics[width=0.9\textwidth]{gfx/nominal.pdf}
+\caption{Robot parking using the nominal stabilizer.
+The dither in control near the origin is caused by controller sampling.}
+%The accumulated cost is given just for a reference -- the stabilizing controller is per se not concerned with any optimization.}
+\label{fig_nominal3wrob}
+\end{figure*}
+
+\begin{figure*}
+\centering
+\includegraphics[width=0.9\textwidth]{gfx/plainRL.pdf}
+\caption{Robot parking using a benchmarking actor-critic agent without stabilizing constraints.
+One can observe a badly missed target parking pose.
+}
+%Notice the effect of penalization of the $y^c$-coordinate.}
+\label{fig_plainac3wrob}
+\end{figure*}
+
+\begin{figure*}
+\centering
+\includegraphics[width=0.9\textwidth]{gfx/STAG.pdf}
+\caption{Robot parking using Algorithm \ref{alg_calfstate}.
+The parking goal is achieved well, the cost is reduced significantly.}
+\label{fig_calf3wrob}
+\end{figure*}
+
+\section{Conclusion}
+A reinforcement learning algorithm was proposed (Algorithm \ref{alg_calfstate}) that ensures environment stability.
+The stability guarantee was formalized and proven (Theorem \ref{thm_calfsstab}).
+A set of experiments was performed that involved running the algorithm on a real robot.
+The outcomes of the experiments were consistent with the claim of stability that was earlier formally proven in Theorem \ref{thm_calfsstab}.
+Additionally, during the experiments Algorithm \ref{alg_calfstate} was observed to produce a significant improvement in performance over the baseline.
+A prospective research may involve investigating the nuances of how the proposed approach applies to multi-agent systems, such as the ones described in \cite{Zhang2022}.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% BIBLIOGRAPHY
+
+\bibliographystyle{IEEEtran}
+\bibliography{
+bib/AIDA__Jun2023,
+bib/Osinenko__Jun2023
+}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% APPENDIX
+
+\appendices
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Proofs}
+\label{sec_proofs}
+
+\begin{lem}
+\label{lem_cont}
+	Let $Z_{[k]}$ denote $Z_{t}$ restricted to domain $[k\delta, (k + 1)\delta]$ and let $F(x_k, u_k, z_k) := X_{(k + 1)\delta}$ if $X_{k\delta} = x_k, U_{k\delta} = u_{k}, \diff Z_{[k]}(t) = z_{k}(t) \diff t$.
+	Notice this latter assumption is valid, because $Z_{t}$ was assumed to be Lipschitz continuous and thus it is analytical.
+	Then, $F$ is locally Lipschitz-continuous with respect to $x_k$, $u_{k}$ and $z_{k}$.
+\end{lem}
+
+\begin{prf}
+	Let $\lip{\bullet}(a, b)$ denote the local Lipschitz constant of $\bullet$ on a segment connecting $a$ and $b$.
+	Without loss of generality let us assume that $k = 0$.
+	Now let $X_t$ denote the solution of 
+	\begin{equation}
+		\diff X_{t} = f(X_{t}, u_{0})\diff t + \sigma(X_{t}, u_0)z_{0}(t)\diff t, \ \ X_{0} = x_{0},
+	\end{equation}
+	and let $X_{t}'$ denote the solution of
+	\begin{multline}
+		\diff X'_{t} = f(X_{t}', u_0 + \Delta u)\diff t + \\
+		\sigma(X_{t}', u_0 + \Delta u) (z_{0}(t) + \Delta z(t)) \diff t, \\
+		\text{where } X_{0} = x_{0} + \Delta x. 
+	\end{multline}
+	Now, subtracting the two equations leads to the following upper bound:
+	\begin{multline}
+		\diff \nrm{X'_{t} - X_{t}} \leq  \lip{f}(x, x + \Delta x)\left(\nrm{X_{t}' - X_{t}} + \nrm{\Delta u}\right)\diff t + \\ 
+		\lip{\sigma}(x, x + \Delta x)\lip{Z}\left(\nrm{X_{t}' - X_{t}} + \nrm{\Delta u}\right)\diff t + \\
+		\sigma_{\max}\nrm{\Delta z(t)}_{1}\diff t,
+	\end{multline}
+	which simplifies to 
+	\begin{multline}
+		\nrm{X'_{t} - X_{t}} \leq \\
+		\nrm{\Delta x} + \sigma_{\max}\nrm{\Delta z(\cdot)}_{1} + \\
+		\zeta(x, \Delta x)\left(\nrm{\Delta u}t + \int_{0}^{t}\nrm{X_{t}' - X_{t}}\diff \tau\right). 
+	\end{multline}
+	where we denoted
+	\begin{equation}
+		\zeta(x, \Delta x) := \lip{f}(x, x + \Delta x) + \lip{\sigma}(x, x + \Delta x)\lip{Z}.
+	\end{equation}
+	In turn, using the Gr{\"o}nwall inequality, we obtain the following:
+	\begin{multline}
+	\nrm{X'_{t} - X_{t}} \leq \\
+	\left(\sigma_{\max}\nrm{\Delta z(\cdot)}_{1} + \nrm{\Delta x} + \zeta(x, \Delta x)\nrm{\Delta u}t\right) e^{\zeta(x, \Delta x)t}.
+	\end{multline}
+	Thus,
+	\begin{multline}
+	% \nrm{F(x_{0} + \Delta x, u_{0} + \Delta u, z_{0} + \Delta z) - F(x_{0}, u_{0}, z_{0})} \leq \\ (\sigma_{\max}\nrm{\Delta z(\cdot)}_{1}+ \nrm{\Delta x} + \delta \zeta(x, \Delta x) \nrm{\Delta u})\exp\left(\zeta(x, \Delta x)\delta\right) \leq \\ \underbrace{\max(\sigma_{\max}, 1, \delta \zeta(x, \Delta x))\exp\left(\zeta(x, \Delta x)\delta\right)}\limits_{\text{Lipschitz constant.}}\times \underbrace{(\nrm{\Delta z(\cdot)}_{1} + \nrm{\Delta x} + \nrm{\Delta u})}\limits_{\text{Norm of displacement.}}.
+	\nrm{F(x_{0} + \Delta x, u_{0} + \Delta u, z_{0} + \Delta z) - F(x_{0}, u_{0}, z_{0})} \leq \\ \left(\sigma_{\max}\nrm{\Delta z(\cdot)}_{1} + \nrm{\Delta x} + \zeta(x, \Delta x)\nrm{\Delta u}\delta\right) e^{\zeta(x, \Delta x)\delta} \leq \\ \lip{F}\underbrace{(\nrm{\Delta z(\cdot)}_{1} + \nrm{\Delta x} + \nrm{\Delta u})}\limits_{\text{Norm of displacement.}},
+	\end{multline}
+	where $\lip{F} = \max(\sigma_{\max}, 1, \delta \zeta(x, \Delta x))\exp\left(\zeta(x, \Delta x)\delta\right)$.
+\end{prf}
+
+Let $h(x) := \inf\limits_{s \in \oset}\nrm{x - s}$ and let $\mathcal{Z}$ denote the set of all possible $z_{k}(\cdot)$ \ie $\mathcal{Z} := \{z \ : \ [0, \delta] \ra \mathbb{R}^{d}\ \ | \ z(\cdot) \text{ is measurable, } \nrm{z(\cdot)}_{\infty} < \lip{Z} \}$.
+
+\begin{lem}
+	If a sampled stabilizer is employed, then $F(x_k, u_k, z_k)$ is Lipschitz continuous (with respect to $x_k$, $u_{k}$, $z_{k}$) over the set of states spanned by all possible sampled (discrete time) trajectories starting with $X_{0} \in \bset$.
+\end{lem}
+
+\begin{prf}
+	Let us denote the said union of states within trajectories with $\mathcal S$.
+	Equation \eqref{eqn_ugas} implies that
+	\begin{multline}
+	\forall \ \varepsilon > 0, \ \exists \ T \geq 0 \ \forall \ t \geq T, \\ \PP{h(X_{t}) < \varepsilon  \ | \ X_{0} \in \bset, \ U_{\tau} \equiv \eta(X_{\tau \ - \ \tau \ \text{mod} \ \delta}) \ } = 1, \\
+	\end{multline}
+	which in turn leads to
+	\begin{multline}
+		\exists \ K \in \mathbb{N}_{0} \ \forall k \geq K \\ 
+		\PP{X_{k\delta} \in \bset  \ | \ X_{0} \in \bset, \ U_{\tau} \equiv \eta(X_{\tau \ - \ \tau \ \text{mod} \ \delta})} = 1. \\
+	\end{multline}
+	As a consequence, the following inclusion holds:
+	\begin{equation}
+	\mathcal S \subset \bigg(\bset \cup \bigcup_{i=0}^{K} \underbrace{F(\cdot, \U, \mathcal{Z}) \circ \ ... \ \circ F(\cdot, \U, \mathcal{Z}) \circ F(\bset, \U, \mathcal{Z})}\limits_{\text{Image of } \bset \text{ at step }i.}\bigg)
+	\end{equation}
+	Notice that since $\mathcal{Z}$ is bounded, $\bset \times \U \times \mathcal{Z}$ is bounded too.
+	By Lemma \ref{lem_cont}, $F$ is locally Lipschitz-continuous, which implies that it maps bounded sets to bounded sets.
+	Therefore, each element of the above union is a bounded set.
+	Consequently, the right-hand side is a finite union of bounded sets and is therefore bounded itself. 
+	
+	Evidently $\mathcal S$ is bounded, since it is a subset of a bounded set. Finally, the latter implies that the Lipschitz constant of $F(\cdot, \cdot, \cdot)$ can be considered fixed over $\mathcal S$ and thus $F(\cdot, \cdot, \cdot)$ is Lipschitz-continuous over $\mathcal S$.
+\end{prf}
+
+\begin{dfn}
+	A continuous function $\beta \ : \ [0, +\infty) \times [0, +\infty) \ra [0, +\infty)$ is said to belong to class $\mathcal{KL}$ if
+	\begin{itemize}
+		\item $\beta(s, r)$ is a class $\mathcal{K}_{\infty}$ function with respect to $s$ for each fixed $r$. 
+		\item $\beta(s, r)$ a decreasing function  with respect to $r$ for each fixed $s$.
+		\item For each fixed $s$ it holds that $\lim\limits_{r \ra \infty}\beta(s, r) = 0$.
+	\end{itemize} 
+\end{dfn}
+
+Let $u^{i} := \{u_{j}\}_{j=0}^{i}$, $z^{i} := \{z_{j}\}_{j=0}^{i}$ and let $$ F^{i}(x_{0}, u^{i}, z^{i}) := F(\cdot, u_{i}, z_{i}) \circ \ ... \ \circ F(\cdot, u_{1}, z_{1}) \circ F(x_0, u_{0}, z_{0}). $$
+
+
+It is known (see Proposition 2.2 in \cite{Jiang2002converseLyapun}) that stability induced by $\eta$ implies that there exists a $\mathcal{KL}$ function $\beta$ such, that 
+\begin{equation}
+\label{eqn:KL-stability}
+\forall i \in \mathbb{N}_{0},  x_{0} \in \bset  \ \ \beta(h(x_{0}), i) > h(F^{i}(x_{0}, u^{i}, z^{i})).
+\end{equation}
+
+Furthermore, by Proposition 7 in \cite{Sontag1998Commentsintegr}, for any $\KLinf$ function $\beta$ there exist $\alpha_{1}, \alpha_{2} \in \Kinf$, such that
+\begin{equation}
+	\label{eqn_klcompose}
+	\beta(s, r) = \rho_{1}(\rho_{2}(s)e^{-r}) \ \ \forall \ s > 0, \ r > 0.
+\end{equation}
+
+\begin{lem}
+	\label{lem_lipinfty}
+	$F^{i}(x_{0}, u^{i}, \cdot)$ is Lipschitz continuous with respect to $z^{\infty} \in \mathcal{Z}^{\infty}$.
+\end{lem}
+
+\begin{prf}
+	Although the domain of $F^{i}(x_0, u^{i}, \cdot)$ was initially defined as $\mathcal{Z}^{i}$, it could nonetheless be considered as function over the extended domain $\mathcal{Z}^{\infty}$ that is constant with respect to $\{z_{j}\}_{j=i+1}^{\infty}$. $F^{i}$ is obtained by composing Lipschitz-continuous functions and is thus Lipschitz continuous w.r.t. $\mathcal{Z}^{i}$. It is not hard to show that when an abstract Lipschitz-continuous function $\varphi(a)$ is complemented with a redundant variable $b$, it remains Lipschitz continuous and preserves the same lipschitz constant:
+	\begin{multline}
+		\varphi(a + \Delta a, b + \Delta b) - \varphi(a, b) = \\
+		\varphi(a + \Delta a) - \varphi(a) \leq \lip{\varphi}\nrm{\Delta a} \leq \lip{\varphi}\nrm{\Delta a} + \lip{\varphi}\nrm{\Delta b}.
+	\end{multline}
+\end{prf}
+
+It is well known that the existence of a Lyapunov function can be used to infer stability. However, to do so it is necessary to prove the following converse result first:
+\begin{lem}
+	There exists a locally Lipschitz-continuous function $L:\R^n \ra \R_{+}$, a continuous function $\nu:\R^n \ra \R_{+}$ that is strictly positive outside of $\oset$ and $\alpha_{1,2} \in \mathcal{K}_{\infty}$ \sut 
+	\begin{enumerate}
+		\item[i)] $L$ has a decay rate satisfying
+			\begin{multline}
+				\label{eqn_clfdecay}
+				X_{k\delta} \notin \oset, \ X_{k\delta} \in \mathcal S, \ \ U_t \equiv \eta(X_{t \ - \ t \ \text{mod} \ \delta}) \implies  \\
+				L(X_{(k + 1)\delta}) - L(X_{k\delta}) < -\nu(\nrm{X_{k\delta}}),
+			\end{multline}
+		\item[ii)] $\forall x \in \mathbb{X} \ \ \alpha_\text{low}(h(x)) \leq L(x) \leq \alpha_\text{up}(h(x))$.
+	\end{enumerate}
+	%where $\bset^{*}$ satisfies $\inf\limits_{x \notin \bset^{*}} L(x) > \sup\limits_{x \in \bset} L(x)$.
+\end{lem}
+
+\begin{prf}
+	Using \eqref{eqn:KL-stability} and \eqref{eqn_klcompose} we obtain
+	\begin{equation}
+		h(F^{i}(x_{0}, u^{i}, z^{i})) \leq \beta(h(x_{0}), i) \leq \rho_{1}(\rho_{2}(h(x_{0}))e^{-i}),
+	\end{equation}
+	which in turn implies
+	\begin{equation}
+		\label{eqn_expbound}
+		\omega(h(F^{i}(x_{0}, u^{i}, z^{i}))) \leq \rho_{2}(h(x_{0}))e^{-i}.
+	\end{equation}
+	Define $L_{0} : \mathbb{X}  \times \mathcal{Z} \ra \mathbb{R}_{+}$ by
+	\begin{equation}
+		\label{eqn_series}
+		L_{0}(x_{0}, z^{\infty}) = \sum_{i=0}^{\infty}\omega(h(F^{i}(x_{0}, u^{i}, z^{i}))).
+	\end{equation}
+	It follows from \eqref{eqn_expbound} that
+	\begin{multline}
+		\alpha_{\text{low}}(h(x_{0})) := \omega(h(x_{0})) \leq L_{0}(x_{0}, z^{\infty}) \leq \\
+		\sum_{k=0}^{\infty}\rho_{2}(h(x_{0}))e^{-k} \leq  \frac{e}{e - 1}\rho_{2}(h(x_{0})) =: \alpha_{\text{up}}(h(x_{0})).
+	\end{multline}
+	
+	The above also shows that the series in \eqref{eqn_series} converges uniformly w.r.t. $x_{0}$, $z^{\infty}$, because the tail sums can be bounded in the following way:
+	\begin{multline}
+		0 \leq \sum_{i=n}^{\infty}\omega(h(F^{i}(x_{0}, u^{i}, z^{i}))) \leq \sum_{k=n}^{\infty}\sup\limits_{x \in \mathcal S}\rho_{2}(h(x))e^{-k} \leq \\ \frac{1}{1 - e^{-1}}\sup\limits_{x \in \mathcal S}\rho_{2}(h(x)) - \frac{1 - e^{-n}}{1 - e^{-1}}\sup\limits_{x \in \mathcal S}\rho_{2}(h(x)) \xrightarrow{n \ra \infty} 0.
+	\end{multline}
+	
+	Thus, the series in \eqref{eqn_series} converges uniformly with respect to $z^{\infty}$, while the elements of the sequence are Lipschitz continuous with respect to $z^{\infty}$ by Lemma \ref{lem_lipinfty}, thus by uniform convergence theorem the series converges to a function that is uniformly continuous with respect to $z^{\infty}$.
+	Finally, define $L(x) = \sup\limits_{z^{\infty} \in \mathcal{Z}}L_{0}(x, z^{\infty})$. Evidently:
+	\begin{equation}
+		\begin{aligned}
+		& \alpha_{\text{low}}(\cdot):= \omega(\cdot),\\
+		& \alpha_{\text{up}}(\cdot) := \frac{e}{e - 1}\rho_{2}(\cdot),\\
+		& \nu(\cdot) := \omega(h(\cdot)).\\
+		\end{aligned}
+	\end{equation}
+\end{prf}
+
+\begin{lem}
+	Let $\oset'$ be the closure of an open superset of $\oset$, then under \ref{alg_calfstate}
+	\begin{multline}
+	\ \exists \ T > 0, \ : X_{0} \in \bset \implies \ \exists \delta > 0, \sigma_{\max} > 0 \\
+	\PP{\sup\limits_{t \in [T, +\infty)}\inf\limits_{s' \in \oset'}\nrm{X_{t} - s'} > 0 } = 0.
+	\end{multline}
+\end{lem}
+
+The above proposition enables us to construct an upper bound on the reaching time of $\oset$.
+
+%Let's assume that $\sigma_{\max} > 0$ and $\delta > 0$ are indeed sufficiently small:
+%\begin{multline}
+%\inf_{x \notin \oset} \nu(x) > 6\lip{\hat{J}}\sigma_{\max}\lip{Z}\\
+%\end{multline}
+
+Consider \ref{alg_calfstate}.
+Let us denote, for brevity:
+\begin{equation}
+	\label{eqn_calf2notation1}
+	\begin{aligned}
+		& x^\circ := x_{\text{prev}}, \\
+		& \hat J^\circ := \hat J^{w_{\text{prev}}}(x^\circ). \\
+	\end{aligned}
+\end{equation}
+
+Also, let us denote:
+\begin{equation}
+	\label{eqn_calf2notation2}
+	\begin{aligned}
+		& \hat{\mathbb K} := \{k \in \N_0 : \text{critic finds a solution } w^* \}, \\
+		& \mathbb K_L := \{k \in \N_0 : \eta \text{ is invoked} \}, \\
+	\end{aligned}
+\end{equation}
+the sets of time step indices where the critic succeeds to find a solution $w^*$ and, respectively, where it does not and so the stabilizing policy $\eta$ is invoked.
+
+Now, define:
+\begin{equation*}
+%	\label{eqn_calf2notation1}
+	\begin{aligned}
+		& x^\circ_k := 	\begin{cases}
+							x_k, k \in \hat{\mathbb K},\\
+							x^\circ_{k-1}, k \in \mathbb K_L,
+						\end{cases}
+	\end{aligned}
+\end{equation*}
+and, by the same token, $\hat J^\circ_k$.
+
+
+Let $L_k$ denote $L(X_{k \delta})$.
+When running \ref{alg_calfstate}, we expect the behavior of $L_k$ and $\hat J^\circ_k$ to look schematically like \ref{fig_CALF2_effLF_schematic} depicts.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.9\columnwidth]{gfx/SPOCALF_eff_LF_schematic.pdf}
+\caption{Schematic of the critic and a Lyapunov function behavior under Algorithm \ref{alg_calfstate}.}
+\label{fig_CALF2_effLF_schematic}
+\end{figure}
+
+%Let's assume that the system's state never reaches $\ball_{s^{\ast}}$.
+
+It holds that
+\[
+	\forall k \in \N_0 \spc \nrm{x^\circ_k} \le \halphalow\inv(\hat J^\circ_k) \le \halphalow\inv(\hat J^\circ_0).
+\]
+
+Observe that
+\[
+	\begin{aligned}
+	& \forall k \in \N_0 \\
+	& \qquad L(x^\circ_k) \le \alphaup(h(x^\circ_k)) \le \alphaup( \halphalow\inv(\hat J^\circ_k) ) \le \alphaup( \halphalow\inv(\hat J^\circ_0) ).
+	\end{aligned}
+\]
+
+Since for all $k \in \mathbb K_L$, $L_k$ is non-increasing, we conclude that
+\[
+	\begin{aligned}
+	& \forall k \in \N_0 \spc L_k \le \alphaup( \halphalow\inv(\hat J^\circ_0) ),
+	\end{aligned}
+\]
+whence
+\[
+	\begin{aligned}
+	& \forall k \in \N_0 \spc \nrm{X_{k\delta}} \le \alphalow\inv ( \alphaup( \halphalow\inv(\hat J^\circ_0) ) ),
+	\end{aligned}
+\]
+
+%First notice that whenever at some time step $k\delta$ a successful critic update occurs, we have:
+%$\nrm{X_{k\delta}} \leq \hat \alpha_{\text{low}}^{-1}(J^{w_{k}}(X_{k\delta})) \leq \hat \alpha_{\text{low}}^{-1}(J^{w_{0}}(X_{0}))$. 
+%This bound can thus only be exceeded, when the nominal policy is invoked, 
+Since $\bset \subset \mathcal S$ and $\bset$ can be chosen arbitrarily large given that $\delta > 0$, $\sigma_{\max} > 0$ are sufficiently small, we can thus without loss of generality assume:
+\begin{equation}
+\inf\limits_{b \notin \mathcal S} \nrm{b} > \alphalow\inv ( \alphaup( \halphalow\inv(\hat J^\circ_0) ) ).\\
+\end{equation}
+
+Now, if $X_{k\delta} \notin \oset$, then
+\begin{align}
+	\nu(X_{k\delta}) \geq \inf_{x \notin \oset'} \nu(x).
+\end{align}
+
+We have, denoting $\Delta \bullet_k \triangleq \bullet_{k+1} - \bullet_k$:
+\begin{equation}
+	\label{eqn:CALF2_decays}
+	\begin{aligned}
+		& \forall k \in \hat{\mathbb K} \spc \Delta \hat J^\circ_k \le \inf_{x \notin \oset'} \nu(x), \\
+		& \forall k \in \mathbb K_L \spc \Delta L_k \le \inf\limits_{x \notin \oset'} \nu(x). \\		
+	\end{aligned}
+\end{equation}
+
+If the critic always succeeded, then $\oset$ would be reached after no more than
+\begin{equation}
+	\label{eqn:CALF2_critic_reaching}
+		\hat T := \frac{\hat J^\circ_0 - \halphalow(\inf\limits_{x \notin \oset'} \nrm{x})}{\inf\limits_{x \notin \oset'} \nu(x)}
+\end{equation}
+steps.
+If the stabilizing policy were always invoked instead, $\oset'$ would be reached after no more than
+\begin{equation*}
+%	\label{eqn:CALF2_LF_reaching}
+		T_L := \frac{L_0 - \alphalow(\inf_{x \notin \oset'} \nrm{x})}{\inf\limits_{x \notin \oset'} \nu(x)}
+\end{equation*}
+steps.
+
+But, unlike $\hat J^\circ_0$, the Lyapunov function $L_k$ may step-wise increase when $k \in \hat{\mathbb K}$ (see \ref{fig_CALF2_effLF_schematic}).
+However, $L_k$ never exceeds $\alphaup( \halphalow\inv(\hat J^\circ_0) )$ as shown above.
+Thus, let us define 
+\begin{equation}
+	\label{eqn:CALF2_LF_reaching}
+		T_L := \frac{\alphaup( \halphalow\inv(\hat J^\circ_0) ) - \alphalow(\inf\limits_{x \notin \oset'} \nrm{x})}{\inf\limits_{x \notin \oset'} \nu(x)}.
+\end{equation}
+This is a reaching time of $\oset$ if only $\eta$ were invoked after a worst growth of $L_k$ after a successful critic update.
+We say ``a reaching time" to stress that it is effectively just a bound.
+Now, let $T^* := \max\{\hat T, T_L\}$.
+
+There are several possible scenarios that can precede the event of reaching $\oset$.
+The two limiting cases, when only the critic succeeds or $\eta$ is involved, are clear from the reaching time $T^*$.
+That is, $\oset$ is reached within $T^*$ steps.
+We need thus to argue about the mixed case.
+It is easy to see that the worst case is when per every critic success, there is $T^*-1$ invocations of $\eta$ until $\oset'$ is ``almost" reached, but not quite, followed by another critic success and so on.
+Thus, the overall reaching time of $\oset'$ under \ref{alg_calfstate} is
+\begin{equation}
+	\label{eqn:CALF2_reaching}
+	T^*(T^*-1).
+\end{equation}
+
+Now that an upper bound on the reaching time of an arbitrary proximity to the attractor $\oset$ is obtained, whence the proof is concluded.
+
+%Now, let's consider two alternative cases:
+%\begin{enumerate}
+%\item  There was an infinite number of successful critic updates.
+%\item There was a finite number of successful critic updates.
+%\end{enumerate} 
+
+%If 1) holds, then at some point the value of $\hat J$ will turn negative, which violates the constraints implied by 1), thus we have a contradiction.
+
+%Now, let's assume that 2) holds. That means that from some point onwards ($N$) there will be an infinite number of consecutive applications of the stabilizing policy.
+
+%Since $X_{k\delta} \notin \ball_{s^{\ast}}$, we have
+%\begin{multline}
+%\nu(X_{k\delta}) > 6 \lip{J}\sigma_{\max}\lip{Z}.\\
+%\end{multline}
+
+%Thus we obtain:
+%\begin{multline}
+%\forall k \geq N \ L(X_{(k + 1)\delta}) - L(X_{k\delta}) \leq -6 \lip{J}\sigma_{\max}\lip{Z}\delta. \\
+%\end{multline}
+%The latter trivially implies that $L$ eventually turns negative.
+%
+%Thus the fact that \textit{Algorithm \ref{alg:no-lyapunov}} eventually drives the state to $\ball_{s^{\ast}}$ is proved by contradiction.
+%
+%The above naturally yields the following bound on reaching time:
+%\begin{multline}
+%T_{\text{reaching}} \leq \Biggl\lceil \frac{L(X_{0}) - \alpha_{1}(s^{\ast})}{6 \lip{J}\sigma_{\max}\lip{Z}\delta} \Biggr\rceil.\\
+%\end{multline}
+
+\subsection{Miscellaneous remarks}
+
+\begin{rem}
+	Since the number of invocations of $\eta$ is not greater than $T^*$ till the $\ball_{s^{\ast}}$ is reached, the critic $\hat J^\circ$ is effectively a multi-step Lyapunov function \ie $\hat J^\circ$ is non-increasing and
+	\[
+		\forall k \in \N_0 \spc \hat J^\circ_{k+T^*} - \hat J^\circ_k < 0.
+	\]
+\end{rem}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{State-action version of the algorithm}
+\label{sec_calfstateaction}
+
+\begin{algorithm}	
+	\caption{Online stabilizing actor-critic. State-action critic.}
+	\begin{algorithmic}[1]
+	\STATE {\bfseries Input:} ${\bar \nu} > 0, \beta > 0, \eta(\cdot) \text{ -- stabilizer}$
+	 
+	\STATE $x_{0} \gets X_{0}$;\\
+	\STATE $w_{0} \gets $ arbitrary in $\W$;\\
+	\STATE $u_{0} \gets  \eta(x_{0})$;\\
+	\STATE $w^\circ \gets w_{0}$;\\
+	\STATE $x^\circ \gets x_{0}$;\\
+	\STATE $u^\circ \gets u_{0}$;\\
+	
+	\FOR {$k := 1...\infty$}
+		\STATE    \textbf{perform} $u_{k -1}$;\\
+		\STATE $x_k \gets$ observed $X_{k\delta}$;\\
+	
+    	\STATE	Update the action: $u_k \gets \argmin\limits_{u \in \U} \hat Q^{w^\circ}(x_k, u);$ 		
+	
+		\STATE Try critic update: \\
+		\[
+		\begin{array}{lll}
+		 w^*  \gets  &  \argmin\limits_{w \in \mathbb W} \jcrit(w) \\
+				& \sut \hat Q^w(x_k, u_k) - \hat Q^{w^\circ}(x^\circ, u^\circ) \leq -{\bar \nu} \delta, \\
+				& \quad \halphalow(\nrm{x_k}) \leq \hat Q^{w}(x_k, u_k) \leq \halphaup(\nrm{x_k});
+		\end{array}
+		\]
+		\IF{ solution $w^*$ found}	
+		\STATE $x^\circ \gets x_k$;\\
+		\STATE $u^\circ \gets u^*$;\\
+		\STATE $w^\circ \gets w^*$;\\
+		\ELSE
+		\STATE Replace action for stabilizer: $u_k \la \eta(x_k)$; \\	
+		\ENDIF
+	\ENDFOR
+	\end{algorithmic}
+\label{alg_calfstateaction}	
+\end{algorithm}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Bounded noise models}
+\label{sec_noisemodels}
+
+This section briefly reflects the key models from the survey \cite{Domingo2020Propertiesboun}.
+Some Latin and Greek letters here are to be interpreted separately from the rest of the text and thus not to be confused.
+The easiest way to achieve bounded noise is to apply a saturation function the standard Brownian motion $B_t$.
+Such is the case of the sine-Wiener process $Z'_t = \sin \left ( \sqrt{\tfrac {2} {\tau_a}} Z'_t\right)$ with an autocorrelation time parameter $\tau_a$.
+%Substituting $Z'_t$ in the system SDE \eqref{eqn:sys} for such a noise would require extra attention to the existence and uniqueness of strong solutions, though.
+Another way is to augment the environment description with a dynamical noise model.
+Thus, the overall description would read, for instance:
+\begin{equation}
+	\label{eqn_sysbndnoise}
+%	\tag{sys-aug}
+	\begin{aligned}
+		& \diff X_t = (f(X_t, U_t) + \sigma(X_t, U_t)Z'_t) \diff t, \\
+		& \diff Z'_t = \xi(Z'_t) \diff t + \chi(Z'_t) \diff B_t,	
+	\end{aligned}
+\end{equation}
+where $\{Z'_t\}$ is the noise process with an internal model described by the drift function $\xi$ and diffusion function $\chi$, $B_t$ is the standard Wiener process.
+Particular ways to construct the respective stochastic differential equations include the following \cite{Domingo2020Propertiesboun}:
+\begin{itemize}
+%	\item The Sine-Wiener noise realization:	
+%		\begin{equation}
+%			\label{eqn:SW}
+%			\tag{SW}
+%			Z'_t = \sin \left ( \sqrt{\tfrac 2 \tau} Z'_t\right), \spc \tau > 0
+%		\end{equation} 
+%		where $\tau$ is the characteristic autocorrelation time of the process.		
+	\item The Doering-Cai-Lin (DCL) noise \\
+%	Next equation provides a unique strong solution bounded in $[-1, 1]$.
+	\begin{equation}
+	\label{eqn:DCL}
+%		\tag{DCL}
+		\diff Z'_t = - \tfrac{1}{b_1} Z'_t \diff t + \sqrt{\tfrac {1 - {Z'_t}^2 }{b_1 (b_2 + 1 )}} \diff B_t,
+	\end{equation}
+	with parameters $b_2>-1, b_1>0$;
+	\item The Tsallis-Stariolo-Borland (TSB) noise \\
+%	The diffusion of the process is constant, while the drift tends to infinity in this case while boundaries $[-1,1]$ are approached:
+	\begin{equation}
+		\label{eqn:TSB}
+%		\tag{TSB}
+		\diff Z'_t = - \tfrac{1}{b_1} \tfrac{Z'_t}{1 - {Z'_t}^2} \diff t + \sqrt{\tfrac{1 - b_2}{b_1}} \diff B_t,
+	\end{equation}
+	with $b_1 > 0, \spc b_2 < 1$ parameters;
+	\item Kessler–S{\o}rensen (KS) noise \\
+%	Let $Z'_t$ be the \eqref{eqn:DCL} noise where $\delta \leq 0$ \\
+	\begin{equation}
+		\label{eqn:KS}
+%		\tag{KS}
+		\diff Z'_t = - \tfrac {b_3} {\pi b_1} \tan \left ( {\tfrac \pi 2 Z'_t} \right ) \diff t + \tfrac {2} {\pi \sqrt{b_1 (b_2 + 1 )}}  \diff B_t,
+	\end{equation}   
+	with $b_1 > 0, b_2 \ge 0, b_3 = \tfrac{2b_2+1}{b_2+1}$ parameters.	
+\end{itemize}
+The above models essentially design the drift and/or diffusion functions so as to confine the strong solutions to stay within $(-1,1)$ (component-wise) almost surely (the unitary bound is chosen for simplicity and may be adjusted according to the application).
+It should be noted that the corresponding functions $\xi, \chi$ do not satisfy Lipschitz conditions in the standard way.
+Nevertheless, existence and uniqueness of strong solutions can be ensured \cite{Domingo2020Propertiesboun}.
+So, for instance, in the case of the TSB noise, the drift is at least locally Lipschitz.
+This fact, together with non-reachability of the boundaries $-1,1$ (which can be shown) furnishes the strong solution existence and uniqueness.
+
+\EOD
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% BIO 
+
+\begin{IEEEbiography}
+	[{\includegraphics[width=1in,height=1.25in,clip,keepaspectratio]{gfx/Osinenko.png}}]{Pavel Osinenko}
+	studied control engineering at the Bauman Moscow State Technical University, Russia from 2003 through 2009.
+	He started his postgraduate education in vehicle control systems at the same university.
+	In 2011, Pavel moved to the Dresden University of Technology, Germany after receiving a Presidential Grant.
+	He obtained a PhD degree in 2014 with a dissertation on vehicle optimal control and identification.
+	Pavel has work experience in the German private sector and at the Fraunhofer Institute for Transportation and Infrastructure Systems in Dresden, Germany.
+	In 2016, he made a transition to the Chemnitz University of Technology, Germany, as a postdoctoral researcher.
+	He was responsible for project and research coordination, doctorate supervision, teaching, administration etc.
+	Since 2020, Pavel has been an assistant professor at the Skolkovo Institute of Science and Technology, Russia, where he leads the Artificial Intelligence in Dynamic Action Lab.
+	Pavel’s areas of research include reinforcement learning, especially its safety and connections to control theory, and computational aspects of dynamical systems.
+\end{IEEEbiography}
+
+\begin{IEEEbiography}
+	[{\includegraphics[width=1in,height=1.25in,clip,keepaspectratio]{gfx/Yaremenko.jpg}}]{Grigory Yaremenko}
+	received his Bachelor’s degree from the faculty of Computational Mathematics and Cybernetic Faculty of Moscow State University in 2020, where the main focus of his studies and research were dynamical systems related disciplines and machine learning.
+	His bachelor thesis was about an application of extended Kalman filtering to fluid dynamics and was awarded the first place at the Faculty's annual bachelor thesis competition.
+	During his studies at Moscow State University, Grigory also worked at Vira Realtime as an industrial scientist and a software engineer from 2018 through 2020, producing data driven solutions for leak detection in oil pipelines.
+	In 2022, Grigory was awarded a master's degree for completing Skoltech's "Data Science" program. During his time at Skoltech Grigory conducted theoretical research in stochastic stabilization and reinforcement learning.
+\end{IEEEbiography}
+
+\begin{IEEEbiography}
+	[{\includegraphics[width=1in,height=1.25in,clip,keepaspectratio]{gfx/Malaniya.jpg}}]{Georgiy Malaniya}
+	recieved a master's degree from the faculty of Mechanics and Mathematics of Moscow State University in 2021.
+	His research has been mainly focused on control theory, symplectic geometry, algebraic topology and machine learning.
+	Georgiy has industrial experience in research and development at Huawei Tech as a machine learning research engineer from 2019 through 2021 while developing time series models based on Bayesian methods.
+	In 2021, Georgiy was granted a PhD position at the Skoltech's Artificial Intelligence in Dynamic Action Lab.
+	Georgiy's areas of research include dynamical systems, reinforcement learning, manifold learning.
+\end{IEEEbiography}
+
+\begin{IEEEbiography}
+	[{\includegraphics[width=1in,height=1.25in,clip,keepaspectratio]{gfx/Bolychev.jpg}}]{Anton Bolychev}
+	recieved a master's degree from the faculty of Mechanics and Mathematics of Moscow State University in 2020, where he conducted research in advanced probability theory.
+	Anton has industrial experience in research and development in quantitative research an machine learning.
+	In 2023, Anton joined the Skoltech's Artificial Intelligence in Dynamic Action Lab as a PhD student.
+	Anton has expertise in reinforcement learning with a focus on computationally efficient implementation.
+\end{IEEEbiography}
+
+\end{document}
+
+

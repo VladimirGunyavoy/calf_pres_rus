@@ -1,0 +1,345 @@
+\begin{thebibliography}{10}
+\expandafter\ifx\csname url\endcsname\relax
+  \def\url#1{\texttt{#1}}\fi
+\expandafter\ifx\csname urlprefix\endcsname\relax\def\urlprefix{URL }\fi
+\expandafter\ifx\csname href\endcsname\relax
+  \def\href#1#2{#2} \def\path#1{#1}\fi
+
+\bibitem{sutton18reinforcement}
+R.~S. Sutton, A.~G. Barto, Reinforcement learning: An introduction, MIT press,
+  2018.
+
+\bibitem{mnih2015human}
+V.~Mnih, K.~Kavukcuoglu, D.~Silver, A.~A. Rusu, J.~Veness, M.~G. Bellemare,
+  A.~Graves, M.~Riedmiller, A.~K. Fidjeland, G.~Ostrovski, et~al., Human-level
+  control through deep reinforcement learning, nature 518~(7540) (2015)
+  529--533.
+
+\bibitem{silver16mastering}
+D.~Silver, A.~Huang, C.~J. Maddison, A.~Guez, L.~Sifre, G.~van~den Driessche,
+  J.~Schrittwieser, I.~Antonoglou, V.~Panneershelvam, M.~Lanctot, S.~Dieleman,
+  D.~Grewe, J.~Nham, N.~Kalchbrenner, I.~Sutskever, T.~Lillicrap, M.~Leach,
+  K.~Kavukcuoglu, T.~Graepel, D.~Hassabis, Mastering the game of go with deep
+  neural networks and tree search, Nature 529~(7587) (2016) 484--489.
+
+\bibitem{yahya2017collective}
+A.~Yahya, A.~Li, M.~Kalakrishnan, Y.~Chebotar, S.~Levine, Collective robot
+  reinforcement learning with distributed asynchronous guided policy search,
+  in: 2017 IEEE/RSJ International Conference on Intelligent Robots and Systems
+  (IROS), IEEE, 2017, pp. 79--86.
+
+\bibitem{akkaya2019solving}
+I.~Akkaya, M.~Andrychowicz, M.~Chociej, M.~Litwin, B.~McGrew, A.~Petron,
+  A.~Paino, M.~Plappert, G.~Powell, R.~Ribas, et~al., Solving rubik's cube with
+  a robot hand, arXiv preprint arXiv:1910.07113.
+
+\bibitem{silver18}
+D.~Silver, T.~Hubert, J.~Schrittwieser, I.~Antonoglou, M.~Lai, A.~Guez,
+  M.~Lanctot, L.~Sifre, D.~Kumaran, T.~Graepel, T.~Lillicrap, K.~Simonyan,
+  D.~Hassabis, A general reinforcement learning algorithm that masters chess,
+  shogi, and go through self-play, Science 362~(6419) (2018) 1140--1144.
+
+\bibitem{vinyals19}
+O.~Vinyals, I.~Babuschkin, W.~M. Czarnecki, M.~Mathieu, A.~Dudzik, J.~Chung,
+  D.~H. Choi, R.~Powell, T.~Ewalds, P.~Georgiev, J.~Oh, D.~Horgan, M.~Kroiss,
+  I.~Danihelka, A.~Huang, L.~Sifre, T.~Cai, J.~P. Agapiou, M.~Jaderberg, A.~S.
+  Vezhnevets, R.~Leblond, T.~Pohlen, V.~Dalibard, D.~Budden, Y.~Sulsky,
+  J.~Molloy, T.~L. Paine, C.~Gulcehre, Z.~Wang, T.~Pfaff, Y.~Wu, R.~Ring,
+  D.~Yogatama, D.~Wünsch, K.~McKinney, O.~Smith, T.~Schaul, T.~Lillicrap,
+  K.~Kavukcuoglu, D.~Hassabis, C.~Apps, D.~Silver, Grandmaster level in
+  {StarCraft} {II} using multi-agent reinforcement learning, Nature 575~(7782)
+  (2019) 350--354.
+
+\bibitem{kumar2016optimal}
+V.~{Kumar}, E.~{Todorov}, S.~{Levine}, Optimal control with learned local
+  models: Application to dexterous manipulation, in: 2016 IEEE International
+  Conference on Robotics and Automation (ICRA), 2016, pp. 378--383.
+\newblock \href {http://dx.doi.org/10.1109/ICRA.2016.7487156}
+  {\path{doi:10.1109/ICRA.2016.7487156}}.
+
+\bibitem{borno2013trajectory}
+M.~Borno, M.~de~Lasa, A.~Hertzmann, Trajectory optimization for full-body
+  movements with complex contacts, IEEE transactions on visualization and
+  computer graphics 19 (2013) 1405--14.
+\newblock \href {http://dx.doi.org/10.1109/TVCG.2012.325}
+  {\path{doi:10.1109/TVCG.2012.325}}.
+
+\bibitem{tassa2012synthesis}
+Y.~{Tassa}, T.~{Erez}, E.~{Todorov}, Synthesis and stabilization of complex
+  behaviors through online trajectory optimization, in: 2012 IEEE/RSJ
+  International Conference on Intelligent Robots and Systems, 2012, pp.
+  4906--4913.
+\newblock \href {http://dx.doi.org/10.1109/IROS.2012.6386025}
+  {\path{doi:10.1109/IROS.2012.6386025}}.
+
+\bibitem{surmann2020deep}
+H.~Surmann, C.~Jestel, R.~Marchel, F.~Musberg, H.~Elhadj, M.~Ardani, Deep
+  reinforcement learning for real autonomous mobile robot navigation in indoor
+  environments (2020).
+\newblock \href {http://arxiv.org/abs/2005.13857} {\path{arXiv:2005.13857}}.
+
+\bibitem{dobrevski2021deep}
+M.~Dobrevski, D.~Skočaj, \href{https://doi.org/10.1177/1729881421992621}{Deep
+  reinforcement learning for map-less goal-driven robot navigation},
+  International Journal of Advanced Robotic Systems 18~(1) (2021)
+  1729881421992621.
+\newblock \href {http://arxiv.org/abs/https://doi.org/10.1177/1729881421992621}
+  {\path{arXiv:https://doi.org/10.1177/1729881421992621}}, \href
+  {http://dx.doi.org/10.1177/1729881421992621}
+  {\path{doi:10.1177/1729881421992621}}.
+\newline\urlprefix\url{https://doi.org/10.1177/1729881421992621}
+
+\bibitem{guldenring2020learning}
+R.~Guldenring, M.~Görner, N.~Hendrich, N.~J. Jacobsen, J.~Zhang, Learning
+  local planners for human-aware navigation in indoor environments, in: 2020
+  IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS),
+  2020, pp. 6053--6060.
+\newblock \href {http://dx.doi.org/10.1109/IROS45743.2020.9341783}
+  {\path{doi:10.1109/IROS45743.2020.9341783}}.
+
+\bibitem{degris2012model}
+T.~Degris, P.~M. Pilarski, R.~S. Sutton, Model-free reinforcement learning with
+  continuous action in practice, in: 2012 American Control Conference (ACC),
+  2012, pp. 2177--2182.
+\newblock \href {http://dx.doi.org/10.1109/ACC.2012.6315022}
+  {\path{doi:10.1109/ACC.2012.6315022}}.
+
+\bibitem{gullapalli1994acquiring}
+V.~Gullapalli, J.~Franklin, H.~Benbrahim, Acquiring robot skills via
+  reinforcement learning, IEEE Control Systems Magazine 14~(1) (1994) 13--24.
+\newblock \href {http://dx.doi.org/10.1109/37.257890}
+  {\path{doi:10.1109/37.257890}}.
+
+\bibitem{davari2017learning}
+M.~Davari, K.~Alipour, A.~Hadi, B.~Tarvirdizadeh, Learning a model-free robotic
+  continuous state-action task through contractive q-network, in: 2017
+  Artificial Intelligence and Robotics (IRANOPEN), 2017, pp. 115--120.
+\newblock \href {http://dx.doi.org/10.1109/RIOS.2017.7956453}
+  {\path{doi:10.1109/RIOS.2017.7956453}}.
+
+\bibitem{szita2010model}
+I.~Szita, C.~Szepesvári,
+  \href{https://icml.cc/Conferences/2010/papers/546.pdf}{Model-based
+  reinforcement learning with nearly tight exploration complexity bounds}, in:
+  ICML, 2010, pp. 1031--1038.
+\newline\urlprefix\url{https://icml.cc/Conferences/2010/papers/546.pdf}
+
+\bibitem{huang2020continual}
+Y.~Huang, K.~Xie, H.~Bharadhwaj, F.~Shkurti,
+  \href{https://arxiv.org/abs/2009.11997}{Continual model-based reinforcement
+  learning with hypernetworks}, CoRR abs/2009.11997.
+\newline\urlprefix\url{https://arxiv.org/abs/2009.11997}
+
+\bibitem{lambert2020learning}
+N.~O. Lambert, A.~Wilcox, H.~Zhang, K.~S.~J. Pister, R.~Calandra, Learning
+  accurate long-term dynamics for model-based reinforcement learning (2020).
+\newblock \href {http://arxiv.org/abs/2012.09156} {\path{arXiv:2012.09156}}.
+
+\bibitem{garcia2015comprehensive}
+J.~Garc{{\'i}}a, Fern, o~Fern{{\'a}}ndez,
+  \href{http://jmlr.org/papers/v16/garcia15a.html}{A comprehensive survey on
+  safe reinforcement learning}, Journal of Machine Learning Research 16~(42)
+  (2015) 1437--1480.
+\newline\urlprefix\url{http://jmlr.org/papers/v16/garcia15a.html}
+
+\bibitem{Polydoros2017survey}
+A.~Polydoros, L.~Nalpantidis, Survey of model-based reinforcement learning:
+  Applications on robotics, Journal of Intelligent and Robotic Systems: Theory
+  and Applications 86~(2) (2017) 153--173.
+\newblock \href {http://dx.doi.org/10.1007/s10846-017-0468-y}
+  {\path{doi:10.1007/s10846-017-0468-y}}.
+
+\bibitem{sun2019modelbased}
+W.~Sun, N.~Jiang, A.~Krishnamurthy, A.~Agarwal, J.~Langford, Model-based rl in
+  contextual decision processes: Pac bounds and exponential improvements over
+  model-free approaches (2019).
+\newblock \href {http://arxiv.org/abs/1811.08540} {\path{arXiv:1811.08540}}.
+
+\bibitem{xiao2019learning}
+C.~Xiao, Y.~Wu, C.~Ma, D.~Schuurmans, M.~Müller, Learning to combat
+  compounding-error in model-based reinforcement learning (2019).
+\newblock \href {http://arxiv.org/abs/1912.11206} {\path{arXiv:1912.11206}}.
+
+\bibitem{Mirowski2018LearningTN}
+P.~W. Mirowski, M.~K. Grimes, M.~Malinowski, K.~M. Hermann, K.~Anderson,
+  D.~Teplyashin, K.~Simonyan, K.~Kavukcuoglu, A.~Zisserman, R.~Hadsell,
+  Learning to navigate in cities without a map, in: NeurIPS, 2018.
+
+\bibitem{kulhanek2021visual}
+J.~Kulh{\'a}nek, E.~Derner, R.~Babu{\v{s}}ka, Visual navigation in real-world
+  indoor environments using end-to-end deep reinforcement learning, IEEE
+  Robotics and Automation Letters 6~(3) (2021) 4345--4352.
+
+\bibitem{zhu2017icra}
+Y.~Zhu, R.~Mottaghi, E.~Kolve, J.~J. Lim, A.~Gupta, L.~Fei-Fei, A.~Farhadi,
+  {Target-driven Visual Navigation in Indoor Scenes using Deep Reinforcement
+  Learning}, in: {IEEE International Conference on Robotics and Automation},
+  2017.
+
+\bibitem{qureshi2019motion}
+A.~H. Qureshi, A.~Simeonov, M.~J. Bency, M.~C. Yip, Motion planning networks,
+  in: 2019 International Conference on Robotics and Automation (ICRA), IEEE,
+  2019, pp. 2118--2124.
+
+\bibitem{ichter2019robot}
+B.~Ichter, M.~Pavone, Robot motion planning in learned latent spaces, IEEE
+  Robotics and Automation Letters 4~(3) (2019) 2407--2414.
+\newblock \href {http://dx.doi.org/10.1109/LRA.2019.2901898}
+  {\path{doi:10.1109/LRA.2019.2901898}}.
+
+\bibitem{zhelo2018curiosity}
+O.~Zhelo, J.~Zhang, L.~Tai, M.~Liu, W.~Burgard,
+  \href{https://arxiv.org/abs/1804.00456}{Curiosity-driven exploration for
+  mapless navigation with deep reinforcement learning} (2018).
+\newblock \href {http://dx.doi.org/10.48550/ARXIV.1804.00456}
+  {\path{doi:10.48550/ARXIV.1804.00456}}.
+\newline\urlprefix\url{https://arxiv.org/abs/1804.00456}
+
+\bibitem{haobin2020end}
+H.~Shi, L.~Shi, M.~Xu, K.-S. Hwang, End-to-end navigation strategy with deep
+  reinforcement learning for mobile robots, IEEE Transactions on Industrial
+  Informatics 16~(4) (2020) 2393--2402.
+\newblock \href {http://dx.doi.org/10.1109/TII.2019.2936167}
+  {\path{doi:10.1109/TII.2019.2936167}}.
+
+\bibitem{Berkenkamp2017safe}
+F.~Berkenkamp, M.~Turchetta, A.~Schoellig, A.~Krause, Safe model-based
+  reinforcement learning with stability guarantees, Vol. 2017-December, 2017,
+  pp. 909--919.
+
+\bibitem{Song20learning}
+Y.~Song, D.~Scaramuzza, Learning high-level policies for model predictive
+  control\href {http://arxiv.org/abs/2007.10284} {\path{arXiv:2007.10284}}.
+
+\bibitem{napat20practical}
+K.~Napat, M.~I. Valls, D.~Hoeller, M.~Hutter, Practical reinforcement learning
+  for mpc: Learning from sparse objectives in under an hour on a real robot,
+  in: 2nd Annual Conference on Learning for Dynamics and Control (L4DC 2020),
+  2020.
+
+\bibitem{hoeller20deep}
+D.~Hoeller, F.~Farshidian, M.~Hutter, Deep value model predictive control, in:
+  Conference on Robot Learning, 2020, pp. 990--1004.
+
+\bibitem{lenz15deep}
+I.~Lenz, R.~A. Knepper, A.~Saxena, Deepmpc: Learning deep latent features for
+  model predictive control, in: Robotics: Science and Systems, 2015.
+
+\bibitem{Drews17aggressive}
+P.~Drews, G.~Williams, B.~Goldfain, E.~A. Theodorou, J.~M. Rehg,
+  \href{http://proceedings.mlr.press/v78/drews17a.html}{Aggressive deep
+  driving: Combining convolutional neural networks and model predictive
+  control}, in: S.~Levine, V.~Vanhoucke, K.~Goldberg (Eds.), Proceedings of the
+  1st Annual Conference on Robot Learning, Vol.~78 of Proceedings of Machine
+  Learning Research, PMLR, 2017, pp. 133--142.
+\newline\urlprefix\url{http://proceedings.mlr.press/v78/drews17a.html}
+
+\bibitem{Zanon2021safe}
+M.~Zanon, S.~Gros, Safe reinforcement learning using robust mpc, IEEE
+  Transactions on Automatic Control 66~(8) (2021) 3638--3652.
+\newblock \href {http://dx.doi.org/10.1109/TAC.2020.3024161}
+  {\path{doi:10.1109/TAC.2020.3024161}}.
+
+\bibitem{bhardwaj20blending}
+M.~Bhardwaj, S.~Choudhury, B.~Boots, Blending mpc \& value function
+  approximation for efficient reinforcement learning, arXiv preprint
+  arXiv:2012.05909.
+
+\bibitem{primbs1999nonlinear}
+J.~A. Primbs, V.~Nevistić, J.~C. Doyle,
+  \href{https://onlinelibrary.wiley.com/doi/abs/10.1111/j.1934-6093.1999.tb00002.x}{Nonlinear
+  optimal control: A control lyapunov function and receding horizon
+  perspective}, Asian Journal of Control 1~(1) (1999) 14--24.
+\newblock \href
+  {http://arxiv.org/abs/https://onlinelibrary.wiley.com/doi/pdf/10.1111/j.1934-6093.1999.tb00002.x}
+  {\path{arXiv:https://onlinelibrary.wiley.com/doi/pdf/10.1111/j.1934-6093.1999.tb00002.x}},
+  \href {http://dx.doi.org/https://doi.org/10.1111/j.1934-6093.1999.tb00002.x}
+  {\path{doi:https://doi.org/10.1111/j.1934-6093.1999.tb00002.x}}.
+\newline\urlprefix\url{https://onlinelibrary.wiley.com/doi/abs/10.1111/j.1934-6093.1999.tb00002.x}
+
+\bibitem{Osinenko2017stacked}
+P.~Osinenko, T.~Göhrt, G.~Devadze, S.~Streif, Stacked adaptive dynamic
+  programming with unknown system model, IFAC-PapersOnLine 50~(1) (2017)
+  4150--4155.
+\newblock \href {http://dx.doi.org/10.1016/j.ifacol.2017.08.803}
+  {\path{doi:10.1016/j.ifacol.2017.08.803}}.
+
+\bibitem{Osinenko20}
+P.~Osinenko, L.~Beckenbach, T.~Göhrt, S.~Streif, A reinforcement learning
+  method with closed-loop stability guarantee, 21th IFAC World Congress.
+  Accepted manuscript\href {http://arxiv.org/abs/2006.14034}
+  {\path{arXiv:2006.14034}}.
+
+\bibitem{beckenbach2020closed}
+L.~Beckenbach, P.~Osinenko, S.~Streif, On closed-loop stability of model
+  predictive controllers with learning costs, in: 2020 European Control
+  Conference (ECC), IEEE, 2020, pp. 184--189.
+
+\bibitem{Beckenbach18}
+L.~Beckenbach, P.~Osinenko, T.~Gohrt, S.~Streif, Constrained and stabilizing
+  stacked adaptive dynamic programming and a comparison with model predictive
+  control, in: 2018 European Control Conference ({ECC}), {IEEE}, 2018, pp.
+  1349--1354.
+
+\bibitem{osinenko2021effects}
+P.~Osinenko, D.~Dobriborsci, Effects of sampling and prediction horizon in
+  reinforcement learning, IEEE Access 9 (2021) 127611--127618.
+\newblock \href {http://dx.doi.org/10.1109/ACCESS.2021.3112498}
+  {\path{doi:10.1109/ACCESS.2021.3112498}}.
+
+\bibitem{dobriborsci2022experimental}
+D.~Dobriborsci, P.~Osinenko, An experimental study of two predictive
+  reinforcement learning methods and comparison with model-predictive control
+  (accepted), IFACPapersOnline, 2022.
+
+\bibitem{rcognita2020}
+P.~Osinenko, Rcognita: a framework for hybrid agent-enviroment simultion,
+  \url{https://github.com/AIDynamicAction/rcognita} (2020).
+
+\bibitem{Quigley09ros}
+M.~Quigley, B.~Gerkey, K.~Conley, J.~Faust, T.~Foote, J.~Leibs, E.~Berger,
+  R.~Wheeler, A.~Ng, Ros: an open-source robot operating system, in: Proc. of
+  the IEEE Intl. Conf. on Robotics and Automation (ICRA) Workshop on Open
+  Source Robotics, Kobe, Japan, 2009.
+
+\bibitem{Primbs1999-opt-ctrl-CLF}
+J.~Primbs, V.~Nevisti{\'c}, J.~Doyle, Nonlinear optimal control: A control
+  lyapunov function and receding horizon perspective, Asian Journal of Control
+  1~(1) (1999) 14--24.
+
+\bibitem{Mayne14}
+D.~Q. Mayne, Model predictive control: Recent developments and future promise,
+  Automatica 50~(12) (2014) 2967--2986.
+
+\bibitem{Grune08}
+L.~{Grüne}, A.~{Rantzer}, On the infinite horizon performance of receding
+  horizon controllers, IEEE Transactions on Automatic Control 53~(9) (2008)
+  2100--2111.
+
+\bibitem{Osinenko2016-stacked-ADP}
+P.~{O}sinenko, T.~Göhrt, G.~Devadze, S.~Steif, Stacked model-free adaptive
+  dynamic programming using kalman-filter estimation (submitted manuscript),
+  in: Proceedings of the 20th IFAC World Congress, 2016.
+
+\bibitem{Dong2021realtime}
+H.~Dong, C.-Y. Weng, C.~Guo, H.~Yu, I.-M. Chen, Real-time avoidance strategy of
+  dynamic obstacles via half model-free detection and tracking with 2d lidar
+  for mobile robots, IEEE/ASME Transactions on Mechatronics 26~(4) (2021)
+  2215--2225.
+\newblock \href {http://dx.doi.org/10.1109/TMECH.2020.3034982}
+  {\path{doi:10.1109/TMECH.2020.3034982}}.
+
+\bibitem{Przybyla2017Detection}
+M.~Przybyła, Detection and tracking of 2d geometric obstacles from lrf data,
+  in: 2017 11th International Workshop on Robot Motion and Control (RoMoCo),
+  2017, pp. 135--141.
+\newblock \href {http://dx.doi.org/10.1109/RoMoCo.2017.8003904}
+  {\path{doi:10.1109/RoMoCo.2017.8003904}}.
+
+\bibitem{karp2012fundamentals}
+S.~Karp, L.~B. Stotts, Fundamentals of Electro-Optic Systems Design:
+  Communications, Lidar, and Imaging, Cambridge University Press, 2012.
+\newblock \href {http://dx.doi.org/10.1017/CBO9781139108850}
+  {\path{doi:10.1017/CBO9781139108850}}.
+
+\end{thebibliography}

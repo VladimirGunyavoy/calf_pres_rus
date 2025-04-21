@@ -1,0 +1,127 @@
+%% Creator: Inkscape 1.1.2 (0a00cf5339, 2022-02-04), www.inkscape.org
+%% PDF/EPS/PS + LaTeX output extension by Johan Engelen, 2010
+%% Accompanies image file 'contrib_diag.pdf' (pdf, eps, ps)
+%%
+%% To include the image in your LaTeX document, write
+%%   \input{<filename>.pdf_tex}
+%%  instead of
+%%   \includegraphics{<filename>.pdf}
+%% To scale the image, write
+%%   \def\svgwidth{<desired width>}
+%%   \input{<filename>.pdf_tex}
+%%  instead of
+%%   \includegraphics[width=<desired width>]{<filename>.pdf}
+%%
+%% Images with a different path to the parent latex file can
+%% be accessed with the `import' package (which may need to be
+%% installed) using
+%%   \usepackage{import}
+%% in the preamble, and then including the image with
+%%   \import{<path to file>}{<filename>.pdf_tex}
+%% Alternatively, one can specify
+%%   \graphicspath{{<path to file>/}}
+%% 
+%% For more information, please see info/svg-inkscape on CTAN:
+%%   http://tug.ctan.org/tex-archive/info/svg-inkscape
+%%
+\begingroup%
+  \makeatletter%
+  \providecommand\color[2][]{%
+    \errmessage{(Inkscape) Color is used for the text in Inkscape, but the package 'color.sty' is not loaded}%
+    \renewcommand\color[2][]{}%
+  }%
+  \providecommand\transparent[1]{%
+    \errmessage{(Inkscape) Transparency is used (non-zero) for the text in Inkscape, but the package 'transparent.sty' is not loaded}%
+    \renewcommand\transparent[1]{}%
+  }%
+  \providecommand\rotatebox[2]{#2}%
+  \newcommand*\fsize{\dimexpr\f@size pt\relax}%
+  \newcommand*\lineheight[1]{\fontsize{\fsize}{#1\fsize}\selectfont}%
+  \ifx\svgwidth\undefined%
+    \setlength{\unitlength}{598.11023622bp}%
+    \ifx\svgscale\undefined%
+      \relax%
+    \else%
+      \setlength{\unitlength}{\unitlength * \real{\svgscale}}%
+    \fi%
+  \else%
+    \setlength{\unitlength}{\svgwidth}%
+  \fi%
+  \global\let\svgwidth\undefined%
+  \global\let\svgscale\undefined%
+  \makeatother%
+  \begin{picture}(1,1.31646917)%
+    \lineheight{1}%
+    \setlength\tabcolsep{0pt}%
+    \put(0.0109746,1.27967229){\color[rgb]{0.50196078,0.50196078,0}\makebox(0,0)[lt]{\lineheight{0.78400004}\smash{\begin{tabular}[t]{l}Known Lyapunov function\end{tabular}}}}%
+    \put(0.53470291,0.96072838){\color[rgb]{0.50196078,0.50196078,0}\makebox(0,0)[lt]{\lineheight{0.78400004}\smash{\begin{tabular}[t]{l}Only known stabilizer\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=1]{contrib_diag.pdf}}%
+    \put(0.80049299,0.27241917){\color[rgb]{0,0.50196078,0}\makebox(0,0)[lt]{\lineheight{0.78400004}\smash{\begin{tabular}[t]{l}Source: \cite{Osinenko2017Stackedadaptiv}\end{tabular}}}}%
+    \put(0.80046765,0.42188238){\color[rgb]{0,0.50196078,0}\makebox(0,0)[lt]{\lineheight{0.78400004}\smash{\begin{tabular}[t]{l}Stacked ADP\end{tabular}}}}%
+    \put(0.80046085,0.38194987){\color[rgb]{0,0.50196078,0}\makebox(0,0)[lt]{\lineheight{0.78400004}\smash{\begin{tabular}[t]{l}Discrete-time\\system and \\controller\end{tabular}}}}%
+    \put(0.80137628,0.32165345){\color[rgb]{0,0.50196078,0}\makebox(0,0)[lt]{\lineheight{0.78400004}\smash{\begin{tabular}[t]{l}Identifies system\\model online\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=2]{contrib_diag.pdf}}%
+    \put(0.80109822,0.7666857){\color[rgb]{0,0.50196078,0}\makebox(0,0)[lt]{\lineheight{0.78400004}\smash{\begin{tabular}[t]{l}Source: \cite{Osinenko2023generalizedsta}\end{tabular}}}}%
+    \put(0.80107288,0.9161489){\color[rgb]{0,0.50196078,0}\makebox(0,0)[lt]{\lineheight{0.78400004}\smash{\begin{tabular}[t]{l}Generalized\\stacked ADP\end{tabular}}}}%
+    \put(0.80106608,0.8762164){\color[rgb]{0,0.50196078,0}\makebox(0,0)[lt]{\lineheight{0.78400004}\smash{\begin{tabular}[t]{l}Cont.-time\\system and \\\textbf{digital controller}\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=3]{contrib_diag.pdf}}%
+    \put(0.80048755,0.58093862){\color[rgb]{0,0.50196078,0}\makebox(0,0)[lt]{\lineheight{0.78400004}\smash{\begin{tabular}[t]{l}Sources:\\\cite{Beckenbach2024stabilizingrei,Beckenbach2020Qlearningpred}\\\cite{Beckenbach2020closedloopsta,Beckenbach2019Modelpredictiv}\\\cite{Beckenbach2018ConstrainedSta,Beckenbach2018Addressinginfi}\end{tabular}}}}%
+    \put(0.7992539,0.67411285){\color[rgb]{0,0.50196078,0}\makebox(0,0)[lt]{\lineheight{0.78400004}\smash{\begin{tabular}[t]{l}Series of works\\generalizing \\ADP\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=4]{contrib_diag.pdf}}%
+    \put(0.54511771,0.27233267){\color[rgb]{1,0,0}\makebox(0,0)[lt]{\lineheight{0.78400004}\smash{\begin{tabular}[t]{l}Src.:\cite{Osinenko2022stochasticstab,Osinenko2021stochasticstab}\end{tabular}}}}%
+    \put(0.54509244,0.42632709){\color[rgb]{1,0,0}\makebox(0,0)[lt]{\lineheight{0.78400004}\smash{\begin{tabular}[t]{l}Stochastic sample-\\and-hold\\stabilization\end{tabular}}}}%
+    \put(0.54508564,0.35687027){\color[rgb]{1,0,0}\makebox(0,0)[lt]{\lineheight{0.78400004}\smash{\begin{tabular}[t]{l}Account of\\measurement\\error and\\opt. uncertainty\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=5]{contrib_diag.pdf}}%
+    \put(0.29268462,0.02648426){\color[rgb]{0,0,1}\makebox(0,0)[lt]{\lineheight{0.78400004}\smash{\begin{tabular}[t]{l}Src.: \cite{Osinenko2018constructiveve,Osinenko2018Analysisextrem}\end{tabular}}}}%
+    \put(0.29265935,0.18047868){\color[rgb]{0,0,1}\makebox(0,0)[lt]{\lineheight{0.78400004}\smash{\begin{tabular}[t]{l}Constructive\\functional EVT\\theorems\end{tabular}}}}%
+    \put(0.29265255,0.11102186){\color[rgb]{0,0,1}\makebox(0,0)[lt]{\lineheight{0.78400004}\smash{\begin{tabular}[t]{l}Explicit account of\\finite computation\\precision\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=6]{contrib_diag.pdf}}%
+    \put(0.80063649,0.02787706){\color[rgb]{0,0,1}\makebox(0,0)[lt]{\lineheight{0.78400004}\smash{\begin{tabular}[t]{l}Source: \cite{Osinenko2021constructiveex}\end{tabular}}}}%
+    \put(0.80061123,0.18187148){\color[rgb]{0,0,1}\makebox(0,0)[lt]{\lineheight{0.78400004}\smash{\begin{tabular}[t]{l}Constructive\\measurement\\selectors\end{tabular}}}}%
+    \put(0.80060443,0.11241466){\color[rgb]{0,0,1}\makebox(0,0)[lt]{\lineheight{0.78400004}\smash{\begin{tabular}[t]{l}Verified selectors\\for differential\\inclusions and\\more\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=7]{contrib_diag.pdf}}%
+    \put(0.54597146,0.02797116){\color[rgb]{0,0,1}\makebox(0,0)[lt]{\lineheight{0.78400004}\smash{\begin{tabular}[t]{l}Source: \cite{Osinenko2021Towardsconstru}\end{tabular}}}}%
+    \put(0.54594619,0.18196558){\color[rgb]{0,0,1}\makebox(0,0)[lt]{\lineheight{0.78400004}\smash{\begin{tabular}[t]{l}Framework for\\constructive control\end{tabular}}}}%
+    \put(0.54593939,0.11250876){\color[rgb]{0,0,1}\makebox(0,0)[lt]{\lineheight{0.78400004}\smash{\begin{tabular}[t]{l}Sole author\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=8]{contrib_diag.pdf}}%
+    \put(0.54648721,0.51973595){\color[rgb]{0,0,0}\makebox(0,0)[lt]{\lineheight{0.78400004}\smash{\begin{tabular}[t]{l}Source: \cite{Osinenko2023actorcriticfr}\end{tabular}}}}%
+    \put(0.54646187,0.70526017){\color[rgb]{0,0,0}\makebox(0,0)[lt]{\lineheight{0.78400004}\smash{\begin{tabular}[t]{l}Stabilizing online\\actor-critic\end{tabular}}}}%
+    \put(0.54645507,0.62926665){\color[rgb]{0,0,0}\makebox(0,0)[lt]{\lineheight{0.78400004}\smash{\begin{tabular}[t]{l}Cont.-time\\system and \\\textbf{digital controller}\end{tabular}}}}%
+    \put(0.5473705,0.56897023){\color[rgb]{0,0,0}\makebox(0,0)[lt]{\lineheight{0.78400004}\smash{\begin{tabular}[t]{l}Stochastic system\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=9]{contrib_diag.pdf}}%
+    \put(0.29283996,0.51916551){\color[rgb]{0,0,0}\makebox(0,0)[lt]{\lineheight{0.78400004}\smash{\begin{tabular}[t]{l}Source: \cite{Osinenko2020reinforcementl}\end{tabular}}}}%
+    \put(0.2928147,0.67315993){\color[rgb]{0,0,0}\makebox(0,0)[lt]{\lineheight{0.78400004}\smash{\begin{tabular}[t]{l}Stabilizing RL\\using Lyapunov-like\\constraints\end{tabular}}}}%
+    \put(0.29280789,0.60370312){\color[rgb]{0,0,0}\makebox(0,0)[lt]{\lineheight{0.78400004}\smash{\begin{tabular}[t]{l}Cont.-time\\system and \\\textbf{digital controller}\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=10]{contrib_diag.pdf}}%
+    \put(0.54628763,0.76551618){\color[rgb]{0,0,0}\makebox(0,0)[lt]{\lineheight{0.78400004}\smash{\begin{tabular}[t]{l}Source: \cite{Osinenko2024CriticasLyapua}\end{tabular}}}}%
+    \put(0.54626237,0.9195106){\color[rgb]{0,0,0}\makebox(0,0)[lt]{\lineheight{0.78400004}\smash{\begin{tabular}[t]{l}CALF: critic as\\Lyapunov function\end{tabular}}}}%
+    \put(0.54625556,0.85005378){\color[rgb]{0,0,0}\makebox(0,0)[lt]{\lineheight{0.78400004}\smash{\begin{tabular}[t]{l}Model-free\\agent\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=11]{contrib_diag.pdf}}%
+    \put(0.03627502,0.02648428){\color[rgb]{1,0,0}\makebox(0,0)[lt]{\lineheight{0.78400004}\smash{\begin{tabular}[t]{l}Source: \cite{Osinenko2018Practicalsampl}\end{tabular}}}}%
+    \put(0.03624976,0.1804787){\color[rgb]{1,0,0}\makebox(0,0)[lt]{\lineheight{0.78400004}\smash{\begin{tabular}[t]{l}Sample-and-hold\\stabilization\\under approx.\\optimization\end{tabular}}}}%
+    \put(0.03624295,0.11102188){\color[rgb]{1,0,0}\makebox(0,0)[lt]{\lineheight{0.78400004}\smash{\begin{tabular}[t]{l}\\Constructive\\with computable\\sampl. period\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=12]{contrib_diag.pdf}}%
+    \put(0.29283996,0.27233267){\color[rgb]{1,0,0}\makebox(0,0)[lt]{\lineheight{0.78400004}\smash{\begin{tabular}[t]{l}Source: \cite{Schmidt2021infconvolution}\end{tabular}}}}%
+    \put(0.2928147,0.42632709){\color[rgb]{1,0,0}\makebox(0,0)[lt]{\lineheight{0.78400004}\smash{\begin{tabular}[t]{l}Sample-and-hold\\stabilization\\under approx.\\optimization\end{tabular}}}}%
+    \put(0.2928068,0.35687027){\color[rgb]{1,0,0}\makebox(0,0)[lt]{\lineheight{0.78400004}\smash{\begin{tabular}[t]{l}\\Account of\\measurement\\error\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=13]{contrib_diag.pdf}}%
+    \put(0.03744034,0.51916556){\color[rgb]{0,0,0}\makebox(0,0)[lt]{\lineheight{0.78400004}\smash{\begin{tabular}[t]{l}Source: \cite{Goehrt2019Adaptivedynami}\end{tabular}}}}%
+    \put(0.03741507,0.67315998){\color[rgb]{0,0,0}\makebox(0,0)[lt]{\lineheight{0.78400004}\smash{\begin{tabular}[t]{l}Stabilizing RL\\using Lyapunov-like\\constraints\end{tabular}}}}%
+    \put(0.03740827,0.60370316){\color[rgb]{0,0,0}\makebox(0,0)[lt]{\lineheight{0.78400004}\smash{\begin{tabular}[t]{l}Cont.-time\\system and \\controller\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=14]{contrib_diag.pdf}}%
+    \put(0.03744034,0.27248679){\color[rgb]{0,0,0}\makebox(0,0)[lt]{\lineheight{0.78400004}\smash{\begin{tabular}[t]{l}Source: \cite{Goehrt2019Adaptiveactor}\end{tabular}}}}%
+    \put(0.03741507,0.42648121){\color[rgb]{0,0,0}\makebox(0,0)[lt]{\lineheight{0.78400004}\smash{\begin{tabular}[t]{l}Stabilizing RL\\using parametrized\\controllers\end{tabular}}}}%
+    \put(0.03740827,0.3570244){\color[rgb]{0,0,0}\makebox(0,0)[lt]{\lineheight{0.78400004}\smash{\begin{tabular}[t]{l}Cont.-time\\system and \\controller\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=15]{contrib_diag.pdf}}%
+    \put(0.0374404,0.76650055){\color[rgb]{0,0,0}\makebox(0,0)[lt]{\lineheight{0.78400004}\smash{\begin{tabular}[t]{l}Source: \cite{Goehrt2020reinforcementl}\end{tabular}}}}%
+    \put(0.03741506,0.95202485){\color[rgb]{0,0,0}\makebox(0,0)[lt]{\lineheight{0.78400004}\smash{\begin{tabular}[t]{l}Stabilizing RL\\using Lyapunov-like\\constraints for\\uncertain systems\end{tabular}}}}%
+    \put(0.03740826,0.87603125){\color[rgb]{0,0,0}\makebox(0,0)[lt]{\lineheight{0.78400004}\smash{\begin{tabular}[t]{l}Cont.-time\\system and \\controller\end{tabular}}}}%
+    \put(0.03832362,0.81573483){\color[rgb]{0,0,0}\makebox(0,0)[lt]{\lineheight{0.78400004}\smash{\begin{tabular}[t]{l}Inspired by\\adaptive control\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=16]{contrib_diag.pdf}}%
+    \put(0.03744033,1.04536555){\color[rgb]{0,0,0}\makebox(0,0)[lt]{\lineheight{0.78400004}\smash{\begin{tabular}[t]{l}Source: \cite{Beckenbach2024stabilizingrei}\end{tabular}}}}%
+    \put(0.03741499,1.23088978){\color[rgb]{0,0,0}\makebox(0,0)[lt]{\lineheight{0.78400004}\smash{\begin{tabular}[t]{l}Stabilizing RL\\using Lyapunov-like\\constraints for\\uncertain systems\end{tabular}}}}%
+    \put(0.03740818,1.15489625){\color[rgb]{0,0,0}\makebox(0,0)[lt]{\lineheight{0.78400004}\smash{\begin{tabular}[t]{l}Cont.-time\\system and \\\textbf{digital controller}\end{tabular}}}}%
+    \put(0.03832362,1.09459983){\color[rgb]{0,0,0}\makebox(0,0)[lt]{\lineheight{0.78400004}\smash{\begin{tabular}[t]{l}Inspired by\\adaptive control\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=17]{contrib_diag.pdf}}%
+  \end{picture}%
+\endgroup%

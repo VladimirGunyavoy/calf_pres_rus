@@ -1,0 +1,50 @@
+For brevity and ease of technical exposition, we will concentrate MDPs in this thesis.
+Treatment of continuous-time control systems by CALF and SADP may be found in the works \cite{Osinenko2023actorcriticfr,Osinenko2023generalizedsta}.
+In case of CALF, the system considered was also driven by a stochastic differential equation.
+Thus, considering MDPs herein is convenient.
+
+Consider the following MDP:
+\begin{equation}
+	\label{eqn_mdp}
+	\left(\states, \actions, \transit, \reward \right),
+\end{equation}
+where:
+\begin{enumerate}
+	\item $\states$ is the \textit{state space}, assumed as a finite-dimensional Banach space of all states of the given environment;
+	\item $\actions$ is the \textit{action space}, that is a set of all actions available to the agent, assumed to be a compact topological space;
+	\item $\transit : \states \times \actions \times \states \ \ra \ \R$ is the \textit{transition probability density function} of the environment, that is such a function that $\transit(\bullet \mid \state_t, \action_{t})$ is the probability density of the state $\state_{t + 1}$ at step $t+1$ conditioned on the current state $\state_t$ and current action $\action_{t}$;
+	\item $\reward : \states \times \actions \ra \R$ is the reward rate of the problem, that is a function that takes a state $\state_t$ and an action $\action_{t}$ and returns the immediate reward $\reward_{t}$ incurred upon the agent if it were to perform action $\action_{t}$ while in state $\state_t$.
+\end{enumerate}
+
+Let $(\Omega, \Sigma, \mathbb P)$ be a probability space underlying \eqref{eqn_mdp}, and $\mathbb E$ be the respective expected value operator.
+The problem of reinforcement learning is to find a policy $\policy$ from a some space of admissible policies $\policies$ that maximizes\footnote{It is common to consider reward maximization in reinforcement learning, yet formulation in costs is equivalent, it is just a matter of convention.} 
+\begin{equation}
+	\label{eqn_value}
+	\Value^{\policy}(\state) := \E[\Action \sim \policy]{\sum_{t = 0}^{\infty}\gamma^{t}\reward(\State_t, \Action_t) \mid \State_0=\state}, \state \in \states	
+\end{equation}
+for some $\gamma \in (0, 1]$, which is a discount factor.
+The problem may be concerned with a designated initial state $\state$, a distribution thereof, or even the whole state space.
+A policy may be taken as a probability density function or as an ordinary function (cf. Markov policy).
+The policy $\policy^*$ that solves the stated problem is commonly referred to as the optimal policy.
+An agent will be referred to as a finite routine that generates actions from the observed states (refer also to \Cref{sec_glosssary}).
+
+In some problems, the reward function may have the property that the environment reach the maximal reward being in a certain state or a set thereof \eg the optimal robot routing where the maximal reward is reached at the target state.
+For instance, one may assume the reward to be zero at the origin, say, $\state=0$ or some set $\G \subset \states$ and zero action, and strictly negative outside.
+When $\G$ is reached by the agent, the environment may be considered \eg solved.
+Actually, even if the maximal reward is not reached exactly, a sufficiently large value thereof may be considered acceptable by the user.
+So if \eg the target is $\state=0$ and $\reward(0, 0) = 0$, $\reward<0$ otherwise, one may wish to consider environment solved when \eg $\State \in \G, \G \subset \states, 0 \in \G$ in some suitable statistical sense \eg in probability.
+It should be noted that the user needs not to actually specify $\G$, just the reward function is sufficient to state the problem, whence a set $\G$ occurs naturally.
+In general, one may drop some state components from the reward thus restricting goal reaching to a subset of state variables. 
+We do not focus on these details here and assume, and, for simplicity, $\G$ to be a compact neighborhood of the origin of the subspace spanned by the state variables of interest.
+Notice though, that the environment may not necessarily be solved optimally, while respecting the problem of maximizing the value $\Value$.
+For instance, a robot may reach the target pose by some agent that produces suboptimal route and possibly unnecessary action effort.
+Thus, the problem \eqref{eqn_mdp} may be considered as the problem of reaching (and not leaving) $\G$ optimally in the described context.
+Just reaching $\G$ may be done by various classical techniques such as proportional-derivative-integral regulator \cite{Johnson2005PIDcontrol,Wang2020PIDcontrolsys}, sliding-mode regulator \cite{Perruquetti2002SlidingModeCo,Vaidyanathan2017Applicationssl}, flatness-based regulators \cite{Zhu2006Flatnessbased}, energy-based regulators \cite{Spong1996Energybasedco}, funnel regulators \cite{Berger2021Funnelcontrol}, gain schedulers \cite{Rotondo2017Advancesgains} etc., but doing so optimally is a non-trivial task for which reinforcement learning is currently the most promising approach.
+
+The common approaches to \eqref{eqn_mdp} are dynamic programming \cite{Bertsekas2019Reinforcementl,Lewis2009Reinforcementl} and model-predictive control \cite{Garcia1989Modelpredictiv,Borrelli2011PredictiveCont,Darby2012MPCCurrentpra,Mayne2014Modelpredictiv}.
+The latter cuts the infinite horizon to some finite value $\tfin>0$ thus considering effectively a finite-time optimal control problem.
+Dynamic programming aims directly at the HJB and solves it iteratively over a mesh in the state space $\states$ and thus belongs to the category of tabular methods.
+The most significant problem with such a discretization is the curse of dimensionality, since the number of nodes in the said mesh grows exponentially with the dimension of the state space.
+Evidently, dynamic programming is in general only applicable when the state-space is compact.
+Furthermore, state-space discretization should be fine enough to avoid undesirable effects that may lead to a loss of stability of the agent-environment closed loop.
+Reinforcement learning essentially approximates the optimal value\footnote{Or q-value, advantage etc. depending on the setting.} $\Value^*$ via a (deep) neural network.

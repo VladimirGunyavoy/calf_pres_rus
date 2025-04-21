@@ -1,0 +1,83 @@
+[1] Aswani, A., Gonzalez, H., Sastry, S.S., Tomlin, C., 2013. Provably safe and robust learning-based model predictive control. Automatica 49, 1216-1226.
+[2] Barto, A.G., 1992. Reinforcement learning and adaptive critic methods, in: White, D.A., Sofge, D.A. (Eds.), Handbook of Intelligent Control: Neural, Fuzzy, and Adaptive Approaches. New York: Van Nostrand Reinhold. chapter 12.
+[3] Barto, A.G., 1995. Reinforcement learning and dynamic programming. IFAC Proc. Vol. 28, 407-412.
+[4] Barto, A.G., Sutton, R.S., Anderson, C.W., 1983. Neuronlike adaptive elements that can solve difficult learning control problems. IEEE Trans. Syst. Man Cyb. SMC-13, 834-846.
+[5] Beard, R.W., Saridis, G.N., Wen, J., 1996. Improving the performance of stabilizing controls for nonlinear systems. IEEE Control Syst. Mag. 16, 27-35.
+[6] Beckenbach, L., Osinenko, P., Streif, S., 2018. Addressing infinite-horizon optimality in MPC via Q-learning. IFAC Papers OnLine 51, 60-65.
+[7] Bellman, R., 1957. Dynamic Programming. Princeton University Press. 1st edition.
+[8] Berkenkamp, F., Turchetta, M., Schoellig, A.P., Krause, A., 2017. Safe model-based reinforcement learning with stability guarantees, in: Proc. of Neural Information Processing Systems.
+[9] Bertsekas, D.P., 1987. Dynamic Programming: Deterministic and Stochastic Models. Prentice-Hall.
+[10] Bertsekas, D.P., 2005. Dynamic programming and sub-optimal control: A survey from ADP to MPC. Europ. J. Control 11, 310-334.
+[11] Bertsekas, D.P., 2012. Dynamic Programming and Optimal Control: Approximate Dynamic Programming. volume II. Athena Scientific. 4th edition.
+[12] Beuchat, P., Georghiou, A., Lygeros, J., 2016. Approximate Dynamic Programming: a Q-Function Approach. Available at arXiv:1602.07273 [cs.SY].
+[13] Boyan, J.A., 1999. Least-squares temporal difference learning, in: Proc. of the 16th Int. Conference on Machine Learning.
+[14] Bradtke, S.J., Barto, A.G., 1996. Linear least-squares algorithms for temporal difference learning. Machine Learning 22, 33-57.
+[15] Bradtke, S.J., Ydstie, B.E., Barto, A.G., 1994. Adaptive linear quadratic control using policy iteration, in: Proc. of the American Control Conference.
+[16] Chen, H., Allgoewer, F., 1998. A quasi-infinite horizon nonlinear model predictive control scheme with guaranteed stability. Automatica 34, 1205-1217.
+[17] Chen, W.H., Ballance, D.J., O'Reilly, J., 2000. Model predictive control of nonlinear systems: Computational burden and stability. IEE Proc. Control Theory and Appl. 147, 387-394.
+[18] Doyle, F.J., Ogunnaike, B.A., Pearson, R.K., 1995. Nonlinear modelbased control using second-order volterra models. Automatica 31, 697-714.
+[19] Ernst, D., Glavic, M., Capitanescu, F., Wehenkel, L., 2007. Model predictive control and reinforcement learning as two complementary frameworks. Int. J. Tomography & Statistics 6, 122-127.
+[20] Farahmand, A.m., Szepesvari, C., Munos, R., 2010. Error propagation for approximate policy and value iteration, in: Lafferty, J.D., Williams, C.K.I., Shawe-Taylor, J., Zemel, R.S., Culotta, A. (Eds.), Advances in Neural Information Processing Systems 23. Curran Associates, Inc., pp. 568-576.
+[21] Fujimoto, S., Meger, D., Precup, D., 2019. On-policy deep reinforcement learning without exploration. Available at arXiv:1812.02900v2 [cs.LG].
+[22] Grimm, G., Messina, M.J., Tuna, S.E., Teel, A.R., 2005. Model predictive control: for want of a local control lyapunov function, all is not lost. IEEE Trans. Automat. Control 50, 546-558.
+[23] Gros, S., Zanon, M., 2019. Data-driven economic NMPC using Reinforcement Learning. IEEE Trans. Automat. Control (Early Access).
+[24] Gruene, L., 2009. Analysis and design of unconstrained nonlinear MPC schemes for finite and infinite dimensional systems. SIAM J. Control Optimiz. 48, 1206-1228.
+[25] Gruene, L., 2012. NMPC without terminal constraints. IFAC Proc. Vol. 45, 1-13.
+[26] Gruene, L., Pannek, J., 2017. Nonlinear Model Predictive Control. Communications and Control Engineering, Springer International Publishing. 2nd ed. edition.
+[27] Gruene, L., Rantzer, A., 2008. On the infinite horizon performance of receding horizon controllers. IEEE Trans. Automat. Control 53, 2100-2111.
+[28] Grzes, M., Judenko, D., 2010. Online learning of shaping rewards in reinforcement learning. Neural Networks 23, 541-550.
+[29] Hagen, S.T., Kroese, B., 1998. Linear Quadratic Regulation using Reinforcement Learning, in: Proc. of the 8th Belgian Dutch Conference on Machine Learning, pp. 39-46.
+[30] Hertneck, M., Koehler, J., Trimpe, S., Allgoewer, F., 2018. Learning an Approximate Model Predictive Controller With Guarantees. IEEE Control Syst. Lett. 2, 543-548.
+[31] Heydari, A., 2015a. Stabilizing value iteration with and without approximation errors. Available at arXiv:1412.5675 [cs.SY].
+[32] Heydari, A., 2015b. Theoretical and numerical analysis of approximate dynamic programming with approximation errors. J. Guidance, Control, and Dynamics 39, 301-311.
+[33] Heydari, A., Balakrishnan, S.N., 2014. Global optimality of approximate dynamic programming and its use in non-convex function minimization. Appl. Soft Comp. 24, 291-303.
+[34] Jadbabaie, A., Primbs, J.A., Hauser, J., 2001a. Unconstrained receding horizon control with no terminal cost, in: Proc. of the American Control Conference.
+[35] Jadbabaie, A., Yu, J., Hauser, J., 2001b. Unconstrained receding horizon control of nonlinear systems. IEEE Trans. Automat. Control 46, 776-783.
+[36] John, G.H., 1994. When the best move isn't optimal: Q-learning with exploration, in: AAAI, Citeseer.
+[37] Kaelbling, L.P., Littman, M.L., Moore, A.W., 1996. Reinforcement learning: A survey. J. Artif. Intell. Res. 4, 237-285.
+[38] Kiumarsi, B., Lewis, F.L., Modares, H., Karimpour, A., Naghibi-Sistani, M.B., 2014. Reinforcement Q-learning for optimal tracking control of linear discrete-time systems with unknown dynamics. Automatica 50, 675 1167-1175
+[39] Landelius, T., Knutsson, H., 1996. Greedy Adaptive Critics for LQR Problems: Convergence proofs. Technical Report. Linkoeping University, Sweden. LiTH-ISY-R-1896.
+[40] Lavretsky, E., 2000. Greedy Optimal Control, in: Proc. of the American Control Conference.
+[41] Lazaric, A., Ghavamzadeh, M., Munos, R., 2012. Finite-sample analysis of least-squares policy iteration. J. Mach. Learn. Res. 13, 3041-3074.
+[42] Lee, J.M., Lee, J.H., 2005. Approximate dynamic programming-based approaches for input-output data-driven control of nonlinear processes. Automatica 41, 1281-1288.
+[43] Lewis, F.L., Vrabie, D., 2009. Reinforcement learning and adaptive dynamic programming for feedback control. IEEE Circuits Syst. Mag. 9, 32-50.
+[44] Li, J., Chai, T., Lewis, F.L., Ding, Z., Jiang, Y., 2019. Off-policy interleaved Q-learning: Optimal control for ane nonlinear discrete-time systems. IEEE Trans. Neural Netw. Learn. Syst. 30, 1308-1320.
+[45] Lillicrap, T.P., Hunt, J.J., Pritzel, A., Heess, N., Erez, T., Tassa, Y., Silver, D., Wierstra, D., 2016. Continuous control with deep reinforcement learning. Available at arXiv:1509.02971v5 [cs.LG].
+[46] Limon, D., Alamo, T., Salas, F., Camacho, E.F., 2006. On the stability of constrained MPC without terminal constraint. IEEE Trans. Automat. Control 51, 832-836.
+[47] Lin, L.J., 1993. Reinforcement Learning for Robots Using Neural Networks. Ph.d. dissertation. School of Comp. Sc., Carnegie Mellon Univ. of Pittsburgh.
+[48] Liu, D., Wei, Q., 2013. Finite-Approximation-Error-Based Optimal Control Approach for Discrete-Time Nonlinear Systems. IEEE Trans. on Cyb. 43, 779-789.
+[49] Liu, D., Wei, Q., 2014. Policy itereation adaptive dynamic programming algorithm for discrete-time nonlinear systems. IEEE Trans. Neural Netw. Learn. Syst. 25, 621-634.
+[50] Liu, X., Balakrishnan, S.N., 2000. Convergence analysis of adaptive critic based optimal control, in: Proc. of the American Control Conference.
+[51] Luo, B., Liu, D., Huang, T., Wang, D., 2016. Model-Free Optimal Tracking Control via Critic-Only Q-Learning. IEEE Trans. Neural Netw. Learn. Sys. 27, 2134-2144.
+[52] Mayne, D.Q., Rawlings, J.B., Rao, C.V., Scokaert, P.O.M., 2000. Constrained model predictive control: Stability and optimality. Automatica 36, 789-814.
+[53] Mhaskar, P., El-Farra, N.H., Christofides, P.D., 2006. Stabilization of nonlinear systems with state and control constraints using Lyapunov-based predictive control. Syst. Control Lett. 55, 650-659.
+[54] Ng, A.Y., Harada, D., Russell, S., 1999. Policy invariance under reward transformations: Theory and application to reward shaping, in: Proc. of the Int. Conference on Machine Learning.
+[55] de Oliveira Kothare, S.L., Morari, M., 2000. Contractive model predictive control for constrained nonlinear systems. IEEE Trans. Automat. Control 45, 1053-1071.
+[56] Osinenko, P., Goehrt, T., Devadze, G., Streif, S., 2017. Stacked adaptive dynamic programming with unknown system model. IFAC Papers OnLine 50, 4150-4155.
+[57] Ostafew, C.J., Schoellig, A.P., Barfoot, T.D., 2014. Learning-based nonlinear model predictive control to improve vision-based mobile robot path-tracking in challenging outdoor environments, in: Proc. of the IEEE Int. Conference on Robistc & Automation.
+[58] de la Pena, D.M., Christofides, P.D., 2008. Lyapunov-based Model Predictive Control of nonlinear systems subject to data losses. IEEE Trans. Automat. Control 53, 2076-2089.
+[59] Primbs, J.A., Nevistic, V., 2000. Feasibility and stability of constrained finite receding horizon control. Automatica 36, 965-971.
+[60] Rawlings, J.B., Mayne, D.Q., Diehl, M., 2017. Model Predictive Control: Theory, Computation, and Design. Nob Hill Publishing. 2nd edition.
+[61] Reble, M., Allgoewer, F., 2012. Unconstrained model predictive control and suboptimality estimates for nonlinear continuous-time systems. Automatica 48, 1812-1817.
+[62] Recht, B., 2018. A tour of reinforcement learning: The view from continuous control. Available at arXiv:1806.09460.
+[63] Rummery, G.A., Niranjan, M., 1994. On-line Q-learning using connectionist systems. volume 37. University of Cambridge, Department of Engineering Cambridge, England.
+[64] Salvador, J.R., Munoz de la Pena, D., Alamo, T., Bemporad, A., 2018. Data-based predictive control via direct weight optimization. IFAC Papers OnLine 51, 356-361.
+[65] Sarangapani, J., 2006. Neural Network Control of Nonlinear Discrete-Time Systems. Automation and Control Engineering, CRC Press. 1st ed. edition.
+[66] Singh, S., Jaakkola, T., Littman, M.L., Szepesvari, C., 2000. Convergence results for single-step on-policy reinforcement-learning algorithms. Machine Learning 38, 287-308.
+[67] Sokolov, Y., Kozma, R., 2013. Improved stability criteria of adp control for efficient context-aware decision support systems, in: Int. Conference in Awareness Science and Technology.
+[68] Sokolov, Y., Kozma, R., Werbos, L.D., Werbos, P.J., 2015. Complete stability analysis of a heuristic approximate dynamic programming control design. Automatica 59, 9-18.
+[69] Soloperto, R., Mueller, M.A., Trimpe, S., Allgoewer, F., 2018. Learning-based robust model predictive control with state-dependent uncertainty. IFAC Papers OnLine 51, 442-447.
+[70] Sutton, R.S., 1988. Learning to predict by the methods of temporal differences. Machine Learning 3, 9-44.
+[71] Sutton, R.S., McAllester, D.A., Singh, S.P., Mansour, Y., 2000. Policy gradient methods for reinforcement learning with function approximation, in: Solla, S.A., Leen, T.K., Mueller, K. (Eds.), Advances in Neural Information Processing Systems 12. MIT Press, pp. 1057-1063.
+[72] Al Tamimi, A., Lewis, F.L., Abu Khalaf, M., 2007. Model-free Q-learning designs for linear discrete-time zero-sum games with application to H-infinity control. Automatica 43, 473-481.
+[73] Al Tamimi, A., Lewis, F.L., Abu Khalaf, M., 2008. Discrete-time nonlinear HJB solution using approximate dynamic programming: Convergence proof. IEEE Trans. Syst., Man, and Cyb., Part B (Cybernetics) 38, 943-949.
+[74] Tsitsiklis, J.N., Roy, B.V., 1997. An analysis of temporal difference learning with function approximation. IEEE Trans. Automat. Control 42, 674-690.
+[75] Tuna, S.E., Messina, M.J., Teel, A.R., 2006. Shorter horizons for model predictive control, in: Proc. of the American Control Conference.
+[76] Vamvoudakis, K.G., Lewis, F.L., 2010. Online actor-critic algorithm to solve the continuous-time infinite horizon optimal control problem. Automatica 46, 878-888.
+[77] Wang, D., Liu, D., Wei, Q., Zhao, D., Jin, N., 2012. Optimal control of unknown nonaffine nonlinear discrete-time systems based on adaptive dynamic programming. Automatica 48, 1825-1832.
+[78] Wang, F.Y., Zhang, H., Liu, D., 2009. Adaptive Dynamic Programming: An Introduction. IEEE Comput. Intell. Mag. 4, 39-47.
+[79] Watkins, C., Dayan, P., 1992. Q-learning. Machine Learning 8, 279-292. Technical Note.
+[80] Wei, Q., Lewis, F.L., Sun, Q., Yan, P., Song, R., 2017. Discrete-time deterministic Q-learning: A novel convergence analysis. IEEE Trans. on Cyb. 47, 1224-1237.
+[81] Xu, X., He, H., Hu, D., 2002. Efficient reinforcement learning using recursive least-squares methods. J. Artif. Intell. Res. 16, 259-292.
+[82] Zanon, M., Gros, S., Bemporad, A., 2019. Practical Reinforcement Learning of stabilizing economic MPC. Available at arXiv: 1904.04614 [cs.SY].
+[83] Zhang, H., Liu, D., Luo, Y., Wang, D., 2013. Adaptive Dynamic Programming for Control. Communications and Control Engineering, Springer-Verlag London.

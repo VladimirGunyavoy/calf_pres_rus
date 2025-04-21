@@ -1,0 +1,177 @@
+This is BibTeX, Version 0.99d (TeX Live 2022/dev/Debian)
+Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
+The top-level auxiliary file: Osinenko2021-contr-ctrl-survey.aux
+Reallocated bib_list (elt_size=4) to 40 items from 20.
+Reallocated bib_file (elt_size=8) to 40 items from 20.
+Reallocated s_preamble (elt_size=4) to 40 items from 20.
+The style file: IEEEtran.bst
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated wiz_functions (elt_size=4) to 6000 items from 3000.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Database file #1: bib/adversarial.bib
+Database file #2: bib/analysis.bib
+Database file #3: bib/automated-reasoning.bib
+Database file #4: bib/computable.bib
+Database file #5: bib/constr-math.bib
+Database file #6: bib/diff-games.bib
+Database file #7: bib/discont-DE.bib
+Database file #8: bib/Filippov-sol.bib
+Database file #9: bib/formal-ctrl.bib
+You're missing a field name---line 87 of file bib/formal-ctrl.bib
+ : 
+ : % series      = {LICS'12},
+(Error may have been on previous line)
+I'm skipping whatever remains of this entry
+Database file #10: bib/lin-ctrl.bib
+Database file #11: bib/logic.bib
+Database file #12: bib/model-reduction.bib
+Database file #13: bib/MPC.bib
+You're missing a field name---line 18 of file bib/MPC.bib
+ : 
+ : %  organization  ={IEEE}
+(Error may have been on previous line)
+I'm skipping whatever remains of this entry
+You're missing a field name---line 28 of file bib/MPC.bib
+ : 
+ : %  organization={IEEE}
+(Error may have been on previous line)
+I'm skipping whatever remains of this entry
+Database file #14: bib/nonlin-ctrl.bib
+Database file #15: bib/nonsmooth-analysis.bib
+You're missing a field name---line 51 of file bib/nonsmooth-analysis.bib
+ : 
+ : %  Organization             = {Institute of Mathematics Polish Academy of Sciences},
+(Error may have been on previous line)
+I'm skipping whatever remains of this entry
+Database file #16: bib/opt-ctrl.bib
+Database file #17: bib/Osinenko.bib
+You're missing a field name---line 144 of file bib/Osinenko.bib
+ : 
+ : % doi     = {10.1016/j.conengprac.2017.09.010},
+(Error may have been on previous line)
+I'm skipping whatever remains of this entry
+You're missing a field name---line 156 of file bib/Osinenko.bib
+ : 
+ : % doi     = {10.1016/j.ifacol.2017.08.803},
+(Error may have been on previous line)
+I'm skipping whatever remains of this entry
+You're missing a field name---line 169 of file bib/Osinenko.bib
+ : 
+ : % doi     = {10.1016/j.ifacol.2017.08.1520},
+(Error may have been on previous line)
+I'm skipping whatever remains of this entry
+You're missing a field name---line 212 of file bib/Osinenko.bib
+ : 
+ : % note    = {6th IFAC Conference on Nonlinear Model Predictive Control (NMPC)},
+(Error may have been on previous line)
+I'm skipping whatever remains of this entry
+You're missing a field name---line 225 of file bib/Osinenko.bib
+ : 
+ : % doi     = {10.4115/jla.2018.10.4",
+(Error may have been on previous line)
+I'm skipping whatever remains of this entry
+Database file #18: bib/perturb-thr.bib
+You're missing a field name---line 5 of file bib/perturb-thr.bib
+ : 
+ : % keywords = {least-squares method; eigenvalue error; estimates; empirical results; approximate eigenvector},
+(Error may have been on previous line)
+I'm skipping whatever remains of this entry
+You're missing a field name---line 23 of file bib/perturb-thr.bib
+ : 
+ : %  isbn={9780792341574},
+(Error may have been on previous line)
+I'm skipping whatever remains of this entry
+You're missing a field name---line 33 of file bib/perturb-thr.bib
+ : 
+ : %  isbn={9780898714036},
+(Error may have been on previous line)
+I'm skipping whatever remains of this entry
+Database file #19: bib/selector-misc.bib
+Database file #20: bib/semiconcave.bib
+You're missing a field name---line 65 of file bib/semiconcave.bib
+ : 
+ : %  publisher  = {Soc. of Instrument and Control Engineers}
+(Error may have been on previous line)
+I'm skipping whatever remains of this entry
+Database file #21: bib/set-thr.bib
+Database file #22: bib/sliding-mode.bib
+Database file #23: bib/soft.bib
+Database file #24: bib/stabilization.bib
+You're missing a field name---line 220 of file bib/stabilization.bib
+ : 
+ : %  Organization             = {IEEE},
+(Error may have been on previous line)
+I'm skipping whatever remains of this entry
+Database file #25: bib/stochastic.bib
+Database file #26: bib/topology.bib
+Database file #27: bib/uncertainty.bib
+You're missing a field name---line 46 of file bib/uncertainty.bib
+ : 
+ : %  organization={IEEE}
+(Error may have been on previous line)
+I'm skipping whatever remains of this entry
+You're missing a field name---line 83 of file bib/uncertainty.bib
+ : 
+ : %  organization={IEEE}
+(Error may have been on previous line)
+I'm skipping whatever remains of this entry
+You're missing a field name---line 150 of file bib/uncertainty.bib
+ : 
+ : %  organization={IEEE}
+(Error may have been on previous line)
+I'm skipping whatever remains of this entry
+Database file #28: bib/verified-integration.bib
+Database file #29: bib/viability.bib
+Database file #30: bib/metric-spaces.bib
+Database file #31: bib/DP.bib
+Database file #32: bib/constructing-LFs.bib
+-- IEEEtran.bst version 1.14 (2015/08/26) by Michael Shell.
+-- http://www.michaelshell.org/tex/ieeetran/bibtex/
+-- See the "IEEEtran_bst_HOWTO.pdf" manual for usage information.
+Warning--empty year in Osinenko2018-constr-aEVTfnc-Euclid
+
+Done.
+You've used 47 entries,
+            4087 wiz_defined-function locations,
+            1122 strings with 15364 characters,
+and the built_in function-call counts, 33412 in all, are:
+= -- 2716
+> -- 689
+< -- 285
++ -- 388
+- -- 109
+* -- 1514
+:= -- 5001
+add.period$ -- 103
+call.type$ -- 47
+change.case$ -- 40
+chr.to.int$ -- 666
+cite$ -- 48
+duplicate$ -- 2409
+empty$ -- 2835
+format.name$ -- 140
+if$ -- 7869
+int.to.chr$ -- 0
+int.to.str$ -- 47
+missing$ -- 392
+newline$ -- 164
+num.names$ -- 47
+pop$ -- 912
+preamble$ -- 1
+purify$ -- 0
+quote$ -- 2
+skip$ -- 2662
+stack$ -- 0
+substring$ -- 1620
+swap$ -- 1929
+text.length$ -- 63
+text.prefix$ -- 0
+top$ -- 5
+type$ -- 47
+warning$ -- 1
+while$ -- 157
+width$ -- 49
+write$ -- 455
+(There were 17 error messages)

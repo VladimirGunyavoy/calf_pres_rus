@@ -1,0 +1,70 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% IMPORTS
+\makeatletter
+%\@ifpackageloaded{color}{}{\usepackage{color}}
+%\@ifpackageloaded{tikz}{}{\usepackage{tikz}}
+\@ifpackageloaded{xspace}{}{\usepackage{xspace}}
+%\@ifpackageloaded{amsmath}{}{\usepackage{amsmath}}
+\makeatother
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% ARROWS
+\providecommand{\ra}{\rightarrow}
+\providecommand{\rra}{\rightrightarrows}
+\providecommand{\la}{\leftarrow}
+\providecommand{\red}[1]{\textcolor{red}{#1}}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% ABBREVIATIONS
+\providecommand{\ie}{\unskip, i.\,e.,\xspace}
+\providecommand{\eg}{\unskip, e.\,g.,\xspace}
+\providecommand{\sut}{\text{s.\,t.\,}}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% WRAPS
+\providecommand{\nrm}[1]{\left\lVert#1\right\rVert}
+\providecommand{\diag}[1]{{\text{diag}}\left(#1\right)}
+\providecommand{\abs}[1]{\left\lvert#1\right\rvert}
+\providecommand{\scal}[1]{\left\langle#1\right\rangle}
+\providecommand{\tr}[1]{{\text{tr}}\left(#1\right)}
+\providecommand{\E}[2][{}]{\mathbb E_{#1}\left[#2\right]}
+\providecommand{\PP}[1]{\mathbb P\left[#1\right]}
+\providecommand{\bigo}[1]{\mathcal O\left(#1\right)}
+\providecommand\circled[1]{\tikz[baseline=(char.base)]{\node[shape=circle,draw,inner sep=1pt](char){#1};}}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% SETS
+\providecommand{\N}{{\mathbb{N}}}
+\providecommand{\Z}{{\mathbb{Z}}}
+\providecommand{\Q}{{\mathbb{Q}}}
+\providecommand{\R}{{\mathbb{R}}}
+\providecommand{\T}{{\mathbb{T}}}
+\providecommand{\X}{{\mathbb{X}}}
+\providecommand{\Y}{{\mathbb{Y}}}
+\providecommand{\F}{{\mathbb{F}}}
+\providecommand{\U}{{\mathbb{U}}}
+\providecommand{\sm}{{\setminus}}
+\providecommand{\set}[1]{{\mathbb{#1}}}
+\let\oldemptyset\emptyset
+\let\emptyset\varnothing
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% COLORED
+\providecommand{\red}[1]{\textcolor{red}{#1}}
+\providecommand{\blue}[1]{\textcolor{blue}{#1}}
+\definecolor{dgreen}{rgb}{0.0, 0.5, 0.0}
+\providecommand{\green}[1]{\textcolor{dgreen}{#1}}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% SYMBOLS
+\providecommand\diff{\mathop{}\!\mathrm{d}}
+\providecommand{\eps}{{\varepsilon}}
+\providecommand{\ball}{{\mathcal B}}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% TEXTS
+\providecommand{\sgn}{{\text{sgn}}}
+\providecommand{\diam}{{\text{diam}}}
+\providecommand{\dom}{{\text{dom}}}
+\providecommand{\ramp}{{\text{ramp}}}
+\providecommand{\co}{{\overline{\text{co}}}}
+\DeclareMathOperator*{\argmin}{\text{arg\,min}}
+\DeclareMathOperator*{\argmax}{\text{arg\,max}}
+\providecommand{\ln}{\text{ln}}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% AUX
+\providecommand{\spc}{{\,\,}}
+\providecommand{\pdiff}[2]{ { \frac{\partial {#1}}{\partial {#2}} } }

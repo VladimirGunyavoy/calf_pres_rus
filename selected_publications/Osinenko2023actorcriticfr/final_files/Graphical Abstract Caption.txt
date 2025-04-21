@@ -1,0 +1,2 @@
+Results of a series of experiments with a mobile robot TurtleBot3 under a baseline controller vs. the newly developed  stabilizing actor-critic agent. The running cost
+(negative reward) was taken of different forms, some of which penalize the state more, some – the control effort. A noticeable cost reduction was observed 

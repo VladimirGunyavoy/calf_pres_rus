@@ -1,0 +1,1074 @@
+%% This is file `elsarticle-template-2-harv.tex',
+%%
+%% Copyright 2009 Elsevier Ltd
+%%
+%% This file is part of the 'Elsarticle Bundle'.
+%% ---------------------------------------------
+%%
+%% It may be distributed under the conditions of the LaTeX Project Public
+%% License, either version 1.2 of this license or (at your option) any
+%% later version.  The latest version of this license is in
+%%    http://www.latex-project.org/lppl.txt
+%% and version 1.2 or later is part of all distributions of LaTeX
+%% version 1999/12/01 or later.
+%%
+%% The list of all files belonging to the 'Elsarticle Bundle' is
+%% given in the file `manifest.txt'.
+%%
+%% Template article for Elsevier's document class `elsarticle'
+%% with harvard style bibliographic references
+%%
+%% $Id: elsarticle-template-2-harv.tex 155 2009-10-08 05:35:05Z rishi $
+%% $URL: http://lenova.river-valley.com/svn/elsbst/trunk/elsarticle-template-2-harv.tex $
+%%
+
+\documentclass[preprint,12pt]{elsarticle}
+
+%% \documentclass[preprint,authoryear,12pt]{elsarticle}
+
+%% Use the option review to obtain double line spacing
+%\documentclass[authoryear,preprint,review,12pt]{elsarticle}
+
+%% Use the options 1p,twocolumn; 3p; 3p,twocolumn; 5p; or 5p,twocolumn
+%% for a journal layout:
+%% \documentclass[final,authoryear,1p,times]{elsarticle}
+%% \documentclass[final,authoryear,1p,times,twocolumn]{elsarticle}
+%% \documentclass[final,authoryear,3p,times]{elsarticle}
+%\documentclass[final,3p,times,twocolumn]{elsarticle}
+%% \documentclass[final,authoryear,5p,times]{elsarticle}
+%% \documentclass[final,authoryear,5p,times,twocolumn]{elsarticle}
+
+%% if you use PostScript figures in your article
+%% use the graphics package for simple commands
+%% \usepackage{graphics}
+%% or use the graphicx package for more complicated commands
+%% \usepackage{graphicx}
+%% or use the epsfig package if you prefer to use the old commands
+%% \usepackage{epsfig}
+
+\usepackage{lineno}
+\modulolinenumbers[5]
+
+%% The amssymb package provides various useful mathematical symbols
+\usepackage{amssymb}
+%% The amsthm package provides extended theorem environments
+%% \usepackage{amsthm}
+
+%% The lineno packages adds line numbers. Start line numbering with
+%% \begin{linenumbers}, end it with \end{linenumbers}. Or switch it on
+%% for the whole article with \linenumbers after \end{frontmatter}.
+%% \usepackage{lineno}
+
+%% natbib.sty is loaded by default. However, natbib options can be
+%% provided with \biboptions{...} command. Following options are
+%% valid:
+
+%%   round  -  round parentheses are used (default)
+%%   square -  square brackets are used   [option]
+%%   curly  -  curly braces are used      {option}
+%%   angle  -  angle brackets are used    <option>
+%%   semicolon  -  multiple citations separated by semi-colon (default)
+%%   colon  - same as semicolon, an earlier confusion
+%%   comma  -  separated by comma
+%%   authoryear - selects author-year citations (default)
+%%   numbers-  selects numerical citations
+%%   super  -  numerical citations as superscripts
+%%   sort   -  sorts multiple citations according to order in ref. list
+%%   sort&compress   -  like sort, but also compresses numerical citations
+%%   compress - compresses without sorting
+%%   longnamesfirst  -  makes first citation full author list
+%%
+%% \biboptions{longnamesfirst,comma}
+
+% \biboptions{}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% ACSD %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%%% Packages
+\usepackage{xspace}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+\usepackage{color}
+\usepackage{soul}
+\usepackage{mathtools}
+\usepackage{makecell}
+\usepackage{cite}
+\usepackage{nicefrac}
+\usepackage{float}
+\usepackage{wrapfig}
+\usepackage{amsthm}
+
+%%%% Arrows
+\newcommand{\ra}{\rightarrow}
+\newcommand{\rra}{\rightrightarrows}
+\newcommand{\la}{\leftarrow}
+\newcommand{\Ra}{\Rightarrow}
+\newcommand{\La}{\Leftarrow}
+\newcommand{\LRa}{\LeftRightarrow}
+
+%%%% Theorems
+\newtheorem{dfn}{Definition}
+\newtheorem{asm}{Assumption}
+%\newtheorem{fct}{Fact}
+%\newtheorem*{fct*}{Fact}
+\newtheorem{prp}{Proposition}
+%\newtheorem*{prp*}{Proposition}
+\newtheorem{lem}{Lemma}
+%\newtheorem*{lem*}{Lemma}
+\newtheorem{thm}{Theorem}
+%\newtheorem{crl}{Corollary}
+%\newtheorem*{crl*}{Corollary}
+\newtheorem{rem}{Remark}
+\newtheorem*{rem*}{Remark}
+%\newtheorem{exm}{Example}
+\newtheorem*{exm*}{Example}
+%\newtheorem{prb}{Problem}
+%\newtheorem*{prb*}{Problem}
+
+%%%% Abbreviations
+\newcommand{\ie}{\unskip, i.\,e.,\xspace}
+\newcommand{\eg}{\unskip, e.\,g.,\xspace}
+\newcommand{\pd}{p.\,d.\xspace}
+\newcommand{\sut}{\text{s.\,t.\,}}
+\newcommand{\wrt}{w.\,r.\,t.\xspace}
+\newcommand{\rt}{r.\,t.\xspace}
+
+%%%% Sets
+\newcommand{\N}{\ensuremath{\mathbb{N}}}
+\newcommand{\Z}{\ensuremath{\mathbb{Z}}}
+\newcommand{\Q}{\ensuremath{\mathbb{Q}}}
+\newcommand{\R}{\ensuremath{\mathbb{R}}}
+\newcommand{\C}{\ensuremath{\mathbb{C}}}
+
+\newcommand{\T}{\ensuremath{\mathbb{T}}}
+\newcommand{\X}{\ensuremath{\mathbb{X}}}
+\newcommand{\Y}{\ensuremath{\mathbb{Y}}}
+\newcommand{\F}{\ensuremath{\mathbb{F}}}
+\newcommand{\U}{\ensuremath{\mathbb{U}}}
+
+\newcommand{\sm}{\ensuremath{\setminus}}
+
+\let\oldemptyset\emptyset
+\let\emptyset\varnothing
+
+%%%% Texts
+\newcommand{\diam}{\ensuremath{\text{diam}}}
+\newcommand{\dom}{\ensuremath{\text{dom}}}
+\newcommand{\sgn}{\ensuremath{\text{sgn}}}
+\newcommand{\co}{\ensuremath{\text{co}}}
+\newcommand{\cco}{\ensuremath{\overline{\text{co}}}}
+
+%%%% Fonts
+\newcommand{\bb}[1]{\textbf{#1}}
+\newcommand{\ii}[1]{\textit{#1}}
+\newcommand{\bs}[1]{\ensuremath{\boldsymbol{#1}}}
+
+%%%% Symbols
+\newcommand{\eps}{\ensuremath{\varepsilon}}
+\newcommand*\diff{\mathop{}\!\mathrm{d}}
+\newcommand{\pdiff}[2]{ \ensuremath{ \frac{\partial {#1}}{\partial {#2}} } }
+\newcommand*\circled[1]{\tikz[baseline=(char.base)]{\node[shape=circle,draw,inner sep=1pt] (char) {#1};}}
+\newcommand{\ball}{\ensuremath{\mathcal B}}
+\newcommand{\tp}{^{\top}}			% Transpose
+\newcommand{\D}{\ensuremath{\mathcal{D}}}		% Generalized derivative
+\newcommand{\K}{\ensuremath{\mathcal{K}}\xspace}		% Capital kappa
+\newcommand{\KL}{\ensuremath{\mathcal{KL}}\xspace}		% Kappa-ell
+\newcommand{\Kinf}{\ensuremath{\mathcal{K}_{\infty}}\xspace}		% Kappa-infinity
+\DeclareMathOperator*{\argmin}{arg\,min}
+\DeclareMathOperator*{\argmax}{arg\,max}
+\DeclareMathOperator*{\arginf}{arg\,inf}
+\DeclareMathOperator*{\argsup}{arg\,sup}
+
+%%%% References
+\newcommand{\reffig}[1]{Fig.\,\ref{#1}}  
+%\newcommand{\refFig}[1]{Figure\, \ref{#1}} 
+
+%%%% Wraps
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\abs}[1]{\left\lvert#1\right\rvert}
+\newcommand{\scal}[1]{\left\langle#1\right\rangle}
+
+%%%% Probability
+\newcommand{\PP}{\ensuremath{\mathbb{P}}}
+\newcommand{\E}{\ensuremath{\mathbb{E}}}
+
+%%%% Review
+\newcommand{\red}[1]{\textcolor{red}{#1}}
+\newcommand{\blue}[1]{\textcolor{black}{#1}}
+%\definecolor{dgreen}{rgb}{0.0, 0.5, 0.0}
+%\newcommand{\green}[1]{\textcolor{dgreen}{#1}}
+
+%%%% Miscellaneous
+\newcommand{\spc}{\ensuremath{\,\,}}	% Logical formula separator
+
+%%%% Environments
+\makeatletter
+\newcommand{\subalign}[1]{%
+	\vcenter{%
+		\Let@ \restore@math@cr \default@tag
+		\baselineskip\fontdimen10 \scriptfont\tw@
+		\advance\baselineskip\fontdimen12 \scriptfont\tw@
+		\lineskip\thr@@\fontdimen8 \scriptfont\thr@@
+		\lineskiplimit\lineskip
+		\ialign{\hfil$\m@th\scriptstyle##$&$\m@th\scriptstyle{}##$\crcr
+			#1\crcr
+		}%
+	}
+}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%% ADDITIONAL %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\usepackage{subcaption}
+\usepackage{dsfont}
+
+\newcommand{\Jopt}{\ensuremath{J^\ast}}
+\newcommand{\bJ}{\ensuremath{\bar{J}}}	
+\newcommand{\tJ}{\ensuremath{\tilde{J}}}
+\newcommand{\hJopt}{\ensuremath{\hat{J}^\ast}}
+\newcommand{\kopt}{\ensuremath{\kappa^\ast}}
+\newcommand{\tkopt}{\ensuremath{\tilde{\kappa}}}		
+\newcommand{\Rnt}{\ensuremath{\mathbb{R}^{n_{\theta}}}}	
+\newcommand{\Rnx}{\ensuremath{\mathbb{R}^{n_{x}}}}	
+\newcommand{\Rnu}{\ensuremath{\mathbb{R}^{n_{u}}}}	
+\newcommand{\Uad}{\ensuremath{\mathbb{U}_{\text{ad}}}}	
+
+
+% to be deleted
+\newcommand{\Useq}{\ensuremath{\red{\mathcal{U}}}}	
+\newcommand{\Qfn}{\ensuremath{\red{\mathcal{Q}}}}	
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\journal{European Journal of Control}
+
+%% `Elsevier LaTeX' style
+%\bibliographystyle{elsarticle-num}
+
+\begin{document}
+
+\begin{frontmatter}
+
+%% Title, authors and addresses
+
+%% use the tnoteref command within \title for footnotes;
+%% use the tnotetext command for the associated footnote;
+%% use the fnref command within \author or \address for footnotes;
+%% use the fntext command for the associated footnote;
+%% use the corref command within \author for corresponding author footnotes;
+%% use the cortext command for the associated footnote;
+%% use the ead command for the email address,
+%% and the form \ead[url] for the home page:
+%%
+%% \title{Title\tnoteref{label1}}
+%% \tnotetext[label1]{}
+%% \author{Name\corref{cor1}\fnref{label2}}
+%% \ead{email address}
+%% \ead[url]{home page}
+%% \fntext[label2]{}
+%% \cortext[cor1]{}
+%% \address{Address\fnref{label3}}
+%% \fntext[label3]{}
+
+\title{A Q-learning predictive control scheme with guaranteed stability}
+\author[acsd]{Lukas Beckenbach}
+%\author[acsd]{Lukas Beckenbach\corref{cor1}%
+%\fnref{fn1}}
+\author[acsd]{Pavel Osinenko}
+%\author[acsd]{Pavel Osinenko\fnref{fn2}}
+\author[acsd]{Stefan Streif\corref{cor1}}
+%\author[acsd]{Stefan Streif\fnref{fn1,fn3}}
+\cortext[cor1]{Corresponding author}
+%\fntext[fn1]{This is the first author footnote.}
+%\fntext[fn2]{Another author footnote, this is a very long
+%footnote and it should be a really long footnote. But this
+%footnote is not yet sufficiently long enough to make two
+%lines of footnote text.}
+%\fntext[fn3]{Yet another author footnote.}
+\address[acsd]{Automatic Control and Systems Dynamic Lab, Technische Universit{\"a}t Chemnitz, 09126 Chemnitz, Germany}
+%\address[2]{Sayahna Foundations, JWRA 34, Jagathy,
+%Trivandrum 695014, India}
+
+
+\begin{abstract} 
+Model-based predictive controllers are used to tackle control tasks in which constraints on state, input or both need to be satisfied. 
+\blue{These controllers commonly optimize a fixed finite-horizon cost, which relates to an infinite-horizon (IH) cost profile, while the resulting closed-loop under the predictive controller yields an in general suboptimal IH cost. 
+To capture the optimal IH cost and the associated control policy, reinforcement learning methods, such as Q-learning, that approximate said cost via a parametric architecture can be employed. 
+Conversely to predictive controllers, however, closed-loop stability has rarely been investigated under the approximation associated controller in explicit dependence of these parameters. 
+It is the aim of this work to incorporate model-based Q-learning into a predictive control setup as to provide closed-loop stability in online learning, while eventually improving the performance of finite-horizon controllers. 
+The proposed scheme provides nominal asymptotic stability and} the observation was made that the suggested learning approach could in fact improve the performance against a baseline predictive controller. 
+ 
+%\red{Learning approaches have started attracting attention of the predictive control community.}
+%%They include \red{\dots}
+%\red{This particular work approaches learning in model predictive control from the side of the stage cost using Q-learning.}
+%In general, the latter is used to adapt control policies via approximation of the value function.
+%This work analyzes stabilizing properties of a learning associated predictive control scheme whose stage cost was substituted by such an approximation (also called ``critic'').
+%%Robustness properties of MPC with Q-learning are also addressed.
+%The study is concluded by a simulation of a continuous stirred-tank reactor with dilution rate for an extensive range of initial conditions.
+%The observation was made that the suggested learning approach may provide a certain systematic performance improvement. 
+%
+%Predictive controllers are known to cope with constraints while optimizing a finite-horizon cost, which relates to an infinite-horizon performance criterion. 
+%Using learning strategies, the later can be optimized approximately by adapting a parametric architecture to the associated optimal controller. 
+%While predictive controllers usually have a fixed performance, due to a fixed cost function, incorporation of learning strategies -- specifically Q-learning -- could help to improve said performance on the fly. 
+%This work analyses the \blue{(nominal)} stabilizing properties of a learning associated predictive control scheme whose stage cost was substituted by such a parametric structure, approximating the so-called Q-function. 
+%\blue{A Q-learning strategy is then incorporated into the control scheme as to update the parameters, associated with the approximation, online assuming knowledge of the exact dynamics of the system. 
+%Such approach aims to vary the stage cost such that the optimal policy to the infinite-horizon cost is encoded in the minimizer of the finite-horizon one.  }
+%The observation was made that the suggested learning approach could provide a basis for further performance improvements of predictive controllers.
+\end{abstract}
+
+\begin{keyword}
+Predictive Control, Q-Learning, Cost Shaping, \blue{Nominal} Stability
+
+\end{keyword}
+
+\end{frontmatter}
+
+\linenumbers
+
+%% main text
+\section{Introduction}
+\label{sec:introduction}
+
+Model predictive control (MPC) is known to address control problems that involve state and input constraints and are subject to an infinite-horizon (IH) cost function. 
+Since such IH problem may be hard to solve for arbitrary nonlinear systems, due to the notorious curse of dimensionality \citep{Bellman1957-DP}, MPC resorts to optimizing a finite-horizon cost function instead. 
+Due to this cutback, a substantial amount of research has been done on the suboptimality of closed-loops under predictive controllers with respect to the IH cost \citep[inter alia in][]{Gruene2012,Reble2012} -- in particular that of plain finite-horizon optimal controllers without so-called stabilizing terminal constraints and no terminal cost at the end of the horizon. 
+Such approach was taken in \eg \citep{Gruene2009}, where a horizon dependent suboptimality index was derived to represent the performance loss against the controller to the optimal IH cost, whose state dependent value is referred to as the \emph{optimal value function}. 
+
+Obtaining the latter has been addressed in the field of reinforcement learning (RL) and approximate dynamic programming (ADP) \citep[see \eg][for surveys]{Lewis2009,Wang2009}, which has originally been developed for Markov Decision Processes (MDPs) under the use of a so-called discount factor \citep[see \eg][]{Barto1995a,Kaelbling1996}. 
+%These initially for Markov Decision Processes (MDPs) while using a so-called discount factor \citep[see \eg][]{Barto1995a,Kaelbling1996}. 
+The underlying motivation is to use RL techniques to approximate either the optimal controller that minimizes the IH objective or the optimal value function itself. 
+These techniques can also be employed for optimal stabilization problems of general discrete-time dynamic systems. 
+%which is given by an infinite sum of stage costs, under possibly unknown dynamics and thereby obtaining an approximate of the optimal value function.  
+%This matter is specifically interesting in cases in which the optimal controller is hard to obtain \eg due to the notorious curse of dimensionality \citep{Bellman1957-DP}, which is the general case for arbitrary nonlinear systems. 
+ADP provides RL based strategies that solve the respective IH problem in the context of (commonly) deterministic systems, which can be stated in terms of the Bellman equation, in an iterative manner over a state space domain to a certain precision. 
+Several analyzes on the convergence of the approximation to the optimal value function under these strategies are available \citep[see \eg][]{Landelius1996,Liu2000,Al-Tamimi2008-VI-ADP,Liu2014}, which can be divided into so-called policy \citep{Bradtke1994} and value iterations \citep{Bertsekas1987}. 
+ADP literature suggests to employ an update routine called the \emph{critic} \citep{Barto1983,Barto1992}, whose task it is to evaluate the cost under a given control policy and find a ``better'' approximation of the optimal value function. 
+%compute a new approximant of the optimal value function, using a given control policy \eg the approximate optimal one. 
+
+For approximation, neural network like architectures are commonly used \citep[][and others]{Lin1993,Beard1996,Tsitsiklis1997,Xu2002}, which undergo said iteration strategies to update the network weights in the critic. 
+
+The notion of Q-learning \citep[see][for thorough surveys]{Watkins1992,John1994,Singh2000,Beuchat2016} represents a specific variant of approximation structures. 
+There, the state dependent optimal value function is approximated by capturing the IH cost under some control policy in the so-called Q-function, which is state and input dependent, and optimizing it over the control variable. 
+%This particular approach suggests to use information on the control action for approximation as well instead of updating solely over the state space. 
+One advantage of Q-learning is the ability to handle control learning tasks without or with partial knowledge of the system dynamics \citep[see][and references therein]{Lee2005,Al-Tamimi2007,Luo2016}.
+\blue{Such tasks are usually covered in the early studies of Q-learning in the context of finite state-input space MDPs while deterministic, model-based optimal control problems are frequently tackled by Q-learning as well \citep{Wei2017b,Li2019}.}
+%\red{stress model based and ADP relation!!}
+
+Recently, the concept of learning has been gaining momentum in MPC. 
+\blue{In \citep{Gros2019}, a data-driven economic MPC approach is investigated as to recover the optimal policy for the system, even if the dynamics are unknown, by using a Q-learning approach to modify the stage and terminal cost. 
+There, the Q-function is constructed using a MPC cost function as a basis to support the parametric approximation, while the stage cost is adapted using RL techniques. }
+Of specific interest is oftentimes to use learning techniques on unknown or only partially known system dynamics to improve the prediction model and also to obtain the true, full dynamics. 
+Such a motivation can be found in \eg \citet{Ostafew2014,Soloperto2018}, where an unknown part of the dynamics is approximated in terms of Gaussian Process regression. 
+Other model learning methods include \eg oracles \citep{Aswani2013}, estimators using linear combinations of past trajectories \citep{Salvador2018} or the previously mentioned Q-learning approach \citep{Hagen1998}. 
+The inherent question of deriving stability, robustness or even safety guarantees throughout the model learning process was addressed in \eg \citet{Berkenkamp2017,Hertneck2018}. 
+More in depth discussions about the relations of learning frameworks -- specifically RL -- and MPC can be found in \citet{Bertsekas2005,Ernst2007,Recht2018}. 
+
+In this work, Q-learning is incorporated into a MPC framework, \blue{using \emph{known} dynamics and exploiting the Q-learning framework in so far as to obtain information about the IH optimal cost.} 
+More specifically, the approximation structure used in this approach is transferred to the predictive control framework in that the stage cost is substituted by an state-input dependent approximation structure, the Q-function approximant. 
+Combining the predictive controller with the critic routine, the stage cost is updated using finite-horizon predictive control actions and states. 
+This approach is motivated by seeking to improve the finite-horizon controller performance utilizing longer horizons, as was done in \eg \citet{Primbs2000,Jadbabaie2001a,Limon2006}, however, without explicitly enlarging the prediction horizon. 
+A similar approach of stage cost shaping was pursued in \citet{Ng1999}, in which the authors focused on policy invariance under respective cost changes. 
+Reward shaping was also utilized for improving the convergence rate within RL using a potential function, as done by \citet{Grzes2010}.
+
+\paragraph{Contribution} This work extends the studies of \citet{Osinenko2017,Beckenbach2018MPC}, in which such predictive Q-learning structure was initially introduced and analyzed. 
+More precisely, two individual parameter optimization problems, associated with the predictive controller, are set up that generate updates of the Q-function approximant parameters. 
+Certain constraints for parameter updating are added to these optimizations that provide a decay of the optimal finite-horizon cost, analogous to the baseline MPC stability analyzes. 
+This control structure, consisting of parameter optimization in the critic and ``parallel'' control optimization, offers a distinct perspective to closed-loop stability, and also performance, in an \emph{online} learning context. 
+\blue{The presented scheme is motivated by employing Q-learning in MPC to enhance the performance of predictive controllers. 
+However, due to the parametric nature of the approximation of the Q-function which may cause stability issues in general, attention will be paid to using the MPC framework in (predictive) Q-learning in order to guarantee nominal stability during online learning.} % whereas the focus lies on the stability aspect herein. 
+Although the underlying algorithm is stripped-down and presented in a general manner -- that is, without relying on \eg a particular optimization objective or an amount of learning data -- it shows the potential of performance improvement of a baseline MPC scheme. 
+Conversely (and perhaps more tangible), from a learning point of view, the algorithm proposes a framework to online learning control that guarantees stability and which can be used as baseline setup for further learning associated modifications.  
+
+The following Section \ref{sec:problem} states the optimal control problem at hand and briefly summarizes parametric and non-parametric approximation approaches from the literature. 
+\blue{In particular, a short review of common learning approaches and subsequent stability analyzes is given to depict the general issue of closed-loop stability in the context of RL related to deterministic discrete-time systems}. 
+Motivated by these results, the combined framework of Q-learning and predictive control is then introduced as a controller-critic structure. 
+In Section \ref{sec:pred-crit-opt}, the critic is formulated as an optimization problem to generate new parameters under respective constraints that assure a decay of a parameterized optimal finite-horizon cost. 
+A comparative simulation study in Section \ref{sec:sim-study} confirms the applicability of the proposed approach on a chemical reaction model and shows performance under a general setting. 
+The work is concluded in Section \ref{sec:conclusion} with a discussion and an outlook. 
+
+\paragraph{Notation} The natural numbers including zero are denoted by $\N_{0} := \N \cup \{0\}$. 
+A one vector and the unity matrix of dimension $n \in \N$ are denoted by $\mathds{1}_{n} = [1 \cdots 1]^\top$ and $I_n$, respectively. 
+Any length $N \in \N$ sequence $\mathbf{a} = \{a_i\}_{i=0}^{N-1}$, with $a_i \in \mathbb{K}$ for any $i$ and $\mathbb{K}$ some set, belongs to the set $\mathbb{K}^N$. 
+A continuous function $\alpha:\R_{\geq 0} \ra \R_{\geq 0}$ is said to belong to class $\mathcal{K}$ if it is strictly increasing and $\alpha(0) = 0$, while a continuous function $\beta: \R_{\geq 0} \ra \R_{\geq 0}$ belongs to class $\mathcal{K}_{\infty}$ if it is strictly increasing and unbounded with $\beta(0)=0$ . 
+
+\section{Problem Formulation and Related Work}
+\label{sec:problem}
+
+Consider the following discrete-time, time-invariant nonlinear system 
+\begin{align} \label{eq:sys}
+\forall k \in \N_0, \; x_{k+1}=f(x_k,u_k), \; x_0 \in \R^{n_x}
+\end{align}
+%
+with state $x \in \Rnx$ and control $u \in \Rnu$ for some $n_x,n_u \in \N$, whose dynamic $f:\R^{n_x} \times \R^{n_u} \ra \R^{n_x}$ is assumed to be Lipschitz continuous in both arguments, with $f(0,0)=0$. 
+Denote the sets $\X \subset \Rnx$ and $\U \subset \Rnu$, \blue{$\U$ compact}, application dependent state and input constraints, respectively, with $0 \in \text{int}(\X)$ and $0 \in \text{int}(\U)$. 
+
+The IH optimal control problem amounts to finding a control sequence $\mathbf{u}_{\infty} = \{u_0, u_1, \dotsc\}$ minimizing the IH cost
+\begin{align} \label{eq:cost-inf}
+J(x_0,\mathbf{u}_{\infty}) = \sum_{k=0}^{\infty} r(x_k,u_k)	 
+\end{align}
+%
+under \eqref{eq:sys}, with a \emph{stage cost} $r:\Rnx \times \Rnu \ra \R_{\geq 0}$, where $r(0,0)=0$, $r(x,u)>0$ for $(x,u) \neq (0,0)$ and there exists a $\mathcal{K}_{\infty}$-function $\alpha_r$ such that $r(x,u) \geq \alpha_r(\|x\|)$, for all $(x,u) \in \X \times \U$.  
+A control sequence $\mathbf{u}_{\infty} \in \U^{\infty}$ is called admissible if $\{x_0,x_1,x_2,\dotsc\} \in \X^{\infty}$ from \eqref{eq:sys} under $\mathbf{u}_{\infty}$ and $J_{\infty}(x_0,\mathbf{u}_{\infty})< \infty$. 
+The set of admissible sequences is denoted $\U_{\text{ad}} \subset \U^{\infty}$. 
+
+\begin{asm}[Admissibility] \label{asm:admissibility-IH}
+For any $x_0 \in \X$, $\U_{\text{ad}} \neq \emptyset$. 
+\end{asm}
+
+The \emph{optimal value function} satisfies
+\begin{align} \label{eq:cost-inf-opt}
+\forall x_0 \in \X, \;  J^\ast(x_0) = \inf_{\mathbf{u}_{\infty} \in \U^{\infty}} \; J(x_0,\mathbf{u}_{\infty}),
+\end{align}
+%
+with the corresponding control sequence $\mathbf{u}^\ast(x_0) := \arginf_{\mathbf{u} \in \U^{\infty}} \, J(x_0,\mathbf{u})=\{u_0^\ast,u_1^\ast,\dotsc\}$. 
+The corresponding closed form policy, which may be discontinuous in general, is denoted $\kappa^\ast(x):\X \ra \U$, where $\kappa^\ast(x_k) = u_k^\ast$. 
+Recall that the optimal value function satisfies the Bellman equation \citep{Bellman1957-DP}
+\begin{align} \label{eq:BE}
+\forall x \in \X, \; J^\ast(x) = r(x,\kappa^\ast(x)) + J^\ast \left(f(x,\kappa^\ast(x)) \right),
+\end{align}
+%
+with $ J^\ast(x)>0$ for $x \in \X - \{0\}$ and $ J^\ast(0)=0$.
+
+Obtaining the optimal control policy through
+\begin{align}\label{eq:BE-ctrl}
+\forall x \in \X, \; \kappa^\ast(x) = \arginf_{u \in \U} \; \{ r(x,u) + J^\ast(f(x,u)) \},
+\end{align}
+%
+yields the so-called \emph{greedy control} \citep{Lavresky2000}. 
+As pointed out in \eg \citep{Bertsekas2005}, solving \eqref{eq:BE} over the state space is prohibitively time-consuming. 
+To overcome this drawback, much attention has been paid to finding approximate solutions $\tilde{J}$, yielding a suboptimal control $\tilde{\kappa}$ with respect to \eqref{eq:cost-inf}. 
+
+\subsection{Approximation in Value Space}
+\label{subsec:apprx-val-space}
+
+Techniques of approximating $\Jopt(x)$ can roughly be categorized into parameterized and non-parameterized approaches. 
+Since parameterized methods require a certain set of information on the systems behaviour, commonly represented by state and input pairs samples and the consequent cost $r$ \citep[see \eg][and references therein]{Bertsekas2012}, such information is usually collected a priori to the control execution. 
+In this regard it can be argued to associate the parameterized approximation with offline methods whereas non-parameterized approaches are commonly employed online. 
+However, it should be noted that there exist learning approaches \citep[see \eg][and references therein]{Lewis2009} that collect samples online throughout the control process. 
+
+\paragraph{Non-Parameterized} MPC is the standard example for an approximate optimal controller that does not involve parametric structures (in its basic form). 
+For some fixed finite-horizon $N \in \N$, $N < \infty$, the control optimization problem to be solved online at any time $k \in \N_0$ may read as 
+\begin{subequations} \label{eq:FHOCP-r}
+\begin{align}
+%\min_{\{x(i)\}_{i=0}^{N},\{u(i)\}_{i=0}^{N-1}} \; &\sum_{i=0}^{N-1} r(x(i),u(i)) + V(x(N)) \\
+\tJ^r(x_k) := & \nonumber \\
+\min_{\substack{ u(i) \\ i=0,\dotsc,N-1}} \; &\sum_{i=0}^{N-1} r(x(i),u(i)) + V(x(N)) \\
+\text{s.t.} \quad &x(i+1) =f(x(i),u(i)), \quad x(0) = x_k \\
+\quad &x(i) \in \X, \; i = 1,\dotsc,N, \; x(N) \in \Omega \\
+\quad &u(i) \in \U, \; i = 1,\dotsc,N-1, 
+\end{align}
+\end{subequations}
+%
+whose solution is associated with the minimizing sequence $ \mathbf{u}_k^r := \{u_k^r(0), \dotsc,u_k^r(N-1)\}$, $u_k^r(0) =: u_k^r$. 
+%The online trajectory is then determined by $x_{k+1}^r=f(x_k^r,u_k^r(0))$ starting from some $x_0^r=x_0 \in \X$. 
+In \eqref{eq:FHOCP-r}, the terminal constraint on the state at time $N$ denotes a stabilizing constraint and forces the solution state sequence to converge to a positively invariant set $\Omega \subset \X$ (under some local controller), containing the origin. 
+Furthermore, the function $V(x)$ denotes the terminal cost which is an additional tool to penalize the deviation of the terminal state to the origin. 
+In fact, $V(x)$ and $\Omega$ are related through the following assumption, commonly found in MPC literature \citep[][and others]{Mayne2000}:
+
+\begin{asm}[Local LF] \label{asm:loc-LF}
+There exist a compact set $\Omega \subset \X$ with the origin in its interior, continuous functions $V(x): \Omega \ra \R_{\geq 0}$ and $\mu_{\text{loc}}(x):\Omega \ra \U$, $V(0)=0$ and $V(x) > 0 $ for $x \neq 0$, and class $\mathcal{K}_{\infty}$-functions $\alpha_{1,2}$ such that for all $x \in \Omega$,
+
+\begin{itemize} 
+\item[i)] $\alpha_{1}(\|x\|) \leq V(x) \leq \alpha_{2}(\|x\|)$, 
+\item[ii)] $V(f(x,\mu_{\text{loc}}(x))) - V(x) \leq -r(x,\mu_{\text{loc}}(x))$,
+\item[iii)] $f(x,\mu_{\text{loc}}(x)) \in \Omega$.
+\end{itemize}
+\end{asm}
+
+Under the above assumption, $V(x)$ is a local LF and in fact presents an upper bound on the optimal value function $\Jopt(x)$ inside $\Omega$, which in turn poses $\Jopt(x) \leq \tJ^r(x)$ for any $x \in \X$. 
+However, it needs to be mentioned that predictive controllers without terminal cost or terminal constraint or both \ie $V(x) \equiv 0$ or $\Omega = \X$, are available in the literature \citep[refer to \eg][]{Gruene2009,Jadbabaie2001a,Jadbabaie2001,Primbs2000}. 
+As mentioned in Sec. \ref{sec:introduction}, the unconstrained case with no terminal cost was rigorously studied with regards to providing a suboptimality estimate on the online performance under the control sequence $\{u_k^r\}_{k \in \N_0}$ \citep[see also][]{Gruene2009,Reble2012,Gruene2012,Gruene2017}. 
+It was determined \eg in \citep{Primbs2000} for linear and \citep{Gruene2008} for nonlinear systems, however, that a certain horizon $N$ must be given for the respective controller to be stabilizing. 
+A related stability analysis was also performed in \citep{Grimm2005,Tuna2006}, in which a terminal cost $V$ was used, that does not need to fulfill Assumption \ref{asm:loc-LF}. 
+
+In fact, Assumption \ref{asm:loc-LF} may be regarded as somewhat restrictive, since it requires the local LF to have a minimum decay rate inside some set $\Omega$, which should be well tuned with the former. 
+Such tuning, based on linearization around the origin, was performed in \citep{Chen1998} (for a continuous-time problem) under the assumption that the linearized dynamics are stabilizable.
+
+
+\paragraph{Parametrized} Techniques of RL/ADP aim to approximate $\Jopt$ by introducing parameters $\theta \in \Rnt$, $n_{\theta} \in \N$, and obtaining a global approximation on $\X$. 
+To do so, a parameterized approximation function is introduced as $\tJ(x,\theta)$, whereas the particular Q-learning variant uses a state and input dependent function $\tilde{\mathcal{Q}}(x,u,\theta): \Rnx \times \Rnu \times \Rnt \ra \R_{\geq 0} $. 
+The latter aims to approximate the \emph{Q-function} $Q(x,u): \Rnx \times \Rnu \ra \R_{\geq 0}$, which satisfies
+\begin{subequations} \label{eq:Qfcn-props}
+\begin{align}
+\forall x \in \X,\, u \in \U, \; & \nonumber \\
+Q(x,u) &= r(x,u) + \inf_{u' \in \U} \; Q(f(x,u),u') \label{eq:Qfcn-HJB}\\
+\Jopt(x) &= \inf_{u \in \U} Q(x,u). \label{eq:Qfcn-min-Jopt}
+\end{align}
+\end{subequations}
+%
+Commonly \citep[][and references therein]{Lewis2009}, the approximant $\tilde{\mathcal{Q}}$ consists of a parameterized regressor $\varphi(x,u)$, containing $n_{\theta}$ basis functions $\varphi_l(x,u):\Rnx \times \Rnu \ra \R$, $l=1,\dotsc,n_{\theta}$, as
+\begin{align} \label{eq:Q-fcn-approx}
+\tilde{Q}_{\theta}(x,u) := \tilde{\mathcal{Q}}(x,u,\theta) = \sum_{l=1}^{n_{\theta}} \theta_l \varphi_l(x,u) = \langle \theta, \varphi(x,u)\rangle.
+\end{align}
+%
+It is required that $\varphi(x,u)$ is (locally Lipschitz) continuous over $\X$ for any fixed $u \in \U$ and that $\varphi(0,0) = 0$. 
+The \emph{approximate optimal policy} $\tilde{\kappa}(x,\blue{\theta})$ is determined as the greedy control 
+\begin{align} \label{eq:apprx-ctrl-Q-min}
+	\forall x \in \X, \; \, \blue{\tilde{\kappa}(x,\theta) := \argmin_{u \in \U} \; \tilde{Q}_{\theta}(x,u).}
+\end{align}
+
+\begin{rem} 
+	There exist approaches, in which the control policy itself is represented in terms of parameterized basis functions \citep[see \eg][]{NIPS1999_1713,Sarangapani2006,Lewis2009,Wang2012,Heydari2014,Sokolov2015} that are directly adapting to the optimal policy $\kappa^\ast$.  
+\end{rem}
+
+Simultaneously, it is desirable to find a vector $\theta^\ast$ associated with the best approximation over the state space under $\tilde{\kappa}$ as
+\begin{align*}
+\theta^\ast = \arginf_{\theta \in \Rnt} \| \Jopt(x) - \tilde{Q}_{\theta}(x,\blue{\tilde{\kappa}(x,\theta)}) \,\|_{\X},
+\end{align*}
+%
+where $\|\cdot\|_{\X}$ is any function norm over the set $\X$. 
+The iterative Q-learning approach to the problem can be summarized as follows: 
+First, sample state-input pairs $(x^s,u^s)$, $s=1,\dotsc,q$ are collected, where $u^s$ may be input values of some control policy $u^s = \tilde{\mu}(x^s)$ and $x^s$ may be the resulting states along \eqref{eq:sys} under $\tilde{\mu}(\cdot)$. 
+Different control policies may be employed to collect data via this approach. 
+Then, one uses the residual error or \emph{temporal difference} \citep{Sutton1988} 
+\begin{align}
+E_i(x,u,\theta_{i+1}) := \tilde{Q}_{\theta_{i+1}}(x,u) - \beta_i(x,u),
+\end{align}
+%
+where $\beta_i(x,u) := r(x,u) + \min_{u' \in \U} \; \tilde{Q}_{\theta_{i}}(f(x,u),u')$, to compute $\theta_{i+1}$ as least-squares solution \citep{Bradtke1996,Boyan1999,Bertsekas2012}
+\begin{align} \label{eq:update-theta-LS}
+\theta_{i+1} = \arginf_{\theta \in \Rnt} \sum_{s=1}^{q} \left( \tilde{Q}_{\theta}(x^s,u^s) -\beta_i(x^s,u^s)  \right)^2.
+\end{align}
+%
+for $i=0,1,\dotsc$, starting at some $\theta_0 \in \Rnt$, until $| \tilde{Q}_{\theta_i}(x^s,u^s) - \tilde{Q}_{\theta_{i-1}}(x^s,u^s)  | \leq \eps_Q$ over all samples for some precision $\eps_Q >0$. 
+In $\beta_i$, the control $\tilde{\kappa}(f(x,u),\theta_i)$ may be utilized instead of minimizing $\tilde{Q}_{\theta_i}(f(x,u),u')$ over the control $u'$. 
+%In so-called on-policy strategies, the above update is performed from the input data provided by the policy that is in fact used for control \ie the greedy policy $\tilde{\kappa}(x,\theta_i)$ is used in $\beta_i(x,u)$ instead of searching for a minimum of $\tilde{Q}$. 
+
+Alternatives to \eqref{eq:update-theta-LS} include descending along the gradient of $(E_i(x,u,\theta_{i+1}))^2$ as presented by \eg \citet{Vamvoudakis2010} or \citet[][and references therein]{Zhang2013}, or zeroing weighted residuals as $\langle \frac{d E_i(x,u,\theta_{i+1})}{d \theta_{i+1}}, E_i(x,u,\theta_{i+1}) \rangle = 0$ as done by \eg \citet{Al-Tamimi2008-VI-ADP} (for state-only dependent approximants $\tJ(x,\theta)$). 
+
+The above approach, which aims to set the residual error to zero \ie ideally $E_i(x,u,\theta_{i}) = 0$ \emph{for all} $x$ and $u$ (due to Eq. \eqref{eq:Qfcn-HJB}), can be characterized as (Q-function) \emph{value iteration} \citep{Kaelbling1996,Al-Tamimi2008-VI-ADP}. 
+The complementary \emph{approximate value iteration} research focuses on the the error propagation of obtaining only $|E_i(x,u,\theta_{i})| \leq \eps_{E_i}(x)$ throughout future approximants and respective control actions \citep{NIPS2010_4181,Liu2013}.
+
+It should be mentioned that resulting iterative control policy must not be stabilizing, in general, unless certain assumptions \eg a relation between the error $\eps_{E_i}$ and the stage cost, are made and the iteration is started with stabilizing controller $\tilde{\mu}(x)$ (for all $x$) \citep{Heydari2015a}. 
+Regarding the latter, a similar strategy, called \emph{policy iteration} \citep[see \eg][]{Liu2014}, focuses on obtaining updated parameters using only stabilizing controls $\tilde{\mu}(x^s) = u^s$ and replaces $\theta_i$ of $\tilde{Q}_{\theta_i}$ in $\beta_i$ by the to-be-found parameter $\theta_{i+1}$. 
+
+To this point, samples are collected and the iteration is performed offline \ie parameters are learned and the respective system trajectory is simulated offline, whereas the obtained parameters are left unchanged in online control (a performance bound of such finite-sample control policy in the context of MDPs has been delivered \eg by \citet{Lazaric2012}). 
+Furthermore, training of the parameters is done only for certain ``domain of interest'' \citep[refer to \eg][and references therein]{Heydari2015,Zhang2013}, assuming that an initial state and the reference state \eg the origin, are inside that state space. 
+It is then assumed that the online state sequence under the obtained approximate control policy does not leave the latter -- an assumption which is commonly left unverified. %\ie the domain of samples must not even be in the interior of a positively invariant set under the converged approximate control policy. 
+Furthermore, by discretization the respective spaces using samples, theoretical convergence analyses and algorithmic realization according to \eqref{eq:update-theta-LS} lead to a certain discrepancy in which associated properties of either iteration can only be guaranteed for the sampled state-input pairs. 
+
+For online updating $\theta_k \mapsto \theta_{k+1}$, such samples are in general not available and the learning algorithm must use only present and/or past state and input values, which, in general, may leave said region. 
+Although so-called exploratory actions \ie not necessarily optimal ones, are desirable for learning \citep{John1994}, it implies the risk of using ``dangerous'' \citep{Singh2000} \eg non-stabilizing, controls. 
+
+\blue{In the context of MDPs,} a gradient-based class of update rules, denoted TD$(\lambda)$ (referring to the temporal difference), was suggested in \citep{Rummery1994,Bradtke1996}, that updates $\theta$ using past values of states, inputs and $E_k(x,u,\theta_{k})$ up to the current time step as in
+\begin{align} \label{eq:TD-lambda}
+\theta_{k+1} = \eta [ \, E_k ( x_k,u_k,\theta_k ) \, ] \sum_{i=0}^k \lambda^{k-i} \frac{\partial \tilde{Q}_{\theta_i}(x_i,u_i)}{\partial \theta},
+\end{align}
+%
+for some step size $\eta >0$ and $\lambda \in [0,1]$, which denotes the relevance of the current error on past evaluations. 
+SARSA \citep{Bertsekas2012} can be regarded as special case of \eqref{eq:TD-lambda} for $\lambda = 0$. 
+
+An online approach related to \eqref{eq:update-theta-LS}, that of using recursive least-squares, is mentioned by \citet{Xu2002}, combining the usage of past $n_{\theta}$ state-input values and the least-squares minimization. 
+More recent literature suggests to use mini-batches of samples for online updates \citep{Lillicrap2016,Fujimoto2019}. 
+However, many learning techniques lack of providing \emph{online} performance and even stability bounds, in general, and respective convergence properties are unclear \citep{Bertsekas2012} \eg for SARSA type updates. 
+
+Regarding stability, \citep{Sokolov2013,Sokolov2015} provide a condition for the learning rates of a gradient-based iterative approach to solving \eqref{eq:update-theta-LS} that yields uniform ultimate boundedness of the parameters $\theta$ with respect to the optimal one $\theta^\ast$ -- a property that is used to imply the stabilizing property of the approximate controller. 
+Unfortunately, stability relevant properties of the approximant \eg positive definiteness, are rarely checked throughout or even at the end of said iterations. 
+Although updating is sought in real-time, oftentimes offline trained (as to mean converged parameters) controllers are employed for demonstrations. 
+
+\blue{In online learning for systems \eqref{eq:sys} \eg via online policy iteration, theoretical convergence of the approximate optimal cost and control to the optimal value function and corresponding optimal policy, respectively, can be shown if the initial approximate policy is stabilizing. 
+To solve the involved equations within the iterations, samples are collected along the trajectory of \eqref{eq:sys}, while the control policy is updated once enough samples have been obtained. 
+Explicitly employing parameter dependent approximations in \eg policy iteration, however, may disturb convergence results in so far as only finite (state) samples are used for training \ie not the entire domain (of interest) is captured, whereas the updated control policy is required to be globally stabilizing. 
+Therefore, errors may not be bounded globally and the system may even become unstable under the approximate policy. }   
+
+\blue{Unfortunately, there are only limited number of research results on Q-learning in the context of \eqref{eq:sys} \eg \citep{Al-Tamimi2007} or \citep{Kiumarsi2014} for $H_{\infty}$ control and tracking, respectively, under linear systems. 
+In \citep{Wei2017b}, the authors provide a convergence analysis of the traditional Q-learning procedure of \citep{Watkins1992} for systems \eqref{eq:sys} and employ a gradient-based learning rule, based not on $E_i$ but on the update of \citep{Watkins1992}. 
+There, parameter updating is performed at each new state for a limited iteration -- a method that is commonly found in gradient-based approaches \citep[see \eg][]{Liu2014} and in so-called interleaving \citep[see \eg][]{Li2019}}. 
+
+%\red{In Sec. \ref{sec:pred-crit-opt}, the proposed online learning strategy is described in terms of least-squares optimization as doing so allows to incorporate possible constraints, that are introduced in Sec. \ref{subsec:ca-struc} and \ref{subsec:ac-struc}, directly into the parameter update. }
+
+
+\subsection{Predictive Q-learning Approach}
+\label{subsec:pred-Q-learn}
+
+The preceding depiction of learning strategies shows that there is potential and, more importantly, the need to revisit the stability of online learning control for systems \eqref{eq:sys}. 
+While the MPC framework offers a setup to obtain a stabilizing ``approximate'' controller, the above learning tools could be used in predictive optimization to enhance the performance of the predictive controller. 
+In the following, a predictive control setup is proposed that employs Q-function-based online learning and which maintains stability throughout alternating control computation and parameter learning. 
+
+\blue{Consider the time horizon $\{k,\dotsc,N-1\}$ for some $k \in \N_0$. 
+To establish a relation between predictive controllers and (point-wise) Q-function minimizing policies, let $\mathbf{x}_k = \{x_{k},\dotsc,x_{k+N-1}\}$ and consider the ``stack'' of Q-functions}
+\begin{align} \label{eq:stack-opt-val-fcn}
+\begin{split}
+&\forall \mathbf{x}_k \in \X^N: \;  \\
+&\mathcal{J}^\ast(\mathbf{x}_k) = \inf_{ \substack{\kappa_{k+i}(\cdot) \\ i=0,\dotsc,N-1} }  \sum_{i=0}^{N-1} \sum_{j=k+i}^{\infty} r(x_j,\kappa_{k+i}(x_j)),
+\end{split}
+\end{align}
+%
+which is the minimum of a sequence of shrinking IH sums of stage costs starting at $\{k,\dotsc,k+N-1\}$, for any $k \in \N_0$, over a sequence of policies. 
+\blue{The respective state sequences, starting at $x_{i}$ for $i = k,\dotsc,k+N-1$, are given by $x_{i+j+1} = f(x_{i+j},\kappa_{i}(x_{i+j}))$. 
+Note that the initial states $x_{i}$ are to this point independent from one another. 
+A consequence of the next Lemma \ref{lem:perf-Q-fcn-pred} is that these sequences converge to $x =0$ and render the second sum of \eqref{eq:stack-opt-val-fcn}, and therefore also $\mathcal{J}^\ast(\mathbf{x}_k)$, finite for any $i \in \{k,\dotsc,k+N-1\}$ if Assumption \ref{asm:admissibility-IH} holds. }
+
+The following relation between the Bellman equation \eqref{eq:BE} and $\mathcal{J}^\ast(\mathbf{x}_k)$ observation is made in \citet{Beckenbach2018MPC}:
+
+\begin{lem} \label{lem:perf-Q-fcn-pred}
+It holds that for all $\mathbf{x}_k \in \X^N$,
+\begin{align} \label{eq:stack-opt-val-fcn-sum-Qfcn-min}
+ 	\mathcal{J}^\ast(\mathbf{x}_k) = \sum_{i=0}^{N-1} \inf_{\kappa_{k+i}(\cdot)} \; Q(x_{k+i},\kappa_{k+i}(x_{k+i}))
+\end{align}
+\blue{under system \eqref{eq:sys}, for any $k \in \N_0$. }
+\end{lem}
+
+\begin{proof}
+	For the ease of the reader, the proof is reviewed in the following. 
+	Let
+	\begin{align*}
+		\{ \bar{\kappa}_{k}(\cdot),\dotsc, \bar{\kappa}_{k+N-1}(\cdot) \} = \arginf_{\substack{\kappa_{k+i}(\cdot) \\ i=0,\dotsc,N-1}} \sum_{i=0}^{N-1} \sum_{j=k+i}^{\infty} r(x_j,\kappa_{k+i}(x_j)),
+	\end{align*}
+	%
+	be the minimizer associated with $\mathcal{J}^\ast(\mathbf{x}_k)$ in \eqref{eq:stack-opt-val-fcn}, for all $\{x_k,\dotsc,x_{k+N-1}\} \in \X^N$.
+	Furthermore, be $\kappa_{k+i}^\ast(x_{k+1})$ the minimizer to the Q-function for any $x_{k+i} \in \X$, giving $Q(x_{k+i},\kappa_{k+i}^\ast(x_{k+i}))$. 
+	By optimality, it holds that for any $i \in \{0,\dotsc,N-1\}$,
+	\begin{align*}
+		\forall x_{k+i} \in \X, \; Q(x_{k+i},\kappa_{k+i}^\ast(x_{k+i}))  \leq Q(x_{k+i},\bar{\kappa}_{k+i}(x_{k+i})).
+	\end{align*}
+	%
+	Subsequently, for all sequences $\mathbf{x}_k \in \X^N$, 
+	\begin{align*}
+		\sum_{i=0}^{N-1} Q(x_{k+i},\kappa_{k+i}^\ast(x_{k+i})) \leq \sum_{i=0}^{N-1} Q(x_{k+i},\bar{\kappa}_{k+i}(x_{k+i})),
+	\end{align*}
+	in which $x_{k+m}$ and $x_{k+n}$, $m,n \in \{0,\dotsc,N-1\}$, are independent from one another. 
+	However, by definition, taking the infimum over the sum yields the relation
+	\begin{align*}
+		\mathcal{J}^\ast(\mathbf{x}_k) \leq \sum_{i=0}^{N-1}  Q(x_{k+i},\kappa_{k+i}^\ast(x_{k+i})).
+	\end{align*}
+	%
+	The result follows. 
+\end{proof}
+
+\blue{A consequence of Lemma \ref{lem:perf-Q-fcn-pred} is that $Q(x_{k+i},\tilde{\kappa}_{k+i}(x_{k+i})) = Q(x_{k+i},\kappa_{k+i}^\ast(x_{k+i}))$ for any $x_{k+i} \in \X$ (since \eqref{eq:stack-opt-val-fcn-sum-Qfcn-min} holds for all sequences $\mathbf{x}_k$), which subsequently implies $\tilde{\kappa}_{k+i}(x_{k+i}) = \kappa_{k+i}^\ast(x_{k+i}) = \kappa^\ast(x_{k+i})$ and therefore $f(x_{k+i},\tilde{\kappa}_{k+i}(x_{k+i})) = f(x_{k+i},\kappa^\ast(x_{k+i}))$. 
+This means, loosely speaking, if the Q-function can be approximated perfectly over $\X \times \U$, minimizing over the sequence of such Q-functions for all $k\in \N_0$ recovers the optimal control actions $\mathbf{u}^\ast(x_0)$ and therefore $J^\ast$. 
+Though this result could be regarded as somewhat natural, it suggests to introduce the minimization objective of \eqref{eq:stack-opt-val-fcn} -- under the use of (approximate) Q-functions for the infinite sum -- into a model predictive control scheme. }
+%Nothe Q-function is in general not approximated perfectly and the input must satisfy the constraints of \eqref{eq:FHOCP-r}. }
+
+It is suggested to pose a model predictive optimization problem as that of finding the solution $\tJ^Q(x_k,k)$ at the current state $x_k \in \X$ to:
+\begin{subequations} \label{eq:FHOCP-Q}
+\begin{align}
+%\min_{\{x(i)\}_{i=0}^{N},\{u(i)\}_{i=0}^{N-1}} \; &\sum_{i=0}^{N-1} \tilde{\mathcal{Q}}(x(i),u(i),\theta_k(i)) + V(x(N))  \\
+\tJ^Q(x_k,k) := & \nonumber \\
+\min_{ \substack{u(i) \\i=0,\dotsc,N-1}} \; &\sum_{i=0}^{N-1} \tilde{Q}_{\theta_k(i)}(x(i),u(i))  + V(x(N))  \label{eq:FHOCP-Q-objective} \\
+\text{s.t.} \quad &x(i+1) =f(x(i),u(i)), \; x(0) = x_k \label{eq:FHOCP-Q-1}\\
+\quad &x(i) \in \X, \; i = 1,\dotsc,N, \; x(N) \in \Omega \label{eq:FHOCP-Q-2}\\
+\quad &u(i) \in \U, \; i = 1,\dotsc,N-1, \label{eq:FHOCP-Q-3}
+\end{align}
+\end{subequations}
+%
+where $\{\theta_k(0),\dotsc,\theta_k(N-1)\}$, $\theta_k(i) \in \Rnt$, is a sequence of parameters associated with the Q-function approximant at the state-input pair $(x(i),u(i))$. 
+The entries of the sequence $\theta_k(n), \theta_k(m)$, $m,n \in \{0,\dotsc,N-1\}$, need not be related to one another, in general, although connecting them through the update, performed in the critic, may be desirable. 
+
+\blue{The minimizing control sequence $\mathbf{u}_k^Q := \{u_k^Q(0),\dotsc,u_k^Q(N-1)\}$, $u_k^Q(0) =: u_k^Q$, to \eqref{eq:FHOCP-Q} does not necessarily coincide with $\{\kappa^\ast(x(0)),\dotsc,\kappa^\ast(x(N-1))\}$, in general due to the terminal constraint in \eqref{eq:FHOCP-Q-2} as well as due to the additional terminal cost}. 
+However, the above combination of the Q-learning based approximation with the predictive framework allows to transfer the profound stability analysis available in MPC literature into the Q-learning context. 
+
+A standard MPC assumption reads as:
+
+\begin{asm}[Initial Feasibility] \label{asm:act-init-feas}
+	At $k=0$, there exists a feasible sequence $\mathbf{u}_0^Q \in \U^N$ to \eqref{eq:FHOCP-Q} for any $x_0 \in \X$. 
+\end{asm}
+
+%\red{Since in \eqref{eq:FHOCP-Q} some sequence of parameters $\theta_k(i) \in \Rnt$, $i=0,\dotsc, N-1$, is employed, it needs to be discussed how the Q-function approximants are updated along the prediction horizon in the critic. }
+\blue{In the following, the critic need to be discussed, in which the sequence of parameters $\{\theta_k(0),\dotsc,\theta_k(N-1)\} \mapsto \{\theta_{k+1}(0),\dotsc,\theta_{k+1}(N-1)\}$ is updated.}
+
+\section{Prediction-based Critic Optimization}
+\label{sec:pred-crit-opt}
+
+As described in Sec. \ref{subsec:apprx-val-space}, several strategies are available in the RL/ADP literature to update the Q-function approximation, while a majority of those are designed for MDPs. 
+One should conclude that due to the time-variance in \eqref{eq:FHOCP-Q}, which is induced by the parameters associated with the approximation, some constraints are necessary to render $\{u_k^Q\}_{k \in \N}$ stabilizing. 
+
+%Observe that in \eqref{eq:apprx-ctrl-Q-min}, the parameters $\theta = \theta_k$ of time step $k$ are updated based on the current observation of the state $x_k$, recalling that ideally $x_k=x_{k-1}^Q(1)$. 
+\blue{Recall from \eqref{eq:apprx-ctrl-Q-min}, that the approximate optimal policy $\tilde{\kappa}$ may be obtained by minimizing the Q-function approximant with parameter vector $\theta$, which is given at the end of the offline learning iterations. 
+This is the policy that is then applied to the system for all times. 
+In online learning, $\theta_k \mapsto \theta_{k+1}$ is updated every time step, while potentially performing limited learning iterations using \eg gradient-based methods, at each state, as previously mentioned. 
+Another approach updates $\theta_k$ every $n_{\theta}$ time steps, having collected a minimum amount of samples to perform (batch) least-squares. }
+ 
+\blue{Yet, in regard of the broad pallet of available update strategies, in can be asked whether $\theta_k \mapsto \theta_{k+1}$ is updated before or after computation of the control action $u_k$ for $x_k$ \ie $u_k$ is based on $\theta_k$ or $\theta_{k+1}$. 
+%That is, in the temporal difference $E_k(x_k,u_k,\theta_k)$ for time step $k$, $u_k$ may either be substituted by a current control action \ie $\tilde{\kappa}(x_k)$ under the parameter $\theta_k$, or a previous one under $\theta_{k-1}$. 
+The same distinction can be made for the entire set of parameters $\theta_k(i)$ in \eqref{eq:FHOCP-Q} and the sequence $\mathbf{u}_k^Q$. 
+A brief illustration of said variants and the update flow is shown in Fig.~\ref{fig:varaints}. 
+The main difference is encoded in the parameters, which are obtained using either the optimal input sequence for the current state or a non-optimal of the previous time step. 
+%This may be roughly related to training the parameters with ``exploration'' data as opposed to the optimal one, while it is not discussed herein which is more suitable. 
+In the following, the case is addressed in which the control actions $\mathbf{u}_k^Q$ are calculated first and then the parameters $\{\theta_k(0),\dotsc,\theta_k(N-1)\} \mapsto \{\theta_{k+1}(0),\dotsc,\theta_{k+1}(N-1)\}$ are updated by means of a predictive temporal difference. }
+\begin{figure}[h]
+	\centering
+	\includegraphics[width=0.95\columnwidth]{gfx/variants.pdf}
+	\caption{\blue{Variants of a predictive model-based Q-learning scheme. The parameters may be updated using the current optimal control sequence for $x_k$ or that of the previous time step, which is in general not optimal for the current state $x_k$. 
+	The difference of the variants is reflected in the temporal difference $E_k(x_k(i),u_k(i),\theta(i))$ used in the critic, which relates the prediction state $x_k(i)$ with either $u_k(i)=u_{k-1}^Q(i+1)$ or $u_k(i)=u_k^Q(i)$.} }
+\label{fig:varaints}
+\end{figure}
+%
+\blue{For the construction of the critic, note that a gradient-based update as in TD$(\lambda)$, see \eqref{eq:TD-lambda}, may be unsuitable in the sense that the subsequent parameters could harm desirable properties of $\tJ^Q(x_k,k)$ \eg positive definiteness, that are relevant to the stabilization of \eqref{eq:sys} under $\{u_k^Q\}_{k \in \N}$.  
+Therefore, the critic is posed as an optimization problem, where adequate constraints can be formulated accordingly. }
+
+\subsection{Critic Objective}
+
+First, the minimization objective of the critic is discussed. 
+\blue{For the parameter update, the sequences $\mathbf{u}_k^Q$ with the corresponding states $\mathbf{x}_k^Q := \{x_k^Q(0),\dotsc,x_k^Q(N)\}$, $x_k^Q(i+1) = f(x_k^Q(i),u_k^Q(i))$, are available to the critic. 
+Note, that neither generic samples pairs $(x^s,u^s)$ nor any parameter vector $\theta$, that has been learned offline, will be used in the online scheme -- only a rather arbitrary initial parameter sequence $\{\theta_0(i)\}$ is assumed. }
+
+In particular, the critic employs the temporal difference $E_k(x_k^Q(i),u_k^Q(i),\theta(i))$ based on the current parameters $\theta_k(i)$ and minimizes it as follows: 
+\begin{align} \label{eq:crit-ac-obj-1}
+\min_{\substack{\theta(i) \\ i=0,\dotsc,N-1 }} \; \sum_{i=0}^{N-1} \left( \, E_k(x_k^Q(i),u_k^Q(i),\theta(i)) \, \right)^2. 
+\end{align}
+In this setting, the resulting minimizer $\theta_{k+1}(i)$ is only related to $\theta_k(i)$, $i = 0,\dotsc,N-1$, at the state-input pair $\left(x_k^Q(i),u_k^Q(i)\right)$. 
+Observe that in $\beta_k(x_k^Q(i),u_k^Q(i))$ of $E_k$, the state $x_{k}^Q(i+1)$ is used while furthermore the minimum of the Q-function approximant is required at this state. 
+While for the latter, $u_k^Q(i+1)$ may be used alternatively (refer to Sec. \ref{subsec:apprx-val-space} and the notion of on-policy learning), in general, it requires an intermediate minimization of the Q-function approximant prior to the critic. 
+
+\blue{As \eqref{eq:crit-ac-obj-1} is a sparse least-squares problem, given only one learning pair for $n_{\theta}$ parameters, one may consider using a $P$-size minibatch, $P \geq n_{\theta}$ out of past pairs $\left(x_{k-j}^Q(i),u_{k-j}^Q(i)\right)$, $j = 0,\dotsc,P$ and minimizing over these samples via the batch least-squares}
+\begin{align} \label{eq:crit-ac-obj-2}
+	\blue{\min_{\substack{\theta(i) \\ i=0,\dotsc,N-1 }} \; \sum_{i=0}^{N-1} \sum_{j = 0}^{P} \, \left( \, E_k(x_{k-j}^Q(i),u_{k-j}^Q(i),\theta(i)) \, \right)^2, }
+\end{align}
+\blue{while $\left(x_{k-j}^Q(i),u_{k-j}^Q(i) \right) = (0,0)$ can be used in the first time steps $0 \leq k < P$ for $j = k+1,\dotsc,P$. 
+By this procedure, collected and stored online data can be used in future optimizations, while the stack also dismisses data once $P$ pairs have been obtained. }
+
+\begin{rem} \label{rem:online-samples}
+	\blue{Note that in the first $n_{\theta}$ time steps, \eqref{eq:crit-ac-obj-2} still poses an underdetermined problem. 
+	Therefore, no guarantee on the ``adequacy'' of the resulting parameters $\theta_{k+1}(i)$ in the first time steps can be made. 
+	Conversely, a rich set of basis functions $\varphi_l$ with large $n_{\theta}$ should be chosen to approximate the Q-function well over $\X \times \U$ -- a dilemma. }
+\end{rem}
+%
+\blue{In another scenario, one may compute the update analogously to \eqref{eq:crit-ac-obj-2} only every $n_{\theta}$ time steps until enough data has been collected, while the the same parameters are used for each Q-function approximant in the sequence \ie $\theta_{k+1}(i) = \theta_{k+1}(i+1) = \theta_{k+1}$. 
+%This particular approach could be characterized as a variant of so-called \emph{on-policy} learning, where the approximant is updated only on the experience gained from the applied control, whereas in \eqref{eq:crit-ac-obj-1} or \eqref{eq:crit-ac-obj-2} hypothetical data $\left(x_{k}^Q(i),u_{k}^Q(i) \right)$, $i \in \{1,\dotsc,N-1\}$ is additionally used. 
+That is, the update every $n_{\theta}$ time steps reads as}
+\begin{align} \label{eq:crit-ac-obj-3}
+\blue{\min_{\theta} \; \sum_{j = 0}^{n_{\theta}} \, \left( \, E_k(x_{k-j}^Q,u_{k-j}^Q,\theta) \, \right)^2. }
+\end{align}
+\blue{As will be shown later, however, utilizing the same parameter vector for the entire stack of Q-function approximants in \eqref{eq:FHOCP-Q} may lead to feasibility issues with respect to the now introduced parameter constraints. }
+
+
+\subsection{\blue{Critic Constraints}} 
+\label{subsec:critic-constraints}
+
+%\red{Include Reviewer Refs and relate to (12)}
+Constraints on the approximation update are required as to guarantee certain properties of $\tJ^Q(x_k,k)$ from \eqref{eq:FHOCP-Q}. 
+There exist combinations of (economic) MPC and Q-learning on MDPs in the literature \citep[refer to \eg][]{Gros2019}, in which a temporal difference based gradient-descent approach, described as in Sec. \ref{subsec:apprx-val-space}, is utilized to perform a ``cost rotation''. 
+There, the parameter update rule itself strategically incorporates constraint on the parameters in the form of an inequality constraint to obtain desirable properties of the finite-horizon cost. 
+
+In the presented approach, a more general update setting is used \eg as per \eqref{eq:crit-ac-obj-2}. 
+Through this optimization, required conditions can be stated explicitly. 
+
+Consider the optimization variables $\theta(i)$, $i=0,\dotsc,N-1$, of the critic. 
+A constraint on the sum of Q-function approximants reads as
+
+\begin{align} \label{eq:crit-ac-stab-1}
+\begin{split}
+\Big\{&\sum_{i=0}^{N-2} \tilde{Q}_{\theta(i)}(x_k^Q(i+1),u_k^Q(i+1)) \\
+&\hspace*{5em} - \tilde{Q}_{\theta_{k}(i+1)}(x_k^Q(i+1),u_k^Q(i+1)) \\
+&\hspace*{0em} +V\left( f(x_k^Q(N),\mu_{\text{loc}}(x_k^Q(N))) \right) - V\left(x_k^Q(N) \right)  \\
+&\hspace*{4em} + \tilde{Q}_{\theta(N-1)}(x_k^Q(N),\mu_{\text{loc}}(x_k^Q(N))) \; \Big\}\hspace*{0em} \leq 0.
+\end{split}
+\end{align}
+% for double column:
+%\begin{align} \label{eq:crit-ac-stab-1}
+%\begin{split}
+%\Big\{&\sum_{i=0}^{N-2} \tilde{Q}_{\theta(i)}(x_k^Q(i+1),u_k^Q(i+1)) \\
+%&\hspace*{5em} - \tilde{Q}_{\theta_{k}(i+1)}(x_k^Q(i+1),u_k^Q(i+1)) \\
+%&\hspace*{0em} +V\left( f(x_k^Q(N),\mu_{\text{loc}}(x_k^Q(N))) \right) - V\left(x_k^Q(N) \right)  \\
+%&\hspace*{4em} + \tilde{Q}_{\theta(N-1)}(x_k^Q(N),\mu_{\text{loc}}(x_k^Q(N))) \; \Big\}\hspace*{0em} \leq 0.
+%\end{split}
+%\end{align}
+
+This constraint tackles the time-variance of $\tJ^Q$ as to demand a decrease of the sum of Q-function approximants along the known tuple sequence $\{x_k^Q(i),u_k^Q(i)\}$ -- it should be mentioned that no global decay condition is imposed. 
+While the first two lines of \eqref{eq:crit-ac-stab-1} can be interpreted as a desire for the approximation of the optimal infinite-horizon cost to be non-increasing (however as a sum), the constraint also relates the decay rate of the local LF to the approximant at state $x_k^Q(N)$, which may be restrictive. 
+In case $\Omega= \{0\}$, only the sum part of \eqref{eq:crit-ac-stab-1} as $x_k^Q(N) = \mu_{\text{loc}}(x_k^Q(N)) = 0 $ and thus the approximant is zero for any parameter vector. 
+This implies that the vector $\theta(N-1)$ is, to this point, unconstrained, which will have a significant impact on the performance (see Sec. \ref{sec:sim-study}). 
+%\red{Observe, that in \eqref{eq:crit-ac-constr-stab} the decay of the terminal cost LF $V$ is incorporated, which may be restrictive to the approximants but unavoidable to this point (see also the discussion in .....). }
+\blue{It is worthwhile mentioning that changing the setting in \eqref{eq:FHOCP-Q} \eg to a contractive terminal constraint \citep{OliveiraKothare2000}, in general changes the parameter constraints, such as these are either more restrictive or may be further relaxed. 
+In principle, \eqref{eq:crit-ac-stab-1} resembles imposing a decay constraint on the optimization (on the parameters) which is closely related to Lyapunov-based MPC \citep{Mhaskar2006,Pena2008}, in which input optimization takes place under satisfaction of a decay rate for a known LF. 
+There, however, the LF is given for an entire subspace of $\X$, where input constraints are satisfied while \eqref{eq:crit-ac-stab-1} only addresses the ``time aspect'' of $\tJ^Q(x,k)$ as opposed to explicitly requiring it to be a LF.} 
+
+Suppose the regressor $\varphi$ is constructed such as to satisfy the following assumption: 
+
+\begin{asm} \label{asm:Q-approx-pd-capt-r}
+	\blue{There exists $\overline{q} \in \mathcal{K}_{\infty}$ such that }
+	\begin{align} \label{eq:Q-fcn-approx-bounds}
+		%\underline{q}(\|x\|) \cdot \|\theta\| \leq 
+		\min_{u \in \U} \; \tilde{Q}_{\theta}(x,u) \leq \overline{q}(\|x\|) \cdot \|\theta\|,
+	\end{align}
+\blue{for all $x \in \X$. Furthermore, there exists $\theta_r \in \Rnt$, such that $\tilde{Q}_{\theta_r}(x,u) = r(x,u)$, for all $(x,u) \in \X \times U$. }
+\end{asm}
+\blue{As similar upper bounding assumption on the stage cost, however without parameter, can be found in \eg \citep{Gruene2012}. 
+Given \eg a regressor $\varphi$ such that $\min_{u \in \U} \; \tilde{Q}_{\theta}(x,u)$ can be expressed analytically, the scalar product of \eqref{eq:Q-fcn-approx} can be upper bounded using the local Lipschitz property of $\varphi$, resulting in the right-hand side of \eqref{eq:Q-fcn-approx-bounds}. 
+The second requirement states that the stage cost $r$ is captured by the regressor for some parameter vector \eg $\varphi_l \equiv r$, for some $l \in \{1,\dotsc,n_{\theta}\}$. 
+This is a requirement for feasibility, which is addressed later in Theorem \ref{thm:feasibility}.}
+%Subsequently, a lower bound on $\tilde{Q}$ may be deduced using $\alpha_r$. 
+
+%\red{restrictive? upper bound not really, lower bound needs convexity in $u$ or something} 
+%To find such bounding functions, construct $\varphi$ continuously differentiable in $u$ and adapt 
+
+Since i) the Q-function is positive definite over $\X \times \U$, by \eqref{eq:Qfcn-HJB}, and ii) the stage cost shall penalize non-zero states, the following positive definiteness constraint is considered under Assumption \ref{asm:Q-approx-pd-capt-r}:
+\begin{align} \label{eq:crit-ac-stab-2}
+\begin{split}
+	\forall (x,u) \in \X &\times \U - \{0\}, \; \, \tilde{Q}_{\theta(i)}(x,u) \geq \alpha_Q(\|x\|) , \\
+		&\tilde{Q}_{\theta(i)}(0,0) = 0, \\
+		&\blue{\theta(i) \in \Theta := \{\theta \in \Rnt: \; \underline{\theta} \leq \|\theta\| \leq \overline{\theta}\},}
+\end{split}
+\end{align}
+for $ i = 0,\dotsc,N-1$, where \blue{$\underline{\theta},\overline{\theta} \in \R_{>0}$ are such that $\theta_r \in \Theta$} and $\alpha_Q \in \mathcal{K}_{\infty}$ \blue{with $\alpha_Q \leq \alpha_r$ (which may be related to $\underline{\theta}$). 
+The latter is a technical requirement as to not harm feasibility (refer to Theorem \ref{thm:feasibility}). 
+Constraints on the norm of the parameter allow to provide boundedness of the cost $\tilde{J}^Q$ in addition to Assumption \ref{asm:Q-approx-pd-capt-r}. }
+
+\begin{rem}
+	\blue{Seeking parametrically equivalent approximations $\tilde{Q}$ along the horizon -- inspired by Lemma \ref{lem:perf-Q-fcn-pred} -- amounts to furthermore impose $\theta(i) = \theta(i+1) $ in addition to \eqref{eq:crit-ac-stab-2}. 
+	In this case, however, feasibility issues may arise with respect to \eqref{eq:crit-ac-stab-1}. }
+\end{rem}
+
+
+\subsection{\blue{Feasibility of the Critic}} 
+\label{subsec:critic-feas}
+
+Taking \eg the setting of \eqref{eq:crit-ac-obj-2}, and the constraints above, the critic is defined by:
+\begin{align} \label{eq:critic}
+	\begin{split}
+	\min_{\substack{\theta(i) \\ i=0,\dotsc,N-1 }} \; &\sum_{i=0}^{N-1} \left( \, E_k(x_k^Q(i),u_k^Q(i),\theta(i)) \, \right)^2 \\
+	\text{s.t.} \quad &\text{\eqref{eq:crit-ac-stab-1} -- \eqref{eq:crit-ac-stab-2}}.
+	\end{split}
+\end{align}
+%
+A closely related setup to the above optimization for updating the parameters is also used in \eg \citep{Zanon2019a}, where the Q-function is related to an economic MPC approach. 
+In the following, it is shown that for any step $k \in \N_0$, at the corresponding state $x_k$, there exists a feasible solution to \eqref{eq:critic} if the initial parameters satisfy \eqref{eq:crit-ac-stab-2}:
+
+\begin{thm} \label{thm:feasibility}
+	\blue{Let Assumption \ref{asm:loc-LF} and \ref{asm:Q-approx-pd-capt-r} hold. 
+	Let $\underline{\theta},\overline{\theta} \in \R_{>0}$ such that $\theta_r \in \Theta$ and be $\{\theta_0(0),\dotsc,\theta_0(N-1)\} \in \Theta^N$ satisfying \eqref{eq:crit-ac-stab-2} at $k=0$.  
+	Then, given the sequences $\{\theta_{k}(0),\dotsc,\theta_{k}(N-1)\} \in \Theta^N$ and $\{u_k^Q(0),\dotsc,u_k^Q(N-1)\} \in \U^N$, with corresponding $\{x_k^Q(0),\dotsc,x_k^Q(N)\} \in \X^{N+1}$, at any $k \in \N_0$, there exists a feasible solution $\{\theta_{k+1}(0),\dotsc,\theta_{k+1}(N-1)\}$ to \eqref{eq:critic}. }
+\end{thm}
+
+\begin{proof}
+	\blue{Assume that for any time steps $0,\dotsc,k$, $\{\theta_k(0),\dotsc,\theta_k(N-1)\} \in \Theta^N$, for any $k \in \N_0$, and \eqref{eq:crit-ac-stab-2} is satisfied. 
+	Then, at step $k$, choose $\theta_{k+1}(i)= \theta_{k}(i+1) \in \Theta$ for all $i \in \{0,\dotsc,N-2\}$. 
+	It follows directly that positive definiteness as well as norm boundedness is maintained for $\theta_{k+1}(i)$ as per \eqref{eq:crit-ac-stab-2}. 
+	Then, for \eqref{eq:crit-ac-stab-1} to hold, it is required that
+	\begin{align} \label{eq:Qfcn-bound-decay-V}
+	\begin{split}
+		&\tilde{Q}_{\theta(N-1)}(x_k^Q(N),\mu_{\text{loc}}(x_k^Q(N))) \\
+		\leq \;   &V \left(x_k^Q(N) \right) - V\left( f(x_k^Q(N),\mu_{\text{loc}}(x_k^Q(N))) \right).
+	\end{split}
+	\end{align}
+	This can be satisfied in accordance with \eqref{eq:crit-ac-stab-2} by choosing $\theta_{k+1}(N-1) = \theta_r$, since the right-hand side is strictly positive everywhere except at $x =0$, $\theta_r \in \Theta$ and $\alpha_Q \leq \alpha_r$.  }
+\end{proof}
+%
+\blue{It can be concluded from the above analysis that an approach in which the parameter is held constant over the horizon and updated minimizing \eg \eqref{eq:crit-ac-obj-3} could lead to feasibility issues for \eqref{eq:Qfcn-bound-decay-V} when employing the current parameters as feasible candidates. }
+
+Next, stability of the scheme is addressed. 
+
+\subsection{\blue{Stability}} 
+
+Given the ``actor'' \eqref{eq:FHOCP-Q} and the critic \eqref{eq:critic}, the following holds: 
+
+\begin{thm} \label{thm:stab-ac}
+	Let Assumption \ref{asm:loc-LF} -- \ref{asm:Q-approx-pd-capt-r} hold. 
+	Let $\{\theta_0(0),\dotsc,\theta_0(N-1)\} \in \Theta^N$ satisfy \eqref{eq:crit-ac-stab-2} at $k=0$ for some $\underline{\theta},\overline{\theta} \in \R_{>0}$ with $\theta_r \in \Theta$. 
+	Then, consecutive solving \eqref{eq:FHOCP-Q} and then \eqref{eq:critic} for any $k= 0,1,\dotsc$, renders $\{u_k^Q\}_{k \in \N} \in \U^{\infty}$ asymptotically stabilizing the origin with corresponding LF $\tilde{J}^Q(x,k)$. 
+%	\red{rewrite... do as in ECC}
+%Let Assumption \ref{asm:act-init-feas} -- \ref{asm:loc-LF-relx} hold and $\X \times \U$ be compact. 
+%Let $\theta_0(i) \in \Theta$, $i = 0,\dotsc,N-1$, be such that \eqref{eq:crit-ca-constr-pd} holds. 
+%If first \eqref{eq:FHOCP-Q} and then \eqref{eq:crit-ac} are solved consecutively at any $(x_k,k) \in \X \times \N_{0}$, then there exist $\mathcal{K}$-functions $\alpha_{5,6}$ such that for all $(x_k,k) \in \X \times \N_0$,
+%
+%\begin{subequations}
+%	\begin{align}
+%	\alpha_{5}(\|x_k\|) \leq \tilde{J}^Q(x_k,k) &\leq \alpha_{6}(\|x_k\|), \label{eq:thm-ac-pd} \\
+%	\tilde{J}^Q(f(x_k,u_k^Q(0)),k+1) - \tilde{J}^Q(x_k,k) &\leq - \alpha_1(\|x_k\|).  \label{eq:thm-ac-decay}
+%	\end{align}
+%\end{subequations}
+\end{thm}
+
+\begin{proof}
+	By Assumption \ref{asm:act-init-feas}, there exists a feasible solution to \eqref{eq:FHOCP-Q} at $k=0$. 
+	Consider at any time step $k \in \N_0$ the minimizer $\{u_k^Q(0),\dotsc,u_k^Q(N-1)\}$ to \eqref{eq:FHOCP-Q} with corresponding states $\{x_k^Q(0),\dotsc,x_k^Q(N)\}$ under \eqref{eq:sys}, where $x_k = x_k^Q(0) \in \X$. 
+	Then, at $x_{k+1} = f(x_k,u_k^Q)$, the sequence
+	\begin{align*}
+		&\{\tilde{u}_{k+1}(0),\dotsc,\tilde{u}_{k+1}(N-1)\} \\
+		= &\left\{u_{k}^Q(1),\dotsc,u_{k}^Q(N-1),\mu_{\text{loc}}(x_k^Q(N)) \right\}
+	\end{align*} 
+	poses a feasible solution to \eqref{eq:FHOCP-Q} at $k+1$, while the corresponding sequence is denoted as
+	\begin{align*}
+		&\{\tilde{x}_{k+1}(0),\dotsc,\tilde{x}_{k+1}(N)\} \\
+		= &\left\{x_{k}^Q(1),\dotsc,x_{k}^Q(N),f\left( x_k^Q(N),\mu_{\text{loc}}(x_k^Q(N)) \right) \right\}. 
+	\end{align*}
+	Consider furthermore the function 
+	\begin{align*}
+	\tJ^{\text{sub}}(f(x_k,u_{k}^Q),k+1) = &\sum_{i=0}^{N-1} \tilde{Q}_{\theta_{k+1}(i)}(\tilde{x}_{k+1}(i),\tilde{u}_{k+1}(i)) \\
+	&+ V(\tilde{x}_{k+1}(N)), 
+	\end{align*}
+	%
+	for which it holds that $\tJ^Q(f(x_k,u_{k}^Q),k+1) \leq \tJ^{\text{sub}}(f(x_k,u_{k}^Q),k+1) $, for any $f(x_k,u_{k}^Q) \in \X$, by optimality. 
+	Rewriting reads as
+	\begin{align} \label{eq:thm1-aux-fcn}
+	\begin{split}
+	\tJ^{\text{sub}}&(f(x_k,u_{k}^Q),k+1) \\
+	= &\sum_{i=0}^{N-2} \tilde{Q}_{\theta_{k+1}(i)}(x_{k}^Q(i+1),u_{k}^Q(i+1)) \\
+	&+ \tilde{Q}_{\theta_{k+1}(N-1)}(x_k^Q(N),\mu(x_k^Q(N))) - V\left(x_k^Q(N)\right) \\
+	&+V\left(f(x_k^Q(N),\mu_{\text{loc}}(x_k^Q(N)))\right) + V\left(x_k^Q(N)\right),
+	\end{split}
+	\end{align}
+	%
+	where furthermore $\pm V(x_k^Q(N))$ was added. 
+	Using the constraint \eqref{eq:crit-ac-stab-1}, it holds that
+	\begin{align*}
+	\tJ^{\text{sub}}&(f(x_k,u_{k}^Q),k+1) \\
+	\leq &\sum_{i=0}^{N-2} \tilde{Q}_{\theta_{k}(i+1)}(x_{k}^Q(i+1),u_{k}^Q(i+1)) + V(x_k^Q(N)) \\
+	=& \tJ^Q(x_{k},k) - \tilde{Q}_{\theta_{k}(0)}(x_{k}^Q,u_{k}^Q),
+	\end{align*}
+	which gives a positive decay rate for $\tilde{J}^Q$ on $\X - \{0\}$. 
+	To establish a LF, boundedness of $\tilde{J}^Q(x,k)$ is required analogous to i) of Assumption \ref{asm:loc-LF}, for all $k \in \N_0$. 
+	A lower bound follows directly from \eqref{eq:crit-ac-stab-2} and Assumption \ref{asm:loc-LF}. 
+	Regarding an upper bound, recall that in MPC, boundedness follows from $\alpha_{2}$ of Assumption \ref{asm:loc-LF} and the fact that $\tilde{J}^r$ is monotonic with respect to the horizon length $N$ \citep[refer to \eg][Prop. 2.18]{Rawlings2017}. 
+	Since the latter does not hold in the given case, in general, this argumentation cannot be applied here. 
+	However, by Assumption \ref{asm:Q-approx-pd-capt-r}, the approximant is designed to allow upper bounding by $\overline{q}(\|x\|) \cdot \overline{\theta}$. 
+%The proof is analogous to that of Thm. \ref{thm:stab-ca}.
+\end{proof}
+
+\begin{rem}
+	\blue{It can be seen from the proof of Theorem \ref{thm:stab-ac} and also \eqref{eq:Qfcn-bound-decay-V}, that the local LF as per Assumption \ref{asm:loc-LF} may be relaxed to have a smaller decay rate, provided the bounds in \eqref{eq:crit-ac-stab-2} are well posed accordingly. 
+	However, by \eqref{eq:Qfcn-bound-decay-V}, if indeed $\theta_{k+1}(i) = \theta_{k}(i+1)$ as utilized in Theorem \ref{thm:feasibility}, then the approximant at the end of the prediction horizon is upper bounded directly by the decay of $V$, which subsequently is desirable to be large.} 
+\end{rem}
+%
+Analogous stability and feasibility results hold furthermore in case $V(x) \equiv 0$ and $\Omega = \{0\}$. 
+Note that in this case the parameter vector $\theta(N-1)$ is only bounded in the norm as per \eqref{eq:crit-ac-stab-2} and satisfies \eqref{eq:Qfcn-bound-decay-V} for any $\theta(N-1) \in \Theta$. 
+%This is a particular advantage  
+%The same argumentation regarding no terminal cost \ie $V(x) \equiv 0$, holds for this setup. 
+%\red{Critic-Actor variant}
+Regarding the variant in which the critic uses non-optimal inputs and the subsequent state sequence data (see variant 1 in Fig.~\ref{fig:varaints}), stability and feasibility can be shown analogously under slight modification of the constraint \eqref{eq:crit-ac-stab-1} -- namely a substitution of said data for the optimal sequences. 
+ 
+\subsection{Discussion}
+
+\blue{The preceding considerations, which arise from the difficulties of online learning presented in Sec. \ref{subsec:apprx-val-space}, depict one particular approach to transfer model-based Q-learning of the optimal value function to a MPC framework. 
+At the same time, one particular approach to provide stability in MPC -- that of using a terminal cost LF and a terminal set constraint -- is transferred to a predictive model-based Q-learning setup. 
+The motivation to use the approximation of the optimal value function on a horizon originates in Lemma \ref{lem:perf-Q-fcn-pred}, where it is shown that the optimal control policy $\kappa^\ast$ can be recovered by minimizing a sequence of Q-functions. 
+Since stability and feasibility requirements amount for the parameters, associated with the Q-function approximant, to satisfy certain constraints, a sequence of parameter vectors is utilized. 
+The presented setup per se requires no prior adaptation of parameters but takes the a specific learning strategy, namely the temporal difference, and employs state-input values of the online trajectory during stabilization to adjust the parameters. 
+Though parameter constraints are incorporated, the approach provides a purely online learning strategy -- with the aim of eventually improving the infinite-horizon cost -- with stability guarantee under the explicit use of the approximate Q-function. 
+It furthermore does not rely on the convergence of corresponding parameters to $\theta^\ast$ \ie that associated with the best approximation, and also circumvents the need to solve the iterations given in value or policy iteration exactly or to a prescribed bound, on the entire space $\X$ (refer to Sec. \ref{subsec:apprx-val-space})}. 
+Transferring the critic into the predictive control framework and vice versa is therefore motivated by accessing the stability analyses of MPC from the ADP (more specifically Q-learning) angle and use the parametric approximation techniques to potentially improve the performance of MPC with respect to the IH cost. 
+
+%\red{check/rewrite... include potential extension by offline pre-learning according to \eg (11), mention relaxation of terminal cost decay}
+%
+%Despite the ability to approximate the optimal value function iteratively, utilizing the approximation for controller derivation (in general) lacks of providing stability or convergence bounds on the online performance. 
+%Whereas one argumentation is that convergence of parameters to $\theta^\ast$ of the best approximation or their boundedness with respect to the latter is sufficient for stabilization \citep{Sokolov2015}, others demand \eg the boundedness of the approximation error $\eps_{E_i}$ (see Sec. \ref{subsec:apprx-val-space}) for all iterations $i$ and all $x$ \citep{Heydari2015a}. 
+%Conversely, MPC stability analysis is well established and furthermore provides a fixed approximation of the infinite-horizon optimal cost. 
+%Transferring the critic into the predictive control framework and vice versa is therefore motivated by accessing the stability analyses of MPC from the ADP angle and use the parametric approximation techniques to potentially improve the performance of MPC with respect to the infinite-horizon cost. 
+
+
+%\begin{rem} \label{rem:lower-bound-Q-fcn}
+%	\red{rewrite}
+%	Regarding Lemma \ref{lem:perf-Q-fcn-pred} and inherently the suboptimality of the predictive controller when Q-function approximants are used, it may be beneficial to choose the regressor to contain the same penalties as the stage cost. 
+%	That is, if \eg $r(x,u)=q(x) + u^\top R u$, then the regressor $\varphi$ comprises functions $\varphi_i(x,u) = q(x)$ and $\varphi_j(x,u) = u^\top R u$, for some $i,j \in \{1,\dotsc,n_{\theta}\}$. 
+%	Due to this design, it can be guaranteed that the alternate Q-function stage cost in \eqref{eq:FHOCP-Q} is of higher magnitude than the stage cost $r$ -- which is legitimate by definition of the Q-function -- by imposing a lower bound on the respective parameters $\theta_{j,i}$. 
+%\end{rem}
+
+
+\section{Simulation Study}
+\label{sec:sim-study}
+
+
+The performance of the proposed variants are inspected on a Van de Vusse reaction kinetic in an isothermal CSTR \citep{Doyle1995} with inlet flow rate $u=u(t)$. 
+Its continuous-time (transformed) dynamics with states $x(t)=[x_1(t)\; x_2(t)]^\top$, that represent component concentrations, are given by \citep{Chen2000}:
+
+\begin{align}
+\begin{split}
+\dot{x}_1 = &-50x_1 -10x_1^2 +(10-x_1)u \\
+\dot{x}_2 =  & \, 50x_1 -100x_2 -x_2u
+\end{split}
+\end{align}
+%
+of which the equilibrium is at the origin. 
+To obtain a discrete-time representation as per \eqref{eq:sys} for optimization, the system is Euler-forward discretized by $\Delta t = 0.002 \, \text{hr}$ ($7.2$ seconds), with states $x_k=[x_k(1)\;x_k(2)]^\top$, input $u_k$ and $k = n \Delta t$, $n =0,1,\dotsc$. 
+The control problem is to regulate the concentration of $x_2$ while minimizing the infinite-horizon cost
+
+\begin{align*}
+J^{\text{tank}} \left(x_0,\{u_k\}_{k=0}^M \right) = \sum_{k=0}^{M} 2 x_k^2(2) + 0.1u_k^2,
+\end{align*}
+%
+for $M \ra \infty$. 
+For simulation, the considered time frame is $M=60$ time steps (after which the states have converged for the inspected initial states). 
+If used, the terminal cost $V=x^\top P x$ and a controller $\mu_{\text{loc}}(x) = K x$ are given with 
+\begin{align*}
+P=\begin{bmatrix}
+%0.085 & 0.025 \\ 0.025 & 0.0813
+0.5 & 0 \\ 0 & 1
+\end{bmatrix} \; , \quad 
+K=-[0.3148 \quad 0.3248],
+\end{align*}
+%
+and the terminal region is $\Omega = \{x \in \R^2: \; x^\top P x \leq 9.63\}$ positive invariant under $\mu_{\text{loc}}$. %, computed using the method from \citep{Chen1998}. 
+
+The prediction horizon is set to $N=5$. 
+The regressor structure is chosen as
+\begin{align*}
+\varphi(x_k,u_k) = [x_k^2(1) \quad x_k^2(2) \quad u_k^2]^\top \in \R_{\geq 0}^3, 
+\end{align*}
+%
+which eases the computation of parameters regarding the positive definiteness constraint of \eqref{eq:crit-ac-stab-2} and demands that $\theta_k(i) >0$, for some $i\in \{0,\dotsc,N-1\}$, for all $k \in \N_0$. 
+The relation of $\varphi$ to the running cost as per Assumption \ref{asm:Q-approx-pd-capt-r} can be achieved with $\theta_r = [0 \; 2 \; 0.1]^\top$. 
+The critic objective is setup as in \eqref{eq:crit-ac-obj-1}. 
+Note that the above regressor utilizes simple basis functions which may not be suitable for fitting the true Q-function, that however is unknown at this point. 
+
+Initial parameters are chosen as $\theta_k(i) = 10 \, \mathds{1}_{3}$. %, assuming no further knowledge about the optimal value function \eg not using offline learned parameters.
+To show the potentials, and also the drawbacks, the proposed approach is compared to a non-learning MPC as per \eqref{eq:FHOCP-r}, for which the index
+\begin{align*}
+\Delta J^{\text{tank}}(x_0) := \left( 1 - \frac{J^{\text{tank}}\left(x_0,\{u_k^Q\}_{k=0}^M \right)}{J^{\text{tank}}\left(x_0,\{u_k^r\}_{k=0}^M \right)} \right) \cdot 100 \%  
+%\frac{\sum_{k=0}^{M} r(x_k^Q,u_k^Q)}{\sum_{k=0}^{M} r(x_k^r,u_k^r)} \right) \cdot 100 \% 
+\end{align*}
+%
+is used. 
+The cases $V(x) = x^\top P x $ and $\Omega$ as well as $V(x) \equiv 0$ and $\Omega_0 := \{0\}$ (with tolerance) are inspected. 
+The value $\Delta J^{\text{tank}}(x_0)$ denotes a percentage performance difference, where \eg positive percentage indicate improvement of the suggested setup against the analogous MPC scheme using \eqref{eq:FHOCP-r}.
+
+First, the case with terminal set $\Omega$ is inspected -- Fig.~\ref{fig:AC-compar-1} shows the performance difference according to $\Delta J^{\text{tank}}(x_0)$ on a $[-5,5]^2$ grid. 
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.95\columnwidth]{gfx/AC_MPC_wt_lb.pdf}
+	\caption{Percentage performance difference $\Delta J^{\text{tank}}(x_0)$ between learning and non-learning MPC, using $\Omega$, given only the current prediction data for learning. 
+	The stabilization cost can be decreased by the learning procedure (green), while for certain initial states the subsequent parameter updating is unfortunately unsatisfactory (dark red). }
+	\label{fig:AC-compar-1}
+\end{figure}
+%
+\blue{The contour depicted in Fig.~\ref{fig:AC-compar-1} reveals that the performance of a predictive controller can be improved by means of Q-function stage cost even if the approximant is not well trained and potentially restrictive constraints on the last parameter vector are to be satisfied (see discussion of Sec. \ref{subsec:critic-constraints} and \ref{subsec:critic-feas}). 
+However, in some cases \eg for states around $x(0) = [1 \; -4]^\top$, the critic is not able to provide ``suitable'' parameters that contribute to a cost reduction. 
+This issue may be caused \eg by insufficient data for the learning process or a ``bad'' initial choice of parameters, such that the approximants are not sufficiently close to the true Q-function. 
+Said issue of the initial choice of parameters was observed to influence the performance of the controller majorly -- unfortunately, there is no particular approach to define a suitable initial choice (for the presented scheme) without further modifications such as \eg offline pre-learning, since the true Q-function is unknown. } 
+%\red{comment}
+
+Once the terminal cost omitted and the terminal constraint is tightened to $\Omega_0$, the performance can be improved significantly, as can be seen in Fig.~\ref{fig:AC-compar-2}. 
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.95\columnwidth]{gfx/AC_MPC_wt_lb_term_state.pdf}
+	\caption{Percentage performance difference $\Delta J^{\text{tank}}(x_0)$ under $\Omega_0$. 
+	With the parameter vector at the end of the horizon not being associated with the decay rate of the local LF, stabilization cost could be reduced against MPC by up to $80\%$. }
+	\label{fig:AC-compar-2}
+\end{figure}
+%
+A cost reduction by $80\%$ can be achieved by using $\Omega_0$, which eliminates the relation of $\theta(N-1)$ to the local decay rate of the local LF (see \eqref{eq:crit-ac-stab-1} and discussion in Sec. \ref{subsec:critic-constraints}). 
+Such relaxation of the parameter constraint is desirable in the light of Lemma \ref{lem:perf-Q-fcn-pred} (Sec. \ref{subsec:pred-Q-learn}), in which the Q-function should be approximated (perfectly) without parameter restrictions. 
+At last, recall again that the results demonstrate solely the base algorithm, whereas further improvements may be attainable by using \eg a ``batch'' critic \eqref{eq:crit-ac-obj-2}.
+
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+This work aims to combine a predictive control framework with Q-learning to address the stability question in online learning control and offer a perspective to performance improvement of MPC. 
+The proposed scheme relies on a two-layer structure, adopted from learning literature, which is used in an online learning setup, utilizing a finite-horizon predictive control optimization as base. 
+While a known model is used for control synthesis, the critic, which represents the learning part, aims to improve the performance of MPC without harming stability. 
+Conversely, the predictive control apparatus provides a stability analysis for online learning methods. 
+Control optimization is done under substitution of the Q-function approximation for the stage cost, whose approximation parameters are adapted after finite-horizon control optimization. 
+Although certain parameter constraints, which could be seen as harmful to ``proper'' learning and a possible restriction, are necessary to provide a decay condition for the LF of the closed-loop, the scheme showed potentials of performance improvement even in the case where no training data except the current state-input pair are given. 
+The presented setup could be considered particularly for the case where smaller horizons are desirable and said improvements are sought. 
+Furthermore, modifications of the critic are conceivable in that training data, such as past state and input sequences, are included \eg in the critic objective. 
+\blue{So far, a terminal set constraint has been utilized for constraining the predicted states, while other strategies may be considered for relaxation of the parameter constraints. }
+
+
+
+\bibliographystyle{model2-names}
+\bibliography{bib/ADP_RL,bib/MPC,bib/ClassicOptControl,bib/NonlinearControl}
+
+%% Authors are advised to submit their bibtex database files. They are
+%% requested to list a bibtex style file in the manuscript if they do
+%% not want to use model2-names.bst.
+
+
+\end{document}
+
+%%
+%% End of file `elsarticle-template-2-harv.tex'.

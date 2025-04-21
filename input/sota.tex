@@ -1,0 +1,135 @@
+\subsection{Introduction}
+
+Common reinforcement learning approaches to the problem include various methods such as tabular dynamic programming, episodic Monte Carlo, and online techniques (see \eg \cite{Sutton2018ReinforcementL,Bertsekas2019Reinforcementl,Lewis2013Reinforcementl,Vrabie2012OptimalAdaptiv,Bouzy2006MonteCarloGo,Lazaric2007Reinforcementl,Vodopivec2017montecarlotre} for detailed overviews).
+These approaches have found applications ranging from robotics \cite{Kumar2016Optimalcontrol,Borno2013TrajectoryOpti,Tassa2012Synthesisstabi,Surmann2020DeepReinforcem,Akkaya2019Solvingrubiks} to games such as Go, chess, and shogi (also known as Japanese chess) \cite{Silver2016Masteringgame,Silver2018generalreinfor}, and even complex video games like StarCraft II \cite{Vinyals2019Grandmasterlev}.
+
+Commonly, reinforcement learning implies extensive training of agents to learn the optimal policy sufficiently.
+This can be done, for instance, via roll-outs of action-state pairs up to a possibly infinite horizon.
+Such is the case in some policy gradient methods \eg \cite{Baxter2001Infinitehorizo,Kakade2001naturalpolicy,Peters2006Policygradient}.
+It may in turn mean repeated episodes of environment Monte-Carlo runs \cite{Bouzy2006MonteCarloGo,Lazaric2007Reinforcementl,Vodopivec2017montecarlotre}.
+In tabular, dynamic-programming-like reinforcement learning, each value or policy update needs to be done over each node of a mesh in a (compact domain of) state space \cite[Section~3]{Ernst2005ApproximateVal} and \cite{Tavares2018TabularReinfor,Zhao2018Asynchronousre,Yin2020Asymptotically}.
+Temporal difference methods, in contrast, can operate without full-episode simulations \cite{Thomas1997Reinforcementl,VanSeijen2016Trueonlinetem,Sutton2005Temporaldiffer,Silver2012Temporaldiffer,Grzes2010Onlinelearning,Box2013automatedsigna,Konen2015Reinforcementl}.
+However, as mentioned in previous sections, there still remain certain gaps between the present success in artificial environments and the anticipated success in industrial applications. 
+Guarantees of secure and reliable operation are commonly expected in the industry \cite{Amodei2016ConcreteProble,Gualtieri2022Developmentval}, but conventional approaches in reinforcement learning are not equipped to match this expectation.
+The specifics of different applications imply their own respective kinds of expected guarantees.
+For instance, safe reinforcement learning aims to ensure that a certain set of constraints be not violated \cite{Garcia2015ComprehensiveS}.
+This family of approaches is useful for cases when it is required that certain states of the environment are to be avoided. 
+Sometimes, however, it is more sound to phrase the said requirements in terms of Lyapunov stability and other similar notions that imply attraction of the given environment to a particular state or set of states. 
+For instance, a guarantee that a reinforcement learning driven airplane will land at the specified location can be provided by constructing a formal proof that the respective state of the environment is globally asymptotically stable. 
+A number of works are known on reinforcement learning with guarantees of the latter kind which are reviewed in this section.
+But first, we give an overview of contemporary popular approaches considered oftentimes as standard baselines for benchmarking novel agents.
+Popular implementation tweaks are also overviewed.
+
+\subsection{Popular Baselines}
+
+Some simple policy gradient methods, such as REINFORCE \cite{Baxter2001Infinitehorizo,Sutton1999PolicyGradient,Williams1992Simplestatisti,Kakade2001naturalpolicy,Peters2006Policygradient}, are direct adaptations of stochastic approximation theory, while more advanced methods introduce sophisticated elements like step size adjustments, critic learning, and batch sampling.
+The refinement and improvement of reinforcement learning agents remains an active area of research.
+Among the foundational methods are deterministic policy gradient (DDPG) \cite{Silver2014DeterministicP} and proximal policy optimization (PPO) \cite{Schulman2017ProximalPolicy}, with DDPG being particularly suited for problems involving continuous action spaces, such as those in robotics \cite{Lillicrap2016Continuouscont}.
+
+Various implementation techniques, including value, gradient, and reward clipping, as well as reward and layer scaling, have been explored in trust region policy optimization and PPO \cite{Engstrom2019Implementationa}.
+It has been shown that without these enhancements, PPO performs similarly to trust region policy optimization.
+
+Additionally, generalized advantage estimation (GAE) was applied in vanilla policy gradient (VPG) and PPO to mitigate common pitfalls associated with value loss clipping \cite{Schulman2018HighDimensiona,Andrychowicz2020Whatmatterspo,Huang2024PPOClipAttain}.
+Large batch sizes have consistently been shown to improve agent neural network convergence, as noted in recent work \cite{Nikulin2023QEnsembleOffl,Akimov2023LetOfflineRL,Nikulin2023AntiExploratio,You2020LargeBatchOpt,Ginsburg2018LargeBatchTra}.
+Alongside GAE and large replay buffer samples (greater than 256), various implementation tricks were suggested \cite{Furuta2021CoAdaptationA,Engstrom2020Implementation,Paine2020Hyperparameter,Yang2020OfflinePolicy,Henderson2019DeepReinforcem}.
+Policy iteration format critic learning, inspired by \cite{Song2019Vmpopolicy}, may be incorporated to stabilize policy gradients without the need for excessive entropy tuning.
+
+Exploration in reinforcement learning presents its own set of challenges, as discussed by \cite{Wang2020Strivingsimpli}, who show that squashed actions can negatively impact exploration.
+A truncated normal distribution for action selection may be employed, ensuring somewhat natural exploration behaviors.
+This is supported by the work\cite{Fujita2018Clippedaction}, which suggested that without such a distribution, problematic Q-function estimations could arise.
+
+Also worth noting is the importance of $N$-step returns in improving learning with large replay buffers.
+Research by \cite{Fedus2020Revisitingfund} suggests that uncorrected $N$-step returns can be beneficial for replay strategies.
+
+Regarding current performance results of reinforcement learning on some basic systems, the following may be mentioned.
+PPO required 500k agent-environment interaction steps, as reported in \cite{Huang2024PPOClipAttain,Park2024UnveilingSigni}.
+In the inverted pendulum environment, PPO typically converges in about 80k steps \cite{Yang2022Policyoptimiza}, and for the cartpole environment, around 80–100k steps are necessary for convergence \cite{He2022Representation,Ishida2024LangPropcodeo}.
+As we see, even for systems which do not pose formidable challenges for automatic control, modern reinforcement learning agents require a multitude of episodes to converge.
+Our CALF was able to greatly outperform baselines leveraging its built-in guarantees.
+We now proceed to an overview of related methods that seek the same goal.
+
+\subsection{Reinforcement Learning with Guarantees}
+
+A considerable effort has been devoted to deriving formal guarantees in reinforcement learning, though this remains one of the greatest challenges in the field as mentioned earlier.
+Many studies on reinforcement learning with guarantees have focused on ensuring the system reaches a safe set or a goal, or avoids low-reward areas \cite{Buehrer2023Multiplicative, Yang2021WCSACWorstCas, Wen2020SafeReinforcem}.
+
+Lyapunov stability theory plays the key role in reinforcement learning and it was recognized already by Perkins and Barto \cite{Perkins2002LyapunovDesign,Perkins2001Lyapunovconstr}, with advancements made in subsequent works \cite{Chow2018Lyapunovbased,Berkenkamp2017SafeModelbase,Han2020Actorcriticre,Chang2021Stabilizingneu}.
+However, early Lyapunov-based methods were offline and required checking the Lyapunov decay property over a region of the state space during Monte Carlo agent runs.
+For example, \cite{Chow2018Lyapunovbased} introduced a safe Bellman operator to ensure the current objective estimate met Lyapunov conditions, while \cite{Berkenkamp2017SafeModelbase} used state space partitioning and required confidence intervals on the environment’s statistical model.
+Offline methods cannot guarantee stability during every learning episode, in general.
+Online Lyapunov-based reinforcement learning designs, inspired by adaptive control techniques \cite{Zhang2011Datadrivenrob}, have emerged, with more sophisticated examples in \cite{Vamvoudakis2015Asymptotically}.
+This approach was later refined and applied in various settings \cite{Yang2019Provablyglobal,Wei2020DiscreteTimeI,Su2020DecentralizedE,Zhang2020RobustOptimal,Jha2019InitialExcitat}.
+The key idea is to use robustifying controls \cite{Polycarpou2003lineapproximat}, although these can interfere with learning if certain properties \eg boundedness of input coupling, are not met.
+Other Lyapunov-based approaches rely on the optimization objective as a Lyapunov candidate, as seen in \cite{Vamvoudakis2015Asymptotically,Kamalapurkar2016Modelbasedrei}.
+These methods often impose assumptions on the environment dynamics, such as second-order differentiability \cite{Bhasin2013novelactorcri}, linearity \cite{Vamvoudakis2017Qlearningcont}, or global Lipschitz conditions \cite{Vrabie2012OptimalAdaptiv}.
+
+The work \cite{Emam2022SafeReinforcem} combined Robust Control Barrier Functions (RCBFs) with reinforcement learning to promote exploration in high-reward areas while controlling continuous tasks.
+By incorporating a differentiable RCBF safety layer into the Soft Actor-Critic (SAC) framework, this method provides real-time safety guarantees while optimizing the robot's navigation behavior.
+The key innovation here is the ability to maintain safety guarantees during exploration without sacrificing learning performance.
+This approach ensures that the learned policies balance safety and task performance effectively.
+However, for more general systems, the design of a control barrier function can be highly sophisticated.
+
+Another method, called Projection-Based Constrained Policy Optimization (PCPO), was introduced in \cite{Yang2020ProjectionBase} to optimize reward functions while ensuring that certain state constraints are respected through a projection step.
+By iteratively improving the policy and projecting it back onto the constraint set, PCPO achieves more efficient constraint satisfaction compared to baseline approaches studied in the paper.
+
+The work of \cite{Chow2019Lyapunovbased} also made important contributions by presenting a method for optimizing policies within the framework of constrained Markov decision processes (CMDPs), using Lyapunov functions to provide formal guarantees of stabilization at every stage of training.
+By leveraging deep deterministic policy gradient (DDPG) and proximal policy optimization (PPO), this approach balances the robot's need to explore while adhering to constraints during navigation.
+The method has been successfully applied in both simulations and real-world indoor robot navigation tasks, offering a robust solution to safe and efficient exploration in dynamic environments.
+However, it should be noted that this approach assumes a pre-existing Lyapunov function.
+
+Similarly, \cite{Han2020ActorCriticRe} proposed an actor-critic reinforcement learning framework that guarantees system stability -- an essential requirement for real-world robotic applications, particularly in nonlinear and high-dimensional control tasks.
+Their method uses Lyapunov’s method to ensure the stability of the learned policies, allowing the system to recover when uncertainties arise.
+
+In another related approach, \cite{Huh2020Safereinforcem} introduced a model-free reinforcement learning method that integrates probabilistic reachability analysis with Lyapunov-based techniques to ensure safety.
+This method constructs a Lyapunov function during policy evaluation to provide safety guarantees and guide exploration, gradually expanding the set of states the robot can explore while adhering to constraints.
+However, this method only offers probabilistic safety constraints.
+
+Further advancements were made by \cite{Xiong2022ModelfreeNeur}, who presented a model-free neural Lyapunov control approach that merges the flexibility of deep reinforcement learning with the rigorous guarantees of Lyapunov functions.
+This method, which co-learns a Twin Neural Lyapunov Function (TNLF) alongside a control policy, offers real-time safety monitoring for robot navigation by guiding robots along collision-free trajectories using raw sensor data, such as LiDAR. Yet, this approach is not entirely risk-free and is suitable only for a specific set of navigation tasks.
+
+One important category of reinforcement learning with guarantees is the so-called shield-based reinforcement learning.
+This involves filtering out unsafe actions using a mechanism referred to as a shield, overseer, supervisor, or similar, depending on the context.
+These algorithms differ in how the shield verifies the safety of actions and provides emergency solutions.
+The design of the shield can range from a simple, manual human-based system \cite{Saunders2017TrialerrorTow} to complex formal verification software \cite{Tan2020DeductiveStabi,Platzer2008Keymaerahybrid,Platzer2009EuropeanTrain,Fulton2018Safereinforcem}.
+Unlike human overseers, formal-logic-based supervisors are inherently correct, avoiding human error, but they can be tedious to design and highly specific to the application (guidance can be found in \cite{Koenighofer2020Shieldsynthesi}).
+Extensions of supervisory safe reinforcement learning are seen in various fields.
+For instance, probabilistic shielding has been explored \cite{Koenighofer2020Safereinforcem,Koenighofer2020Shieldsynthesi}, and anticipative supervisors were tested in autonomous driving \cite{Isele2018Safereinforcem} by training an agent using real car data and testing it at a T-junction.
+Robotic manipulation under recovery (emergency) policies has also been studied \cite{Thananjeyan2021RecoveryrlSaf}.
+While human overseers in reinforcement learning are inevitably subjective and prone to errors, formal logic-based shields, while offering precision, can be challenging to design and are often highly specialized.
+
+The fusion of model-predictive control and reinforcement learning is an active research area (see \eg \cite{Zanon2020SafeReinforcem,Zanon2019Practicalreinf,Koller2018LearningBased,Berkenkamp2017SafeModelbase,Berkenkamp2019Safeexploratio}).
+Different fusion methods focus either on model learning or on safety constraints \cite{Karnchanachari2020PracticalReinf,Lowrey2018Planonlinelea,Amos2018Differentiable,Hoeller2020DeepValueMode,East2020InfiniteHorizo,Reddy2019LearningHuman,Finn2017Deepvisualfor,Karnchanachari2020PracticalReinf,Asis2020FixedHorizonT}.
+A well-known approach, Dreamer, applies the predictive philosophy of model-predictive control, with the term "imagination" replacing the classical "prediction" \cite{Hafner2020DreamControlL,Wu2023DaydreamerWorl}.
+Dreamer can be considered a variant of adaptive model-predictive control and relies heavily on a local backup policy \cite{Koehler2021Computationally,Nubert2020SafeFastTrack}.
+Model-predictive control has robust machinery for ensuring closed-loop stability, such as terminal costs, constraints, and contraction tools.
+For example, Zanon et al. \cite{Zanon2020SafeReinforcem,Zanon2019Practicalreinf} proposed using robust model-predictive control to guarantee the safety of reinforcement learning by updating policy parameters to optimize a finite-horizon objective while respecting safety constraints, though this was implemented only in linear systems.
+Some challenges, such as safe exploration and model estimation, remained unresolved.
+More model-predictive control-focused approaches, like learning-based predictive control \cite{Koller2018LearningBased,Berkenkamp2017SafeModelbase}, start with a safe set and policy, constructing a predictive agent that solves an model-predictive control optimization problem or falls back on the safe policy when necessary.
+This approach requires a well-calibrated model and solving a generalized eigenvalue problem at each time step.
+
+
+\subsection{Concluding Analysis of Related Work}
+
+\textbf{Two common patterns} from the analysis of the related work can be identified:
+\begin{enumerate}
+	\item no formal guarantees are provided, but no prior knowledge is required.
+	\item rigorous guarantees are provided, but prior knowledge or ad hoc derivations are necessary.
+\end{enumerate}
+This distinction arises from the fact that achieving both full advantages likely results in an intractable problem.
+Indeed, quadratically constrained quadratic programming is NP-hard \cite{Pardalos1991Quadraticprogr}, and, consequently, nonlinear optimal control problems, feasibility problems, hard-constrained MDPs, and other formalizations common in reinforcement learning with guarantees for robotics are similarly challenging.
+Therefore, algorithms that can produce provably safe policies in an end-to-end fashion are often computationally inefficient or applicable only to a restricted subset of problems.
+CALF, in contrast, has neither of the above stated limitations.
+It was demonstrated to efficiently improve a given nominal policy while preserving its guarantees.
+This claim is backed by a detailed formal analysis, extensive simulation and experimental studies featured in published and to-appear research works.
+
+\subsection{Popular Software}
+
+Speaking of popular software for implementing and benchmarking reinforcement learning agents,  \href{https://github.com/vwxyzjn/cleanrl}{CleanRL} and \href{https://stable-baselines.readthedocs.io/en/master/}{Stable Baselines} are worth special attention.
+The latter is in many cases the default choice.
+In both, the main tool is PyTorch, the most popular engine for neural networks in Python.
+There is also a great number of environment libraries enabled by Unity, MuJoCo Physics Simulator, Gazebo, PyBullet, Gymnasium etc.
+It is noteworthy that reinforcement learning practitioners predominately use open-source software and programming languages, primarily Python, unlike control engineers who mostly used MATLAB and Simulink.
+The author of this thesis, driven by almost two-decade experience with MATLAB and Simulink, created his own framework titled ``Rcognita'' \cite{Osinenko2023rcognitaframew} which then evolved into ``Regelum''\footnote{See \href{https://regelum.aidynamic.group}{\texttt{regelum.aidynamic.group}}} \cite{Osinenko2024Regelumframewo}.
+The idea behind regelum was to create an open-source, modular (cf. Simulink) tool which could be found comfortable to work with by researcher from the both described fields.
+Regelum utilizes some implementation tricks of Stable Baselines and integrates some agents from CleanRL, such as soft actor-critic (SAC) and Twin Delayed Deep Deterministic (TD3).
+It also has integration of CasADi \cite{Andersson2018CasADisoftware}, as well as Hydra (a framework for smooth configuration), MLFlow etc.

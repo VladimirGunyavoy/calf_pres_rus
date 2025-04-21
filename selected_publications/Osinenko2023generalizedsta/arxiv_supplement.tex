@@ -1,0 +1,1281 @@
+\documentclass[letterpaper, 10 pt, conference]{ieeeconf}  % Comment this line out if you need a4paper
+
+%\documentclass[a4paper, 10pt, conference]{ieeeconf}      % Use this line for a4 paper
+
+\IEEEoverridecommandlockouts                              % This command is only needed if 
+                                                          % you want to use the \thanks command
+
+\overrideIEEEmargins                                      % Needed to meet printer requirements.
+
+%In case you encounter the following error:
+%Error 1010 The PDF file may be corrupt (unable to open PDF file) OR
+%Error 1000 An error occurred while parsing a contents stream. Unable to analyze the PDF file.
+%This is a known problem with pdfLaTeX conversion filter. The file cannot be opened with acrobat reader
+%Please use one of the alternatives below to circumvent this error by uncommenting one or the other
+%\pdfobjcompresslevel=0
+%\pdfminorversion=4
+% See the \addtolength command later in the file to balance the column lengths
+% on the last page of the document
+
+% The following packages can be found on http:\\www.ctan.org
+\usepackage{graphics} % for pdf, bitmapped graphics files
+\graphicspath{{gfx/}}
+\usepackage{epsfig} % for postscript graphics files
+\usepackage{mathptmx} % assumes new font selection scheme installed
+\usepackage{times} % assumes new font selection scheme installed
+\usepackage{amsmath} % assumes amsmath package installed
+\usepackage{amssymb}
+\usepackage{soul,color}
+\usepackage{url} 
+\usepackage{siunitx}
+\usepackage{subcaption}
+\usepackage{scalerel}
+
+
+\usepackage{tikz}
+\usetikzlibrary{shapes}
+
+% \usepackage[numbers]{natbib}
+
+% \theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% AIDA %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\usepackage{xspace}
+\usepackage{soul}
+\usepackage{mathtools}
+\usepackage{makecell}
+%\usepackage{cite}
+\usepackage{todonotes}
+\usepackage{nicefrac}
+
+%%%% Arrow notation
+\newcommand{\ra}{\rightarrow}
+\newcommand{\rra}{\rightrightarrows}
+\newcommand{\la}{\leftarrow}
+
+%%%% Abbreviations
+\newcommand{\ie}{\unskip, i.\,e.,\xspace}
+\newcommand{\eg}{\unskip, e.\,g.,\xspace}
+\newcommand{\pd}{p.\,d.\xspace}
+\newcommand{\sut}{\text{s.\,t.\,}}
+\newcommand{\rt}{r.\,t.\xspace}
+
+%%%% Wraps
+\newcommand{\nrm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\diag}[1]{\ensuremath{\text{diag}}\left(#1\right)}
+\newcommand{\abs}[1]{\left\lvert#1\right\rvert}
+\newcommand{\scal}[1]{\left\langle#1\right\rangle}
+\newcommand{\tr}[1]{\ensuremath{\text{tr}}\left(#1\right)}
+\newcommand{\E}[1]{\mathbb E\left[#1\right]}
+\newcommand{\PP}[1]{\mathbb P\left[#1\right]}
+
+%%%% Set notation
+\newcommand{\N}{\ensuremath{\mathbb{N}}}
+\newcommand{\Z}{\ensuremath{\mathbb{Z}}}
+\newcommand{\Q}{\ensuremath{\mathbb{Q}}}
+\newcommand{\R}{\ensuremath{\mathbb{R}}}
+
+\newcommand{\C}{\ensuremath{\mathbb{C}}}
+%\renewcommand{\C}{\ensuremath{\mathbb{C}}}  % In case of error with the \C command
+
+\newcommand{\T}{\ensuremath{\mathbb{T}}}
+\newcommand{\X}{\ensuremath{\mathbb{X}}}
+\newcommand{\Y}{\ensuremath{\mathbb{Y}}}
+\newcommand{\F}{\ensuremath{\mathbb{F}}}
+
+\newcommand{\U}{\ensuremath{\mathbb{U}}}
+%\renewcommand{\U}{\ensuremath{\mathbb{U}}}  % In case of error with the \U command
+
+\newcommand{\sm}{\ensuremath{\setminus}}
+\newcommand{\set}[1]{\ensuremath{\mathbb{#1}}}
+
+\let\oldemptyset\emptyset
+\let\emptyset\varnothing
+
+%%%% Miscellaneous commands
+\newcommand*\diff{\mathop{}\!\mathrm{d}}
+\newcommand{\eps}{\ensuremath{\varepsilon}}
+\newcommand{\sgn}{\ensuremath{\text{sgn}}}
+\newcommand{\spc}{\ensuremath{\,\,}}
+\newcommand{\diam}{\ensuremath{\text{diam}}}
+\newcommand{\dom}{\ensuremath{\text{dom}}}
+\newcommand{\ramp}{\ensuremath{\text{ramp}}}
+\newcommand{\pdiff}[2]{ \ensuremath{ \frac{\partial {#1}}{\partial {#2}} } }
+
+\newcommand{\ball}{\ensuremath{\mathcal B}}
+\newcommand*\circled[1]{\tikz[baseline=(char.base)]{\node[shape=circle,draw,inner sep=1pt] (char) {#1};}}
+
+\newcommand{\co}{\ensuremath{\overline{\text{co}}}}
+
+\DeclareMathOperator*{\argmin}{arg\,min}
+\DeclareMathOperator*{\argmax}{arg\,max}
+
+%%%% Review
+\newcommand{\red}[1]{\textcolor{red}{#1}}
+\newcommand{\blue}[1]{\textcolor{blue}{#1}}
+\definecolor{dgreen}{rgb}{0.0, 0.5, 0.0}
+\newcommand{\green}[1]{\textcolor{dgreen}{#1}}
+
+\DeclareMathOperator*{\concat}{\scalerel*{+}{\textstyle\sum}}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%DOCUMENT%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\newcommand{\lip}[2]{\ensuremath{\text{Lip}_{#2}\left(#1\right)}}
+
+\newtheorem{dfn}{Definition}
+\newtheorem{asm}{Assumption}
+\newtheorem{fct}{Fact}
+\newtheorem{prp}{Proposition}
+\newtheorem{lem}{Lemma}
+\newtheorem{thm}{Theorem}
+\newtheorem{crl}{Corollary}
+\newtheorem{rem}{Remark}
+\newtheorem{exm}{Example}
+\newtheorem{prb}{Problem}
+\newtheorem{cas}{Case}
+
+\newcommand{\SH}{S\&H\xspace}
+
+\newcommand{\D}{\ensuremath{\mathcal{D}}}
+\newcommand{\A}{\ensuremath{\mathcal{A}}}
+\newcommand{\K}{\ensuremath{\mathcal{K}}}
+
+\newcommand{\bigo}[1]{\ensuremath{\mathcal O \left(#1\right)}}
+
+\newcommand{\wrt}{w.~r.~t.\xspace}
+\newcommand{\wlg}{w.~l.~g.\xspace}
+
+\newcommand{\sea}{\searrow}
+
+% \input{preamble-AIDA.tex}
+\usepackage{multirow}
+
+\usepackage{amsmath}
+
+\newcommand*{\ml}[1]{\llap{$\displaystyle#1$}}
+
+\usepackage{algorithm}
+\usepackage{algorithmic}
+
+\usepackage{svg}
+
+% \usepackage{hyperref}
+% assumes amsmath package installed
+% \usepackage[backend=biber]{biblatex}
+\title{\LARGE \bf
+A generalized stacked reinforcement learning method for sampled systems
+% A Predictive Reinforcement Learning Method for Continuous-Time Environments
+}
+
+\author{Pavel Osinenko, Dmitrii Dobriborsci, Grigory Yaremenko, Georgiy Malaniya}
+
+% <-this % stops a space $^{1}$
+% \thanks{*Equal contribution}% <-this % stops a space
+% \thanks{$^{1}$ Affiliation anonymized}%
+%\thanks{All authors are affiliated with the Skolkovo Institute of Science and Technology, Bolshoy blvd., 30, b. 1, Moscow 121205, Russia.}
+
+\setlength {\marginparwidth }{2cm}
+\begin{document}
+
+\maketitle
+\thispagestyle{empty}
+\pagestyle{empty}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{abstract}
+A common setting of reinforcement learning (RL) is a Markov decision process (MDP) in which the environment is a stochastic discrete-time dynamical system.
+Whereas MDPs are suitable in such applications as video-games or puzzles, physical systems are time-continuous.
+A general variant of RL is of digital format, where updates of the value (or cost) and policy are performed at discrete moments in time.
+The agent-environment loop then amounts to a sampled system, whereby sample-and-hold is a specific case.
+In this paper, we propose and benchmark two RL methods suitable for sampled systems.
+Specifically, we hybridize model-predictive control (MPC) with critics learning the optimal Q- and value (or cost-to-go) function.
+Optimality is analyzed and performance comparison is done in an experimental case study with a mobile robot.
+%Next, an oftentimes beneficial feature of some RL methods is their ability to function without model knowledge.
+%Whereas it may have its merits, such as ease of deployment, 
+%MPD is an abstraction that may either literally bu true \eg in video-games or puzzles -- or merely approximate 
+% An attractive direction of research is the fusion of reinforcement learning with \red{classical control methods}, especially those that employ model prediction.
+%Hybridization of predictive control methods with reinforcement learning is currently an attractive research direction.
+% \red{This work concentrates on the particular predictive algorithm, namely stacked Q-learning with a terminal value function, and its comparative analysis.}
+%This work suggests an online algorithm that generalizes reinforcement learning to a predictive setting based on simultaneous approximation of Q-function and value function. 
+%Presented theoretical analysis of the derived algorithm showed that the resulting control policy is a globally optimal one, thus validating the correctness of the proposed approach.
+%A realization of the algorithm is presented in a hybrid format, which is plausible for modeling the real physical conditions.
+%Namely, the environment is treated as continuous whereas the agent is digital (so-called sample-and-hold mode).
+%An experimental study was performed with a mobile robot in which comparison results showed improved performance and dominance of the proposed algorithm over baseline.
+% \red{shows that it is a valid dynamic programming algorithm.}
+% and shows Stacked RL-QV justification as the ordinary Q-learning.
+% Implementation of the setup is done in a hybrid environment configuration \ie sample-and-hold.
+% setting
+% It considers the system dynamics as continuous, whereas the controller is discretized. 
+% \red{Accordingly, the control actions are held constant at predefined time steps,} which is plausible for modeling the real physical conditions.
+% \red{As a simulation case study}, a canonical control example of a mobile robot parking problem is addressed via the proposed online predictive reinforcement learning algorithm.
+% This paper demonstrates the relevance of using the new online predictive reinforcement learning algorithm in continuous-time environments.
+\end{abstract}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Introduction}
+\label{sec:intro}
+
+RL showed remarkable performance in puzzles and video games \cite{silver18, berner2019dota, Vinyals2019}, while also having demonstrated certain success in industrial tasks \cite{kober2013reinforcement, luong2019applications}.
+Still, plain RL settings face performance guarantee requirements in industry, traditionally being addressed via classical control, such as MPC \cite{Lazic18Advances, Hrovat12development, Forbes15Model, kouro2015model, vazquez2016model}.
+There is {some} promising research on hybridization of MPC with RL and, generally, learning-based methods.
+%% 11 -- online, affine system, qudratic cost; 
+%% 12 -- offline; 
+%% 13 -- online, model-free, specific task
+%% 14 -- online, model-free, specific task
+%% 15 -- offline;
+%% 16 -- offline;
+%% 17 -- offline;
+%% 18 -- online, discounted, numerical experiments
+{Offline learning hybrids of RL and MPC have been proposed in an attempt to augment the learning based estimation peculiar to RL with explicit computations of MPC (see \eg \cite{Berkenkamp2017safe, Song20learning, napat20practical, hoeller20deep}). Certain challenging control engineering tasks have been handled using novel online RL-MPC approaches \cite{lenz15deep}, \cite{Drews17aggressive}. An online RL-MPC hybrid is known to produce safe policies for general affine systems with a quadratic stage cost \cite{Zanon2021safe}. Another online RL-MPC approach has been studied for nonlinear systems with discounted stage cost \cite{bhardwaj20blending}.}
+It can be seen that, although RL and MPC start off with fundamentally different {optimal control problems (finite horizon vs. infinite horizon} \cite{primbs1999nonlinear}), there is plenty of options to blend them for the sake of gaining the advantages of both.
+In this work, we study so-called stacked RL first proposed in \cite{Osinenko2017stacked} in the Q-learning format for discrete-time systems. {Stacked RL is an approach that combines model-based computation of trajectories peculiar to MPC with learnable critics peculiar to RL. Unlike conventional methods of RL such as Q-learning and policy iteration, stacked RL is an online-learning method and thus it is intended to work ``out of the box'' without any pretraining, much like in the case of MPC.}
+We generalize this approach to sample-and-hold systems and suggest a further variant of it called stacked RL-QV, where the optimal cost-to-go (or value, depending on the problem statement) function approximation is used as a terminal cost.
+This work concentrates on studying the performance of the suggested agents in experiments with a mobile robot, while the question of incorporating safety and stability constraints was addressed in \cite{osinenko2020reinforcement, beckenbach2020closed, beckenbach2018constrained}.
+
+The rest of the paper is organized as follows. 
+A theoretical background is addressed in Section \ref{sec:preliminaries}.
+The description of the new stacked RL-QV algorithm and its theoretical analysis are given in Section \ref{sec:groundwork}.
+Section \ref{sec:transition-to-practice} is concerned with a particular practical realization of the algorithm.
+Experimental results and comparison with the stacked Q-learning as per \cite{Osinenko2017stacked}, in the sample-and-hold variant, are given Section \ref{sec:case-study}.
+%and a non-holonomic integrator case study is demonstrated in the section $\eqref{sec:case-study}$.
+
+\textbf{Notation.}
+For any $z$, denote $\{z_{i|k}\}_{i=1}^N \triangleq \{z_{1|k}, \dots, z_{N|k}\} \triangleq \{z_k, \dots, z_{k+N-1}\}$, $N \in \N$, if a starting index $k \in \N$ is emphasized; otherwise, it is just $\{z_i\}^N = \{z_1, \dots, z_N\}$. 
+If $N$ in the above is omitted, the sequence is considered infinite.
+The notation $[N]$ will mean the set $\{1, 2, \dots, N\}$.
+
+%%%%%%%
+%
+%This work concentrates on the stacked Q-learning (Stacked RL-Q) that is somewhat inspired by MPC.
+%In the Stacked RL-Q problem, optimization of the finite stack of quality functions (Q-functions) is posed and it should be noticed that the complexity of both Stacked RL-Q and ordinary QL algorithms is comparable.
+%However, Stacked RL-Q optimizes not a single Q-function, but a finite stack of Q-functions. 
+%Such an optimization scheme provides insights about multiple future states and allows to fine-tune the motion trajectory more efficiently.
+%
+%Some of the mentioned techniques were studied in the previous works, such as predictive controller with a terminal cost in a discrete manner \cite{beckenbach2020closed} and stacked Q-learning comparison to stacked adaptive dynamic programming \cite{beckenbach2018constrained}.
+%Nevertheless, the main idea of this paper is that it presents a new online model predictive RL algorithm for continuous-time environments, namely stacked Q-learning with a terminal value function (Stacked RL-QV), which is compared with Stacked RL-Q and MPC.
+%
+%\textbf{Contribution.} The contribution of this paper is the following.
+%A new online model predictive algorithm Stacked RL-QV is introduced and theoretically analyzed, as well as it is demonstrated that Stacked RL-QV significantly outperforms Model Predictive Control and slightly beats Stacked RL-Q.
+%There were shown particular options to fuse predictive elements in reinforcement learning and a case study with a mobile robot shows the efficiency of the studied approaches thus demonstrating their worthiness.
+
+%Nevertheless, only recently RL started moving from rather intuitive playgrounds to technically provided settings \cite{Alshiekh18, hu2019, abeille2020efficient}.
+%Currently, it is of limited practical use due to the lack of formal guarantees \cite{kober2013reinforcement, luong2019applications}.
+%However, RL is closely related to classical control theory which is widely used in industrial tasks \cite{Hrovat12development, Forbes15Model}. 
+%\textbf{Related work.} An attractive direction of research is the fusion of RL with classical control methods, especially those that employ model prediction (i.~e. Model Predictive Control (MPC)).
+%There is a variety of research works in which MPC was extensively studied: a) in terms of industrial application for cooling a data center \cite{Lazic18Advances}, b) in combination with convolutional neural networks for an autonomous driving task \cite{Drews17aggressive}, c) as a linear quadratic MPC for safe imitation learning \cite{east20}, d) as a controller for real robot online learning \cite{napat20practical}, e) through the combination of model-based and model-free approaches via so-called DeepMPC \cite{amos18Differentiable}, g) as a combination of model-based trajectory optimization and value function estimation via so-called DMPC \cite{hoeller20deep}, h) for studying of robot control via the approach of selecting high-level decision variables for the low-level MPC controller \cite{Song20learning}.
+%The application of MPC theory in reinforcement learning is gaining interest, although certain questions remain open such as stability and safety guarantees, as well as reduction of training time.
+%This paper addresses the second question through the use of the online model predictive algorithm.
+% Algorithm based on fusion of RL and MPC
+% f) as a series of local Q-function approximations for real-time performance improvement \cite{bhardwaj20blending},
+
+%MPC is actively used in industry due to its computational efficiency and reliability \cite{kouro2015model, vazquez2016model}.
+%Its main difference from the other classical predictive methods is that an MPC optimization scheme is performed on a finite horizon, whereas the classical Q-learning (QL) algorithm is optimized on an infinite one.
+% Nevertheless, this work \red{is still done with both a finite horizon optimization and Q-functions, namely as a modification of the Q-learning problem is through the stacked Q-learning that is somewhat inspired by MPC}.
+
+% Such a modification is hypothesized to be more efficient, since the optimization occurs for the stack, in contrast to the usual Q-learning where the only one Q-function is optimized at a time.
+% \red{It is clear from literature that fusion of ... is gaining interest.
+% Along these lines the current paper presents and compare two following variants of ...
+% First ... that can be roughly understood as
+% Second}
+
+% \begin{table}[]
+% \caption{Brief predictive algorithms overview}
+% \begin{center}
+% \label{tbl:algs-overview}
+% \begin{tabular}{|c|c|c|c|}
+% \hline
+% \textrm{Full name} & \textrm{Abbreviation} & \textrm{Actor} & \textrm{Critic} \\
+% \hline
+% \textrm{Model Predictive Control} & \textrm{MPC} & $\sum$ \textrm{stage costs} & -- \\
+% \hline
+% % \textrm{QL} & \textrm{Q-function} & \textrm{TD} \\
+% \textrm{Stacked Q-learning} & \textrm{Stacked RL-Q} & $\sum$ \textrm{Q-functions} & \textrm{TD} \\
+% \hline
+% \textrm{Stacked RL-QV} & $\sum$ (\textrm{QFs} + \textrm{VF}) & \textrm{TD} \\
+% \hline
+% \end{tabular}
+% \end{center}
+% \end{table}
+
+% \begin{table}[]
+% \begin{tabular}{lllll}
+% Rollout Q-learning                                                                             & Rollout QL    & Unfolding QL &                  & TD     \\
+% Q-learning                                                                                     & QL            &              &                  &        \\
+% Full name                                                                                      & Abbreviation  & Intuition    & Actor            & Critic \\
+% \begin{tabular}[c]{@{}l@{}}Model Predictive\\ Control\end{tabular}                             & MPC           &              & sum(stage costs) &        \\
+% Stacked Q-learning                                                                             & Stacked RL-Q  & MPC + QL     & sum(Q-functions) & TD     \\
+% \begin{tabular}[c]{@{}l@{}}Stacked Q-learning\\ with a terminal \\ value function\end{tabular} & Stacked RL-QV & SQL + VF     & sum(QFs) + VF    & TD    
+% \end{tabular}
+% \end{table}
+
+% Moreover, the stacked Q-learning algorithm \red{demonstrates the specific interest}, because it has comparable computational complexity with the ordinary Q-learning, but optimizes not a single Q-function, but a finite stack of Q-functions. 
+% Such optimization scheme provides insights about multiple future states and allows to fine-tune the motion trajectory more efficiently.
+% {Moreover, the stacked Q-learning can} \red{be more beneficial} {than the ordinary Q-learning in the sense of computational complexity, because it optimizes not a single Q-function, but a finite stack of Q-functions.
+% Such optimization scenario provides insights about multiple future states and allows to fine-tune the motion trajectory more efficiently.}
+% The case study section supports mentioned hypotheses on practice.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Theoretical foundation}
+\label{sec:preliminaries}
+
+We consider an environment as a general non-linear dynamical system
+\begin{equation}
+	\label{eqn:sys}
+	\tag{sys}
+    \dot x = f(x, u),
+\end{equation}
+where $x \in \R^n$ is the state, $u \in \R^m$ is the control action $u$, and $f: \R^n \times \R^m \ra \R^n$ is the system dynamics function.
+The goal is to solve the following infinite-horizon optimal control problem:
+\begin{equation}
+    \begin{aligned}
+        \min_{\rho \in \mathcal U} J^{\rho} \left(x_0 \right) := \int \limits_{0}^{\infty} {e^{-\gamma t}}r \left(x(t), \rho(x(t)) \right) \diff t, \ {\gamma \in [0, +\infty)},
+    \end{aligned}
+\end{equation}
+where $x_0$ is the initial state, $r$ is the running cost, $\rho: \R^n \ra \R^m$ is a control policy {that belongs to some class of admissible policies $\mathcal U$ (we assume that all policies in $\mathcal U$ imply the convergence of the above integral and there exists a minimizer). Note, that unlike \cite{bhardwaj20blending} our setup allows for undiscounted stage costs.}
+This problem is given in the cost minimization format, as it is common in control, while RL usually treats $r$ as a reward and aims at its maximization.
+The integral cost is also called \textit{cost-to-go} (analogously, reward-to-go).
+The optimum of the cost-to-go satisfies the Bellman optimality principle:
+% \begin{equation}
+% 	J^*(x_k) = \min_{u_k} r(x_k, u_k) + J^*(x_{k+1}),
+% \end{equation}
+\begin{equation}
+\begin{aligned}
+	& \forall t \in [0, \infty) \ :\\ 
+	& J^*(x) := \min_{\rho \in \mathcal U} \left\{ \int \limits_{0}^{t} {e^{-\gamma t}}r(x^\rho(\tau), \rho(x^\rho(\tau)) \diff \tau + J^*(x^\rho(t)) \right\},
+\end{aligned}
+\end{equation}
+where $x^{\rho}(t)$ is the trajectory under the policy $\rho$.
+The respective minimizer $\rho^*$, that corresponds to $J^*$, is {a} (globally) optimal policy.
+Let $\eta$ be an arbitrary policy on $[0,t]$ ({head policy}).
+Then, the Bellman optimality principle can be rewritten in terms of a Q-function with an $\eta$ head:
+\begin{equation}
+    \begin{aligned}
+        Q(x| \eta) & := \int \limits_0^t {e^{-\gamma t}}r(x^\eta(\tau), \eta(\tau)){\diff t} + J^*(x^\eta(t)) \\
+	    J^*(x) & = \min \limits_\eta Q(x| \eta). 
+    \end{aligned}
+\end{equation}
+%In the following, to simplify the notation, we will omit the superscript of $x$ indicating the driving policy, when the latter is clear from the context.
+Notice that there is, in general, no limiting case of a Q-function in the time-continuous case \ie where the head policy boils down to a single action.
+%% In the following theoretical derivation, the Q-function will be meant with a non-trivial head.
+
+%In terms of a generic-tail $\rho$ Q-function, the Bellman optimality principle reads:
+% \begin{equation}
+%     \begin{aligned}
+%         \min_{u_k} Q(x_k, u_k) & = r(x_k, u_k) + J^*(x_{k+1}) \\
+% 	    J^*(x_k) & = \min \limits_{u_k} Q(x_k, u_k). 
+%     \end{aligned}
+% \end{equation}
+
+%These are basic principles that are the basis for building different algorithms, such as MPC, Q-learning, Value Iteration, Policy Iteration, and others. Further QL-based predictive algorithms are introduced.
+
+%The essence of prediction is to optimize the sequence of control actions over a horizon of Q-functions rather than on a single action.
+%It should be noted here that instead of Q-functions other functions (e.~g. value functions or advantage functions) can be used as well, although for the sake of brevity this work concentrates on Q-function-based stack prediction.
+%For the sake of terminology, Q-function approximation on a prediction horizon will be called in the following work as stack and the following variance is studied thereof.
+%In the next section theoretical analysis of a Q-learning-based algorithm, namely stacked Q-learning with a terminal value function (Stacked RL-QV) setup is presented.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Groundwork of the approach}
+\label{sec:groundwork}
+
+In this section, we discuss stacked RL in a sampled setting.
+Let $\delta$ be a sampling step size so that the policy is updated every $\delta$ units of time.
+Fix an index $k \in \N$ and let us count sampled policies $\rho_{i|k}$ on $\delta$-intervals via an index $i \in \N$ starting at $k$.
+Then, the Q-function at the $i-1$st step reads:
+\begin{equation}
+    \begin{aligned}
+        & Q^{\delta}(x((k+i-1)\delta)| \rho_{i|k}) =\\
+        & \int \limits_{(k+i-1)\delta}^{(k+i)\delta} {e^{-\gamma t}}r(x^{\rho_{i|k}}(t), \rho_{i|k})\diff t + J^*(x((k+i)\delta)),
+%        \sut \quad & x^{\rho_{i|k}}_{[(k+i-1)\delta, (k+i)\delta]} (t) := x((k+i-1)\delta) + \\
+%        & \int \limits_{(k+i-1)\delta}^{(k+i)\delta} f(x(\tau), \rho_{i|k}(\tau)) \diff \tau,
+    \end{aligned}
+\end{equation}
+where $x((k+i-1)\delta)$ is the starting state inside the sampling interval and $Q^{\delta}$ is the Q-function there.
+Let us use the shorthand notation, for a $j \in \N$, $x_{j} := x(j \delta)$.
+%\begin{equation}
+%	\label{eqn:state-sample}
+%	x_{j} := x(j \delta).
+%\end{equation}
+Notice that a sampled state trajectory satisfies, for $t \in [(k+i-1)\delta, (k+i)\delta]$, 
+\begin{align}
+%	x^{\rho_{i|k}}_{[(k+i-1)\delta, (k+i)\delta]} (t) := & x_{k+i-1} + \\
+	x^{\rho_{i|k}}(t) := & x_{i|k} + \int \limits_{(k+i-1)\delta}^{(k+i)\delta} f(x^{\rho_{i|k}}(\tau), \rho_{i|k}) \diff \tau.
+\end{align}
+In the stacked RL setting, we consider a finite horizon of the described $\delta$-intervals, starting from every step $k$.
+Let the horizon be some $N \in \N$.
+Then, let $i$ run over $[N-1]$.
+Let us consider a stack of Q-functions as follows:
+\begin{equation}
+    \begin{aligned}
+        & \bar Q(x_k|\{\rho_{i|k}\}_{i=1}^{N-1}) := \sum \limits_{i=1}^{N-1} Q^{\delta} (x_{i|k}, \rho_{i|k}). \\
+    \end{aligned}
+\end{equation}
+The optimization problem of the \textit{stacked RL-QV} is suggested in the following form, while adding a $J^*$-terminal cost (cf. stacked Q-learning \cite{Osinenko2017stacked}):
+\begin{equation}
+    \begin{aligned}
+        \min \limits_{\{ \rho_{i|k} \}_{i=1}^{N-1}} \bigg\{ & \sum \limits_{i=1}^{N-1} Q^{\delta}(x_{i|k})| \rho_{i|k}) + J^*(x_{k+N-1}) \bigg\}.
+    \end{aligned}
+\end{equation}
+Thus, the minimization is over a finite stack of sampled policies $\{\rho_{i|k}\}^{N-1}_{i=1}$.  
+%The Stacked RL-Q, can be roughly regarded as MPC with the stage cost substituted with the Q-function approximation.
+% The justification for such a setup may be done via the following Lemma. 
+% The next lemma shows that Stacked RL-Q is a valid dynamic programming algorithm. 
+The next theorem shows that the optimal policy resulting from the Stacked RL-QV yields the globally optimally policy \ie the minimizer of $J^*$.
+% \section{SQL lemma.} \label{sec:lemma}
+
+\begin{rem}
+``Collapse of Q-learning" is a phenomenon that occurs when Q-learning is applied to discretized continuous-time systems.
+If $\delta$ is small, then $Q^\delta(x, u) \approx J^*(x)$, which makes the updates ill-behaved \cite{Tallec19making}.
+Using a stack of Q-functions to perform such an update remedies this issue.
+Observe that if for some fixed parameter $a$ one were to choose $N$ in such a way that $N > \frac{a}{\delta}$, then this would prevent the collapse of the stack $\bar{Q}(\cdot)$ to the $N$-fold optimal cost-to-go function $N\cdot J^*(\cdot)$.
+%% Though it must be noted that other approaches to remedy the collapse of Q-learning have been proposed (see \cite{Tallec19making}, \cite{Doya00reinforcement}).
+{Approaches to remedy the collapse of Q-learning are known.
+For instance, in \cite{Tallec19making} and \cite{Doya00reinforcement} the Q-function is replaced with the advantage function that carries the same information but does not collapse as $\delta$ tends to $0$.
+Deep advantage updating implies that the optimal value function (in our context, cost-to-go) be too learned alongside with the advantage function $A$.
+Although the main purpose of stacking in the current work is not to avoid Q-learning collapse in a continuous time setting \textit{per se}, the idea of stacking could be extended to the case of learning the advantage function.
+This is however beyond the scope of this work.
+Furthermore, we explicitly stress the sampled character of the agent \ie $\delta$ is always assumed strictly positive.
+}
+%while $A$ cannot be updated meaningfully if the critic fails to approximate the value function with sufficient precision.}}
+\end{rem}
+
+\begin{theorem}
+\label{thm:stacked-QL}
+% \begin{theorem}
+% \begin{lemma}
+
+{Let $\{x^*_{k + i}\}_{i = 0}^{N - 1}$ be an optimal trajectory starting at $x_k$ and for any other trajectory $\{\bar{x}_{k + i}\}_{i = 0}^{N - 1}$, such that $\bar{x}_k = x_k$,  it holds that $\sum_{i = 1}^{N - 1} J^*(x^*_{k + i}) \leq \sum_{i = 1}^{N - 1} J^*(\bar{x}_{k + i})$. Then}
+
+\begin{equation}
+	\label{lemma:V*-leq-Gamma-1}
+\begin{aligned}
+        & \min \limits_{\{ \rho_{i|k} \}_{i=1}^{N-1}} \left(\sum \limits_{i=1}^{N-1} Q^{\delta}(x_{i|k}| \rho_{i|k}) + J^*(x_{k+N-1})\right) = \\
+        & \sum_{i=1}^{N-1} \min \limits_{\rho_{i|k}} Q^{\delta}(x_{i|k}| \rho_{i|k}) + J^*(x_{k+N-1})\\
+%        & \quad \quad \forall k \in \N_{\geq 0},  
+    \end{aligned}
+\end{equation}
+%\ie optimization of a stacked Q-function is equivalent to  
+%This means, that the optimal policy coming from the usual QL is the same as the optimal policy obtained from the optimization of the stack of multiple Q-functions, so-called Stacked QL.
+\end{theorem}
+% \end{theorem}
+{
+\begin{crl}
+Minimizing $\bar{Q}$ yields an optimal policy under the aforementioned assumption.
+\end{crl}
+}
+{
+\begin{rem}
+Note, that
+\begin{equation}
+\begin{aligned}
+       & \bar Q(x_k|\{\rho_{i|k}\}_{i=1}^{N-1}) =  \\
+       & \underbrace{\int_{k\delta}^{(k + N - 1)\delta}e^{-\gamma t}r\big(x(t), \rho(x(t))\big)\diff t}\limits_{\text{MPC cost function}} + \sum \limits_{i=1}^{N - 1} J^*(x_{k+i}). 
+    \end{aligned}
+\end{equation}
+One can observe that $\bar{Q}$ is essentially MPC cost complemented with additional information from beyond the prediction horizon. We have the learning aspects of RL combined with the act of looking several steps ahead, peculiar to MPC. This is the main motivation of stacked RL.
+\end{rem}}
+
+
+\begin{asm}
+\label{asm:main}
+Let $f(x, u)$ from \eqref{eqn:sys} be locally Lipschitz continuous in $x$ uniformly in $u \in \U$, let $\U$ be compact and let $\abs{r(\cdot, \cdot)}$, $\nrm{f(\cdot, \cdot)}$  be upper semi-continuous.
+\end{asm}
+
+The following theorem illustrates how for a sufficiently high sampling frquency the difference between the two metrics in \eqref{lemma:V*-leq-Gamma-1} is negligible.
+
+{\begin{theorem}
+Assumption \ref{asm:main} implies
+\begin{equation}
+	\label{thm:delta}
+\begin{aligned}
+        & \min \limits_{\{ \rho_{i|k} \}_{i=1}^{N-1}} \left(\sum \limits_{i=1}^{N-1} Q^{\delta}(x_{i|k}| \rho_{i|k}) + J^*(x_{k+N-1})\right) - \\
+        & \left(\sum_{i=1}^{N-1} \min \limits_{\rho_{i|k}} Q^{\delta}(x_{i|k}| \rho_{i|k}) + J^*(x_{k+N-1})\right) \xrightarrow{\delta \rightarrow 0} 0. \\
+    \end{aligned}
+\end{equation}
+\end{theorem}}
+
+
+
+In the next section, we discuss a particular realization of the stacked RL-QV algorithm using a double-critic for a sample-and-hold system, which is the simplest form of sampled system, in which the sampled policies simplify just to constant actions.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{A realization in sample-and-hold setting}
+\label{sec:transition-to-practice}
+
+\begin{figure*}[ht!]
+\centering
+\begin{subfigure}[b]{0.49\textwidth}
+    \includegraphics[width=\textwidth]{gfx/flowchart.png}
+    \caption{Core of software setup using \texttt{rcognita} Python framework.}
+\end{subfigure}
+\begin{subfigure}[b]{0.49\textwidth}
+    \includegraphics[width=\textwidth]{gfx/tb3.jpg}
+    \caption{Robotis TurtleBot3 and experimental environment}
+\end{subfigure}
+\caption{Software and hardware experimental setup}
+\label{fig:softhard}
+\end{figure*}
+
+% \red{we demonstrated a particular realization using neural networks. start with positive, not negative}
+
+% \red{as actor taken actor in baseline (and for it there is no critic)}
+
+%In practice, policies are implemented inside time intervals as finitely described waveforms, rather than functions.
+% In practice, piece-wise continuous functions as control policies are not used due to the difficulties in real-application realization. 
+%As the simplest case, constant control actions can be used for it as it is one of the most plausible ways to design the behavior of digital controllers in a continuous-time environment.
+%Such a closed-loop (environment and controller) system design is called hybrid, which means that control actions are discretized in a continuous-time environment.
+%Such discretization technique is called Sample-and-hold (S\&H).
+
+The sample-and-hold setting can be described as follows:
+\begin{equation}
+	\label{eqn:full-sys-sh}
+	\tag{sys-$\delta$}
+    \begin{aligned}
+        & \mathcal D x = f(x, u^\delta), \spc x(0) = x_0 \\
+        & x_{i|k} := x((k+i-1) \delta), \spc k \in \N \\
+        & u^\delta(t) \equiv u_{i|k} = \rho(x_{i|k}), \spc t \in \left[ k\delta, (k + i)\delta \right],
+    \end{aligned}
+\end{equation}
+where $\mathcal D$ is a suitable derivative operator, $u^\delta$ is a control signal sampled at $\delta$-steps, $\rho: \R^n \ra \R^m$ is a policy to be applied sample-wise, and $\delta > 0$ is the sampling time as before.
+% As for short notation of SH setting the following form is used
+% \begin{equation}
+%     \label{eqn:short-sys-sh}
+%     \mathcal D^+ x = f(x, u^\delta).
+% \end{equation}
+For any $k \in \N$, the state $x^{u_k}(t)$ at $t \geq k \delta$ under $u_k$ satisfies
+\begin{equation}
+    \label{eqn:sh}
+     x^{u_k}(t) := x_k + \int \limits_{k \delta}^t f \left(x(\tau), u_k \right) d\tau.
+\end{equation}
+When predicting these sampled states in practice, one has to use an approximation, in general \eg a numerical integration scheme.
+The Euler scheme is the simplest one:
+\begin{equation}
+    \label{eqn:Euler}
+    \hat x_{i+1|k} = \hat x_{i|k} + \delta f(\hat x_{i|k}, u_{i|k}),
+\end{equation}
+where $\hat x_{i|k}$ denotes the approximate state.
+Whereas tabular methods of RL can effectively compute the Q- and/or value function, they are not suitable for online application, which is usually tackled using temporal-difference (TD).
+An actor-critic structure with neural networks is then employed to approximate the optimal Q- and/or value (or cost-to-go) function using the TD.
+In this work, we consider a double-critic structure, that approximates both, as follows:
+%In practice, Q-functions and value functions cannot always be computed exactly, that is why a temporal-difference-based critic can be employed to compute approximate stacked Q-function and a terminal value function.
+%This can be done \eg using neural networks \ie so-called parametrization of a model is introduced.
+%Thus, Q-function and value function approximators can be expressed as follows
+\begin{equation}
+    \begin{aligned}
+        \hat{Q}(x,u; w) & := \langle w, \varphi_Q (x, u) \rangle, \hat J(x; v) := \langle v, \varphi_V (x) \rangle \\
+        \varphi_Q (x, u) & := \concat_{k=0}^{n + m - 1}\concat_{i - j = k}\left((x^T, u^T)^T(x^T, u^T)\right)_{ij}, \\
+        \varphi_V (x) & := \concat_{k=0}^{n - 1}\concat_{i - j = k}\left(xx^T\right)_{ij}, \\
+    \end{aligned}
+\end{equation}
+where $w, v$ are the weights of the $\hat Q$- and $\hat J$-critic, respectively, $\varphi_Q, \varphi_V$ are the corresponding activation functions, $\concat$ is the operator of concatenating vectors.
+We consider here shallow networks only for the ease of notation -- deep topologies can be used analogously.
+
+The critic objective can be formulated via an array of TDs formed from an experience replay as follows:
+\begin{equation}
+    \begin{aligned}
+	\label{eqn:critic-cost}
+	& \min \limits_{w_{k}, v_k} J^c(w_{k}, v_k), \\
+	\textrm{where} \\
+	& J^c(w_{k}, v_k) := \dfrac{1}{2} \sum \limits_{j=1}^{M-1} e_j^2(w_k) + \dfrac{1}{2} \sum \limits_{j=1}^{M-1}(e^2_j(v_k)), \\
+	& e_j(w_{k}) = w_{k} \varphi( x_{j|k-M}, u_{j|k-M} ) \\
+	& - {e^{-\gamma\delta}} w_{k-1} \varphi(x_{j+1|k-M}, u_{j+1|k-M}) - r(x_{j|k-M}, u_{j|k-M}), \\
+	& e_j(v_{k}) = v_{k} \varphi( x_{j|k-M}, u_{j|k-M} ) \\
+	& - {e^{-\gamma\delta}} v_{k-1} \varphi(x_{j+1|k-M}, u_{j+1|k-M}) - r(x_{j|k-M}, u_{j|k-M}), \\
+	\end{aligned}
+\end{equation}
+and $w_{k}, v_{k}$ are the vectors of the critic neural network weights to be optimized over, $w_{k-1}, v_{k-1}$ are the vectors of the weights from the previous time step, $M$ is the size of the experience replay. 
+
+The actor objective can be expressed in the following form, according to the stacked RL-QV principle:
+\begin{equation}
+    \begin{aligned}
+        \min_{\{u_{i|k}\}_{i=1}^{N-1}} \spc & J^a \left( x_k|\{u_{i|k}\}_{i=1}^{N-1}; w_{k-1} \right) \\
+        & = \sum_{i=1}^{N-1} \hat{Q}(\hat x_{i|k}, u_{i|k}; w_{k-1}) + \hat J(\hat x_{N|k}; v_{k-1}), \\
+        \sut \spc & \hat x_{i+1|k} = \hat x_{i|k} + \delta f(\hat x_{i|k}, u_{i|k})
+    \end{aligned}
+\end{equation}   
+
+The overall actor-critic realization of the stacked RL-QV in a sample-and-hold setting is summarized in Algorithm \ref{alg:setup}.
+{
+\begin{rem}
+Note, that despite the fact that the critics are updated via ordinary experience replay, the online planning phase (see line 4 in Algorithm \ref{alg:setup}) involves explicitly computing future states, using the known model of the system. Ordinary MPC would evaluate a policy $\{\rho_{i|k}\}_{i=1}^{N-1}$ by first computing the corresponding trajectory $\{x_{k + i - 1}\}_{i=1}^N$ and then using the value of $\sum_{i=1}^{N - 1}r(x_{k + i - 1}, \rho_{i|k})$ to tell how good the policy is. Likewise,  RL-QV measures the goodness of a policy $\{\rho_{i|k}\}_{i=1}^{N-1}$ by first computing the corresponding trajectory $\{x_{k + i - 1}\}_{i=1}^N$ and then evaluating the obtained trajectory via critics (instead of computing the partial cost, like MPC would). This essentially makes RL-QV a version of MPC with stage costs substituted for critics.
+\end{rem}
+}
+
+\begin{algorithm*}
+    \caption{Actor-critic, sample-and-hold realization of stacked RL-QV}
+    \label{alg:setup}
+    \begin{algorithmic}[1]
+    \STATE {\bfseries Init:} $\hat Q$, $\hat J$, $\delta$, $N$, $x_k \la x_{\textrm{init}}$ $w^*_{k-1} \la w_{\textrm{init}}$, $v^*_{k-1} \la v_{\textrm{init}}$
+    \STATE $k=0$
+    \WHILE{$true$}
+        \STATE Update actor: $\{u^*_{i|k}\}_{i=1}^{N-1} \la \argmin \limits_{{\{u_{i|k}\}}^{N-1}_{i = 1}} \left( \sum \limits_{i=1}^{N-1} \hat Q (\hat x_{i|k}, u_{i|k}, w^*_{k-1}) + \hat J(\hat x_{N|k}; v^*_{k-1}) \right)$
+        \STATE Apply $u^*_{1|k}$ to the system
+        \STATE Update critics: $w^*_k, v^*_k \la \argmin \limits_{w_k, v_k} \left(\dfrac{1}{2} \sum \limits_{j=1}^{M-1} e_j^2(w_k) + \dfrac{1}{2} \sum \limits_{j=1}^{M-1}(e^2_j(v_k))\right)$ \\
+        \STATE $k \la k+1$
+    \ENDWHILE
+    \end{algorithmic}
+\end{algorithm*}
+
+%{\section{Discussion and extensions}
+
+\begin{rem}
+	\label{rem:complemented_stack}
+	To lift the assumption $\sum_{i = 1}^{N - 1} J^*(x^*_{k + i}) \leq \sum_{i = 1}^{N - 1} J^*(\bar{x}_{k + i})$ of Theorem \ref{thm:stacked-QL}, the Q-function stack may be complemented as follows:
+	\begin{multline}
+	\label{eqn:complemented}
+	Q^\circ(x_k|\{\rho_{i|k}\}_{i=1}^{N-1}) := \\
+	 \sum \limits_{i=1}^{N-1} Q^{\delta} (x_{i|k}, \rho_{i|k}) + J^*(x_{k+N-1}) + \sum_{i=1}^{N - 1}(N - i)r(x_{k + i - 1}, \rho_{i | k}). \\
+%	 \underbrace{\sum_{i=1}^{N - 1}(N - i)r(x_{k + i - 1}, \rho_{i | k})}_{\text{Additional term}}. \\
+	\end{multline}
+	In this case, one could \eg take a model $\hat{Q}(x_{i|k},u_{i|k}; w) + (N-i)r(x_{i|k},\rho_{i|k})$.
+\end{rem}
+
+\begin{theorem}
+Let
+\begin{multline}
+ \{ \bar \rho_{i|k} \}_{i=1}^{N-1} := \argmin \limits_{\{ \rho_{i|k} \}_{i=1}^{N-1}} Q^\circ(x_k|\{\rho_{i|k}\}_{i=1}^{N-1}),\\
+\end{multline}
+then $\{\bar \rho_{i|k} \}_{i=1}^{N-1}$ are optimal control inputs.
+\end{theorem}
+%The resulting algorithm is obtained by complementing line 4 of Algorithm \ref{alg:setup} with the additional term from \eqref{eqn:complemented}.}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Experimental study}
+\label{sec:case-study}
+%\textbf{Experiment design.}
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.45\textwidth]{gfx/tb3-scene.jpg}
+    \caption{The experimental polygon. The target is in the center}
+    \label{fig:cg}
+\end{figure}
+
+%\begin{figure*}[ht!]
+% \begin{subfigure}[b]{0.49\textwidth}
+%    \centering
+%        \includegraphics[width=0.7\textwidth]{gfx/kinematic-model-picture.pdf}
+%        \caption{Robot kinematic scheme}
+%        \label{kinematic}
+%    \end{subfigure}
+%    \begin{subfigure}[b]{0.49\textwidth}
+%        \centering
+%        \includegraphics[width=0.7\textwidth]{gfx/tb3-scene.jpg}
+%        \caption{Experimental scene. The target is in the center}
+%        \label{fig:cg}
+%    \end{subfigure}
+%\label{fig:kinematic}
+%\caption{Schematic of the experimental setup, where $x_b, y_b$ is a movable coordinate frame of the robot, $x_w, y_w$ is a world (global) coordinate frame, and $x_g, y_g$ is a coordinate frame of a goal position.}
+%\end{figure*}
+
+%It should be noted, that initially, position of the robot $p_b^w = \begin{bmatrix}
+%x & y & w \end{bmatrix}$  and goal $p_g^w = \begin{bmatrix}
+%x_g & y_g & w_g \end{bmatrix}$ are given in the same frame (see Fig.~\ref{kinematic}). 
+%It was required to express the coordinates of the robot in the target frame \cite{spong2020robot}.
+%At this step the transformation matrix between the robot's frame and the target's frame is used in the following form 
+%
+%\begin{equation*}
+%    T(w_g) = \begin{bmatrix}
+%\cosw_g & -\sinw_g & 0 & x_g\\ 
+%\sinw_g & \cosw_g & 0 & y_g\\
+%0 & 0 & 1 & 0 \\
+%0 & 0 & 0 & 1
+%\end{bmatrix}.
+%\end{equation*}
+%
+%Therefore, frame transformation takes the form
+%\begin{equation*}
+%    p_g^b = T p_b^w.
+%\end{equation*}
+
+The stacked RL-QV was tested in mobile robot parking problem and compared to the stacked Q-learning based on \cite{Osinenko2017stacked} (further called stacked RL-Q for consistency) and an MPC agent.
+
+The experiment consisted of a total of 150 runs.
+The robot started from different positions on a grid over an experimental polygon with a side of 4 m, turned away from the center -- the target (see Fig \ref{fig:cg}).
+The goal was to park the robot at the target while achieving a desired orientation.
+%The parking error was based on the norm of all three dimensions: $x$- and $y$-coordinates, and an angle $\alpha$.
+%The $x$ here is not be confused with the general state $x$ from the previous sections, and only refers to the $x$-coordinate from now on.
+%The accumulated stage cost over the run length was considered as the performance metric.
+%%%%
+% An experiment consisted of 2 sessions.
+% In the first session were 4 runs 300 s long each for short-horizon length study.
+% In the second session was 1 run 100 s long for a long-horizon length study.
+% The robot started from the position of the apex of a square with a side of 4 m around the origin, turned away from the latter.
+% The goal was to park the robot at the origin while achieving a desired orientation.
+% The parking error is based on the norm of all three dimensions: x- and y-coordinates, and angle. 
+% The accumulated stage cost was considered as the performance metric.
+%%%%
+
+%A model of the three-wheel robot (Fig.~\ref{kinematic}) was assumed in the following form:
+The model of the three-wheel robot was assumed in the following form:
+\begin{equation}
+\label{eqn:3w-robot}
+\begin{cases}
+\dot x = v\cos\alpha \\
+\dot y = v \sin \alpha \\
+\dot{\alpha} = \omega,
+\end{cases}
+\end{equation}
+where $x$ is the $x$-coordinate in [m], $y$ is the $y$-coordinate in [m], $\alpha$ is the orientation angle in [rad], $v$ is the linear velocity in [m/s], $\omega$ is the angular velocity in [rad/s].
+The action is $u = [v | \omega]$.
+
+% As the dynamic system, the three-wheel robot with dynamical pushing force and steering torque (a.k.a. ENDI -- extended non-holonomic double integrator) was considered. In Cartesian coordinates system description is the following:
+% \begin{equation}
+%     \label{system}
+%     \begin{aligned}
+%         & \dot{x} = v \cos \alpha, \spc \dot{y} = v \sin \alpha, \spc \dot{\alpha} = \omega, \\
+%         & \quad \dot{v} = \left( \dfrac{1}{m} F \right), \spc \dot{\omega} = \left( \dfrac{1}{I} M \right), \\
+%     \end{aligned}
+% \end{equation}
+% where $x$ -- $x$-coordinate [m], $y$ -- $y$-coordinate [m], $\alpha$ -- turning angle [rad], $v$ -- velocity [m/s], $\omega$ -- angular velocity [rad/s], $F$ -- pushing force [N], $M$ -- steering torque [Nm], $m$ -- robot mass [kg], $I$ -- robot moment of inertia around vertical axis [kg $m^2$] ($m = 10$, $I = 1$).
+
+The stage cost was taken in the following quadratic form:
+\begin{equation}
+    \begin{aligned}
+        & r = \chi^\top R \chi, \\
+    \end{aligned}
+\end{equation}
+where $\chi$ is equal either $\chi_Q$ or $\chi_J$ -- the Q- and cost-to-go function regressor, respectively -- $\chi_Q := [(x, y, \alpha)| u]$, $\chi_J := (x, y, \alpha)$, $R$ is a diagonal positive-definite matrix.
+
+%An experimental study is done on a real robot agent (Fig.~\ref{fig:softhard}) for three algorithms: Model Predictive Control, Stacked RL-Q (i.~e. stacked Q-learning), and Stacked RL-QV (i.~e. stacked Q-learning with a terminal value function).
+% A simulation study is done in a custom python framework\footnote{\url{https://github.com/AIDynamicAction/rcognita}}, that is made specifically for hybrid simulation of RL agents.
+All the experiments were performed on a Robotis TurtleBot3 using a Robot Operating System (ROS) and a Python framework for RL called \texttt{rcognita} (see Fig. \ref{fig:softhard} and the Github link \texttt{github.com/pavel-osinenko/rcognita} for more details).
+%The horizon was set to $N = 8$, and the sampling time was chose as 10 ms \ie $\delta = 0.1$, which is common for a CAN-bus in vehicles.
+Experiments were carried out in the following setups:
+\begin{enumerate}
+	\item Long-sighted horizon: $N = 12, \delta = 0.1 s$. Here, the effective prediction horizon equals 1.2 seconds (see fig.~\ref{fig:long});
+	\item Short-sighted horizon: $N = 6, \delta = 0.1 s$. The effective prediction horizon equals 0.6 seconds (see fig.~\ref{fig:short}).
+\end{enumerate}
+
+For each start on the grid, the accumulated stage costs $J_{\text{RL-Q}}, J_{\text{RL-QV}}, J_{\text{MPC}} $ were computed.
+The accumulated cost relationships
+\begin{equation}
+	J_{\text{RL-Q/MPC}} = \frac{ J_{\text{RL-Q}} } { J_{\text{MPC}} } \cdot 100\%,
+	\label{eq:rql}
+\end{equation}
+\begin{equation}
+	J_{\text{RL-QV/MPC}} = \frac{ J_{\text{RL-QV}} } { J_{\text{MPC}} } \cdot 100\%,
+	\label{eq:rql-v}
+\end{equation}
+where then computed as performance marks.
+%were calculated for each node on a mesh over the experimental polygon.
+%Namely, each $d$
+%on a ($x,y \in \left[\begin{array}{cccc} -2 & 2 \end{array}\right]$) grid was calculated as the performance mark.
+%The $x, y, \alpha$ here are the final coordinates of the robot.
+
+The results of the cost difference percentage \eqref{eq:rql} are shown in Fig.~\ref{fig:rql-long}, \ref{fig:rql-short}, while of \eqref{eq:rql-v} -- in Fig.~\ref{fig:rqlv-long}, \ref{fig:rqlv-short}.
+
+% in terms of the target distance error through time \ie a distance from the robot to the target point via the norm of the coordinates and the angle (see Fig.~\ref{fig:short_error}).
+%Q-learning-based algorithms behavior in time is more rapid due to the infinite horizon optimization mechanism, and MPC behavior is smoother and slower as a finite horizon optimization.
+%%%%
+% As for results, Q-learning modifications significantly outperform MPC in terms of target distance error through time (i.~e. distance from the controller to the target point via norm of coordinates and angle) on two prediction horizons: short ($N = 6$, Fig.~\eqref{fig:short_error}) and long ($N = 8$, Fig.~\eqref{fig:long_error}).
+% Q-learning-based algorithms time-dependence is more rapid due to the infinite horizon optimization mechanism, and MPC behavior is smoother and slower as a finite horizon optimization.
+%%%%
+It was observed that both the RL agents generally outperformed MPC in terms of the accumulated stage cost for both horizon setups (see Fig.~\ref{fig:long}--\ref{fig:short}).
+At the same time, the QV variant showed better results than the Q one.
+Notice that both have the same computational complexity for equal horizon.
+This indicated certain merits of the QV variant in the conducted experiment.
+
+{
+The results indicate that the advantage of the proposed stacked approaches over MPC strongly depends on the area of the state space, from which that agent begins its learning. It is also notable that both RL-Q and RL-QV seem to outperform MPC consistently for longer prediction horizons. Thus in a practical scenario, when MPC is done with the largest horizon that can be computed in a reasonable ammount of time, RL-Q and RL-QV seem to be superior to MPC.}
+
+{\begin{rem}
+{It is worth pointing out that, despite the fact that the considered setting does not account for noise and other kinds of stochasticity, the proposed approach managed to perform well even in the presence of the natural noises that occured in the testing environment. Thus it indicates that the approach can be utilized in a practical scenario without necessarily introducing explicit robusifying measures. }
+\end{rem}}
+
+\begin{figure*}
+	\centering
+	\begin{subfigure}[t]{0.49\textwidth}
+		\includegraphics[width=\linewidth]{contour-long-RQL.eps}
+		\caption{$J_{\text{RL-Q/MPC}}$ for long-sighted horizon. See \eqref{eq:rql}}
+		\label{fig:rql-long}
+	\end{subfigure}
+	\begin{subfigure}[t]{0.49\textwidth}
+		\includegraphics[width=\linewidth]{contour-long-RQLV.eps}
+		\caption{$J_{\text{RL-QV/MPC}}$ for long-sighted horizon. See \eqref{eq:rql-v}}
+		\label{fig:rqlv-long}
+	\end{subfigure}
+	\caption{Contour plot of accumulated cost relationships (interpolated between ticks for better view).}
+%	The contour captures the compared cost of driving the state from an initial state domain $[-2, 2]$ to a target position.}
+	\label{fig:long}
+\end{figure*}
+
+\begin{figure*}
+	\centering
+	\begin{subfigure}[t]{0.49\textwidth}
+		\includegraphics[width=\linewidth]{contour-short-RQL.eps}
+		\caption{$J_{\text{RL-Q/MPC}}$ for {short}-sighted horizon. See \eqref{eq:rql}}
+		\label{fig:rql-short}
+	\end{subfigure}
+	\begin{subfigure}[t]{0.49\textwidth}
+		\includegraphics[width=\linewidth]{contour-short-RQLV.eps}
+		\caption{$J_{\text{RL-QV/MPC}}$ for short-sighted horizon. See \eqref{eq:rql-v}}
+		\label{fig:rqlv-short}
+	\end{subfigure}
+	\caption{Contour plot of accumulated cost relationships (interpolated between ticks for better view). \\
+{Here $x$ and $y$ denote respectively frontal and lateral offsets from the desired equilibrium at $t = 0$.}}
+%	The contour captures the compared cost of driving the state from an initial state domain $[-2, 2]$ to a target position.}
+	\label{fig:short}
+\end{figure*}
+%Also, an important observation, that the Stacked RL-QV algorithm showed slightly better performance than the ordinary Stacked RL-Q while having the same computational complexity. 
+%It can be connected with the design of the proposed algorithm, that is not just an optimized stack of Q-functions, but a terminal value function is also used in optimization.
+%The obtained results emphasized the importance of further research in a direction of model predictive and stacked RL.
+
+%%%%
+% In terms of accumulated stage cost, Q-learning setups are also more efficient than MPC setup for both prediction horizons: short ($N = 6, \delta = 0.01$, Fig.~\eqref{fig:short_h_icost}) and long ($N = 8, \delta = 0.1$, Fig.~\eqref{fig:long_h_icost}).
+% Moreover, stacked QL setups demonstrate superior behavior than the Rollout Q-learning on the long horizon.
+% A possible explanation of this phenomenon is in algorithm design structure, that rollout is just a way of writing out and optimizing a one Q-function and the stacked QL optimizes a finite stack, which is a more fruitful option in the sense of forecasting. 
+% Also, an important observation, that the Stacked RL-QV showed itself as significantly more efficient than the ordinary Stacked RL-Q on both horizons while having the same computational complexity.
+% Obtained results emphasized the importance of further research in direction of Stacked RL-Q and its modification Stacked RL-QV.
+%%%%
+
+% \begin{figure}[ht]
+% \vskip 0.2in
+%     \begin{center}
+%     \centerline{\includegraphics[width=0.8\columnwidth]{gfx/flowchart.png}}
+%     \caption{Software diagram of the experimental setup}
+%     \label{fig:start}
+%     \end{center}
+% \vskip -0.2in
+% \end{figure}
+
+% \begin{figure}[ht]
+% \vskip 0.2in
+%     \begin{center}
+%     \centerline{\includegraphics[width=0.75\columnwidth]{gfx/robot-field.pdf}}
+%     \caption{Starting positions}
+%     \label{fig:start}
+%     \end{center}
+% \vskip -0.2in
+% \end{figure}
+
+% \begin{figure}[ht]
+% \vskip 0.2in
+%     \begin{center}
+%     \centerline{\includegraphics[width=0.9\columnwidth]{submission-1/gfx/kinematic-model-picture.pdf}}
+%     \caption{Robot kinematic scheme}
+%     \label{fig:kinemat}
+%     \end{center}
+% \vskip -0.2in
+% \end{figure}
+
+
+% \begin{figure}[ht]
+% \vskip 0.2in
+%     \begin{center}
+%     \centerline{\includegraphics[width=\columnwidth]{gfx/tb3.jpg}}
+%     \caption{Robotis TurtleBot3 and experimental environment}
+%     \label{fig:robot}
+%     \end{center}
+% \vskip -0.2in
+% \end{figure}
+
+%\begin{figure}[ht]
+%\vskip 0.2in
+%    \begin{center}
+%    \centerline{\includesvg[width=\columnwidth]{gfx/short-error.svg}}
+%    \caption{Distance error norm between the robot and the target point for the three compared agents: MPC, stacked RL-Q and stacked RL-QV.}
+%    % \caption{Dependence of a distance error norm between the controller and target point on the short horizon ($N = 6, \delta = 0.01$) for four selected algorithms: MPC, Rollout QL, Stacked RL-Q, and Stacked RL-QV.}
+%    \label{fig:short_error}
+%    \end{center}
+%\vskip -0.2in
+%\end{figure}
+
+% \begin{figure}[ht]
+% \vskip 0.2in
+%     \begin{center}
+%     \centerline{\includesvg[width=\columnwidth]{gfx/long-error.svg}}
+%     \caption{Dependence of a distance error norm between the controller and target point on the long horizon ($N = 8, \delta = 0.1$) for four selected algorithms: MPC, Rollout QL, Stacked RL-Q, and Stacked RL-QV.}
+%     \label{fig:long_error}
+%     \end{center}
+% \vskip -0.2in
+% \end{figure}
+%
+%\begin{figure}[ht]
+%\vskip 0.2in
+%    \begin{center}
+%    \centerline{\includesvg[width=\columnwidth]{gfx/short-h-icost.svg}}
+%    \caption{Mean accumulated stage cost under the three compared agents: MPC, stacked RL-Q, and stacked RL-QV.}
+%    % \caption{Dependence of the mean accumulated stage cost on the time on the short horizon ($N = 6, \delta = 0.01$) of the four selected algorithms: MPC, Rollout QL, Stacked RL-Q, and Stacked RL-QV.}
+%    \label{fig:short_h_icost}
+%    \end{center}
+%\vskip -0.2in
+%\end{figure}
+
+% \begin{figure}[ht]
+% \vskip 0.2in
+%     \begin{center}
+%     \centerline{\includesvg[width=\columnwidth]{gfx/long-h-icost.svg}}
+%     \caption{Dependence of the accumulated stage cost on the time on the long horizon ($N = 8, \delta = 0.1$) of the four selected algorithms: MPC, Rollout QL, Stacked RL-Q, and Stacked RL-QV.}
+%     \label{fig:long_h_icost}
+%     \end{center}
+% \vskip -0.2in
+% \end{figure}
+
+
+%\begin{figure*}
+%	\centering
+%	\begin{subfigure}[t]{0.49\textwidth}
+%		\includegraphics[width=\linewidth]{int_cost_long.pdf}
+%		\caption{Accumulated stage cost}
+%		\label{fig:cost}
+%	\end{subfigure}
+%	\begin{subfigure}[t]{0.49\textwidth}
+%		\includegraphics[width=\linewidth]{trajectory.pdf}
+%		\caption{Robot trajectory.}
+%		\label{fig:traj}
+%	\end{subfigure}
+%	\caption{Dependence of the accumulated stage cost on the time ($N = 8, \delta = 0.1$)  for: MPC, Stacked RL-Q, and Stacked RL-QV.}
+%	\label{fig:cost-traj}
+%\end{figure*}
+
+%\section{Conclusion}
+%Predictive reinforcement learning as a fusion of classic control and RL is a promising direction of research, as it aims at gaining the advantages of both.
+%This work was concerned with a particular fusion mechanism called stacked RL.
+%A new variant -- stacked RL-QV -- was suggested for sampled systems, along with its actor-critic realization in a sample-and-hold setting.
+%Optimality analysis of the approach was given.
+%An important feature of stacked RL is that it can incorporate safety constraints in the same manner as in MPC, whereas stabilizing constraints were studied in previous works.
+%This work in turn concentrated on an experimental benchmarking of two stacked RL agents -- namely, in the new QV and the baseline Q variants -- versus an MPC agent.
+%The experiments were conducted with a mobile robot.
+%The results demonstrated that the stacked RL-QV agent outperformed both its opponents.
+%Thus, it may be considered a viable, particular option for fusion of RL and MPC.
+%It demonstrates competitiveness against ordinary RL and can give a certain benefit in terms of performance.
+% It can provide better reliability and efficiency than ordinary RL and it can give a certain benefit in terms of performance.
+%Presented online model predictive algorithm, namely stacked Q-learning with a terminal value function, shown significantly superior performance than Model Predictive Control and slightly better performance than ordinary stacked Q-learning.
+% It clearly demonstrates the power of optimization on an infinite horizon as well as simultaneous optimization for the stack of multiple Q-functions rather than only one at a time.
+%It clearly demonstrates the relevance of the proposed methods as well as the benefit of simultaneous optimization for the stack of multiple Q-functions and the use of predictive RL.
+
+\appendix
+\newtheorem{thma}{Theorem}
+\begin{thma}
+% \begin{theorem}
+% \begin{lemma}
+{Let $\{x^*_{k + i}\}_{i = 0}^{N - 1}$ be an optimal trajectory starting at $x_k$ and for any other trajectory $\{\bar{x}_{k + i}\}_{i = 0}^{N - 1}$, such that $\bar{x}_k = x_k$,  it holds that $\sum_{i = 1}^{N - 1} J^*(x^*_{k + i}) \leq \sum_{i = 1}^{N - 1} J^*(\bar{x}_{k + i})$. Then}
+
+\begin{equation}
+	\label{lemma:V*-leq-Gamma}
+\begin{aligned}
+        & \min \limits_{\{ \rho_{i|k} \}_{i=1}^{N-1}} \left(\sum \limits_{i=1}^{N-1} Q^{\delta}(x_{i|k}| \rho_{i|k}) + J^*(x_{k+N-1})\right) = \\
+        & \sum_{i=1}^{N-1} \min \limits_{\rho_{i|k}} Q^{\delta}(x_{i|k}| \rho_{i|k}) + J^*(x_{k+N-1})\\
+%        & \quad \quad \forall k \in \N_{\geq 0},  
+    \end{aligned}
+\end{equation}
+
+\end{thma} 
+\begin{proof}
+    Let the optimal sampled policy sequence for the Q-function stack be denoted as:
+    \begin{equation}
+        \begin{aligned}
+            & \{ \bar{\rho}_{i|k}^{*}\}_{i=1}^{N-1} := \argmin_{\{ \rho_{i|k}\}_{i=1}^{N-1}} \left(\sum \limits_{i=1}^{N-1} Q^{\delta}(x_{i|k}| \rho_{i|k}) + J^*(x_{k+N-1})\right).
+        \end{aligned}
+    \end{equation}
+    The optimal sampled policy sequence of the element-wise Q-function optimization reads:
+    \begin{equation}
+        \begin{aligned}
+            \{ \rho_{i|k}^{*}\}_{i=1}^{N-1} := & \left\{\argmin \limits_{\rho_{i|k}} Q^{\delta}(x_{i|k}| \rho_{i|k}) \right\}_{i=1}^{N-1}. \\
+        \end{aligned}
+    \end{equation}
+    Denote the corresponding sequences of sampled state trajectories as 
+%    $\left( \{ \bar{x}^{\rho^*_{i|k}}(t)\}_{i}^{N-1}; \bar x^*_{k+N-1} \right)$
+    $\{ \bar{x}_{k + i - 1}\}_{i=1}^{N}$
+    and
+%    $\left( \{ x^{\rho^*_{i|k}}(t)\}_{i}^{N-1}; x^*_{k+N-1} \right)$
+    $\{ x^*_{k + i - 1}\}_{i=1}^{N}$
+    respectively. Note that $\{ x^*_{k + i - 1}\}_{i=1}^{N}$ is in fact an optimal trajectory.
+    
+Now, observe that    
+    
+\begin{equation}
+\label{eqn:star}
+\begin{aligned}
+& \sum_{i=1}^{N-1} \min \limits_{\rho_{i|k}} Q^{\delta}(x_{i|k}| \rho_{i|k}) + J^*(x_{k+N-1}) = \\
+& \sum_{i=1}^{N-1} Q^{\delta}(x^*_{i|k}| \rho^*_{i|k}) + J^*(x^*_{k+N-1}) = \\ 
+& \int_{k\delta}^{(k + N - 1)\delta}e^{-\gamma t}r\big(x^*(t), \rho^*(t)\big)\diff t +  J^*(x^*_{k + N - 1})  + \\ 
+& \sum \limits_{i=1}^{N - 1} J^*(x^*_{k+i}).\\
+\end{aligned}
+\end{equation}
+ At the same time
+ 
+\begin{equation}
+\label{eqn:bar}
+\begin{aligned}
+& \min \limits_{\{ \rho_{i|k} \}_{i=1}^{N-1}} \left(\sum \limits_{i=1}^{N-1} Q^{\delta}(x_{i|k}| \rho_{i|k}) + J^*(x_{k+N-1})\right) = \\
+& \sum_{i=1}^{N-1} Q^{\delta}(\bar x_{i|k}| \bar \rho_{i|k}) + J^*(\bar x_{k+N-1}) = \\ 
+& \int_{k\delta}^{(k + N - 1)\delta}e^{-\gamma t}r\big(\bar x(t), \bar \rho(t)\big)\diff t + J^*(\bar x_{k + N - 1}) +\\ 
+& \sum \limits_{i=1}^{N - 1} J^*(\bar x_{k+i}).\\
+\end{aligned}
+\end{equation}
+
+By optimality we have 
+\begin{equation}
+\label{eqn:int}
+\begin{aligned}
+& \int_{k\delta}^{(k + N - 1)\delta}e^{-\gamma t}r\big(x^*(t), \rho^*(t)\big)\diff t +  J^*(x^*_{k + N - 1}) \leq \\
+& \int_{k\delta}^{(k + N - 1)\delta}e^{-\gamma t}r\big(\bar x(t), \bar \rho(t)\big)\diff t + J^*(\bar x_{k + N - 1}).
+\end{aligned}
+\end{equation}
+
+By the theorem's assumption we have
+\begin{equation}
+\label{eqn:value}
+\sum \limits_{i=1}^{N - 1} J^*(x^*_{k+i}) \leq \sum \limits_{i=1}^{N - 1} J^*(\bar x_{k+i}).
+\end{equation}
+
+    Now, consider identities \eqref{eqn:star}, \eqref{eqn:bar}, and observe that adding the above inequalities \eqref{eqn:int} and \eqref{eqn:value} yields:
+    \begin{equation}
+    \label{eqn:less}
+\begin{aligned}
+& \sum_{i=1}^{N-1} \min \limits_{\rho_{i|k}} Q^{\delta}(x_{i|k}| \rho_{i|k}) + J^*(x_{k+N-1}) = \\
+& \int_{k\delta}^{(k + N - 1)\delta}e^{-\gamma t}r\big(x^*(t), \rho^*(t)\big)\diff t +  J^*(x^*_{k + N - 1})  + \\ 
+& \sum \limits_{i=1}^{N - 1} J^*(x^*_{k+i}) \leq \\
+& \int_{k\delta}^{(k + N - 1)\delta}e^{-\gamma t}r\big(\bar x(t), \bar \rho(t)\big)\diff t + J^*(\bar x_{k + N - 1}) +\\ 
+& \sum \limits_{i=1}^{N - 1} J^*(\bar x_{k+i}) =  \min \limits_{\{ \rho_{i|k} \}_{i=1}^{N-1}} \left(\sum \limits_{i=1}^{N-1} Q^{\delta}(x_{i|k}| \rho_{i|k}) + J^*(x_{k+N-1})\right). \\
+\end{aligned}
+    \end{equation}
+    On the other hand, the minimum of the sum is no greater than the sum of successive minima \ie:
+    \begin{equation}
+    \label{eqn:greater}
+        \begin{aligned}
+            & \min_{\{ \rho_{i|k}\}_{i=1}^{N-1}} \left(\sum \limits_{i=1}^{N-1} Q^{\delta}(x_{i|k}, \rho_{i|k}) + J^*(x_{k+N-1}) \right) \\
+            & \leq \sum_{i=1}^{N-1} \min \limits_{\rho_{i|k}} Q^{\delta}(x_{i|k}, \rho_{i|k})  +  J^*(x_{k+N-1}). \\
+        \end{aligned}
+    \end{equation}
+    Thus, by double inclusion, \eqref{eqn:less} together with \eqref{eqn:greater} imply the required identity
+    \begin{equation}
+    	\label{eqn:min-stack-sum-min}    
+        \begin{aligned}
+            & \min \limits_{\{ \rho_{i|k} \}_{i=1}^{N-1}} \left(\sum \limits_{i=1}^{N-1} Q^{\delta}(x_{i|k}, \rho_{i|k}) + J^*(x_{k+N-1})\right) = \\
+            & \sum_{i=1}^{N-1} \min \limits_{\rho_{i|k}} Q^{\delta}(x_{i|k}, \rho_{i|k}) + J^*(x_{k+N-1}).
+        \end{aligned}
+    \end{equation}
+\end{proof}
+\begin{rem}
+The sampled policies $\{\rho^*_{i|k}\}_{i=1}^{N-1}$ and $\{\bar \rho^*_{i|k}\}_{i=1}^{N-1}$  yield the same total cost.
+\end{rem}
+
+\begin{rem}
+Observe that the assumption $\sum_{i = 1}^{N - 1} J^*(x^*_{k + i}) \leq \sum_{i = 1}^{N - 1} J^*(\bar{x}_{k + i})$ can be replaced with a stronger one of the following kind:
+\begin{equation}
+J^*(x^*_{k + i}) \leq J^*(\bar{x}_{k + i}), \ i = 0,..., N - 1.
+\end{equation}
+
+Although the assumption is stronger, it is evidently easier to verify. Systems that satisfy the latter assumption are not uncommon; consider, for instance a Markov chain described by the following diagram:
+\begin{center}
+\begin{tikzpicture}[->]
+    \node[ellipse,draw] (C) at (10,10) {};
+    \node[ellipse,draw] (N) at (8,8.5) {$x_0$};
+    \node[ellipse,draw] (Y) at (12,8.5) {};
+    \node[ellipse,draw] (K) at (10,7) {};
+
+    \path (N) edge              node[above] {2} (C);
+    \path (C) edge              node[above] {2} (Y);
+    \path (N) edge              node[below] {10} (K);
+    \path (Y) edge [loop right] node {0} (Y);
+        \path (K) edge              node[below] {10} (Y);
+  \end{tikzpicture}
+\end{center}
+\end{rem}
+
+\begin{dfn}
+$H^\delta(x_0, u)$ is a function that maps $x_0 \in \X$ and $u \in \U$ to the corresponding solution $x(\cdot) : [0, \delta] \rightarrow \X$ of 
+\begin{equation}
+\left\{ \begin{aligned}
+& \dot{x} = f(x(t), u(t)) \\
+& x(0) = x_0 \\
+& u(t) := u
+\end{aligned}\right.
+\end{equation}
+\end{dfn}
+
+\begin{lem}
+\label{lem:bounded-1}
+Let Assumption \ref{asm:main} hold. Let $A \subset \X$ and $\U$ be compact sets. Then $H^\delta(A, \U) := \{H^\delta(x_0, u) \ | \ x_0 \in A, \ u \in \U \}$ is compact with respect to the uniform norm $\nrm{\cdot}_u$ in $\text{C}([0, \delta])$, and $\text{Im } H^\delta(A, \U) := \bigcup \{\text{Im } x(\cdot) \ | \ x(\cdot) \in H^\delta(A, \U)\}$ is bounded.
+\end{lem}
+
+\begin{proof}
+A direct product of compact topological spaces is a compact topological space, thus $A \times \U$ is compact. 
+
+It is known that $H^\delta(\cdot, \cdot)$ is continuous with respect to the uniform norm $\nrm{\cdot}_u$ in $\text{C}([0, \delta])$ (See Theorem 2.6 in \cite{Khalil1996-nonlin-sys}). 
+
+Continuous functions map compact sets to compact sets, thus  $H^\delta(A, \U) = H^\delta(A \times \U)$ is compact. 
+
+Since $\exists c > 0 \ \forall f \in H^\delta(A, \U) \ : \ \nrm{f}_u < c$, then obviously $\exists c > 0 \ \forall f \in H^\delta(A, \U) \ \forall v \in \text{Im }f \ : \ \nrm{v}_2 < c$, which in turn implies that $\text{Im } H^\delta(A, \U)$ is indeed bounded.
+\end{proof}
+
+\begin{dfn}
+\begin{equation}
+H^\delta_n(A, \U) := \underbrace{H^\delta(\text{Im }H^\delta(... \ \text{Im }H^\delta(A, \U) \ ..., \U), \U)}\limits_{n \text{ times}}
+\end{equation}
+\end{dfn}
+
+\begin{lem}
+Let Assumption \ref{asm:main} hold. If $A$ and $U$ are compact, then   
+\begin{equation}
+\forall n \in \mathbb{N} \ \text{Im }H^\delta_n(A, \U) \text{ is bounded.}
+\end{equation}
+\end{lem}
+\begin{proof}
+It is already known that $\text{Im }H^\delta_1(A, \U)$ is bounded. Now, let's assume that $A_n := \text{Im }H^\delta_n(A, \U)$ is bounded. Let $\bar{A}_n$ be the closure of $A_n$. By Lemma \ref{lem:bounded-1}  $\text{Im }H^\delta(\bar{A}_n, \U)$ is bounded. At the same time 
+\begin{equation}
+A_{n+1} = \text{Im }H^\delta(A_n, \U) \subset \text{Im }H^\delta(\bar{A}_n, \U).
+\end{equation}
+Thus we have a proof by induction.
+\end{proof}
+
+\begin{lem}
+Let Assumption \ref{asm:main} hold. Let $\delta \leq \bar \delta$. Then $\text{Im } H^\delta_n(A, \U) \subset \text{Im } H^{\bar \delta}_n(A, \U)$
+\end{lem}
+\begin{proof}
+Let $A^\delta_n := \text{Im } H^\delta_n(A, \U)$ and $A^{\bar \delta}_n := \text{Im } H^{\bar \delta}_n(A, \U)$.
+Let's assume that $A^\delta_n \subset A^{\bar \delta}_n$ and let $\exists f \in H^\delta(A^\delta_n, \U) \ : \ v \in \text{Im } f $, then $\exists x \in A^\delta_n \ \exists u \in \U \ \exists 0 \leq t \leq \delta\ : \ H^\delta(x, u)(t) = v$, which in turn obviously implies that $H^{\bar \delta}(x, u)(t) = v$. Thus we have 
+\begin{equation}
+v \in \text{Im } H^\delta(A^\delta_n, \U) \implies v \in \text{Im } H^{\bar \delta}(A^\delta_n, \U).
+\end{equation}
+which in turn implies
+\begin{equation}
+A^\delta_{n + 1} = \text{Im } H^{\delta}(A^\delta_n, \U) \subset \text{Im } H^{\bar \delta}(A^\delta_n, \U) \subset \text{Im } H^{\bar \delta}(A^{\bar \delta}_n, \U) = A^{\bar \delta}_{n + 1}
+\end{equation}
+Since $A^\delta_{0} \subset A^{\bar \delta}_{0}$ is satisfied, the above constitutes a proof by induction.
+\end{proof}
+
+\begin{lem}
+Let Assumption \ref{asm:main} hold. For each $n \in \mathbb{N}$  and for each $\bar \delta$ there exists a compact set $X_n(\bar \delta) \subset \X$, such that for any sampled policy with sampling time no greater than $\bar \delta$
+\begin{equation}
+\forall t \in [0, n\delta] \ x(t) \in X_n(\bar \delta).
+\end{equation}
+\end{lem}
+\begin{proof}
+Let's assume that a sampled policy with sampling time $\delta$ is in place and $\delta \leq \bar \delta$. Evidently $x(t) \in \text{Im }H^\delta_{\lceil \frac{t}{\delta}\rceil}(\{x_0\}, \U)$, thus $t \in [0, n\delta]$ implies $x(t) \in \text{Im }H^\delta_{n}(\{x_0\}, \U)$. Thus $X_n(\bar \delta)$ can be chosen as the closure of $\text{Im }H^{\bar \delta}_{n}(\{x_0\}, \U)$.
+\end{proof}
+
+{\begin{rem}
+\textit{Lemmas 1-4} are necessary to establish that the trajectories of the system are uniformly bounded. Once the uniform bound $X_{n}(\bar \delta)$ is obtained, one can utilize the extreme value theorem to construct bounds for the drift and the running objective \ie the bounds in \eqref{eqn:bounds}. Those enable us to derive \eqref{eqn:continuity-modulus} and \eqref{eqn:difference-bound} in the proof of \textit{Theorem 2}.
+\end{rem}}
+
+{\begin{thma}
+Assumption \ref{asm:main} implies
+\begin{equation}
+	\label{thm:delta-thm}
+\begin{aligned}
+        & \min \limits_{\{ \rho_{i|k} \}_{i=1}^{N-1}} \left(\sum \limits_{i=1}^{N-1} Q^{\delta}(x_{i|k}| \rho_{i|k}) + J^*(x_{k+N-1})\right) - \\
+        & \left(\sum_{i=1}^{N-1} \min \limits_{\rho_{i|k}} Q^{\delta}(x_{i|k}| \rho_{i|k}) + J^*(x_{k+N-1})\right) \xrightarrow{\delta \rightarrow 0} 0. \\
+    \end{aligned}
+\end{equation}
+\end{thma}}
+{
+\begin{proof}
+Let the sampling time $\delta$ be no greater than $\bar \delta$, let
+\begin{equation}
+\label{eqn:bounds}
+\begin{aligned}
+&\bar f := \max\limits_{x \in X_{N - 1}(\bar \delta), \ u \in \U} \nrm{f(x, u)}, \\
+&\bar r := \max\limits_{x \in X_{N - 1}(\bar \delta), \ u \in \U} \abs{r(x, u)},
+\end{aligned}
+\end{equation}
+and let $\omega_V(\cdot)$ denote a (non-decreasing) modulus of uniform continuity of $J^*$ over $X_{N - 1}(\bar \delta)$ (By Heine-Cantor theorem a continuous function is always uniformly continuous on a compact domain).
+
+Now, observe that regardless of the choice of the sampled control input we have:
+\begin{equation}
+\label{eqn:continuity-modulus}
+\begin{aligned}
+& \abs{J^*(x_{k + i}) - J^*(x_k)} \leq \omega_V\left(\nrm{\int_{k\delta}^{(k + i)\delta} f(x(t), u(t)) \diff t }\right) \leq \\
+& \omega_V\left(\int_{k\delta}^{(k + i)\delta} \nrm{f(x(t), u(t))} \diff t \right) \leq \omega_V(i\delta\bar f) \leq \omega_V(N\delta\bar f).
+\end{aligned}
+\end{equation}
+Using \eqref{eqn:star} and \eqref{eqn:bar} we obtain:
+\begin{equation}
+\label{eqn:difference-bound}
+\begin{aligned}
+        & \min \limits_{\{ \rho_{i|k} \}_{i=1}^{N-1}} \left(\sum \limits_{i=1}^{N-1} Q^{\delta}(x_{i|k}| \rho_{i|k}) + J^*(x_{k+N-1})\right) - \\
+        & \left(\sum_{i=1}^{N-1} \min \limits_{\rho_{i|k}} Q^{\delta}(x_{i|k}| \rho_{i|k}) + J^*(x_{k+N-1})\right) =  \\
+& \int_{k\delta}^{(k + N - 1)\delta}e^{-\gamma t}r\big(\bar x(t), \bar \rho(t)\big)\diff t  -\\ 
+& \int_{k\delta}^{(k + N - 1)\delta}e^{-\gamma t}r\big(x^*(t), \rho^*(t)\big)\diff t   + \\
+& \sum \limits_{i=1}^{N - 1} J^*(\bar x_{k+i}) - \sum \limits_{i=1}^{N - 1} J^*(x^*_{k+i}) + \\
+& J^*(\bar x_{k + N - 1}) - J^*(x^*_{k + N - 1}) \geq \\
+& -2e^{-\gamma}\bar r (N - 1)\delta  \\
+& -\sum \limits_{i=1}^{N - 1}\abs{J^*(\bar x_{k+i}) - J^*(x_k) + J^*(x_k) - J^*(x^*_{k + i})} \\
+&-\abs{J^*(\bar x_{k+N - 1}) - J^*(x_k) + J^*(x_k) - J^*(x^*_{k + N - 1})} 
+    \end{aligned}
+\end{equation}
+{Note, that \eqref{eqn:continuity-modulus} implies
+\begin{multline}
+-\abs{J^*(\bar x_{k+i}) - J^*(x_k) + J^*(x_k) - J^*(x^*_{k + i})} \geq \\
+-\abs{J^*(\bar x_{k+i}) - J^*(x_k)} - \abs{J^*(x_k) - J^*(x^*_{k + i})} \geq -2\omega_V(N\delta\bar f).
+\end{multline}
+Thus we have 
+\begin{multline}
+ \min \limits_{\{ \rho_{i|k} \}_{i=1}^{N-1}} \left(\sum \limits_{i=1}^{N-1} Q^{\delta}(x_{i|k}| \rho_{i|k}) + J^*(x_{k+N-1})\right) - \\
+         \left(\sum_{i=1}^{N-1} \min \limits_{\rho_{i|k}} Q^{\delta}(x_{i|k}| \rho_{i|k}) + J^*(x_{k+N-1})\right)  \\
+\geq  -2e^{-\gamma}\bar r (N - 1)\delta  -2N\omega_V(N\delta\bar f) \xrightarrow{\delta \rightarrow 0} 0.
+\end{multline}
+Using the squeeze theorem together with \eqref{eqn:greater} we obtain the statement of \textit{Theorem 2} from the above.}
+\end{proof}}
+{
+\begin{thma}
+Let
+\begin{multline}
+ \{ \rho^{\ast}_{i|k} \}_{i=1}^{N-1} := \argmin \limits_{\{ \rho_{i|k} \}_{i=1}^{N-1}} Q^\circ(x_k|\{\rho_{i|k}\}_{i=1}^{N-1}),\\
+\end{multline}
+then  $\{ \rho^{\ast}_{i|k} \}_{i=1}^{N-1}$ are optimal.
+\end{thma}
+\begin{proof}
+Note that the right hand side of \eqref{eqn:complemented} can be rearranged in the following way:
+\begin{multline}
+ Q^\circ(x_k|\{\rho_{i|k}\}_{i=1}^{N-1}) := \\
+\sum \limits_{i=1}^{N-1} \left(\underbrace{\sum_{j=1}^{i - 1}r(x_{k + j - 1}, \rho_{j | k}) + Q^{\delta} (x_{i|k}, \rho_{i|k})}\limits_{\psi_{i}(x_k|\{\rho_{j|k}\}_{j=1}^{i}) :=}\right) + \\
+ \underbrace{\sum_{j=1}^{N - 1}r(x_{k + j - 1}, \rho_{j | k}) + J^*(x_{k+N-1})}\limits_{\psi_{N}(x_k|\{\rho_{j|k}\}_{j=1}^{N-1})}.\\
+\end{multline}
+Let $\{\rho^{\ast}_{i|k} \}_{i=1}^{N-1}$ be optimal control inputs. By Bellman's principle of optimality we have:
+\begin{multline}
+\label{eqn:term-optimality}
+\min\limits_{\{\rho_{j|k}\}_{j=1}^{i}}\psi_{i}(x_k|\{\rho_{j|k}\}_{j=1}^{i}) = \psi_{i}(x_k|\{\rho^{\ast}_{j|k}\}_{j=1}^{i}), \ i = 1\dots N-1,\\
+\min\limits_{\{\rho_{j|k}\}_{j=1}^{N-1}}\psi_{N}(x_k|\{\rho_{j|k}\}_{j=1}^{N-1}) = \psi_{N}(x_k|\{\rho^{\ast}_{j|k}\}_{j=1}^{N-1}).
+\end{multline}
+Now, note that 
+\begin{multline}
+Q(x_k|\{\bar \rho_{i|k}\}_{i=1}^{N-1}) := \min_{\{ \rho_{i|k} \}_{i=1}^{N-1}} Q^\circ(x_k|\{\rho_{i|k}\}_{i=1}^{N-1}) = \\
+ \min_{\{ \rho_{i|k} \}_{i=1}^{N-1}} \left(\sum \limits_{i=1}^{N-1} \psi_{i}(x_k|\{\rho_{j|k}\}_{j=1}^{i})  +  \psi_{N}(x_k|\{\rho_{j|k}\}_{j=1}^{N-1})\right)\\
+ \geq \sum \limits_{i=1}^{N-1} \min\limits_{\{\rho_{j|k}\}_{j=1}^{i}}\psi_{i}(x_k|\{\rho_{j|k}\}_{j=1}^{i})  + \\
+  \min\limits_{\{\rho_{j|k}\}_{j=1}^{N-1}}\psi_{N}(x_k|\{\rho_{j|k}\}_{j=1}^{N-1}) =  \\
+    \sum \limits_{i=1}^{N-1} \psi_{i}(x_k|\{\rho^{\ast}_{j|k}\}_{j=1}^{i})  +  \psi_{N}(x_k|\{\rho^{\ast}_{j|k}\}_{j=1}^{N-1}) = \\
+     Q(x_k|\{\rho^{\ast}_{i|k}\}_{i=1}^{N-1}).\\
+\end{multline}
+\end{proof}
+But at the same time, since $\{\bar \rho_{i|k}\}_{i=1}^{N-1}$ is the minimizer, we have
+\begin{multline}
+Q(x_k|\{\bar \rho_{i|k}\}_{i=1}^{N-1}) \leq Q(x_k|\{\rho^{\ast}_{i|k}\}_{i=1}^{N-1}). \\
+\end{multline}
+Thus by double inclusion
+\begin{multline}
+Q(x_k|\{\bar \rho_{i|k}\}_{i=1}^{N-1}) = Q(x_k|\{\rho^{\ast}_{i|k}\}_{i=1}^{N-1}). \\
+\end{multline}
+The latter implies
+\begin{multline}
+\sum \limits_{i=1}^{N-1} \min\limits_{\{\rho_{j|k}\}_{j=1}^{i}}\psi_{i}(x_k|\{\rho_{j|k}\}_{j=1}^{i})  + \\
+  \min\limits_{\{\rho_{j|k}\}_{j=1}^{N-1}}\psi_{N}(x_k|\{\rho_{j|k}\}_{j=1}^{N-1}) = \\ \sum \limits_{i=1}^{N-1} \psi_{i}(x_k|\{\bar \rho_{j|k}\}_{j=1}^{i})  +  \psi_{N}(x_k|\{\bar \rho_{j|k}\}_{j=1}^{N-1}).
+\end{multline}
+Together with \eqref{eqn:term-optimality} this yields
+\begin{multline}
+\psi_{i}(x_k|\{\bar \rho_{j|k}\}_{j=1}^{i}) = \psi_{i}(x_k|\{\rho^{\ast}_{j|k}\}_{j=1}^{i}), \ i = 1\dots N-1,\\
+\psi_{N}(x_k|\{\bar \rho_{j|k}\}_{j=1}^{N-1}) = \psi_{N}(x_k|\{\rho^{\ast}_{j|k}\}_{j=1}^{N-1}),
+\end{multline}
+where the last of these identities simplifies to
+\begin{multline}
+\sum_{j=1}^{N - 1}r(\bar x_{k + j - 1}, \bar \rho_{j | k}) + J^*(\bar x_{k+N-1}) = \\
+\sum_{j=1}^{N - 1}r(x^\ast_{k + j - 1}, \rho^\ast_{j | k}) + J^*(x^\ast_{k+N-1}), \\
+\end{multline}
+where $\bar x$, $x^{\ast}$ imply trajectories resulting from respective policies $\bar \rho$, $\rho^{\ast}$. The above identity is equivalent to the statement of the theorem.}
+
+\bibliographystyle{supp/IEEEtran}
+\bibliography{bib/RL-safe, bib/AIDA, bib/RL-stab, bib/MPC-determ, bib/MPC-stoch, bib/MPC-ML, bib/MPC-stab, bib/PO-related, bib/Osinenko, bib/RL-ML, bib/MPC-industr, bib/RL-industr, bib/Q-collapse, bib/nonlin-ctrl}
+
+\end{document}

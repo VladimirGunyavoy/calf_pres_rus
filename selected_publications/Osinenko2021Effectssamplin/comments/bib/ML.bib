@@ -1,0 +1,207 @@
+@InProceedings{tallec19,
+  title = 	 {Making Deep Q-learning methods robust to time discretization},
+  author =       {Tallec, Corentin and Blier, L{\'e}onard and Ollivier, Yann},
+  booktitle = 	 {Proceedings of the 36th International Conference on Machine Learning},
+  pages = 	 {6096--6104},
+  year = 	 {2019},
+  volume = 	 {97},
+  series = 	 {Proceedings of Machine Learning Research},
+  address = 	 {Long Beach, California, USA},
+  abstract = 	 {Despite remarkable successes, Deep Reinforce- ment Learning (DRL) is not robust to hyperparam- eterization, implementation details, or small envi- ronment changes (Henderson et al. 2017, Zhang et al. 2018). Overcoming such sensitivity is key to making DRL applicable to real world problems. In this paper, we identify sensitivity to time dis- cretization in near continuous-time environments as a critical factor; this covers, e.g., changing the number of frames per second, or the action frequency of the controller. Empirically, we find that Q-learning-based approaches such as Deep Q- learning (Mnih et al., 2015) and Deep Determinis- tic Policy Gradient (Lillicrap et al., 2015) collapse with small time steps. Formally, we prove that Q-learning does not exist in continuous time. We detail a principled way to build an off-policy RL algorithm that yields similar performances over a wide range of time discretizations, and confirm this robustness empirically.}
+}
+
+@book{sutton18,
+  title={Reinforcement learning: An introduction},
+  author={Richard S. Sutton and Andrew G. Barto},
+  year={2018},
+  publisher={MIT press}
+}
+
+@Article{silver16,
+  author    = {David Silver and Aja Huang and Chris J. Maddison and Arthur Guez and Laurent Sifre and George van den Driessche and Julian Schrittwieser and Ioannis Antonoglou and Veda Panneershelvam and Marc Lanctot and Sander Dieleman and Dominik Grewe and John Nham and Nal Kalchbrenner and Ilya Sutskever and Timothy Lillicrap and Madeleine Leach and Koray Kavukcuoglu and Thore Graepel and Demis Hassabis},
+  journal   = {Nature},
+  title     = {Mastering the game of Go with deep neural networks and tree search},
+  year      = {2016},
+  number    = {7587},
+  pages     = {484--489},
+  volume    = {529},
+  publisher = {Springer Science and Business Media {LLC}},
+}
+
+@Article{vinyals19,
+  author    = {Oriol Vinyals and Igor Babuschkin and Wojciech M. Czarnecki and Michaël Mathieu and Andrew Dudzik and Junyoung Chung and David H. Choi and Richard Powell and Timo Ewalds and Petko Georgiev and Junhyuk Oh and Dan Horgan and Manuel Kroiss and Ivo Danihelka and Aja Huang and Laurent Sifre and Trevor Cai and John P. Agapiou and Max Jaderberg and Alexander S. Vezhnevets and R{\'{e}}mi Leblond and Tobias Pohlen and Valentin Dalibard and David Budden and Yury Sulsky and James Molloy and Tom L. Paine and Caglar Gulcehre and Ziyu Wang and Tobias Pfaff and Yuhuai Wu and Roman Ring and Dani Yogatama and Dario Wünsch and Katrina McKinney and Oliver Smith and Tom Schaul and Timothy Lillicrap and Koray Kavukcuoglu and Demis Hassabis and Chris Apps and David Silver},
+  journal   = {Nature},
+  title     = {Grandmaster level in {StarCraft} {II} using multi-agent reinforcement learning},
+  year      = {2019},
+  number    = {7782},
+  pages     = {350--354},
+  volume    = {575},
+  publisher = {Springer Science and Business Media {LLC}},
+}
+
+@Article{silver18,
+  author    = {David Silver and Thomas Hubert and Julian Schrittwieser and Ioannis Antonoglou and Matthew Lai and Arthur Guez and Marc Lanctot and Laurent Sifre and Dharshan Kumaran and Thore Graepel and Timothy Lillicrap and Karen Simonyan and Demis Hassabis},
+  journal   = {Science},
+  title     = {A general reinforcement learning algorithm that masters chess, shogi, and Go through self-play},
+  year      = {2018},
+  number    = {6419},
+  pages     = {1140--1144},
+  volume    = {362},
+  publisher = {American Association for the Advancement of Science ({AAAS})},
+}
+
+@article{hafner20,
+  title={Dream to Control: Learning Behaviors by Latent Imagination},
+  author={Hafner, Danijar and Lillicrap, Timothy and Ba, Jimmy and Norouzi, Mohammad},
+  journal={International Conference on Learning Representations},
+  year={2020}
+}
+
+@inproceedings{amos18,
+ author = {Amos, Brandon and Jimenez, Ivan and Sacks, Jacob and Boots, Byron and Kolter, J. Zico},
+ booktitle = {Advances in Neural Information Processing Systems},
+ editor = {S. Bengio and H. Wallach and H. Larochelle and K. Grauman and N. Cesa-Bianchi and R. Garnett},
+ pages = {8289--8300},
+ publisher = {Curran Associates, Inc.},
+ title = {Differentiable {MPC} for End-to-end Planning and Control},
+ volume = {31},
+ year = {2018}
+}
+
+@Article{East20,
+  author      = {Sebastian East and Marco Gallieri and Jonathan Masci and Jan Koutnik and Mark Cannon},
+  title       = {Infinite-Horizon Differentiable Model Predictive Control},
+  abstract    = {This paper proposes a differentiable linear quadratic Model Predictive Control (MPC) framework for safe imitation learning. The infinite-horizon cost is enforced using a terminal cost function obtained from the discrete-time algebraic Riccati equation (DARE), so that the learned controller can be proven to be stabilizing in closed-loop. A central contribution is the derivation of the analytical derivative of the solution of the DARE, thereby allowing the use of differentiation-based learning methods. A further contribution is the structure of the MPC optimization problem: an augmented Lagrangian method ensures that the MPC optimization is feasible throughout training whilst enforcing hard constraints on state and input, and a pre-stabilizing controller ensures that the MPC solution and derivatives are accurate at each iteration. The learning capabilities of the framework are demonstrated in a set of numerical studies.},
+  date        = {2020-01-07},
+  eprint      = {2001.02244},
+  eprintclass = {math.OC},
+  eprinttype  = {arXiv},
+  journal={International Conference on Learning Representations},
+  keywords    = {math.OC, cs.LG, cs.SY, eess.SY},
+  year = {2020}
+}
+
+@InProceedings{karnchanachari20,
+  title = 	 {Practical Reinforcement Learning For MPC: Learning from sparse objectives in under an hour on a real robot},
+  author =       {Karnchanachari, Napat and de la Iglesia Valls, Miguel and Hoeller, David and Hutter, Marco},
+  booktitle = 	 {Proceedings of the 2nd Conference on Learning for Dynamics and Control},
+  pages = 	 {211--224},
+  year = 	 {2020},
+  editor = 	 {Alexandre M. Bayen and Ali Jadbabaie and George Pappas and Pablo A. Parrilo and Benjamin Recht and Claire Tomlin and Melanie Zeilinger},
+  volume = 	 {120},
+  series = 	 {Proceedings of Machine Learning Research},
+  address = 	 {The Cloud},
+  publisher =    {PMLR},
+  abstract = 	 {Model Predictive Control (MPC) is a powerful control technique that handles constraints, takes the system’s dynamics into account, and is optimal with respect to a given cost function. In practice, however, it often requires an expert to craft and tune this cost function and find trade-offs between different state penalties to satisfy simple high level objectives. In this paper, we use Reinforcement Learning and in particular value learning to approximate the value function given only high level objectives, which can be sparse and binary. Building upon previous works, we present improvements that allowed us to successfully deploy the method on a real world unmanned ground vehicle. Our experiments show that our method can learn the cost function from scratch and without human intervention, while reaching a performance level similar to that of an expert-tuned MPC. We perform a quantitative comparison of these methods with standard MPC approaches both in simulation and on the real robot.}
+}
+
+@InProceedings{hoeller20,
+  title = 	 {Deep Value Model Predictive Control},
+  author =       {Hoeller, David and Farshidian, Farbod and Hutter, Marco},
+  booktitle = 	 {Proceedings of the Conference on Robot Learning},
+  pages = 	 {990--1004},
+  year = 	 {2020},
+  editor = 	 {Leslie Pack Kaelbling and Danica Kragic and Komei Sugiura},
+  volume = 	 {100},
+  series = 	 {Proceedings of Machine Learning Research},
+  abstract = 	 {In this paper, we introduce an actor-critic algorithm called Deep Value Model Predictive Control (DMPC), which combines model-based trajectory optimization with value function estimation. The DMPC actor is a Model Predictive Control (MPC) optimizer with an objective function defined in terms of a value function estimated by the critic. We show that our MPC actor is an importance sampler, which minimizes an upper bound of the cross-entropy to the state distribution of the optimal sampling policy. In our experiments with a Ballbot system, we show that our algorithm can work with sparse and binary reward signals to efficiently solve obstacle avoidance and target reaching tasks. Compared to previous work, we show that including the value function in the running cost of the trajectory optimizer speeds up the convergence. We also discuss the necessary strategies to robustify the algorithm in practice.}
+}
+
+@article{guo20,
+	title={Bootstrap Latent-Predictive Representations for Multitask Reinforcement Learning},
+	author={Guo, Zhaohan and Pires, Avila Bernardo and Azar, Gheshlaghi Mohammad and Piot, Bilal and Altché, Florent and Grill, Jean-Bastien and Munos, Remi},
+	journal={International Conference on Machine Learning},
+	year={2020}
+}
+
+@article{reddy20,
+  title={Learning Human Objectives by Evaluating Hypothetical Behavior},
+  author={Reddy, Siddharth and Dragan, Anca D. and Levine, Sergey and Legg, Shane and Leike, Jan},
+  journal={International Conference on Machine Learning},
+  year={2019}
+}
+
+@Article{Finn16,
+  author      = {Chelsea Finn and Sergey Levine},
+  title       = {Deep Visual Foresight for Planning Robot Motion},
+  abstract    = {A key challenge in scaling up robot learning to many skills and environments is removing the need for human supervision, so that robots can collect their own data and improve their own performance without being limited by the cost of requesting human feedback. Model-based reinforcement learning holds the promise of enabling an agent to learn to predict the effects of its actions, which could provide flexible predictive models for a wide range of tasks and environments, without detailed human supervision. We develop a method for combining deep action-conditioned video prediction models with model-predictive control that uses entirely unlabeled training data. Our approach does not require a calibrated camera, an instrumented training set-up, nor precise sensing and actuation. Our results show that our method enables a real robot to perform nonprehensile manipulation -- pushing objects -- and can handle novel objects not seen during training.},
+  date        = {2016},
+  eprint      = {1610.00696},
+  eprintclass = {cs.LG},
+  eprinttype  = {arXiv},
+  file        = {:http\://arxiv.org/pdf/1610.00696v2:PDF},
+  keywords    = {cs.LG, cs.AI, cs.CV, cs.RO},
+}
+
+@InCollection{LiCh19,
+  author    = {Chong Li},
+  booktitle = {Reinforcement Learning for Cyber-Physical Systems},
+  publisher = {Chapman and Hall/{CRC}},
+  title     = {Deep Reinforcement Learning},
+  year      = {2019},
+  pages     = {125--154},
+}
+
+@Article{Sinclair20,
+  author      = {Sean R. Sinclair and Tianyu Wang and Gauri Jain and Siddhartha Banerjee and Christina Lee Yu},
+  title       = {Adaptive Discretization for Model-Based Reinforcement Learning},
+  abstract    = {We introduce the technique of adaptive discretization to design an efficient model-based episodic reinforcement learning algorithm in large (potentially continuous) state-action spaces. Our algorithm is based on optimistic one-step value iteration extended to maintain an adaptive discretization of the space. From a theoretical perspective we provide worst-case regret bounds for our algorithm which are competitive compared to the state-of-the-art model-based algorithms. Moreover, our bounds are obtained via a modular proof technique which can potentially extend to incorporate additional structure on the problem. From an implementation standpoint, our algorithm has much lower storage and computational requirements due to maintaining a more efficient partition of the state and action spaces. We illustrate this via experiments on several canonical control problems, which shows that our algorithm empirically performs significantly better than fixed discretization in terms of both faster convergence and lower memory usage. Interestingly, we observe empirically that while fixed-discretization model-based algorithms vastly outperform their model-free counterparts, the two achieve comparable performance with adaptive discretization.},
+  year        = {2020},
+  date        = {2020-07-01},
+  eprint      = {2007.00717},
+  eprintclass = {cs.LG},
+  journal     = {arXiv},
+  eprinttype  = {arXiv},
+  keywords    = {cs.LG, stat.ML, 68Q32, I.2.6},
+}
+
+@Article{Asis20,
+  author    = {Kristopher De Asis and Alan Chan and Silviu Pitis and Richard Sutton and Daniel Graves},
+  journal   = {Proceedings of the {AAAI} Conference on Artificial Intelligence},
+  title     = {Fixed-Horizon Temporal Difference Methods for Stable Reinforcement Learning},
+  year      = {2020},
+  number    = {04},
+  pages     = {3741--3748},
+  volume    = {34},
+  publisher = {Association for the Advancement of Artificial Intelligence ({AAAI})},
+}
+
+@inproceedings{krauth19,
+  title={Finite-time analysis of approximate policy iteration for the linear quadratic regulator},
+  author={Krauth, Karl and Tu, Stephen and Recht, Benjamin},
+  booktitle={Advances in Neural Information Processing Systems},
+  pages={8514--8524},
+  year={2019}
+}
+
+@inproceedings{yang19,
+  title={Provably global convergence of actor-critic: A case for linear quadratic regulator with ergodic cost},
+  author={Yang, Zhuoran and Chen, Yongxin and Hong, Mingyi and Wang, Zhaoran},
+  booktitle={Advances in Neural Information Processing Systems},
+  pages={8353--8365},
+  year={2019}
+}
+
+@inproceedings{park20,
+  title={Structured Policy Iteration for Linear Quadratic Regulator},
+  author={Park, Youngsuk and Rossi, Ryan and Wen, Zheng and Wu, Gang and Zhao, Handong},
+  booktitle={International Conference on Machine Learning},
+  pages={7521--7531},
+  year={2020},
+  organization={PMLR}
+}
+
+@article{Kakade20,
+  title={Information Theoretic Regret Bounds for Online Nonlinear Control},
+  author={Sham Kakade AND Akshay Krishnamurthy AND Kendall Lowrey AND Motoya Ohnishi AND Wen Sun},
+  journal={arXiv preprint arXiv:2006.12466},
+  year={2020}
+}
+
+@inproceedings{LiYi19,
+  title={Online optimal control with linear dynamics and predictions: Algorithms and regret analysis},
+  author={Li, Yingying and Chen, Xin and Li, Na},
+  booktitle={Advances in Neural Information Processing Systems},
+  pages={14887--14899},
+  year={2019}
+}

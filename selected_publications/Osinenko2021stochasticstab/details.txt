@@ -1,0 +1,22 @@
+--What is the contribution of this paper to the Automation Community (a couple of sentences)? 
+
+A new analysis of stochastic system stability under sample-and-hold control. The latter is to be understood as piecewise constant, in other words, "digital", control
+	
+--Which papers published in the IEEE/CAA Journal of Automatica Sinica are most closely related to this paper? 
+
+First Paper: 
+Sun, Y., & Zhao, J. (2018). Passivity-based stabilization for switched stochastic nonlinear systems. IEEE/CAA Journal of Automatica Sinica.
+ 
+Second Paper:
+
+Shen, D., & Xu, Y. (2016). Iterative learning control for discrete-time stochastic systems with quantized information. IEEE/CAA Journal of Automatica Sinica, 3(1), 59-67.
+
+Third Paper:
+
+Bansal, K., & Mukhija, P. (2020). Aperiodic sampled-data control of distributed networked control systems under stochastic cyber-attacks. IEEE/CAA Journal of Automatica Sinica, 7(4), 1064-1073.
+
+--What is distinctive/new in this paper with respect to the state-of-the-art research? 
+
+Stabilization in the sample-and-hold sense has been mostly done in the deterministic setting so far. Stochastic stabilization has been studied from various standpoints, including delayed systems, cascade systems, hybrid systems, systems with state-dependent switching etc. But there is no result that explicitly studies stochastic stabilization in mean and in probability under sample-and-hold control. Furthermore, the existing works mostly rely on the SDE generator, which is only defined for smooth Lyapunov functions. We address the nonsmooth case also.
+
+

@@ -1,0 +1,89 @@
+\subsection{On Physiological Research Roots of Reinforcement Learning}
+Reinforcement learning is may be poised as a general methodology of deriving optimal policy in agent-environment. or, in classical terms, system-controller interaction problems.
+The common objective in reinforcement learning is associated with reward, although it is just a matter of convention of whether to consider rewards or costs.
+Whereas certain roots of reinforcement learning can be traced back to dynamic programming, as mentioned in \Cref{sec_controlhist}, studies in physiological research played an important role inspiring reinforcement learning practitioners.
+Historically, the idea of reinforcement learning emerged from a physiological research related to observations of brain activity of animals, which originally did not involve neither computers nor mathematical tools beyond statistics. 
+The concept of reinforcement learning was first used by the famous Russian physiologist Ivan Pavlov in his work ``Conditional Reflexes'' \cite{Pavlov1927Conditionedref}. 
+
+The fundamental idea employed from physiology and applied to reinforcement learning was the \textit{trial and error method}.
+For the first time, Alexander Bain described this method in his famous book ``Sense and Intelligence'' \cite{Bain1855sensesintellec}. 
+He described the emerging relationship between the spontaneous activity of the nervous system, manifested in chaotic movements, and the state of pleasure, when those two activities occur simultaneously and repeatedly.
+The concept of behavioral associations thus appeared.
+This idea was later developed by a famous psychologist Lloyd Morgan in his book ``Habit and Instinct'' \cite{Morgan1896HabitInstinct}. 
+The prominent Morgan’s canon states that ``In no case is an animal activity to be interpreted in terms of higher psychological processes if it can be fairly interpreted in terms of processes which stand lower in the scale of psychological evolution and development''. 
+Thereby, the canon distinguishes between the manifestation of unconditioned reflexes and conscious activity, expressed in the formed policy of behavior.
+
+Later, the concept of trial and error was further refined in the work by Edward Thorndike \cite{Thorndike1911Animalintellig} on animal thinking. 
+He defined the so-called ``law of effect'': a valuable action that leads to pleasant sensations strengthens the connection between the state of the external environment and the corresponding reaction of the body, and a harmful action that causes punishment or other bad sensations leads to a weakening of the connection between the reaction and the state of the environment. 
+This law was employed in several further works, in particular in \cite{Skinner1931conceptreflex} and in the prominent article on \textit{theory of behavior} by Clark Hull \cite {Hull1943Principlesbeha}.
+
+A great contribution to the description of the relationship between the study of physiological processes and the development of machine learning was made by the Soviet physiologist Pyotr Anokhin \cite{Anokhin1964Systemogenesis,Anokhin2016BiologyNeuroph}, a student of Pavlov. 
+He expanded the concept of reinforcement itself, defining the conditioned reflex as its special case. 
+According to him, the mechanism of comparing the reverse afferentation, or \textit{feedback}, with the image of the final result of the action forms the possibility of anticipatory reflection of reality, achieved through reinforcement that evaluates the adequacy of the reaction. 
+He also proposed a theory of \textit{functional systems} based on the concept of function as the acquisition by the subject of a result adapted to interaction with the environment, which contributed significantly into the development of cybernetics. 
+
+In some sense, the trial and error method is the core physiological-research inspiration of reinforcement learning methodology. 
+One of the basic methods of reinforcement learning is the so-called temporal-difference learning. 
+On one hand, temporal difference naturally emerges from the dynamic programming principle, namely, its manifestation in so-called head and tail problem splitting.
+On the other hand, there is a clear influence from animal learning psychology, where the concept of secondary reinforcers comes into play.
+A secondary reinforcer is a stimulus that is associated with a primary reinforcer, such as a positive reward \eg food, or a negative punishment \eg pain, and it has acquired similar reinforcing properties.
+In the 1950s, Minsky \cite{Minsky1954Theoryneurala} explored how reinforcement mechanisms could be applied to neural systems, as a model for understanding learning processes in the brain.
+An elaborate history of temporal-difference learning is provided in the most profound textbook in reinforcement learning by Richard Sutton and Andrew Barto \cite{Sutton2018ReinforcementL}.
+In the 90s, the approach of temporal-difference learning was actively featured in neuroscience \cite{Schultz1997neuralsubstrat,Montague1996frameworkmesen,Montague1993Usingaperiodic}.
+Peter Dayan \cite{Dayan2002Motivatedreinf} highlighted the close resemblance between temporal-difference learning and the functionality of dopamine neurons in the brain, particularly in predicting rewards and learning from errors
+
+The hardware implementation of the trial and error method can arguably be considered as one of the first attempts on the way of creating artificial intelligence.
+The first of these implementations was due to Thomas Ross \cite{Ross1933Machinesthatt}, who created a machine that went through a simple maze by remembering the order of switches. 
+Claude Shannon \cite{Shannon1952ThisMouseIs} demonstrated a concept of a mouse called ``Theseus'', which moved on three wheels and explored the maze by trial and error method.
+In his seminal work \cite{Turing1948Intelligentmac}, Alan Turing described a reward and punishment system based on ``pain and pleasure''.
+According to Turing, when the system selects an action under uncertain conditions, it fills in missing information with a random choice and makes a preliminary record of how to act.
+After the action is taken, if a painful stimulus is received, the record is erased.
+Conversely, if a pleasurable stimulus is received, the information is retained and incorporated into the system's regular behavior.
+Farley and Clark \cite{Farley1954Simulationself} presented a computer model of a neural network that was trained using reinforcement learning. 
+Subsequently, in the 60s, reinforcement learning became one of the major pillar of artificial intelligence research in general. 
+In his article \cite{Minsky1961Stepsartificia}, Marvin Minsky explored the concepts of prediction, expectation, and the process of ``finding the culprit'' in composite reinforcement learning systems.
+This process involved a backward analysis of the sequence used to solve a given problem, with the aim of determining the significance or weight of each element.
+
+It is thus remarkable how reinforcement learning became such a multi-disciplinary subject permeating into research fields seemingly unconnected with each other like neuroscience or dynamic programming.
+Not only does it help advance modern, complex robotic systems, it enables better understanding of us humans as well.
+We now dive deeper into the control-side of the history of reinforcement learning.
+
+\subsection{On more Technical Roots of Reinforcement Learning}
+\label{subsec:math_background}
+
+As mentioned in \Cref{sec_controlhist}, Richard Bellman's and David Blackwell's dynamic programming played the crucial role in emergence of reinforcement learning in its adaptive form, while tabular methods being almost literally applications of dynamic programming. 
+The core of dynamic programming is the principle of optimality (also called dynamic programming principle) that states that an optimal solution to tail problem is precisely a part of the solution to the total problem\footnote{It should be noted that the principle of optimality does not hold in general -- see a counter-example in \cite{Jones2017Solvingdynamic}.}.
+Using the ideas of classical mechanics by William Hamilton and Karl Jacobi, Bellman derived what was later became to be known as the famous Hamilton-Jacobi-Bellman (HJB) equation which describes the behavior of the optimal value.
+In simple terms, the HJB equation connects the current optimal value with the subsequent one in a recursive manner.
+It is precisely the HJB that served as an inspiration to the vast majority of reinforcement learning researcher who have been seeking for computationally efficient, commonly neural-network-based, methods of solving it, at least in a approximate matter.
+in fact, the term ``adaptive dynamic programming'' is sometimes spelled as ``approximate dynamic programming''.
+Going back to Bellman and Blackwell, it should be noted that they primarily considered problems driven by Markov chains where the state is a random variable whose probability distribution depends only on the previous state and current action, and not the history of the latter two.
+The overall problem is termed ``Markov decision process'' or MDP for short.
+Blackwell proved that in any MDP with finite state and action spaces and for discount factors close enough to one, there exists an optimal policy \cite{Blackwell1965Discounteddyna}. 
+Nowadays, MDP is the de facto standard setting in reinforcement learning.
+Variations of MPDs, such as those with partial observations also were addressed by optimality principles \cite{Rosenberg2002Blackwelloptim}.
+
+Several years later after the original works of Wald, Bellman and Blackwell, Ronald Howard \cite{Howard1960Dynamicprogram} proposed a policy iteration method for MDP for both discrete and continuous time. 
+Reinforcement learning bloomed into multiple variations since the 50s and 60s.
+There is many classifications of methods.
+We focus here on the division into model-free and model-based methods.
+By model, a function or probability distribution of the state conditioned on the previous state and current action is meant.
+Such a model is also referred to as a system model or state transition model.
+Arguably model-free methods of reinforcement learning were primarily inspired by research in physiology, whereas the model-based ones find their roots in control theory.
+One of the classical examples of model-based reinforcement learning is Richard Sutton's Dyna \cite{Sutton1991Dynaintegrated}, which used what was called ``world models'' generated during learning.
+However, already in the late 1970s -- early 1980s, the method of moving time horizon (closely related to model-predictive control) became widely used in reinforcement learning \cite{Cutler1980Dynamicmatrix,Richalet1978Modelpredictiv}.
+
+The evolution of model-free approaches went parallel to the model-based ones. 
+The principles of model-free reinforcement learning were described first by \cite{Samuel1959Somestudiesma} in his work on a program playing checkers by using temporal-difference learning. 
+Later, klopf \cite{Klopf1972Brainfunction} combined trial and error learning with the idea of local reinforcement taken from temporal-difference learning. 
+These ideas were developed in \cite{Sutton1987temporaldiffer} to construct a learning model. 
+Furthermore, Witten \cite{Witten1977adaptiveoptima} proposed to use temporal-difference learning within an adaptive controller for solving an MDP. 
+Witten's work is a great example of a successful combination of knowledge in two fields -- reinforcement learning and adaptive control.
+
+Up to date, reinforcement learning is blooming.
+Most notable machine learning conferences, such as the AAAI Conference, ICML and NeurIPS, receive tens of thousands of submissions as of \the\year.
+It is impossible for a single researcher to track all the variations of reinforcement learning available.
+We dive into technicalities deeper later in this thesis, but one thing should said here: reinforcement learning is still far from the trustworthiness and readability standards which matured in automatic control and which made it virtually the technical driver of our society.
+Automatic control systems are practically everywhere, the reader may look at their computer and realize that even something as simple as a CPU fan in it commonly utilizes a PID controller.
+Let us hence draw some conclusions from the letter two sections in the next one.
+

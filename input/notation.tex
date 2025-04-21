@@ -1,0 +1,52 @@
+\subsection*{Notation}
+
+We will use Python-like array notation \eg $[0:\tfin] = \{0, \dots, \tfin-1\}$ or $\state_{0:\tfin} = \{\state_0, \dots, \state_{\tfin-1}\}$.
+In particular, indexing as $0:\infty$ will refer to an infinite sequence starting at index zero.
+The subscript $\ge 0$ in number set notation will indicate that only non-negative numbers are meant.
+The notation ``$\cl{\bullet}$'', when referring to a set, will mean the closure.
+For a set $\mathcal X$ in any normed space the number $\diam(\mathcal X)$ will mean the set diameter \ie $\sup\limits_{x, y \in \mathcal X} \nrm{x - y}$.
+The notation $\ball_v(x)$ will mean a closed ball of radius $v$ around $x$ in a normed space.
+When $x=0$, we will simply write $\ball_v$.
+Let $\K, \Kinf: \R_{\ge0} \ra \R_{\ge0}$ denote the spaces of continuous, strictly increasing, zero-at-zero functions, and, additionally, unbounded in case of $\Kinf$.
+We will also use the common notation of capital vs. small letters to distinguish between random variables and the values they attend when it is clear from context.
+The notation ``$\bullet \sim \bullet$'' means the first argument is sampled from the distribution being the second argument.
+To declare a variable, we will use the $:=$ sign and for a dynamic assignment \eg to an action in an algorithm, we will use the left arrow.
+The notation ``$\floor{\bullet}$'' will mean taking the floor function \ie the largest integer not greater than the given number. 
+The negation of an event will be denoted ``$\neg \bullet$''.
+The next table summarizes the common reinforcement learning notation (capital letters are used to stress random variables).
+
+\begin{table}
+\noindent
+	\begin{xltabular}{0.99\textwidth}{ |p{0.3\textwidth}|p{0.625\textwidth}| }  
+		\hline
+		%	$\R_{\ge 0}, \Z_{\ge 0}$ & Set of nonnegative reals, resp., integers \\ 
+		%	$\PP{\bullet}$ & Probability measure \\
+		%	$\E[f]{\bullet}$ & Expectation under distribution $f$ \\
+		%	$\nrm{\bullet}$ & Norm (context-dependent) \\
+		$q$ & Quality function (action-value)\\ 
+		$\reward, \Reward$ & Reward \\
+		$\cost, \Cost$ & Cost \\
+		$\policy$ & Policy \\ 
+		$\state, \State$ & State \\ 
+		$\action, \Action$ & Action \\ 
+		%	$\obs, \Obs$ & Observation \\ 
+		$\states$ & State space \\
+		$\actions$ & Action space \\
+		%	$\obses$ & Observation space \\
+		$\policies$ & Policy space \\
+		$\transit$ & State transition law \eg probability density function \\ 
+		$\Value^\policy$ & Value of policy $\policy$ \\
+		$\Value^*$ & Optimal value under the optimal policy $\policy^*$ \\
+		%	$\Advan^{\policy,\policy'}$ & Advantage of policy $\policy$ relative to policy $\policy'$ \\
+		$\gamma$ & Discount factor \\
+		$\transit$ & State transition law \eg probability density function \\
+		$\policy^\theta$ & Actor network with weights $\theta$ \\
+		$\hat \Value^w$ & Critic network (state-valued) with weights $w$ \\	
+		$\hat q^w$ & Critic network (action-state-valued) with weights $w$ \\
+		$\lyap$ & Lyapunov function \\
+		\hline	
+	\end{xltabular}	
+	\caption{Common reinforcement learning notation.}
+	\label{tab_notation}
+\end{table}
+

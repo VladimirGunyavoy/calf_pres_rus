@@ -1,0 +1,1161 @@
+\documentclass[letterpaper, 10 pt, conference]{ieeeconf}  % Comment this line out if you need a4paper
+%\documentclass[letterpaper, 10 pt, journal, twoside]{ieeetran}
+
+\IEEEoverridecommandlockouts                              % This command is only needed if 
+                                                          % you want to use the \thanks command
+
+\overrideIEEEmargins                                      % Needed to meet printer requirements.
+
+%In case you encounter the following error:
+%Error 1010 The PDF file may be corrupt (unable to open PDF file) OR
+%Error 1000 An error occurred while parsing a contents stream. Unable to analyze the PDF file.
+%This is a known problem with pdfLaTeX conversion filter. The file cannot be opened with acrobat reader
+%Please use one of the alternatives below to circumvent this error by uncommenting one or the other
+%\pdfobjcompresslevel=0
+%\pdfminorversion=4
+
+% See the \addtolength command later in the file to balance the column lengths
+% on the last page of the document
+
+\usepackage{graphics} % for pdf, bitmapped graphics files
+\usepackage{epsfig} % for postscript graphics files
+\usepackage{epstopdf}
+%\usepackage{mathptmx} % assumes new font selection scheme installed
+%\usepackage{times} % assumes new font selection scheme installed
+\usepackage{amsmath} % assumes amsmath package installed
+\usepackage{amssymb}  % assumes amsmath package installed
+%\usepackage{amsthm}
+\usepackage{amsfonts}
+\usepackage{subfigure}
+\usepackage{nicefrac}
+
+\include{preamble-AIDA}
+
+\newtheorem{dfn}{Definition}
+\newtheorem{asm}{Assumption}
+\newtheorem{fct}{Fact}
+\newtheorem{prp}{Proposition}
+\newtheorem{lem}{Lemma}
+\newtheorem{thm}{Theorem}
+\newtheorem{crl}{Corollary}
+\newtheorem{rem}{Remark}
+\newtheorem{exm}{Example}
+\newtheorem{prb}{Problem}
+
+\newcommand{\SH}{S\&H\xspace}
+
+\newcommand{\D}{\ensuremath{\mathcal{D}}}
+\newcommand{\A}{\ensuremath{\mathcal{A}}}
+\newcommand{\K}{\ensuremath{\mathcal{K}}}
+
+\newcommand{\lip}[2]{\ensuremath{\text{Lip}_{#2}\left(#1\right)}}
+\newcommand{\glip}[1]{\ensuremath{\text{Lip}\left(#1\right)}}
+\newcommand{\bigo}[1]{\ensuremath{\mathcal O \left(#1\right)}}
+
+\newcommand{\Var}[1]{\mathbb V\left[#1\right]}
+
+\newcommand{\wrt}{w.~r.~t.\xspace}
+\newcommand{\wlg}{w.~l.~g.\xspace}
+\newcommand{\as}{a.~s.\xspace}
+
+\newcommand{\sea}{\searrow}
+
+\title{On stochastic stabilization of sampled systems}
+
+\author{Pavel Osinenko, Grigory Yaremenko% <-this % stops a space
+\thanks{The authors are with the Computational and Data Science and Engineering Center, Skolkovo Institute of Science and Technology, emails: \texttt{p.osinenko@\{skoltech.ru, gmail.com\}}.
+%P. Osinenko is thankful to G. Yaremenko, Skolkovo Institute of Science and Technology, for valuable discussions on some aspects of the paper.
+}}
+
+\begin{document}
+
+\maketitle
+\thispagestyle{empty}
+\pagestyle{empty}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{abstract}
+This paper addresses stochastic stabilization in case where implementation of control policies is digital, i. e., when the dynamical system is treated continuous, whereas the control actions are held constant in predefined time steps.
+In such a setup, special attention should be paid to the sample-to-sample behavior of the involved Lyapunov function.
+This paper extends on the stochastic stability results specifically to address for the sample-and-hold mode.
+We show that if a Markov policy stabilizes the system in a suitable sense, then it also practically stabilizes it in the sample-and-hold sense.
+This establishes a bridge from an idealized continuous application of the policy to its digital implementation.
+The central result applies to dynamical systems described by stochastic differential equations driven by the standard Brownian motion.
+Generalizations are discussed, including the case of non-smooth Lyapunov functions for systems driven by bounded noise.
+A brief overview of bounded noise models is given.
+%An experimental study of mobile robot parking under influence of different noise levels and sampling times is provided.
+\end{abstract}
+
+%\begin{IEEEkeywords}
+%Stability
+%\end{IEEEkeywords}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Introduction}\label{sec:intro}
+
+Stochastic systems are an important abstraction of practical objects and processes such as stock markets, noisy devices, chemical reactions etc.
+Studying stability of such systems is challenging as compared to the deterministic case as many results from the real analysis do not generalize to the stochastic case.
+A major advancement of the classical results on stability of stochastic differential equations (SDE) due to Khasminskii \cite{khasminskii201-stochastic}, Kushner \cite{Kushner1965stochastic-stability}, and Mao \cite{mao1991-stability} was made by Deng et al. \cite{Deng2001-stochastic-stab-noise} who adopted the prominent $\K$-function techniques of Khalil \cite{Khalil1996-nonlin-sys} to the stochastic case.
+However, Deng et al. \cite{Deng2001-stochastic-stab-noise}, while studying asymptotic stability in probability, did not provide explicit convergence rates.
+Similar principles to \cite{Deng2001-stochastic-stab-noise} found wide application in various stochastic stability analyses, including discrete systems \cite{McAllister2003-stochastic}, cascaded systems \cite{Liu2008-stochastic}, delayed systems \cite{Liu2011-stochastic}, systems with input saturation \cite{Li2017-Stochastic}, systems with state-dependent switching \cite{Wu2013-stochastic},
+%nonlinear stochastic dynamic system with singular perturbations \cite{Cheng2001-stochastic-stability},
+hybrid systems \cite{Teel2014-stochastic-stability} etc.
+%hybrid retarded systems \cite{Huang2008-hybrid-stochastic-retarded},
+%linear systems with randomly jumping parameters \cite{Feng1992-stochastic-stability} etc.
+Results on practical stochastic stability are known (see \eg some recent ones in \cite{caraballo2015-practical-stochastic,Qin2020-stochastic,Do2020-stochastic}), whereas relatively few results on stochastic stabilization by sampled control are known and they address specific contexts \eg based on approximate discrete-time models \cite{fu2016sampled,yu2018sampled}.
+The of this work is to study practical stabilization of stochastic dynamical systems of the class
+\begin{equation}
+	\label{eqn:sys}
+%	\tag{sys}
+	\diff  X_t = f(X_t, U_t) \diff t + \sigma (X_t, U_t) \diff W_t, X_0 = x_0 \text{~a.~s.},	
+%	\diff  X_t = f(X_t, U_t) \diff t + \sigma (X_t, U_t) \diff W_t, \PP{X_0 = x_0} = 1,
+\end{equation}
+where $\{X_t\}_t, \{U_t\}_t$ are the state and, respectively, control stochastic processes, $\R^n$-, respectively, $\R^m$-valued; $f: \R^n \times \R^m \ra \R^n, \sigma: \R^n \times \R^m \ra \R^{n \times d}$;
+%satisfy suitable It\=o conditions for local existence of strong solutions (in particular, on being locally Lipschitz in the first argument);
+%are lower-semincontinuous in the second argument and 
+$\{W_t\}_t$ is the standard $d$-dimensional Brownian motion.
+%Stabilization here is understood in probabilistic sense \eg in mean.
+The technical goal of this work is to study stabilization of \eqref{eqn:sys} by Markov control policies in the so-called sample-and-hold sense (\SH) \ie where control actions are held constant during time steps of pre-defined constant length.
+%Such a scheme falls into the so-called CTD (continuous system plus discrete controller) category according to Ne{\v{s}}i{\'c} \cite{Nesic2014-SDS} who gave a respective classification of systems designs. 
+%Stability analyses of CTD designs appear to be more technically involved than in pure continuous or pure discrete cases. 
+
+%\textbf{Contribution.} a \SH-analysis technique of Clarke et al. \cite{Clarke1997-stabilization,Clarke2009-slid-mode-stab,Clarke2011-discont-stabilization,Clarke2008-nonsmooth-analys} for practical stabilization is generalized to the stochastic case, which presents a major extension of the previous results.
+
+\textbf{Contribution.} A \SH-analysis technique of Clarke et al. \cite{Clarke2011-discont-stabilization} for practical stabilization is generalized to the stochastic case, which presents a major extension of the previous results.
+To this end, elements of the stochastic process theory are employed.
+We show in Theorem \ref{thm:stoch-stab} that if a Markov policy stabilizes a given system in mean up to a certain best limit, which depends only on the noise characteristics, then it also practically stabilizes the system up to the same best limit, when implemented in the \SH-mode, whenever certain conditions on the system and the related Lyapunov function hold.
+Generalizations to the case of a non-smooth control Lyapunov functions are addressed in Section \ref{sec:applications} (see, in particular, Theorem \ref{thm:stoch-stab-nonsmooth}).
+
+%\textbf{Related work.}
+%%Stability of SDEs has been thoroughly studied \cite{Nishimura2016-stochastic}.
+%%A major advancement of the classical results on stability of SDEs due to Khasminskii \cite{khasminskii201-stochastic}, Kushner \cite{Kushner1965stochastic-stability}, and Mao \cite{mao1991-stability} results was made by Deng et al. \cite{Deng2001-stochastic-stab-noise} who adopted the prominent $\K$-function techniques of Khalil \cite{Khalil1996-nonlin-sys} to the stochastic case.
+%Deng et al. \cite{Deng2001-stochastic-stab-noise} studied asymptotic stability in probability, but without explicit convergence rates.
+%Similar principles to \cite{Deng2001-stochastic-stab-noise} found wide application in various stochastic stability analyses, including discrete systems \cite{McAllister2003-stochastic}, cascaded systems \cite{Liu2008-stochastic}, delayed systems \cite{Liu2011-stochastic}, systems with input saturation \cite{Li2017-Stochastic}, systems with state-dependent switching \cite{Wu2013-stochastic},
+%%nonlinear stochastic dynamic system with singular perturbations \cite{Cheng2001-stochastic-stability},
+%hybrid systems \cite{Teel2014-stochastic-stability} etc.
+%%hybrid retarded systems \cite{Huang2008-hybrid-stochastic-retarded},
+%%linear systems with randomly jumping parameters \cite{Feng1992-stochastic-stability} etc.
+%Results on practical stochastic stability are known (see \eg some recent ones in \cite{caraballo2015-practical-stochastic,Qin2020-stochastic,Do2020-stochastic}).
+%Relatively few results on stochastic stabilization by sampled control are known and they address specific contexts \eg based on approximate discrete-time models \cite{fu2016sampled,yu2018sampled}.
+%Various kinds of stability were studied as well, including finite-time stability\cite{Chen2010-stochastic}, \cite{Dorato2006-stochastic} and practical stability \cite{Qin2020-stochastic}, \cite{Do2020-stochastic}, \cite{Caraballo2003-stochastic}, \cite{caraballo2015-practical-stochastic}, \cite{Moreau2000-practical-stability}. 
+ 
+
+%Introduction of stochastic noise into the system description is a convenient way to model uncertainties.
+%The resulting description becomes in general a stochastic differential equation (SDE).
+
+%\red{cite: McAllister ,Lyapunov Criterion for Stochastic Systems and ItsApplications in Distributed Computation}
+
+%Generalizations of universal formulas for stabilizing controls \cite{Sontag1989-formula,Lin1991-stabilization-bounded-controls} are known as well.
+%For instance, Florchinger \cite{Florchinger1994-Lyapunov-like-stochastic-stability} suggested constructions of stochastically stabilizing controls via Lie theory methods.
+
+%In this paper, we adopt the Khalil's techniques for the case of sample-and-hold (\SH) implementation of the respective stochastically stabilizing control policy.
+%\SH refers to the mode of control when the respective actions are held constant during predefined (usually fixed-length) time intervals.
+%Such a situation is practically realistic since the most controllers nowadays are digital.
+%It should be noted that, unlike the discrete-time case, the system dynamics are considered continuous and are explicitly accounted for.
+%The overall scheme falls into the CTD (continuous system plus discrete controller) category according to Ne{\v{s}}i{\'c} \cite{Nesic2014-SDS} who gave a respective classification of systems designs. 
+%Stability analyses of CTD designs appear to be more technically involved than in pure continuous or pure discrete cases.
+%The most notable results in this direction are due to Clarke \cite{Clarke1997-stabilization,Clarke2009-slid-mode-stab,Clarke2011-discont-stabilization,Clarke2008-nonsmooth-analys}. 
+%The current contribution lies in an extension of such an \SH-analysis to the case of stochastic dynamical systems.
+%We show that if a Markov policy stabilizes a given system in mean up to a limit at best, which depends only on the noise characteristics, then it also practically stabilizes the system up to the same limit at best, when implemented in the \SH-mode.
+%Generalizations to the case of a control Lyapunov function, even non-smooth one, are addressed.
+%\blue{The practical stabilization was studied for many cases. First time definition of  “practical stability” were done by Joseph L. Salle and Solomon Lefschetz in their monografie \cite{LaSalle1961-practical-stabilization}. 
+%In article\cite{bernfeld1980-practical-stability} presented necessary and sufficient conditions for generalized practical stability in finite time. In this work authors also compared the stability of the system with or without perturbations and provided a relationship between changes depending on added perturbation term.
+%There are amount of articles dedicated to practical stability of deterministic control systems with different conditions. 
+%An interesting case is the stability of a system that depends on a small parameter (fast time-varying system). So in the article, the proof of stability for this type of system is extended for the case of oscillatory systems. This article deserves special attention since it dealing with the control application of the practical stabilization of affine systems with drift.\cite{Moreau2000-practical-stability}
+%The stochastic version of the Lyapunov theorem has
+%been used to derive necessary and sufficient conditions for
+%stabilization at equilibrium state. 
+%Stochastic stability in Lyapunov sense were summarized in \cite{Kushner1965stochastic-stability}.
+%Authors brought formulation of this case for more generalized and deterministic-close form. 
+%\cite{Florchinger1994-Lyapunov-like-stochastic-stability}
+%Control Lyapunov functions (CLFs) were first introduced
+%by Artstein in \cite{Artstein1983-stabilization} and have been widely used for the design of feedback stabilizers.
+%Despite the fact  that stabilization of stochastic control systems by means of state feedback laws is important in the control theory, not so many articles dedicated to the practical stochastic stabilization. \cite{Kushner1965stochastic-stability}
+%In \cite{Florchinger1994-Lyapunov-like-stochastic-stability} extended the definition in the presence of a Wiener process.
+%There the authors decide to limit the system to a monotonic function tied to a noise term
+%\cite{Sontag1990-stabilization-survey}
+%The idea of stabilization in the sample-and-hold sense has
+%been introduced by Clarke et al. in \cite{Clarke1997-stabilization}. 
+%This framework is widely used now days. 
+%One of the motivations for considering tasks precisely in sample and hold sense is fact that not every dynamical system can be stabilized by a continuous static feedback \cite{Brockett1983-stabilization}.
+%\cite{Osinenko2018-pract-stabilization}
+%For nonlinear retarded system with discontinuous feedback proved that any steepest descent feedback, regardless of whether it is continuous or not,
+%induced by a control Lyapunov-Krasovskii functional in the above class, is a stabilizer in the sample-and-hold sense \cite{Pepe2015-stabilization-sh} and this kind of stability could be acceptable for many practical tasks. 
+%In next article 
+%\cite{DIFERDINANDO2016-robust-stabilization-sh}, extension of previous research for case with an large actuator disturbance allowed. 
+%Were showed that it is possible to redesign previously proposed method with locally bounded steepest descent feedback, then  disturbance could be managed.
+%Despite the popularity of sample and hold, there are other discontinuous feedback solutions. For example, int this work presented a weak concept of sampled-data feedback global stabilization for the case of autonomous systems
+%and provided sufficient conditions for the sampled-data feedback stabilizer existence. \cite{Tsinias2010-Sample-Data}
+%This letter falls specifically into the framework of sample-and-hold stabilization. 
+%\cite{Kellett2004-Dini-aim}
+%\cite{Zhang1994-stochastic-stability}
+%\cite{Benabdallah2009-practicle-stability}
+%The letter is organized as follows.}
+%\red{Pretty much extension of the abstract}
+
+\textbf{Notation}: capital letters denote random variables or, provided with a time index, values of stochastic processes, unless specified otherwise.
+Probability measure is denoted $\mathbb P$, expected value operator -- $\mathbb E$, variance -- $\mathbb V$.
+A closed ball with a radius $r$ centered at $x$ is denoted $\ball_r(x)$, or just $\ball_r$ if $x=0$.
+Class kappa and kappa-infinity functions are denoted $\K, \K_\infty$.
+A Lipschitz constant of a function $L$ on a ball $\ball_R$ is denoted $\lip L R$.
+%A Lipschitz constant of a function $\varphi$ is denoted $\glip \varphi$.
+The notation $a \land b$, $a \lor b$ for some numbers $a, b$ is a shorthand for $\min\{a, b\}$, respectively, $\max\{a, b\}$.
+The gradient vectors are treated as row vectors.
+Scalar product is denoted as $\scal{\bullet, \bullet}$. 
+
+\textbf{Abbreviations}: ``sample-and-hold'': \SH. ``stochastic differential equation'': SDE. ``Almost surely'': \as
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Preliminaries}\label{sec:prelim}
+
+%Consider the following stochastic dynamical system:
+%\begin{equation}
+%	\label{eqn:sys}
+%	\tag{sys}
+%	\diff  X_t = f(X_t, U_t) \diff t + \sigma (X_t, U_t) \diff W_t, \PP{X_0 = x_0} = 1,
+%\end{equation}
+%where $\{X_t\}_t, \{U_t\}_t$ are the state and, respectively, control stochastic processes, $\R^n$-, respectively, $\R^m$-valued; $f: \R^n \times \R^m \ra \R^n, \sigma: \R^n \times \R^m \ra \R^{n \times d}$ satisfy suitable It\=o conditions (in particular, on being locally Lipschitz in the first argument); $\{W_t\}_t$ is the standard $d$-dimensional Brownian motion.
+%Under the It\=o conditions, and assuming constant controls, unique strong solutions exist (as local martingales, also referred to as ``trajectories'' throughout the text) \cite{oksendal2003stochastic,Lalley2016stochastic}.
+%In the following, it is assumed that the strong solutions are adapted to the augmented filtration $\{\mathcal F_t\}$ generated by the Brownian motion $\{W_t\}_t$.
+
+We start with assuming that the strong solutions (also refereed to as ``trajectories'' throughout) are adapted to the augmented filtration $\{\mathcal F_t\}$ generated by the Brownian motion $\{W_t\}_t$.
+Denote $f^\mu := f(x, \mu(x)), \sigma^\mu := \sigma(x, \mu(x))$ for a Markov policy $\mu$.
+The generator of the SDE of \eqref{eqn:sys}, for a smooth function $L$, is defined as follows:
+\begin{equation}
+	\label{eqn:stoch-generator}
+	\begin{aligned}
+%		\forall x \in \R^n \A^\mu L(x) = & \nabla L(x) f(x,\mu(x)) + \\
+%		& \frac 1 2 \tr{\sigma^\top(x,\mu(x)) \nabla^2 L(x) \sigma(x,\mu(x))},
+		\A^\mu L(x) = \nabla L f^\mu(x) + \frac 1 2 \tr{(\sigma^\mu(x))^\top \nabla^2 L(x) \sigma^\mu(x)},		
+	\end{aligned}
+\end{equation}
+where $\nabla L$ is the gradient vector and $\nabla^2 L$ is the Hessian \ie the matrix of second-order derivatives.
+In the \SH mode, the above stochastic system \eqref{eqn:sys} reads: 
+\begin{equation}
+	\label{eqn:sys-SH}
+%	\tag{sys-SH}
+	\begin{aligned}
+		\diff  X_t & = f(X_t, U^\delta_t) \diff t + \sigma (X_t, U^\delta_t) \diff W_t, X_0 = x_0 \spc \as \\
+		U^\delta_t & \equiv U_k, t \in [k \delta, (k+1) \delta],
+	\end{aligned}
+\end{equation}
+where $\delta$ refers to the sampling step size (or, briefly, sampling time).
+In particular, applying a Markov policy $\mu$ to \eqref{eqn:sys} in \SH mode means $U_k = \mu(X_{k \delta})$
+%, where $X_{k \delta}$ is a shorthand for $X_{k \delta}$, the state measured at the time step $k \delta$.
+We will also use the notation $\mu^\delta$ in this case. 
+Denote, for any $R$, $\bar f^\mu_R := \sup_{x \in \ball_R} \nrm{f^\mu(x)}, \bar \sigma^\mu_R := \sup_{x \in \ball_R} \nrm{\sigma^\mu(x)}$, and $b_R := \sup_{x \in \ball_R} \nrm{\nabla L(x)}, b'_R := \sup_{x \in \ball_R} \nrm{\nabla^2 L(x)}$.
+Define an operator $\Gamma^\mu_R L := \bar f^\mu_{R} \big( \lip{\nabla L}{R} \bar f^\mu_{R} + b_{R} \lip{f}{R} + \bar \sigma_{R} b'_{R} \lip{\sigma}{R} + \frac 1 2 (\bar \sigma_{R}^{\mu})^2 \lip{\nabla^2 L}{R} \big)$ where $\lip{f}{R}, \lip{\sigma}{R}$ are Lipschitz constants in the first arguments.
+Now, proceed to the necessary definitions for stability.
+
+\begin{dfn}[Stability in probability]
+	\label{dfn:stab-prob}
+	The origin of the system \eqref{eqn:sys} is said to be stable in probability if $\exists \kappa \in \K, \lim_{\eps \ra \infty} \kappa(\eps)=1  \spc \forall \eps>0 \spc \exists A,c>0$, \sut
+	\begin{equation}
+		\label{eqn:stab-prob}
+		 x_0 \in \ball_A \implies \forall t \ge 0 \spc \PP{X_t \in \ball_{A+c \eps}} \ge \kappa(\eps).
+	\end{equation}
+\end{dfn}
+
+%\begin{rem}
+%	Practically speaking, stability in probability means that the probability of the state leaving balls of growing size decreases with the respective size \ie it becomes less probable to achieve arbitrarily large bounds.
+%\end{rem}
+
+%\begin{dfn}[$(r,R)$-convergence in mean to $\rho$ at best]
+%	\label{dfn:conv-mean}
+%	A trajectory $\{X_t\}_t$ of a stochastic system \eqref{eqn:sys} is said to converge in mean to a $\rho>0$ at best if the following conditions hold:
+%	\begin{equation}
+%		\label{eqn:conv-mean}
+%		\begin{aligned}
+%%			& \forall 0 < r < R \spc x_0 \in \ball_R \implies \\
+%			& x_0 \in \ball_R \implies \limsup_{t \ra \infty} \E{\nrm{X_t}} \le r \lor \rho.
+%%			& \limsup_{t \ra \infty} \E{\nrm{X_t}} \le \max\{r, \rho\}.
+%		\end{aligned}
+%	\end{equation}
+%	Moreover, if $\rho$ is fixed, the reaching time $T_{(r, R)} := \inf_{t \ge 0}\{ \E{\nrm{X_t}} \le r \lor \rho \}$ depends uniformly on $r, R$.
+%\end{dfn}
+
+\begin{dfn}[$(r,R)$-convergence in mean]
+	\label{dfn:conv-mean}
+	A trajectory $\{X_t\}_t$ of a stochastic system \eqref{eqn:sys} is said to converge in mean if the following conditions hold:
+	\begin{equation}
+		\label{eqn:conv-mean}
+		\begin{aligned}
+%			& \forall 0 < r < R \spc x_0 \in \ball_R \implies \\
+			& x_0 \in \ball_R \implies \limsup_{t \ra \infty} \E{\nrm{X_t}} \le r.
+%			& \limsup_{t \ra \infty} \E{\nrm{X_t}} \le \max\{r, \rho\}.
+		\end{aligned}
+	\end{equation}
+	Moreover, the reaching time $T_{(r, R)} := \inf_{t \ge 0}\{ \E{\nrm{X_t}} \le r\}$ depends uniformly on $r, R$.
+\end{dfn}
+
+\begin{rem}
+	The $(r,R)$-convergence in mean can be understood as a kind of practical stability: provided that the initial state was within some starting ball \as, the mean trajectory eventually enters a target ball of radius $r$ and stays there forever.
+\end{rem}
+
+\begin{rem}
+%	Whereas the usual convergence in mean has the form $\lim_{t \ra \infty} \E{\nrm{X_t}} = 0$,	Definition \ref{dfn:conv-mean} differs from it in two regards, to suit the forthcoming analysis in Section \ref{sec:main}.
+%	Whereas the usual convergence in mean has the form $\lim_{t \ra \infty} \E{\nrm{X_t}} = 0$,
+	Definition \ref{dfn:conv-mean} differs from the usual convergence in mean of the form $\lim_{t \ra \infty} \E{\nrm{X_t}} = 0$ in the sense that we encode the numbers $r, R$ because the main result in the said section is semi-global (see also Remark \ref{rem:semi-glob} below): given a starting ball of radius $R$, a target one of radius $r$, there is a bound on sampling time \sut the sampled policy stabilizes the trajectory into $\ball_r$ in mean.	
+%	First, we encode the numbers $r, R$ into the definition because the main result in the said section is semi-global (see also Remark \ref{rem:semi-glob} below): given a starting ball of radius $R$, a target one of radius $r$, there is a bound on sampling time \sut the sampled policy stabilizes the trajectory into $\ball_r$ in mean.
+	It is, in general, impossible to guarantee convergence in mean to zero as in the standard definition mentioned above.
+%	Second, the reason for the presence of $\rho$ is due to $\bar \Sigma$, the noise-related term, in the decay condition \ref{eqn:LF-alpha3} of the Lyapunov function (see below).
+%	It means that no matter how small the target ball is required to be, due to noise, there is always a best possible lower bound on the mean.
+\end{rem}
+
+The next definition is the central tool for stabilization, namely, a nominal Lyapunov pair consisting of a Lyapunov function $L$ and a Markov policy $\mu$.
+The key result of this work lies in investigation of the system behavior under \textit{sampled} policy, that renders the control actions $U_t \equiv \mu(X_{k\delta}), t \in [k \delta, (k+1) \delta]$.
+
+\begin{dfn}[Stochastic Lyapunov pair]
+	\label{dfn:stoch-L-pair}
+	A stochastic Lyapunov pair $(L, \mu)$ is for the system $\eqref{eqn:sys}$ a pair of functions if:
+	$L \in \mathcal C^2$;
+	there exist $\bar \alpha_1, \bar \alpha_2 > 0$, $\alpha_3 \in \K_\infty$ with $\alpha_3 \circ \sqrt{\nrm{x}}$ convex; 
+%	there exists $\alpha_4 \in \K_\infty \spc \forall x \spc \max\{\Gamma^\mu L(x), b_{\nrm{x}} \bar f^\mu_{\nrm{x}} \} \le \alpha_4(\nrm{x})$ \sut $\alpha_4 \circ \sqrt{\nrm{x}}$ is concave;
+	there exists $\alpha_4 \in \K_\infty \spc \forall R \spc \Gamma^\mu_R L \le \alpha_4(R)$ \sut $\alpha_4 \circ \sqrt{R}$ is concave;	
+	(monotone condition cf. \cite{mao2007stochastic,yu2018sampled,fu2016sampled}) there exists $K > 0, K_{\mu} \spc \sut \forall x, \mu(x) \in \ball_{K_\mu} \land \forall x, u \in \ball_{K_\mu} \spc x^\top f(x, u) + \tfrac 1 2 \nrm{\sigma(x, u)}^2 \le K (1 + \nrm{x}^2)$; 
+%	$\exists \alpha_4 \in \K_\infty \spc \forall x \spc \max\{\nrm{f(x, \mu(x))}, \nrm{\sigma(x, \mu(x))}\} \le \alpha_4(\nrm{x})$ \sut $\alpha_4 \circ \alpha_1^{-1}$ is concave,
+	the following properties hold:
+%	with the property that
+%	$\mu$ be continuous on $\R^n \sm \{0\}$, $L$ is $\mathcal C^2$ on $\R^n \sm \{0\}$ and satisfies the following positive-definiteness and decay conditions:
+	\begin{align}
+		\label{eqn:LF-alphas12}
+%		\tag{PD}
+		& \forall x \spc \bar \alpha_1 \nrm{x}^2 \leq L(x) \leq \bar \alpha_2 \nrm{x}^2 \\
+		\label{eqn:LF-alpha3}
+%		\tag{Dec}
+		& \forall x \spc \A^\mu L(x) \le - \alpha_3(\nrm{x}) + \bar \Sigma, \bar \Sigma > 0.
+	\end{align}
+%	where $\bar \Sigma > 0$.
+\end{dfn}
+
+\begin{rem}
+	The number $\bar \Sigma > 0$ in Definition \ref{dfn:stoch-L-pair} is related to the noise and differentiates the stochastic case from a deterministic one, which typically possesses a decay condition of the kind $\scal{\nabla L(x), f(x, \mu(x))} \le - \alpha_3(\nrm{x})$.
+%	In other words, we cannot in general expect asymptotic stabilization using a stochastic Lypunov pair.
+%	Instead, in this work, we will show $(r,R)$-convergence in mean to $\rho$ at best, where $\rho$ will depend on $\bar \Sigma > 0$. 
+%	In this work, we will show $(r \lor \rho,R)$-convergence in mean where $\rho$ is \sut $\ball_\rho \subseteq \{ x \in \R^n : \alpha_3(\nrm{x}) \le \bar \Sigma \}$. 
+\end{rem}
+
+\begin{rem}
+%	The convexity assumptions are dictated by the need for relating various expected values in the proof of Theorem \ref{thm:stoch-stab} using the Jensen's inequality.
+	In general, for a function $\varphi$, the Jensen's gap \ie $\E{\varphi(X)} - \varphi( \E{X} )$ can be arbitrarily large.
+	To relate various expected values in the analysis of Theorem \ref{thm:stoch-stab}, the Jensen's inequality has to be utilized whence the stated conditions.  
+%	Polynomial functions of the kind $\alpha(r)=r^a, a \ge 1$ satisfy the stated assumption.
+	Notice \eg \cite[Lemma~2.1]{Reif1999-EKF-stab} also used quadratic bounding functions of $L$.
+	A condition $\A^\mu L(x) = - c L + \bar \Sigma, c > 0$ (cf. \cite[Theorem~4.1]{Deng2001-stochastic-stab-noise}) also fits the assumptions since $- c L \le - c \bar \alpha_1 \nrm{x}^2$ and $\alpha_3$ is thus effectively $c \bar \alpha_1 \nrm{x}^2$ and so $\alpha_3 \circ \sqrt{\nrm{x}}$ is convex.
+	The function $\alpha_4 \circ \sqrt{\nrm{x}}$ being concave is satisfied if \eg $L$ is quadratic, $f^\mu$ is Lipschitz and of linear growth, $\sigma^\mu$ is Lipschitz and bounded.
+	This condition may be seen as restrictive, although \eg linear growth is often assumed in stochastic stabilization in mean (see, for instance, \cite{li2021stochastic,lan2017global,yang2011mean,fu2016sampled,yu2018sampled}).
+	The monotone condition is in the style of \cite{mao2007stochastic} and is weaker than in related works on sampled stochastic stabilization (see \eg \cite{yu2018sampled,fu2016sampled}), whereas it should be noted that universal formulas with bounded controls are known \cite{Lin1991-stabilization-bounded-controls}.
+	Furthermore, this condition will secure global existence of strong solutions \cite{mao2007stochastic}, which is unavoidable in case of \SH mode, and this is in contrast to the ``standard'' Lyapunov techniques in stochastic systems \cite{khasminskii201-stochastic}.
+	The reason is that, in the latter, decay of the subject Lyapunov function is ensured for all times, whereas in the herein considered case, there are necessarily time intervals in which the said decay cannot be guaranteed.
+	In Section \ref{sec:applications}, we will consider stochastic systems driven by bounded noise, which is physically meaningful, and where the stated conditions can be discarded.
+%	HERE ASSUMPTION ON F AFTER MU AND SIGMA
+%	
+%	\cite{khasminskii201-stochastic} cV
+%
+%	This generalizes growth conditions AND ALPHAS commonly assumed in stability in mean .
+%	
+%	cf. \cite[Lemma~2.1]{Reif1999-EKF-stab}
+%	
+%	\cite{oksendal2003stochastic}.
+\end{rem}
+
+%\begin{asm}
+	
+%	There exists $B_\nabla > 0$ \sut $\max \{ \nrm{\nabla L}, \nrm{\nabla^2 L} \} \le B_\nabla$ and	$f, \sigma, \nabla L, \nabla^2 L$ are Lipschitz-continuous.
+%\end{asm}
+
+%\begin{rem}
+%	The number $\bar \Sigma > 0$ in Definition \ref{dfn:stoch-L-pair} has to do with the noise and differentiates the stochastic case from a deterministic one, which typically possesses a decay condition of the kind $\scal{\nabla L(x), f(x, \mu(x))} \le - \alpha_3(\nrm{x})$.
+%	In other words, we cannot in general expect asymptotic stabilization using a stochastic Lypunov pair.
+%%	Instead, in this work, we will show $(r,R)$-convergence in mean to $\rho$ at best, where $\rho$ will depend on $\bar \Sigma > 0$. 
+%	Instead, in this work, we will show $(r \lor \rho,R)$-convergence in mean, where $\rho$ will depend on $\bar \Sigma > 0$. 
+%\end{rem}
+
+\begin{dfn}[Practical stochastic stabilization in mean]
+	\label{dfn:pract-stab}
+	A Markov policy $\mu$ is said to practically stochastically stabilize \eqref{eqn:sys} for any $\eps > 0$ any $0 < r < R$, there exists $\bar \delta > 0$ \sut for any \SH-mode \eqref{eqn:sys-SH} with $\delta \le \bar \delta$ the following holds:
+	\begin{enumerate}
+		\item the origin of the system is stable in probability;
+%		\item trajectories of the system $(r,R)$-converge in mean to $\rho$ at best, where $\rho$ depends on $\sigma$.
+		\item trajectories of the system $(r \lor \rho,R)$-converge in mean, where $\rho$ depends on the noise property $\bar \Sigma$ and is defined as $\rho = \inf_{\rho'}\{ \inf_{r' \ge  \sqrt{\tfrac{\bar \alpha_1}{2 \bar \alpha_2}}r \lor \rho'  } (\alpha_3(r') - \bar \Sigma) \ge \bar \alpha_3 \} $.
+	\end{enumerate}
+%	A trajectory $\{X_t\}_t$ of a stochastic system \eqref{eqn:sys} is said to converge in mean to a $\rho>0$ at best if the following conditions hold:
+%	\begin{equation}
+%		\label{eqn:pract-stab}
+%		\begin{aligned}
+%			& \forall 0 < r < R \spc x_0 \in \ball_R \implies \\
+%			& \limsup_{t \ra \infty} \E{\nrm{X_t}} \le \max\{r, \rho\}.
+%		\end{aligned}
+%	\end{equation}
+%	Moreover, the reaching time of the level $\max\{r, \rho\}$ depends uniformly on $r, R$.
+\end{dfn}
+
+\begin{rem}
+	\label{rem:semi-glob}
+	Definition \ref{dfn:stab-prob} bears a semi-global character: the required bound on the sampling time depends on the starting and target ball radii, although they are arbitrary.
+\end{rem}
+
+\begin{rem}
+	\label{rem:rho}
+	The reason for the presence of $\rho$ is due to $\bar \Sigma$, the noise-related term, in the decay condition \eqref{eqn:LF-alpha3}.
+%	of the Lyapunov function (see below).
+%	In Theorem \ref{thm:stoch-stab} below, we will show $(r \lor \rho,R)$-convergence in mean where $\rho$ is \sut, in particular, $\{ x \in \R^n : \alpha_3(\nrm{x}) \le \bar 2 \Sigma \} \subseteq \ball_\rho$.
+\end{rem}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Main theorem} \label{sec:main}
+
+\begin{thm}[Practical stochastic stabilization]
+	\label{thm:stoch-stab}
+	Consider a stochastic system \eqref{eqn:sys}.
+	Suppose there exists a stochastic Lyapunov pair $(L, \mu)$.
+	Then, $\mu$ practically stochastically stabilizes \eqref{eqn:sys} in mean.
+\end{thm}
+
+\begin{proof}
+	The proof is organized into two parts: first, necessary parameters are determined; second, a \SH-analysis is conducted on the mean Lyapunov function $L$.
+	
+	\textbf{Settings}.
+	Let $0 < r < R$ be given.
+	Let $X_t$ be an arbitrary $\mathcal F_t$-measurable random variable and denote $L_t := L(X_t)$ for brevity. 
+	From \eqref{eqn:LF-alphas12}, and the Jensen's inequality, observe that
+	\begin{equation}
+		\label{eqn:alphas1-inverse-E}
+		\E{\nrm{X_t}} \le \sqrt{ \nicefrac{1}{\bar \alpha_1} \E{L_t} }.
+	\end{equation}	
+	Let $\bar L := \sup_{x \in \ball_R} L(x)$ and $R^* := \sqrt{ \nicefrac{1}{\bar \alpha_1} \bar L} $.
+	It follows that
+	\begin{equation}
+		\label{eqn:when-inside-Rstar}
+		\E{L_t} \le \bar L \implies \E{\nrm{X_t}} \le R^*.
+	\end{equation}
+%	Let $\rho$ be a maximal ball containing the set 
+	Define $\rho := \inf_{\rho'}\{ \inf_{r' \ge  \sqrt{\tfrac{\bar \alpha_1}{2 \bar \alpha_2}}r \lor \rho'  } (\alpha_3(r') - \bar \Sigma) \ge \bar \alpha_3 \}$ for a given $\bar \alpha_3$ which is always possible since $\bar \Sigma$ is finite and $\alpha_3$ is $\K_\infty$.
+%	Let $\rho$ be a minimal ball $\ball_\rho$ containing the set $\{ x \in \R^n : \alpha_3(\nrm{x}) \le 2 \bar \Sigma \}$ (which is compact because $\alpha_3$ is $\K_\infty$) with the property that $\bar \alpha_3 := \inf_{r' \ge  \sqrt{\tfrac{\bar \alpha_1 r \lor \rho}{2 \bar \alpha_2}}  } (\alpha_3(r') - \bar \Sigma) > 0$,
+	Denote $l^* := \bar \alpha_1 (r \lor \rho)^2$.
+	From the assumption that $\alpha_3 \circ \sqrt{\nrm{x}}$ is convex, use the Jensen's inequality to deduce
+	\begin{equation}
+		\label{eqn:when-min-decay}
+		\E{L_t} \ge \frac{l^*}{2} \implies \E{\alpha_3(\nrm{X_t})} \ge \bar \alpha_3.
+	\end{equation}
+	Without loss of generality, assume that the starting ball is bigger than $\ball_\rho$.
+%	Notice that $\bar \alpha_3 > 0$ because the 
+%	Now, observe that, using concavity of $\alpha_4 \circ \alpha_1^{-1}$ and the Jensen's inequality,
+%	\begin{equation}
+%		\label{eqn:bound-on-f-sigma}
+%		\begin{aligned}
+%			& \E{\max\{\nrm{f(X_t, \mu(X_t))}, \nrm{\sigma(X_t, \mu(X_t))}\}} \le \E{\alpha_4(\nrm{X_t})} \\
+%			& \le \alpha_4( \alpha_1^{-1} ( \E{ L_t } )).
+%		\end{aligned}
+%	\end{equation}	
+%	Define $B_{f \sigma} := \alpha_4( \alpha_1^{-1} ( \bar L ))$.	
+%	Next, set $$
+%	
+%	\begin{equation}
+%		\label{eqn:alphas12-inverse}
+%		\forall x \spc \alpha_2^{-1} (L(x)) \le \nrm{x} \le \alpha_1^{-1}( L(x)).
+%	\end{equation}
+%	By the Jensen's inequality:
+%	\begin{equation}
+%		\label{eqn:alphas12-inverse-E}
+%		\forall x \spc \alpha_2^{-1} (L(x)) \le \nrm{x} \le \alpha_1^{-1}( L(x)).
+%	\end{equation}	
+%	Now, define a set of parameters that will be used to construct the proof.
+%	Each parameter is given with a brief explanation.
+%	First, define the maximal value of the Lyapunov function:
+%	\begin{equation}
+%		\label{eqn:Lbar}
+%		\bar L := \sup_{x \in \ball_R} L(x).
+%	\end{equation}	
+%	Now determine an overshoot bound $R^* > R$ to be \sut
+%	\begin{equation}
+%		\label{eqn:Rstar}
+%		\alpha_1(R^*) \ge \bar L.
+%	\end{equation}
+%	Using this, we will have the condition that
+%	\begin{equation}
+%		\label{eqn:x-in-Rstar}
+%		\forall x \spc L(x) \le \bar L \implies x \in \ball_{R^*}.
+%	\end{equation}		
+%	Define next control bound and the set of controls
+%	\begin{align}
+%		\label{eqn:ubar}
+%		& \bar u := \sup_{x \in \ball_{R^*}} \nrm{\mu(x)} \\
+%		\label{eqn:Ustar}
+%		& \U_{R^*} := \left\{ u \in \R^m: \nrm{u} \le \bar u \right\}.
+%	\end{align}
+%	Define the maximal drift and diffusion: 
+%	\begin{align}
+%		\label{eqn:fbar}
+%		\bar f := \sup_{ \substack{x \in \ball_{R^*}, \\ u \in \U_{R^*} } } f(x,u), \\
+%		\label{eqn:sigmabar}
+%		\bar \sigma := \sup_{ \substack{x \in \ball_{R^*}, \\ u \in \U_{R^*} } } \sigma(x,u).		
+%	\end{align}
+%	We will also need the following bounds (using that $L$ is $\mathcal C^2$):
+%	\begin{align}
+%		\label{eqn:nablaLbar}
+%		\bar L_{\nabla} & := \sup_{x \in \ball_{R^*}} \nrm{\nabla L(x)}, \\
+%		\label{eqn:nabla2Lbar}
+%		\bar L_{\nabla^2} & := \sup_{x \in \ball_{R^*}} \nrm{\nabla^2 L(x)}.	  
+%	\end{align}	
+%	Proceed to
+%	\begin{align}
+%		\label{eqn:lstar}
+%		l^* & := \alpha_1(r), \\
+%		\label{eqn:rstar}
+%		r^* & := \alpha_2^{-1}\left( \tfrac{l^*}{2} \right),
+%	\end{align}
+%	which describe the so called \textit{core} level and radius.
+%	The corresponding core ball is the one outside which a minimal decay rate
+%	\begin{align}
+%		\label{eqn:alpha3bar}
+%		\bar \alpha_3 := \inf_{r^* \le \nrm{x} \le R^*} \left( \alpha_3(\nrm{x}) - \bar \Sigma \right)
+%	\end{align}	
+%	is computed.
+	The idea of the above settings is, we take a smaller level of the Lyapunov function, namely, $\nicefrac{l^*}{2}$ than the one we can relate to the target ball via $\E{L_t} \le l^* \implies \E{\nrm{x}} \le r$.
+	Once the mean Lyapunov function reaches the level $l^*$, it will stay within it from there on.
+	The mean Lyapunov function will have guaranteed decay everywhere beyond the level $\nicefrac{l^*}{2}$.
+	Notice that due to the presence of $\bar \Sigma$ in \eqref{eqn:LF-alpha3}, the level $l^*$ may not be too small, for otherwise $\bar \alpha_3$ may fail to be negative.
+	That is the reason to take $\ball_\rho$ containing $\{ x \in \R^n : \alpha_3(\nrm{x}) \le 2 \bar \Sigma \}$, in particular.
+%	Consider a number $\rho$ with the property that the ball $\ball_\rho$ is the maximal one contained in the set $\{ x \in \R^n : \alpha_3(\nrm{x}) < \bar \Sigma \}$ (which is compact because $\alpha_3$ is $\K_\infty$).
+%	Intuitively speaking, once the mean Lyapunov function is in $\ball_r$, it will either decay down to $\ball_{r^*}$ or stay in $\ball_r$.
+%	Notice that $r^* < r$.
+%	With the introduced parameters at hand, we will have the condition
+%	\begin{equation}
+%		\label{eqn:x-notin-rstar}
+%		\forall x \spc L(x) \ge \tfrac{l^*}{2} \implies \nrm{x} \ge r^*.
+%	\end{equation}
+%%	Consider next a number $\tilde r$ with the property that the ball $\ball_{\tilde r}$ is a minimal one containing the set $\{ x \in \R^n : \alpha_3(\nrm{x}) \le \bar \Sigma \}$.
+%	Consider next a number $\rho$ with the property that the ball $\ball_\rho$ is a minimal one containing the set $\{ x \in \R^n : \alpha_3(\nrm{x}) \le \bar \Sigma \}$.	
+%	There are two possible options.
+%%	Either $\tilde r < r^*$, or $\tilde r \ge r^*$.
+%	Either $\rho < r^*$, or $\rho \ge r^*$.
+%	In the following, we will assume, without loss of generality, the former case for simplicity (this will ensure $\bar \alpha_3 > 0$).
+%%	If the latter case holds, though, we may set the core radius to be $\tilde r + r'$ ($r'$ arbitrary) and conduct the constructions of the proof exactly the same way as if $\tilde r < r^*$.
+%	If the latter case holds, though, we may set the core radius to be $\rho + r'$ ($r'$ arbitrary) and conduct the constructions of the proof exactly the same way as if $\rho < r^*$.	
+%	The difference is that the trajectories will converge in mean to a larger ball than the desired one $\ball_r$.
+%%	This situation corresponds exactly to $(r,R)$-convergence in mean to $\tilde r$ at best.
+%	The overall situation corresponds exactly to $(r \lor \rho, R)$-convergence in mean.	
+	Proceed now to the \SH analysis, during which necessary bounds on $\bar \delta$ will be determined. 
+	
+	\textbf{\SH analysis.} Now, proceed to apply the Markov policy $\mu$ in the \SH-mode \eqref{eqn:sys-SH} and check the sampled mean Lyapunov function values.
+%	To this end, denote $L_{k \delta} := L_{k \delta}$, the section of the process $\{L_t\}_t$ at $t = k \delta, k \in \N_{+0}$. 
+%	$\E{L_{k \delta}} := \E{L_{k \delta}}, k \in \N$.
+%	Let $X_t$ refer to the corresponding trajectory of \eqref{eqn:sys-SH}.
+	Consider a time step $k$.
+	
+	\textit{Case 1}: $\E{L_{k\delta}} \ge \tfrac{l^*}{2}$.
+	
+	Due to the monotone condition, the trajectory $\{X_t\}_t$ of \eqref{eqn:sys-SH} exists on the entire $[k\delta, (k+1)\delta]$.
+%	Define $T_{\mathcal R} : = \inf_{t \in [k\delta, (k+1)\delta] } \{ \nrm{X_t} \ge \mathcal R \lor \E{L_t} \ge \bar L\}$ and assume that $\E{L_{k \delta}} \le \bar L$.
+	Define $T_{\mathcal R} : = \inf_{t \ge k\delta } \{ \nrm{X_t} \ge \mathcal R \}$, $\bar T := \inf_{t \ge k\delta } \{ \E{L_t} \ge \bar L\}$, $t_{\mathcal R} : = T_{\mathcal R} \land \bar T \land t, t \in [k\delta, (k+1)\delta]$ and assume that $\E{L_{k \delta}} \le \bar L$.
+%	Define $T_{\mathcal R} : = \inf_{t \in [k\delta, (k+1)\delta] } \{ \nrm{X_t} \ge \mathcal R\}$.
+	Applying the It\=o rule to $L_{t_{\mathcal R}}$, we have
+	\begin{equation}
+		\label{eqn:Lt-Ito}
+		\begin{aligned}
+			& L_{t_{\mathcal R}} = L_{k \delta} + \\
+			& \int \limits_{k\delta}^{t_{\mathcal R}} \A^{\mu^\delta} L(X_{\tau}) \diff \tau + 
+			\int \limits_{k\delta}^{t_{\mathcal R}} \nabla L(X_t) \sigma (X_\tau, \mu(X_{k \delta})) \diff B_\tau.
+		\end{aligned}
+	\end{equation}		
+	Denote the first integral $I_1$ and the second, respectively, $I_2$. 
+	Now, apply the stochastic mean value theorem to $I_1$ to yield, for some $T' \in [k\delta, t_{\mathcal R}]$:
+	% Notice this is a stochastic MVT, which also holds
+	% In particular, t' may depend on the sample \ie omega, but we use the inequality form anyway 
+		\begin{equation}
+			\label{eqn:integr-AL-MVT}
+			\begin{aligned}
+				I_1 \le & \A^{\mu^\delta} L(X_{T'}) ( t \land T_{\mathcal R} - k\delta ).
+	%				& - \bar \alpha_3 ( t \land \bar t - k\delta ) + \lip{\nabla L}{R^*} \bar f ( t \land \bar t - k\delta )^2
+			\end{aligned}
+		\end{equation}
+%	Denote $\bar f_{\mathcal R} := \sup_{x \in \ball_{\mathcal R}}\nrm{f(x)}, \bar \sigma_{\mathcal R} := \sup_{x \in \ball_{\mathcal R}}\nrm{\sigma(x)}$, and $b_{\mathcal R} := \sup_{x \in \ball_{\mathcal R}} \nrm{\nabla L(x)}, b'_{\mathcal R} := \sup_{x \in \ball_{\mathcal R}} \nrm{\nabla^2 L(x)}$.	  
+	Then, using that $L \in \mathcal C^2$, and the bound $\nrm{X_{t_{\mathcal R}} - X_{k \delta}} \le \bar f^{\mu^\delta}_{\mathcal R} (t_{\mathcal R} - k \delta)$, deduce
+	\begin{equation}
+		\label{eqn:AL-MVT-bounds}
+		\begin{aligned}
+			& \A^{\mu^\delta} L(X_{T'}) ( t_{\mathcal R} - k\delta ) \le - \bar \alpha_3 ( t_{\mathcal R} - k\delta ) + \\
+			& ( t_{\mathcal R} - k\delta )^2 \sup_{\tau' \in [k \delta, t_{\mathcal R}]} \bigg( \bar f^{\mu^\delta}_{ \nrm{X_{\tau'}} } \Big( \lip{\nabla L}{ \nrm{X_{\tau'}} } \bar f^{\mu^\delta}_{ \nrm{X_{\tau'}} } \\
+			& + b_{ \nrm{X_{\tau'}} } \lip{f}{ \nrm{X_{\tau'}} } + \bar \sigma_{ \nrm{X_{\tau'}} } b'_{ \nrm{X_{\tau'}} } \lip{\sigma}{ \nrm{X_{\tau'}} } + \\
+			& \tfrac 1 2 (\bar \sigma^{\mu^\delta})^2 \lip{\nabla^2 L}{ \nrm{X_{\tau'}} } \Big) \bigg).
+		\end{aligned}
+	\end{equation}
+	The second summand in the right-hand side of \eqref{eqn:AL-MVT-bounds} is $( t_{\mathcal R} - k\delta )^2 \sup_{\tau' \in [k \delta, t_{\mathcal R}]} \Gamma^{\mu^\delta}_{\nrm{X_{\tau'}}} L$.
+	Notice that $\A^{\mu^\delta} L(X_{T'}) ( t_{\mathcal R} - k\delta ) \le 0$ whenever $-\bar \alpha_3 + \delta \sup_{\tau' \in [k \delta, t_{\mathcal R}]} \Gamma^{\mu^\delta}_{\nrm{X_{\tau'}}} L \le 0$ since $( t_{\mathcal R} - k\delta ) \le \delta$ \as
+%	Let $T_{\mathcal R} \ra \bar t \ge (k+1)\delta$ as $\mathcal R \ra \infty$.
+%	$T_{\mathcal R} \ra \bar T \le (k+1)\delta$
+	Therefore, set $\bar \delta \le \tfrac{\bar \alpha_3 \bar \alpha_1}{2 \alpha_4 \left( \sqrt{\bar L} \right)}$.
+	Furthermore, the global existence of solutions implies $T_{\mathcal R} \ra \infty$ as $\mathcal R \ra \infty$
+	Thus, taking this limit, the Fatou's lemma and the Jensen's inequality yields
+	\begin{equation}
+		\label{eqn:Fatou-GammaR}
+		\begin{aligned}
+			& \E{\lim_{\mathcal R \ra \infty} \sup_{\tau' \in [k \delta, t_{\mathcal R}]} \Gamma^{\mu^\delta}_{\nrm{X_{\tau'}}} L} \le \tfrac{1}{\bar \alpha_1} \alpha_4 \left(\sqrt{\bar L} \right). 
+		\end{aligned}
+	\end{equation}	
+	Notice that $\E{I_2} = 0$ due to the martingale property of the It\=o integral (up to $t_{\mathcal R}$ with fixed $\mathcal R$, cf. \cite{Deng2001-stochastic-stab-noise}).
+	Now, applying the expected value operator to \eqref{eqn:Lt-Ito} yields 
+	% We bounded E[Gamma] using the condition, Fatou, Jensen
+	\begin{equation}
+		\label{eqn:Lt-decay}
+		\begin{aligned}
+			\E{L_{t \land \bar T}} - \E{L_{k\delta}} \le & - \frac{\bar \alpha_3}{2} ( t \land \bar T - k\delta ).
+		\end{aligned}
+	\end{equation}		
+%	Taking the limit as $\mathcal R \ra \infty, t \ra (k+1) \delta$, using Fatou's lemma and the Jensen's inequality thus yields
+%	\begin{equation}
+%		\label{eqn:Fatou-GammaR}
+%		\begin{aligned}
+%			& \E{\lim_{\mathcal R \ra \infty} \Gamma^{\mu^\delta}_{\mathcal R} L} \le \tfrac{1}{\bar \alpha_1} \alpha_4 \left(\sqrt{\bar L} \right).  
+%		\end{aligned}
+%	\end{equation}
+%	Therefore, setting $\bar \delta \le \tfrac{\bar \alpha_3 \bar \alpha_1}{2 \alpha_4 \left( \sqrt{\bar L} \right)}$, applying the expectation value operator to \eqref{eqn:Lt-Ito} and noticing that $\E{I_2} = 0$ due to the martingale property of the It\=o integral (up to $t \land T_{\mathcal R}$ with fixed $\mathcal R$, cf. \cite{Deng2001-stochastic-stab-noise}), we have
+%	Using \eqref{eqn:Lt-MVT-bounds}, we may bound $\delta$ so as to yield:
+%	\begin{equation}
+%		\label{eqn:Lt-decay}
+%		\begin{aligned}
+%			\E{L_{t \land T_{\mathcal R}}} - \E{L_{k\delta}} \le & - \frac{\bar \alpha_3}{2} ( t \land T_{\mathcal R} - k\delta ).
+%		\end{aligned}
+%	\end{equation}	
+%	\begin{equation}
+%		\label{eqn:Fatou-GammaR}
+%		\begin{aligned}
+%			& \E{\A^{\mu^\delta} L(X_{T'}) ( t \land \bar T - k\delta )} \le - \bar \alpha_3 ( t \land \bar T - k\delta ) \\
+%			&  + ( t \land \bar T - k\delta )^2 \lim_{\mathcal R \ra \infty} \mathbb E \bigg[ \bar f_{\mathcal R} \bigg( \lip{\nabla L}{\mathcal R} \bar f_{\mathcal R} + \\
+%			& b \lip{f}{\mathcal R} + \bar \sigma_{\mathcal R} b'_{\mathcal R} \lip{\sigma}{\mathcal R} + \tfrac 1 2 \bar \sigma^2 \lip{\nabla^2 L}{\mathcal R} \bigg) \bigg].
+%		\end{aligned}
+%	\end{equation}	
+%	In the above, we used the estimate $\E{\nrm{X_{T'} - X_{k \delta}}} \le \bar f (T' - k \delta) \le \bar f (t \land \bar t - k \delta)$ taking into account that $\{X_{t \land \bar t}\}_t$ is a martingale and so the respective It\=o integral vanishes in the said estimate after applying the expected value operator.		
+%	
+%	Assume $T_{\mathcal R} \ra \bar t < (k+1)\delta$ as $\mathcal R \ra \infty$.
+%	Then,	
+%	Due to the It\=o conditions, we may assume that the trajectory $\{X_t\}_t$ is a local martingale on $[k\delta, (k+1)\delta]$.
+%	Define an escape time
+%	\begin{equation}
+%		\label{eqn:escape-time}
+%		\bar t := \inf_{t \in [k\delta, (k+1)\delta] } \{ \E{\nrm{X_t}} > R^* \}.
+%	\end{equation}
+%	Since $\E{\nrm{X_t} \notin \ball_{r^*}$, it holds that
+%	Applying the It\=o rule to $L_{t \land \bar t}, t \in [k\delta, (k+1)\delta]$, we have
+%	\begin{equation}
+%		\label{eqn:Lt-Ito}
+%		\begin{aligned}
+%			& L_{t \land \bar t} = \\
+%			& L_{k \delta} + \int \limits_{k\delta}^{t \land \bar t} \A^{\mu^\delta} L(X_{\tau}) \diff \tau + \int \limits_{k\delta}^{t \land \bar t} \nabla L(X_t) \sigma (X_\tau, \mu(X_{k \delta})) \diff B_\tau.
+%		\end{aligned}
+%	\end{equation}	 
+%	Now, using the fact that $\{X_{t \land \bar t}\}_t$ is actually a martingale (due to the boundedness of the mean), taking the expected value operator on both sides of \eqref{eqn:Lt-Ito} renders the second term (the It\=o integral) zero to yield:
+%	\begin{equation}
+%		\label{eqn:Lt-mean}
+%		\E{L_{t \land \bar t}} - \E{L_{k \delta}} = \E{\int \limits_{k\delta}^{t \land \bar t} \A^{\mu^\delta} L(X_{\tau}) \diff \tau}.
+%	\end{equation}	
+%	Apply the mean value theorem to yield, for some $T' \in [k\delta, t \land \bar t]$:
+% Notice this is a stochastic MVT, which also holds
+% In particular, t' may depend on the sample \ie omega, but we use the inequality form anyway 
+%	\begin{equation}
+%		\label{eqn:Lt-MVT}
+%		\begin{aligned}
+%			\E{L_{t \land \bar t}} - \E{L_{k \delta}} \le &\E{ \A^{\mu^\delta} L(X_{T'}) ( t \land \bar t - k\delta ) }.
+%%				& - \bar \alpha_3 ( t \land \bar t - k\delta ) + \lip{\nabla L}{R^*} \bar f ( t \land \bar t - k\delta )^2
+%		\end{aligned}
+%	\end{equation}
+%	Taking into account that $L$ is $\mathcal C^2$ and the mean state is outside the core ball, derive the following bounds on the last displayed term:
+%	\begin{equation}
+%		\label{eqn:Lt-MVT-bounds}
+%		\begin{aligned}
+%			& \E{ \A^{\mu^\delta} L(X_{T'}) ( t \land \bar t - k\delta ) } \le \\
+%			& - \bar \alpha_3 ( t \land \bar t - k\delta ) + \bar f ( t \land \bar t - k\delta )^2 \bigg( \lip{\nabla L}{R^*} \bar f + \\
+%			& \bar L_\nabla \lip{f}{R^*} + \bar \sigma \bar L_{\nabla^2} \lip{\sigma}{R^*} + \tfrac 1 2 \bar \sigma^2 \lip{\nabla^2 L}{R^*} \bigg).
+%		\end{aligned}
+%	\end{equation}	
+%	In the above, we used the estimate $\E{\nrm{X_{T'} - X_{k \delta}}} \le \bar f (T' - k \delta) \le \bar f (t \land \bar t - k \delta)$ taking into account that $\{X_{t \land \bar t}\}_t$ is a martingale and so the respective It\=o integral vanishes in the said estimate after applying the expected value operator.	
+%	Now, assume that $\E{L_{k \delta}} \le \bar L$.
+	Since this holds for any $t$ up to $\bar T$, we have $\E{L_{t \land \bar T}} \le \bar L$, whence $\bar T$ has to be not less than $(k+1) \delta$ (cf. \cite{Clarke1997-stabilization}).
+	Recalling that $\E{L_t} \le \bar L$ implies $\E{\nrm{X_t}} \le R^*$, boundedness of the trajectory in mean by $R^*$ on $[k\delta, (k+1)\delta]$ follows.		
+%	Then, for any $\mathcal R, t \in [k \delta, (k+1) \delta] $, $\E{L_{t \land T_{\mathcal R}}} \le \bar L$.
+%	Thus, $t \land T_{\mathcal R} \ra (k+1) \delta$ as $\mathcal R \ra \infty, t \ra (k+1) \delta$.
+%	Recall next that $\E{L_{t \land T_{\mathcal R}}} \le \bar L$ implies $\E{\nrm{X_{t \land T_{\mathcal R}}}} \le R^*$.
+%	Combining these facts, deduce that $\E{\nrm{X_t}} \le R^*, \forall t \in [k\delta, (k+1)\delta]$.
+%	Therefore, $\{X_t\}_t$ exists on the entire interval $[k\delta, (k+1)\delta]$. 
+%	Therefore, due to the fact that, inside $[k\delta, (k+1)\delta]$, $\E{L_{t \land \mathcal R}}$ is non-increasing, we deduce that $T_{\mathcal R}$ has to equal $(k+1)\delta$ which ensures $\E{\nrm{X_t}}$ be bounded and so $\{X_t\}_t$ exists on the entire interval $[k\delta, (k+1)\delta]$.
+	
+	\textit{Case 2}: $\E{L_{k \delta}} \le \tfrac{3 l^*}{4}$.
+	
+	First, evidently, $\E{L_{k \delta}} \le \tfrac{3 l^*}{4}$ implies $\E{\nrm{X_{k \delta}}} \le r \lor \rho$.
+	Notice that $\E{\nrm{X}} \le \nicefrac{1}{\bar \alpha_1} L_t$.
+%	Let $u_{k \delta}$ be the control action sampled from $\mu^\delta(X_{k \delta})$ which is applied to \eqref{eqn:sys-SH} in the entire $[k\delta, (k+1)\delta]$.
+%	Fix $K_{u_{k \delta}} > 0$ \sut $\forall x \spc x^\top f(x, u_{k \delta}) + \tfrac 1 2 \nrm{\sigma(x, u_{k \delta})}^2 \le K_{u_{k \delta}}  (1 + \nrm{x}^2)$.
+	From the Grönwall's inequality \cite{mao2007stochastic}, for $t \in [k \delta, (k+1)\delta]$,
+	\begin{equation}
+		\label{eqn:X-Gronwall}
+		\E{\nrm{X_t}^2} \le \sqrt{1 + \E{\nrm{X_{k \delta}}}^2} e^{2 K \delta}
+	\end{equation}
+	Then,
+	\begin{equation}
+		\label{eqn:X-Gronwall-to-L}
+		\begin{aligned}
+			\E{L_t} & \le E{\nrm{X_t}^2} \le \sqrt{1 + \E{\nrm{X_{k \delta}}}^2} e^{2 K \delta} \\
+			& \le \sqrt{1 + \nicefrac{1}{\bar \alpha_1^2}\E{L_{k\delta}}^2} e^{2 K \delta}.
+		\end{aligned}
+	\end{equation}	
+	Using the fact that $\E{L_{k \delta}} \le \tfrac{3 l^*}{4}$, one can deduce a second bound on $\bar \delta$ so that, if $\delta \le \bar \delta$, then $\E{\abs{L_t - L_{k\delta}}} \le \tfrac{l^*}{4} \delta$.	
+%	Using the Grönwall's inequality, observe that, $\forall t \in [k\delta, (k+1)\delta]$,
+%	\begin{equation}
+%		\label{eqn:L-cont}
+%		\begin{array}{ll}
+%			\E{\abs{L_t - L_{k\delta}}} & .
+%		\end{array}
+%	\end{equation}	
+%	\begin{equation}
+%		\label{eqn:L-cont}
+%		\begin{array}{ll}
+%			\E{\abs{L_t - L_{k\delta}}} & \le \delta \left( \E{b_{\nrm{X}} \bar f^{\mu^\delta}_{\nrm{X}}} + \delta^2 \E{\Gamma^{\mu^\delta}_{\nrm{X}}} \right) \\
+%			& \le \delta \alpha_4 \circ \alpha_1^{-1} (\bar L) ( 1 + \delta ).
+%		\end{array}
+%	\end{equation}	
+%	Choosing $\bar \delta$ to satisfy $\bar \delta ( \bar \delta + 1) \le \frac{l^*}{4 \alpha_1^{-1} (\bar L)}$ ensures that once $\E{L_{k \delta}} \le \tfrac{3 l^*}{4}$, it will hold for all $k' \ge k$.
+	Thus, once $\E{L_{k \delta}} \le \tfrac{3 l^*}{4}$, $\E{L_{k \delta}} \le l^*$ for all subsequent $k$.
+	Combining this with the claim from the previous case, we conclude that the trajectory exists for any $t \ge 0$ and satisfies $\E{\nrm{X_t}} \le R^*$.
+	Notice that switching of the control at the nodes $k \delta$ poses no problem since $f^\mu, \sigma^\mu$ need only be measurable in $t$ \cite{oksendal2003stochastic}.
+%	Therefore, global existence of the trajectory is shown.
+	
+	Now, observe that since $\E{L_t} \le \bar L, \forall t \ge 0$, $\E{\nrm{X_t}^2} \le \nicefrac{1}{\bar \alpha_1} \bar L$.
+	Combining this with the fact that $\E{\nrm{X_t}}^2 \le {R^*}^2$, deduce that $\Var{\nrm{X_t}}$ is bounded by $s^2:=\abs{\nicefrac{1}{\bar \alpha_1} \bar L - {R^*}^2}$.
+	Then, observe that $\forall \eps>0 \spc \nrm{X_t} \ge R^* + \eps s \implies \nrm{X_t} \ge \E{\nrm{X_t}} + \eps s$ since $\forall t \ge 0 \spc \E{\nrm{X_t}} \le R^*$.
+	Therefore, $\PP{\nrm{X_t} \ge R^* + \eps s} \le \PP{\nrm{X_t} \ge \E{\nrm{X_t}} + \eps s}$.
+	By the one-tailed Chebyshev's inequality, $\PP{\nrm{X_t} \ge \E{\nrm{X_t}} + \eps s} \le \nicefrac{1}{1+\eps^2}$.
+	So, $\PP{\nrm{X_t} \le R^* + \eps s} \ge \nicefrac{\eps^2}{1+\eps^2}$.
+	Matching this with Definition \ref{dfn:stab-prob}, set, $\forall \eps >0$, $A :\equiv R^*, c :\equiv s$ and $\kappa(\eps) := \nicefrac{\eps^2}{1+\eps^2}$. 
+%	The, for any $\eps > 0$, we may always pick $c = \tfrac{R^*}{\eps}$ so as to match Definition \ref{dfn:stab-prob}, and so stability in probability is shown for any $x_0 \in \ball_R$.		
+%	Now, applying the Doob's martingale inequality, we have, for any $t \ge 0, c > 0$:
+%	\begin{equation}
+%		\label{eqn:Doob-Xt}
+%		\PP{\sup_{ 0 \le \tau \le t } \nrm{X_\tau} \ge c} \le \tfrac{\E{\nrm{X_t}}}{c} \le \tfrac{R^*}{c}.
+%	\end{equation}
+%	Conversely,
+%	\begin{equation}
+%		\label{eqn:Doob-Xt-inverse}
+%		\PP{\sup_{ 0 \le \tau \le t } \nrm{X_\tau} \le c} \ge 1 - \tfrac{R^*}{c}.
+%	\end{equation}
+%	So, for any $\eps > 0$, we may always pick $c = \tfrac{R^*}{\eps}$ so as to match Definition \ref{dfn:stab-prob}, and so stability in probability is shown for any $x_0 \in \ball_R$.		
+%	Recall $\E{\nrm{X_t - X_{k \delta}}} \le \bar f \delta$ for any $t \in [k\delta, (k+1)\delta]$, and deduce that
+%	\begin{equation}
+%		\label{eqn:L-cont}
+%		\E{L_t - L_{k \delta}} \le \lip{L}{R^*} \bar f (t - k \delta) \le \lip{L}{R^*} \bar f \delta.
+%	\end{equation}
+%	Therefore, if $\delta$ is chosen to satisfy $\lip{L}{R^*} \bar f \delta \le \tfrac{l^*}{4}$, it follows that $\E{L_{k+1}}$ will be not greater than $l^*$ whence $\E{\nrm{X_t}} \le r$.
+%	Using this fact in combination with \textit{Case 1} yields that, once $\E{\nrm{X_t}} \le r$, it holds for all the subsequent times.
+%	Therefore, we have $(r,R)$-convergence of the trajectory in mean to $\tilde r$ at best as required.
+	To conclude, we have $(r \lor \rho,R)$-convergence of the trajectory in mean.
+	Derive the bound on the reaching time independent of $\delta$ as follows:
+	\begin{equation}
+		\label{eqn:raching-time}
+		T_{(r,R)} \le \tfrac{4 \bar L - 3 l^*}{2 \bar \alpha_3}.
+	\end{equation}	
+\end{proof}
+
+%\begin{crl}
+%	\label{crl:mean-square}
+%	The trajectories of \eqref{eqn:sys-SH} converge also in mean square under $\mu^\delta$ to $\rho'$ at best, which depends on the diffusion function $\sigma$.
+%\end{crl}
+%
+%\begin{proof}
+%	This follows from a simple observation that $\nrm{x} \le \alpha_1^{-1}(L(x)) \implies \nrm{x}^2 \le \left( \alpha_1^{-1} \right)^2 (L(x))$ with $\lambda := \left( \alpha_1^{-1} \right)^2$ being a $\K_\infty$-function since $\alpha_1$ is.	
+%\end{proof}
+
+\begin{crl}
+	\label{crl:determ2stoch}
+	Suppose that \eqref{eqn:LF-alpha3} have the form
+	\begin{equation}
+		\label{eqn:smooth-CLF-decay-noiseless}
+		\forall x \spc \nabla L(x) f(x,\mu(x)) \le - \alpha_3(\nrm{x}).
+	\end{equation}
+	In other words, $(L, \mu)$ is a Lyapunov pair for the noiseless system $\dot x = f(x, u)$.
+	If it holds that
+	\begin{equation}
+		\label{eqn:sigma2nabla2-growth}
+		\begin{aligned}
+			& \exists \tilde r > 0 \spc \forall x \notin \ball_{\tilde r} \\
+			& \alpha_3(\nrm{x}) \ge \tfrac 1 2 \nrm{\sigma^\top(x,\mu(x)) \nabla^2 L(x) \sigma(x,\mu(x))}
+		\end{aligned}
+	\end{equation}
+	then, $\mu$ practically stochastically stabilizes \eqref{eqn:sys} in mean.
+	In particular, \eqref{eqn:sigma2nabla2-growth} holds if $\nrm{\sigma}$ is uniformly bounded and $\nrm{\nabla^2 L(x)}$ has a growth rate lower than that of $\alpha_3$ everywhere except for a vicinity of the origin.
+\end{crl}
+
+\begin{proof}
+	Set
+	\[
+		\bar \Sigma := \tfrac 1 2 \sup_{x \in \ball_{\tilde r}} \nrm{\sigma^\top(x,\mu(x)) \nabla^2 L(x) \sigma(x,\mu(x))}.
+	\]
+	Define, for all $x$,
+	\[
+		\hat \alpha_3(\nrm{x}) \hspace{-3pt} := \hspace{-2pt} \alpha_3(\nrm{x}) \hspace{-2pt} - \hspace{-2pt} \tfrac 1 2 \tr{\sigma^\top \hspace{-2pt} (x,\mu(x)) \nabla^2 L(x) \sigma(x,\mu(x))}.
+	\]
+	Then, for all $x$, it holds that
+	\begin{equation*}
+		\begin{aligned}
+			& - \alpha_3(\nrm{x}) \hspace{-2pt} + \hspace{-2pt} \tfrac 1 2 \tr{\sigma^\top(x,\mu(x)) \nabla^2 L(x) \sigma(x,\mu(x))} \le \\
+			& - \hat \alpha_3(\nrm{x}) + \bar \Sigma
+		\end{aligned}
+	\end{equation*}
+	which ensures a decay condition of the kind \eqref{eqn:LF-alpha3} with the generator $\A$ involved.
+\end{proof}
+
+\begin{rem}
+	The growth condition \eqref{eqn:sigma2nabla2-growth} in Corollary \ref{crl:determ2stoch} may be justified as follows.
+	Roughly speaking, taking derivatives decreases the growth rate.
+	That is, one would normally expect that, outside some vicinity of the origin, $\nrm{\nabla^2 L(x)}$ grows slower than $\nrm{\nabla L(x)}$.
+	Such is the case when $L$ is \eg polynomial.
+	The diffusion function $\sigma$ describes the noise magnification depending on the state and control action.
+	It may be justified in some applications to assume this term to be bounded uniformly in $x, u$.
+	All in all, Corollary \ref{crl:determ2stoch} gives a particular hint on transferring a Lyapunov pair from a nominal, noiseless, to a noisy system.
+\end{rem}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\section{Generalizations and applications}\label{sec:applications}
+
+The central result in Section \ref{sec:main} applies to stochastic dynamical systems provided with a Lyapunov pair $(L,\mu)$ describing a Lyapunov function $L$ for the closed-loop under a Markov policy $\mu$.
+There is no straightforward extension of Theorem \ref{thm:stoch-stab} to the case of a general control Lyapunov function (CLF) which may have a decay condition of the kind
+\begin{equation}
+	\label{eqn:smooth-CLF-decay}
+%	\tag{CLF}
+	\begin{aligned}
+		& \forall \text{ compact } \X \spc \exists \text{ compact } \U_\X \\
+		& \forall x \in \X \spc \inf_{u \in \U_\X} \A^u L(x) \le - \alpha_3(\nrm{x}) + \bar \Sigma.	
+	\end{aligned}
+\end{equation}
+The reason is that there is no uniform bound on the realizations of $\{W_t\}_t$.
+%The reason is that the realizations of the Brownian motion $\{W_t\}_t$ \blue{are not uniformly bounded}.
+%Consequently, the realizations of the trajectory $\{X_t\}_t$ do not need either.
+Consequently, there does not exist a $\bar x > 0$ \sut $\forall t \ge 0 \spc \{X_t\}_t \le \bar x$ \as
+What it means practically is that there is no way to determine a uniform bound on the control actions.
+%If there is a Lyapunov pair, though, the control actions are computed by direct application of $\mu$.
+It should be noted here that if the CLF is smooth, $\mu$ may be computed analytically by a universal formula \cite{Sontag1989-formula,Florchinger1994-Lyapunov-like-stochastic-stability}, with a variant yielding bounded controls \cite{Lin1991-stabilization-bounded-controls}.
+However, most CLFs are actually non-smooth due to a general failure of existence of continuous feedback laws \cite{Clarke2011-discont-stabilization}.
+A non-smooth CLF may have a decay condition of the kind
+\begin{equation}
+	\label{eqn:nonsmooth-CLF-decay}
+%	\tag{nCLF}
+	\begin{aligned}
+		& \forall \text{ compact } \X \spc \exists \text{ compact } \U_\X \\
+		& \forall x \in \X \spc \inf_{\nu \in \co(f(x, \U_\X))} \D_\nu L(x) \le - \alpha_3(\nrm{x}) + \bar \Sigma,	
+	\end{aligned}
+\end{equation}
+where $\D_\nu$ is a suitable generalized directional differential operator \eg directional subderivative \cite{Clarke2008-nonsmooth-analys}.
+In this case, a closed-form expression for a Markov policy $\mu$ may not be possible altogether.
+Therefore, the case of a general CLF is worth addressing.
+One immediate requirement would be to assert that $\U_\X \equiv \U, \U$ compact for any $\X$.
+But there is still a set of relatively strong assumptions (yet not extraordinary in the analyses and stabilization of nonlinear stochastic systems) in Definition \ref{dfn:stoch-L-pair}.
+The key problem may be intuitively explained as follows.
+When the Markov policy is sampled, there is no a priori bound on the mean Lyapunov function between the nodes.
+Another problem is that the mean Lyapunov function and the mean state might be unrelated due to an arbitrarily large Jensen's gap.
+A way to remedy all these problems is to consider noise models different to the Brownian motion, specifically, bounded ones \ie those whose realizations are bounded \as
+Such models are known, and for a good review, the reader may refer to \cite{Domingo2020-bounded-stochastic-processes}.
+We briefly mention these for the sake of completeness.
+The easiest way to achieve bounded noise is to apply a saturation function to $W_t$.
+Such is the case of the sine-Wiener process $Z_t = \sin \left ( \sqrt{\tfrac {2} {\tau_a}} W_t\right)$ with an autocorrelation time parameter $\tau_a$.
+Substituting $W_t$ in the system SDE \eqref{eqn:sys} for such a noise would require extra attention to the existence and uniqueness of strong solutions, though.
+Another way is to augment the system description with a dynamical noise model.
+Thus, the overall description would read:
+\begin{equation}
+	\label{eqn:sys-bounded-noise}
+%	\tag{sys-aug}
+	\begin{aligned}
+		& \diff X_t = f(X_t, U_t) \diff t + \sigma (X_t, U_t) Z_t \diff t, \PP{X_0 = x_0} = 1, \\
+		& \diff Z_t = \zeta(Z_t) \diff t + \eta(Z_t) \diff W_t,	
+	\end{aligned}
+\end{equation}
+where $\{Z_t\}$ is the noise process with an internal model (SDE) described by the drift function $\zeta$ and diffusion function $\eta$.
+Particular ways to construct such an SDE include the following \cite{Domingo2020-bounded-stochastic-processes}:
+\begin{itemize}
+%	\item The Sine-Wiener noise realization:	
+%		\begin{equation}
+%			\label{eq:SW}
+%			\tag{SW}
+%			Z_t = \sin \left ( \sqrt{\tfrac 2 \tau} W_t\right), \spc \tau > 0
+%		\end{equation} 
+%		where $\tau$ is the characteristic autocorrelation time of the process.		
+	\item The Doering-Cai-Lin (DCL) noise \\
+%	Next equation provides a unique strong solution bounded in $[-1, 1]$.
+	\begin{equation}
+	\label{eqn:DCL}
+%		\tag{DCL}
+		\diff Z_t = - \tfrac 1 \theta Z_t \diff t + \sqrt{\tfrac {1 - Z_t^2 }{\theta (\gamma + 1 )}} \diff W_t,
+	\end{equation}
+	with parameters $\gamma>-1, \theta>0$;
+	\item The Tsallis-Stariolo-Borland (TSB) noise \\
+%	The diffusion of the process is constant, while the drift tends to infinity in this case while boundaries $[-1,1]$ are approached:
+	\begin{equation}
+		\label{eqn:TSB}
+%		\tag{TSB}
+		\diff Z_t = - \tfrac 1 \theta \tfrac{Z_t}{1 - Z_t^2} \diff t + \sqrt{\tfrac{1 - q}{\theta}} \diff W_t,
+	\end{equation}
+	with $\theta > 0, \spc q < 1$ parameters;
+	\item Kessler–S{\o}rensen (KS) noise \\
+%	Let $Z_t$ be the \eqref{eq:DCL} noise where $\delta \leq 0$ \\
+	\begin{equation}
+		\label{eqn:KS}
+%		\tag{KS}
+		\diff Z_t = - \tfrac {\vartheta} {\pi \theta} \tan \left ( {\tfrac \pi 2 Z_t} \right ) \diff t + \tfrac {2} {\pi \sqrt{\theta (\gamma + 1 )}}  \diff W_t,
+	\end{equation}   
+	with $\theta > 0, \gamma \ge 0, \vartheta = \tfrac{2\gamma+1}{\gamma+1}$ parameters. 	
+\end{itemize}
+The above models essentially design the drift and/or diffusion functions so as to confine strong solutions to stay within $(-1,1)$ (component-wise) \as (the unitary bound is chosen for simplicity and may be adjusted according to the application).
+It should be noted that the corresponding functions $\zeta, \eta$ do not satisfy Lipschitz conditions in the standard way.
+Nevertheless, existence and uniqueness of strong solutions can be ensured \cite{Domingo2020-bounded-stochastic-processes}.
+So, for instance, in the case of the TSB noise, the drift is at least locally Lipschitz.
+This fact, together with non-reachability of the boundaries $-1,1$ (which can be shown) resolves the strong solution question.
+
+Summarizing, we can generalize Theorem \ref{thm:stoch-stab} to systems of the kind \eqref{eqn:sys-bounded-noise} with bounded noise, and general CLFs without a closed-form Markov policy $\mu$.
+The proof would go along the lines of \cite{Clarke1997-stabilization,Osinenko2018-pract-stabilization,Osinenko2019-rob-pract-stab} and require only technical modifications.
+Some aspects would get simpler compared to Theorem \ref{thm:stoch-stab} as there are now only Lebesgue integrals (the It\=o integral would be ``confined'' into the inner noise model).
+Subsequently, provided the decay condition on the mean Lyapunov function, the trajectories would be bounded \as (since the driving noise is now bounded \as).
+The mean trajectory bound within a time interval would read $\E{X_t - X_{k \delta}} \le \bar f \delta + \bar \sigma \delta$ instead of $\E{X_t - X_{k \delta}} \le \bar f \delta$ etc.
+If the CLF were non-smooth, we would need to determine control actions in a suitable way.
+This can be done by various methods, such as steepest descent, Dini aiming, or inf-convolutions \cite{Braun2017-SH-stabilization-Dini-aim}.
+All these methods require performing optimization at each time step.
+In fact, a generalization of Theorem \ref{thm:stoch-stab} for systems of the kind \eqref{eqn:sys-bounded-noise} applies also in the case when the said optimization is non-exact \cite{Osinenko2018-pract-stabilization,Osinenko2019-rob-pract-stab}.
+A comment should be made about the generator $\A$.
+When dealing with systems of the kind \eqref{eqn:sys-bounded-noise}, the required CLF needs not to account for the diffusion function $\sigma$ to achieve stabilization in the sense of Definition \ref{dfn:conv-mean}, which already entails a best possible bound that the mean trajectory converge into.
+We may start with a noiseless system $\dot x = f(x, u)$ and derive a CLF for it first.
+Then, we may apply \ref{crl:determ2stoch} if the CLF is smooth.
+If it is not, the generator $\A$ is not well-defined.
+For the \SH analysis, remarkably, this does not pose such serious difficulties, as one might think.
+Instead of the condition of the kind \eqref{eqn:AL-MVT-bounds}, which requires smoothness, one can work with a variant of Taylor series for non-smooth functions.
+So, for instance, in the case of inf-convolution control, such a condition reads:
+%\cite{Clarke2008-nonsmooth-analys,Clarke1997-stabilization}:
+\begin{equation}
+	\label{eqn:nonsmooth-Taylor}
+	\begin{aligned}
+		& \forall \eps > 0, x, y \in \R^n \\
+		& L_\beta(x + \eps y) \le L_{\beta}(x) + \eps \langle \nu_\beta(x) , y \rangle + \tfrac{\eps^2 \|y\|^2}{2\beta^2},
+	\end{aligned}
+\end{equation}
+where $v_\beta(x), \beta \in (0,1)$ is a proximal subgradient defined via:
+\begin{align}
+	\label{eqn:subgrad-beta}
+	& v_\beta(x) := \tfrac{x - y_\beta(x)}{\beta^2}, \\
+	\label{eqn:inf-conv-argmin}
+	& y_\beta(x) := \argmin_{y \in \R^n} \left( L(y) + \tfrac{1}{2\beta^2} \| y-x \|^2 \right),
+\end{align}
+and $L_\beta$ is the inf-convolution of $L$, used to approximate $L$ as follows:
+\begin{equation}
+	\label{eqn:inf-conv}
+%	\tag{inf-conv}
+	L_\beta(x) := \min_{y \in \R^n} \left( L(y) + \tfrac{1}{2\beta^2} \| y-x \|^2 \right).	
+\end{equation}
+An important property of $v_\beta(x)$ is that it also happens to be a proximal subgradient of $L$ itself.
+Using this along with \eqref{eqn:nonsmooth-CLF-decay}, and the fact that, for any proximal subgradient $v$ of $L$ at $x \in \R^n$ and $y \in \R^n$, it holds that
+\begin{equation}
+	\label{eqn:subdiff-and-Dini}
+	\langle v, y \rangle \le \D_v L(x),
+\end{equation} 
+allows one to determine practically stabilizing controls actions via
+\begin{equation}
+	\label{eqn:inf-conv-ctrl}
+%	\tag{inf-conv-ctrl}
+	\mu(x) := \argmin_{u \in \U^\beta_\X} \langle v_\beta(x), f(v_\beta(x), u) \rangle,	
+\end{equation}
+where $\U^\beta_\X$ is compact and depends only on $\X, \beta$.
+%\cite{Clarke1997-stabilization}.
+In the respective \SH-analysis, the essential fragment is exactly the treatment of the kind of a Taylor series \eqref{eqn:nonsmooth-Taylor}, expressed for the actual system dynamics \eqref{eqn:sys-bounded-noise}.
+So, for any $t \in [k \delta, (k+1)\delta], k \in \N_{+0}, \Delta t := t - k\delta$, one has
+\begin{equation}
+	\label{eqn:nonsmooth-Taylor-actual}
+	\begin{aligned}
+		& \E{L_t - L_{k \delta}} \le \E{\Delta t \langle v_\beta(X_{k \delta}) , F_k \rangle + \tfrac{\Delta t^2 \|F_k\|^2}{2 \beta^2}},
+	\end{aligned}
+\end{equation}
+where
+\begin{equation}
+	\label{eqn:rhs-sampled}
+	F_k := \underbrace{\int \limits_{k \delta}^{t} f(X_\tau, \mu(X_{k \delta})) \diff\tau}_{=:\Phi_{k \delta, t}} + \underbrace{\int \limits_{k \delta}^{t} \sigma(X_\tau, \mu(X_{k \delta}) Z_\tau \diff\tau}_{=:\Sigma_{k \delta, t}}.
+\end{equation}
+Re-expressing $\Phi_{k \delta, t}$ as
+\begin{equation}
+	\label{eqn:Fk-pivot}
+	f(X_{k \delta}, \mu(X_{k \delta})) + \int \limits_{k \delta}^{t} \left( f(X_\tau, \mu(X_{k \delta})) - f(X_{k \delta}, \mu(X_{k \delta})) \right) \diff\tau \\	
+%	\begin{aligned}
+%		f(X_{k \delta}, \mu(X_{k \delta})) + \underbrace{\int \limits_{k \delta}^{t} \left( f(X_\tau, \mu(X_{k \delta})) - f(X_{k \delta}, \mu(X_{k \delta})) \right) \diff\tau}_{=: \Phi_{k \delta, t}}, \\
+%		& \E{\Phi_{k \delta, t}} = \bigo{\Delta t^2}
+%	\end{aligned}
+\end{equation}
+reveals in the right-hand-side of \eqref{eqn:nonsmooth-Taylor-actual} the desired decay term (assuming the mean state is outside the core ball)
+\begin{equation}
+	\label{eqn:nonsmooth-Taylor-decay-term}
+	\begin{aligned}
+		& \E{L_t - L_{k \delta}} \le \Delta t \E{\langle v_\beta(X_{k \delta}) , f(X_{k \delta}, \mu(X_{k \delta})) \rangle} \\
+		& + \Delta t \E{\langle v_\beta(X_{k \delta}) , \sigma(X_{k \delta}, \mu(X_{k \delta})) Z_{k \delta} \rangle} \\
+		& + \Delta t \E{ \langle v_\beta(X_{k \delta}) , \Phi_{k \delta, t} \rangle} + \Delta t \E{ \langle v_\beta(X_{k \delta}) , \Sigma_{k \delta, t} \rangle} \\
+		& + \Delta t^2 \E{\tfrac{ \|F_k\|^2}{2 \beta^2}}
+%		\le \\
+%		& - \Delta t \E{\alpha_3(X_{k \delta})}  + \bigo{\Delta t^2} + \E{ \Delta t \langle v_\beta(X_{k \delta}) , \Sigma_{k \delta, t} \rangle}.
+%		& - \bar \alpha_3 \Delta t + \bigo{\Delta t^2} + \E{ \Delta t \langle v_\beta(X_{k \delta}) , \Sigma_{k \delta, t} \rangle}.
+	\end{aligned}	
+\end{equation}
+%where $\bar \alpha_3$ is a suitable minimal decay rate determined analogously to the analysis in Theorem \ref{thm:stoch-stab}.
+The respective bounds can be worked out.
+First, \eg $- \E{\alpha_3(X_{k \delta})} \le - \alpha_3\left(\E{\nrm{X_{k \delta}}}\right)$ by the Jensen's inequality if $\alpha_3$ is convex.
+Then, by the Cauchy-Schwarz inequality,
+\begin{equation}
+	\label{eqn:bound_scal_v_Phi}
+	\E{\langle v_\beta(X_{k \delta}) , \Phi_{k \delta, t} \rangle} \le \sqrt{\E{ \nrm{ v_\beta(X_{k \delta}) }^2 }} \sqrt{\E{ \nrm{\Phi_{k \delta, t}}^2 }}.
+\end{equation}
+The term $\E{ \nrm{ v_\beta(X_{k \delta}) }^2 }$ can be bounded exploiting the fact that the driving noise is bounded and so $X_{k \delta}$ is bounded \as (in other words, interpreting $R^*$ as an \as overshoot bound).
+Now, observe:
+\[
+	\begin{aligned}
+	& \nrm{\Phi_{k \delta, t}} \le \nrm{ \int_{k \delta}^{t} f(X_\tau, \mu(X_\tau)) \diff \tau} \le \\
+	& \Delta t \sup_{\tau \in [k \delta, t]} \nrm{ f(X_\tau, \mu(X_\tau)) }.
+	\end{aligned}
+\]
+Here, either one can exploit an \as overshoot bound $R^*$, or exploit a growth assumption like $\nrm{f(x, \mu(x))} \le (a_0 + \nrm{x})^{a_1}, a_{0,1}>0$, or just $\nrm{f(x, \mu(x))} \le \nrm{x}^a, a>0$ if $f(0, 0)=0 \land \mu(0) = 0$.
+Observe that $\E{\nrm{X}^a}$ is \as bounded since $\nrm{X}$ is \as bounded by the virtue of the noise model.
+However, $\E{\nrm{X}^a}$ might not be related to $\E{\nrm{X}}$ in a straightforward way.
+In any case, we have:
+\[
+	\Delta t \E{\langle v_\beta(X_{k \delta}) , \Phi_{k \delta, t} \rangle} \le \bigo{\Delta t^2}.
+\]
+The next term makes exists due to the noise and can be bounded using the Cauchy-Schwatz inequality as follows: 
+\[
+	\E{ \langle v_\beta(X_{k \delta}) , \Sigma_{k \delta, t} \rangle} \le \sqrt{\E{ \nrm{ v_\beta(X_{k \delta}) }^2 }} \sqrt{\E{ \nrm{\Sigma_{k \delta, t}}^2 }}.
+\]
+The first factor can be bounded the same way as in the case of \eqref{eqn:bound_scal_v_Phi}.
+The second is bounded as (assuming the noise is at most $1$ in norm):
+\[
+	\nrm{\Sigma_{k \delta, t}} \le \Delta t \sup_{\tau \in [k \delta, t]} \nrm{ \sigma(X_\tau, \mu(X_\tau)) }.
+\]
+Under a growth condition on $\sigma$, it follows that
+\[
+	\Delta t \E{\langle v_\beta(X_{k \delta}) , \Sigma_{k \delta, t} \rangle} \le \bigo{\Delta t^2}.
+\]
+Now, the potentially problematic term is $\Delta t \E{\langle v_\beta(X_{k \delta}) , \sigma(X_{k \delta}, \mu(X_{k \delta})) Z_{k \delta} \rangle}$.
+%The noise term $\E{ \Delta t \langle v_\beta(X_{k \delta}) , \Sigma_{k \delta, t} \rangle}$ is the one that distinguishes the stochastic case from the deterministic one and allows in general only a decay condition of the kind \eqref{eqn:nonsmooth-CLF-decay}.
+Here, similarly to Corollary \ref{crl:determ2stoch}, either we have to assume uniform boundedness of $\sigma$, or that it possess a growth rate in $\nrm{x}$ not dominating over $\alpha_3$ anywhere except for vicinity of the origin.
+Now consider:
+%In this case, there is a $\bar \Sigma > 0$ and a $\hat \alpha_3 \in \K_\infty$ \sut \eqref{eqn:nonsmooth-CLF-decay} holds with $\hat \alpha_3$ in place of $\alpha_3$.
+%We summarize these observations in the following:
+\begin{thm}
+	\label{thm:stoch-stab-nonsmooth}
+	Consider a stochastic system
+	\begin{equation*}
+		\begin{aligned}
+			& \diff X_t = f(X_t, U_t) \diff t + \sigma (X_t, U_t) Z_t \diff t, \PP{X_0 = x_0} = 1, \\
+			& \diff Z_t = \zeta(Z_t) \diff t + \eta(Z_t) \diff W_t	
+		\end{aligned}
+	\end{equation*}
+	with bounded noise $Z_t$.
+	Suppose there exists a (in general non-smooth) CLF $L$ with a decay condition
+	\begin{equation*}
+	\begin{aligned}
+		& \forall \text{ compact } \X \spc \exists \text{ compact } \U_\X \\
+		& \forall x \in \X \spc \inf_{\nu \in \co(f(x, \U_\X))} \D_\nu L(x) \le - \alpha_3(\nrm{x}).	
+	\end{aligned}
+	\end{equation*}	
+	If $\sigma$ is uniformly bounded or does not dominate $\alpha_3$ in growth anywhere except for vicinity of the origin, there exists a map $\mu: \X \ra \U_\X$ that, applied in \SH mode, practically stochastically stabilizes the system in mean.
+\end{thm}
+
+%\begin{crl}
+%	\label{thm:stoch-stab-nonsmooth-U-comp}
+%	The theorem also holds for systems of the form \eqref{eqn:sys} with unbounded noise if $\U_\X \equiv \text{const}$ and compact.
+%\end{crl}
+
+Regarding robustness properties, the presented derivations may be generalized to the case of uncertainty.
+Whereas the system and actuator uncertainties are relatively easy to address, the major problem is measurement noise \cite{Clarke2011-discont-stabilization}.
+Still, the method of inf-convolutions described above can be shown robust in this regard \cite{Osinenko2019-rob-pract-stab}.
+Merging this with Theorem \ref{thm:stoch-stab-nonsmooth} could achieve the desired robustness, but it is left for future work.
+% due to the scope limitation.
+
+%\textbf{Experimental study.}
+%An experimental study of mobile robot parking was performed to demonstrate the effects of the developed theory (see Fig. \ref{fig:experim}).
+%Experiments were performed under practical truncated white Gaussian noise of varying power introduced into the system.
+%
+%\begin{figure}[h]
+%	\label{fig:experim}
+%	\vspace{2\parskip}
+%	\includegraphics[width=0.85\columnwidth]{gfx/meanstate-dt-noise-robot-s.png}
+%	\caption{Effects of sampling time and noise power on practical stabilization of a mobile robot.
+%	Top left: fragment of the test bed.
+%	Top right: test robot TurtleBot 3.}
+%%	\vspace{-1.5em}
+%\end{figure}
+%We used the above described method of inf-convolutions and the model $(\dot x_1, \dot x_2, \dot x_3)^\top = (u_1, u_2, x_1 u_2 - x_2 u_1 )^\top $ with a corresponding non-smooth CLF $L(x) = x_1^2 + x_2^2 +2 x_3^2 - 2 |x_3|\sqrt{x_1^2 + x_2^2}$ \cite{Braun2017-feedback}, which is global and the control actions are confined to $[-1,1]^2$.
+%Notice that for a fixed noise power parameter, the decrease of the sampling time has limited effect due to the noise.
+%
+%\vspace{-0.25em}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
+%\section{Conclusion}\label{sec:conclusion}
+%
+%It is shown that if a Markov policy stabilizes a stochastic system in mean, then it also practically stabilizes it in mean, provided certain conditions on the drift, diffusion functions and the Lyapunov pair.
+%%Convergence in mean square in the analogous sense also follows.
+%%To achieve this, the techniques of sample-and-hold analysis along with stochastic calculus are employed.
+%%A generalization to smooth control Lyapunov functions is described.
+%The transition from a Lyapunov pair for a noiseless to a noisy system is explained.
+%A generalization to stochastic systems driven by bounded noise and non-smooth control Lyapunov functions is addressed.
+%The result generalizes to such systems even if the control Lyapunov function is non-smooth, provided that the diffusion function be uniformly bounded.
+%
+%\vspace{-0.25em}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
+%\section{Acknowledgment}\label{sec:acknowledgment}
+%
+%The authors are thankful to the Editors of IEEE Control Systems Letters, anonymous referees and G. Yaremenko.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\addtolength{\textheight}{-12cm}   % This command serves to balance the column lengths
+%                                  % on the last page of the document manually. It shortens
+%                                  % the textheight of the last page by a suitable amount.
+%                                  % This command does not take effect until the next page
+%                                  % so it should come on the page before the last. Make
+                                  % sure that you do not shorten the textheight too much.
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\vspace{-0.25em}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\bibliography{bib/adversarial,
+bib/analysis,
+bib/automated-reasoning,
+bib/computable,
+bib/constr-math,
+bib/ctrl-history,
+bib/diff-games,
+bib/discont-DE,
+bib/Filippov-sol,
+bib/formal-ctrl,
+bib/lin-ctrl,
+bib/logic,
+bib/model-reduction,
+bib/MPC,
+bib/nonlin-ctrl,
+bib/nonsmooth-analysis,
+bib/opt-ctrl,
+bib/Osinenko,
+bib/perturb-thr,
+bib/selector-misc,
+bib/semiconcave,
+bib/sensitivity,
+bib/set-thr,
+bib/sliding-mode,
+bib/soft,
+bib/stabilization,
+bib/stochastic,
+bib/topology,
+bib/uncertainty,
+bib/verified-integration,
+bib/viability,
+bib/metric-spaces,
+bib/DP,
+bib/constructing-LFs,
+bib/Kalman-filter} 
+\bibliographystyle{IEEEtran}
+
+%\appendix
+%
+%\section*{Experimental study}\label{sec:apdx}
+
+\end{document}

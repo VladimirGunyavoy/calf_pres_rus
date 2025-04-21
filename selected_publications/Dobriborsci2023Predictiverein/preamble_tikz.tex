@@ -1,0 +1,45 @@
+\usepackage{pgfplots}
+\usepgfplotslibrary{groupplots,dateplot}
+\usetikzlibrary{patterns,shapes.arrows}
+\usetikzlibrary{calc}
+\usetikzlibrary{matrix}
+
+\definecolor{darkgray176}{RGB}{176,176,176}
+\definecolor{darkkhaki156205102}{RGB}{156,205,102}
+\definecolor{darkkhaki184219102}{RGB}{184,219,102}
+\definecolor{darkseagreen128191102}{RGB}{128,191,102}
+\definecolor{green01270}{RGB}{0,127,0}
+\definecolor{khaki213234102}{RGB}{213,234,102}
+\definecolor{khaki241248102}{RGB}{241,248,102}
+\definecolor{mediumseagreen71163102}{RGB}{71,163,102}
+\definecolor{mediumseagreen99177102}{RGB}{99,177,102}
+\definecolor{seagreen42148102}{RGB}{42,148,102}
+\definecolor{teal14134102}{RGB}{14,134,102}
+
+\pgfplotsset{compat=1.15,
+    colormap={summer}{rgb255=(0,128,102) rgb255=(255,255,102)},
+    xlabel style={
+        % at={(ticklabel cs:1)},
+        % anchor=north east,
+        font=\footnotesize,
+    },
+    ylabel style={
+        % at={(ticklabel cs:1)},
+        % anchor=south east,
+        % rotate=90,
+        font=\footnotesize,
+    },
+    tick label style = {font=\footnotesize},
+    legend style={font=\footnotesize},
+    my legend style/.style={
+        legend entries={
+            Model predictive control,
+            Stacked Q-learning
+        },
+        legend style={
+            at={([yshift=2pt]0.35,1)},
+            anchor=south west,
+        },
+        legend columns=2,
+    },
+}

@@ -1,0 +1,134 @@
+\begin{thebibliography}{10}
+
+\bibitem{Bertsekas2012}
+D.~P. Bertsekas.
+\newblock {\em Dynamic Programming and Optimal Control: Approximate Dynamic
+  Programming}, volume~II.
+\newblock Athena Scientific, 4th edition, 2012.
+
+\bibitem{Chen1998}
+H.~Chen and F.~Allg{\"o}wer.
+\newblock A quasi-infinite horizon nonlinear model predictive control scheme
+  with guaranteed stability.
+\newblock {\em Automatica}, 34(10):1205--1217, 1998.
+
+\bibitem{Dayan1992}
+P.~Dayan.
+\newblock The convergence of {T}{D}($\lambda$) for general $\lambda$.
+\newblock {\em Machine Learning}, 8(3-4):341--362, 1992.
+
+\bibitem{Fontes2001}
+F.~A. C.~C. Fontes.
+\newblock A general framework to design stabilizing nonlinear model predictive
+  controllers.
+\newblock {\em Syst. Control Lett.}, 42(2):127--143, 2001.
+
+\bibitem{Gruene2009}
+L.~Gr\"{u}ne.
+\newblock {A}nalysis and design of unconstrained nonlinear {M}{P}{C} schemes
+  for finite and infinite dimensional systems.
+\newblock {\em SIAM J. Control Optimiz.}, 48(2):1206--1228, 2009.
+
+\bibitem{Gruene2008}
+L.~Gr\"{u}ne and A.~Rantzer.
+\newblock {O}n the infinite horizon performance of receding horizon
+  controllers.
+\newblock {\em IEEE Trans. Automat. Control}, 53(9):2100--2111, 2008.
+
+\bibitem{Hu2002}
+B.~Hu and A.~Linnemann.
+\newblock Toward infinite-horizon optimality in nonlinear model predictive
+  control.
+\newblock {\em IEEE Trans. Automat. Control}, 47(4):679--682, 2002.
+
+\bibitem{Jadbabaie2005}
+A.~Jadbabaie and J.~Hauser.
+\newblock On the stability of receding horizon control with a general terminal
+  cost.
+\newblock {\em IEEE Trans. Automat. Control}, 50(5):674--678, 2005.
+
+\bibitem{Jadbabaie2001a}
+A.~Jadbabaie, J.~A. Primbs, and J.~Hauser.
+\newblock Unconstrained receding horizon control with no terminal cost.
+\newblock In {\em Proc. American Control Conference}, 2001.
+
+\bibitem{Khalil1996-nonlin-sys}
+H.~Khalil.
+\newblock {\em Nonlinear {S}ystems}.
+\newblock Prentice-Hall. 2nd edition, 1996.
+
+\bibitem{Lewis2009}
+F.~L. Lewis and D.~Vrabie.
+\newblock Reinforcement learning and adaptive dynamic programming for feedback
+  control.
+\newblock {\em IEEE Circuits Syst. Mag.}, 9(3):32--50, 2009.
+
+\bibitem{Lillicrap2016}
+T.~P. Lillicrap, J.~J. Hunt, A.~Pritzel, N.~Heess, T.~Erez, Y.~Tassa,
+  D.~Silver, and D.~Wierstra.
+\newblock Continuous control with deep reinforcement learning.
+\newblock Available at arXiv:1509.02971v5 [cs.LG], 2016.
+
+\bibitem{Liu2012}
+D.~Liu, D.~Wang, D.~Zhao, Q.~Wei, and N.~Jin.
+\newblock Neural-network-based optimal control for a class of unknown
+  discrete-time nonlinear systems using globalized dual heuristic programming.
+\newblock {\em IEEE Trans. Automat. Sc. and Eng.}, 9(3):628--634, 2012.
+
+\bibitem{Mayne2000}
+D.~Q. Mayne, J.~B. Rawlings, C.~V. Rao, and P.~O.~M. Scokaert.
+\newblock {Constrained} model predictive control: {Stability} and optimality.
+\newblock {\em Automatica}, 36(6):789--814, 2000.
+
+\bibitem{Primbs1999}
+J.~A. Primbs, V.~Nevisti\'{c}, and J.~C. Doyle.
+\newblock {N}onlinear optimal control: {A} control {L}yapunov function and
+  receding horizon perspective.
+\newblock {\em Asian J. Control}, 1(1):14--24, 1999.
+
+\bibitem{Reble2011}
+M.~Reble and F.~Allg\"{o}wer.
+\newblock Unconstrained nonlinear model predictive control and suboptimality
+  estimates for continuous-time systems.
+\newblock In {\em Proc. 18th IFAC World Congress}, 2011.
+
+\bibitem{Rosolia2018}
+U.~Rosolia and F.~Borrelli.
+\newblock {L}earning {M}odel {P}redictive {C}ontrol for {I}terative {T}asks.
+  {A} {D}ata-{D}riven {C}ontrol {F}ramework.
+\newblock {\em IEEE Trans. Automat. Control}, 63(7):1883--1896, 2018.
+
+\bibitem{Rummery1994}
+G.~A. Rummery and M.~Niranjan.
+\newblock {\em On-line Q-learning using connectionist systems}, volume~37.
+\newblock University of Cambridge, Department of Engineering Cambridge,
+  England, 1994.
+
+\bibitem{Singh2000}
+S.~Singh, T.~Jaakkola, M.~L. Littman, and C.~Szepesv{\'a}ri.
+\newblock {C}onvergence {R}esults for {S}ingle-{S}tep {O}n-{P}olicy
+  {R}einforcement-{L}earning {A}lgorithms.
+\newblock {\em Machine Learning}, 38(3):287--308, Mar 2000.
+
+\bibitem{Sutton1988}
+R.~S. Sutton.
+\newblock Learning to predict by the methods of temporal differences.
+\newblock {\em Machine Learning}, 3(1):9--44, 1988.
+
+\bibitem{Tuna2006}
+S.~E. Tuna, M.~J. Messina, and A.~R. Teel.
+\newblock Shorter horizons for model predictive control.
+\newblock In {\em Proc. American Control Conference}, 2006.
+
+\bibitem{Watkins1992}
+C.~Watkins and P.~Dayan.
+\newblock Q-learning.
+\newblock {\em Machine Learning}, 8(3-4):279--292, 1992.
+\newblock Technical Note.
+
+\bibitem{Zanon2019}
+M.~Zanon and S.~Gros.
+\newblock Safe reinforcement learning using robust {M}{P}{C}.
+\newblock Available at arXiv:1906.04005v1 [cs.SY], 2019.
+
+\end{thebibliography}

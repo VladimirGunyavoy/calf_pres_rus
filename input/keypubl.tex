@@ -1,0 +1,99 @@
+The following is the list scientific publications featuring the results related to this dissertation, both theoretical and practical.
+The list roughly follows the historical flow of the diagram of \Cref{fig_contribdiag}.
+Sampled-data systems refer here to the case where the control system (the plant) is considered time-continuous whereas the control actions are issued at discrete moments in time and held constant during sampling periods.
+
+\noindent
+\begin{xltabular}{0.99\textwidth}{ p{0.025\textwidth}p{0.85\textwidth} }
+	\thekeypublcount. \stepcounter{keypublcount} & \textbf{\fullcite{Osinenko2017Stackedadaptiv}} \\
+	& First presentation of stacked reinforcement learning using Q-learning.
+	The system model was identified via a Kalman filter. \\
+	
+	\thekeypublcount. \stepcounter{keypublcount} & \textbf{\fullcite{Beckenbach2018Addressinginfi}} \\
+	& First rigorous analysis of optimality of stacked reinforcement learning. \\	
+	
+	\thekeypublcount. \stepcounter{keypublcount} & \textbf{\fullcite{Beckenbach2018ConstrainedSta}} \\
+	& First presentation of stacked reinforcement learning with stabilization guarantees using terminal constraints inspired by the studies in model-predictive control. \\			
+
+	\thekeypublcount. \stepcounter{keypublcount} & \textbf{\fullcite{Osinenko2018Analysisextrem}} \\
+	& Constructive extremum value theorem for functional spaces, as a foundation for optimal control.
+	Compared to classical results, this work showed explicit construction of near-optimal policies that is realizable in a finite algorithm. \\
+	
+	\thekeypublcount. \stepcounter{keypublcount} & \textbf{\fullcite{Osinenko2018constructiveve}} \\
+	& Pursued the same objective as the previous publication, but for control actions in Euclidean spaces. \\
+
+	\thekeypublcount. \stepcounter{keypublcount} & \textbf{\fullcite{Osinenko2018Practicalsampl}} \\
+	& Inspired by the previous two works, this publications presented for the first time an analysis of stabilization guarantees by a classical technique based on inf-convolutions of a given non-smooth control Lyapunov function, in presence of numerical uncertainty in the form of inexact optimization.
+	Non-trivial consequences of inexact optimization were revealed and studied thus indicating the importance of the account of finite computation precision.\\
+	
+	\thekeypublcount. \stepcounter{keypublcount} & \textbf{\fullcite{Goehrt2019Adaptiveactor}} \\
+	& Arguably a precursor of the future works in Lyapunov-based reinforcement learning with guarantees.
+	This work based on a parametrized uniform stabilizers \ie it sought to find optimal policy parameters given that the search be done in the space of parameters over which stabilization is uniform.\\	
+	
+	\thekeypublcount. \stepcounter{keypublcount} & \textbf{\fullcite{Goehrt2019Adaptivedynami}} \\
+	& First presentation of a reinforcement learning method with online stabilization guarantees that explicitly used a known Lyapunov function.\\
+	
+	\thekeypublcount. \stepcounter{keypublcount} & \textbf{\fullcite{Beckenbach2019Modelpredictiv}} \\
+	& First sub-optimality analyses of stacked reinforcement learning with the focus of comparison with model-predictive control.\\
+	
+	\thekeypublcount. \stepcounter{keypublcount} & \textbf{\fullcite{Goehrt2020reinforcementl}} \\
+	& Followed the same token as \cite{Goehrt2019Adaptivedynami}, but, inspired by adaptive control, addressed the case of partially unknown system models.\\
+	
+	\thekeypublcount. \stepcounter{keypublcount} & \textbf{\fullcite{Osinenko2020Nonsmoothstabi}} \\
+	& A summary of stabilization analyses for sampled-data systems with an account of finite computation precision.
+	Featured also non-smooth backstepping.\\
+	
+	\thekeypublcount. \stepcounter{keypublcount} & \textbf{\fullcite{Osinenko2020reinforcementl}} \\
+	& Lyapunov-based reinforcement learning method with stabilization guarantees for sampled-data systems that relied on the previous works on stabilization, namely, used similar analysis techniques.
+	Considered deterministic systems.\\	
+	
+	\thekeypublcount. \stepcounter{keypublcount} & \textbf{\fullcite{Beckenbach2020closedloopsta}} \\
+	& A deeper study on stacked reinforcement learning with stability-ensuring constraints.
+	For the first time indicated the property of stacked reinforcement learning to allow relaxed constraints as compared to stabilizing model-predictive control baselines.\\
+	
+	\thekeypublcount. \stepcounter{keypublcount} & \textbf{\fullcite{Beckenbach2020Qlearningpred}} \\
+	& A comprehensive analysis and study of stacked Q-learning.\\
+	
+	\thekeypublcount. \stepcounter{keypublcount} & \textbf{\fullcite{Osinenko2021stochasticstab}} \\
+	& Continuation of works in stabilization of sampled-data systems into the stochastic case.\\
+	
+	\thekeypublcount. \stepcounter{keypublcount} & \textbf{\fullcite{Osinenko2021Effectssamplin}} \\
+	& A comprehensive study and comparison of model-predictive control, roll-out (with a learnable terminal cost) and stacked reinforcement learning on a mobile robot.
+	Indicated superiority of the latter approach on short horizons.
+	note that short horizons are desired for the sake of reducing computational load.\\
+	
+	\thekeypublcount. \stepcounter{keypublcount} & \textbf{\fullcite{Schmidt2021infconvolution}} \\
+	& A comprehensive extension of the previous studies in sampled-data system stabilization under finite computation precision with an account of measurement errors.\\
+	
+	\thekeypublcount. \stepcounter{keypublcount} & \textbf{\fullcite{Osinenko2021constructiveex}} \\
+	& A constructive account of so-called measurable selectors which are frequently present in control system analyses, especially described by differential inclusions.\\
+	
+	\thekeypublcount. \stepcounter{keypublcount} & \textbf{\fullcite{Osinenko2021Towardsconstru}} \\
+	& A survey work on constructive approach to control theory.
+	Summarized and refreshed the previous results in this direction and presented a new constructive analysis of the theory underlying adversarial robustness training.\\	
+	
+	\thekeypublcount. \stepcounter{keypublcount} & \textbf{\fullcite{Osinenko2022stochasticstab}} \\
+	& A major generalization of the works in stabilization of stochastic sampled-data systems.\\		
+	
+	\thekeypublcount. \stepcounter{keypublcount} & \textbf{\fullcite{Dobriborsci2022experimentalst}} \\
+	& An experimental study of stacked reinforcement learning on a mobile robot demonstrating the potentials of the approach.\\
+	
+	\thekeypublcount. \stepcounter{keypublcount} & \textbf{\fullcite{Osinenko2022Reinforcementl}} \\
+	& A review of selected contemporary approaches to reinforcement learning with guarantees.
+	Featured shield-based, Lyapunov-based and model-predictive control-based approaches.\\	
+	
+	\thekeypublcount. \stepcounter{keypublcount} & \textbf{\fullcite{Dobriborsci2023Predictiverein}} \\
+	& A major experimental study of stacked reinforcement learning for robot navigation in presence of obstacles.\\
+	
+	\thekeypublcount. \stepcounter{keypublcount} & \textbf{\fullcite{Osinenko2023generalizedsta}} \\
+	& A major generalization of stacked reinforcement learning in its Q-function form to the case of sampled-data systems.\\
+	
+	\thekeypublcount. \stepcounter{keypublcount} & \textbf{\fullcite{Osinenko2023actorcriticfr}} \\
+	& First factual presentation of CALF, Critic as Lyapunov function.\\	
+	
+	\thekeypublcount. \stepcounter{keypublcount} & \textbf{\fullcite{Osinenko2024CriticasLyapua}} \\
+	& First presentation of the Q-function form of CALF being a purely model-free approach.
+	CALF achieved the performance of a long-horizon model-predictive controller in this study, yet without using a model and still achieving the goal in all learning episodes.\\
+	
+	\thekeypublcount. \stepcounter{keypublcount} & \textbf{\fullcite{Beckenbach2024stabilizingrei}} \\
+	& A major generalization of \cite{Goehrt2020reinforcementl} and \cite{Beckenbach2020closedloopsta} to the case of sampled-data systems.\\																		
+\end{xltabular}

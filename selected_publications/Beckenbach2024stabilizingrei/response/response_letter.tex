@@ -1,0 +1,402 @@
+% Document style settings goes here
+\documentclass[11pt,onecolumn]{article}
+\usepackage[left=2cm,right=2cm,top=2cm,bottom=2cm]{geometry}
+\usepackage[nottoc,numbib]{tocbibind}
+\usepackage{amssymb}
+\usepackage{pifont}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%% ACSD: New Environements for Review letter %%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% New environment for writing the review comments
+\newenvironment{comment}[1][\unskip] % settings for new environment
+{%begin settings
+	\noindent	
+	\textbf{Comment #1:}
+	\begin{itshape}}
+	{%end settings
+		\vskip 5pt
+\end{itshape}}
+
+% New environment for writing the replies to review comments
+\newenvironment{reply} % settings for new environment
+{%begin settings
+	\noindent
+	\textbf{Response:}}
+% currently does not contain any settings
+{%end settings
+	\vskip 15pt
+}
+
+% change style of sections
+\renewcommand{\thesection}{\arabic{section})}
+
+% Review letter header 
+\makeatletter
+\newcommand*{\docID}[1]{\gdef\@docID{#1}}
+\renewcommand{\maketitle}{
+			\begin{center}
+%			\vspace*{-3cm} 
+			\@date
+			\vskip 10pt
+			\LARGE{Response letter}
+			\vskip 10pt
+			\Large
+			\@title
+			\vskip 5pt
+			\normalsize
+			\@docID
+			\par\vspace{1ex}
+			\begin{tabular}[t]{c}
+				\@author
+			\end{tabular}	
+		\end{center}
+}
+\makeatother
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+%-------------------additional packages used for the template. Can be commented if not required-------------------
+\usepackage{enumitem}
+%\usepackage{siunitx}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% ACSD %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%%% Packages
+\usepackage{xspace}
+\usepackage{soul}
+\usepackage{mathtools}
+\usepackage{makecell}
+\usepackage{cite}
+\usepackage{nicefrac}
+\usepackage{float}
+\usepackage{wrapfig}
+\usepackage{amsthm}
+\usepackage{xcolor}
+
+%%%% Arrows
+\newcommand{\ra}{\rightarrow}
+\newcommand{\rra}{\rightrightarrows}
+\newcommand{\la}{\leftarrow}
+\newcommand{\Ra}{\Rightarrow}
+\newcommand{\La}{\Leftarrow}
+\newcommand{\LRa}{\LeftRightarrow}
+
+%%%% Theorems
+%\newtheorem{dfn}{Definition}
+%\newtheorem{asm}{Assumption}
+%\newtheorem{fct}{Fact}
+%\newtheorem*{fct*}{Fact}
+%\newtheorem{prp}{Proposition}
+%\newtheorem*{prp*}{Proposition}
+%\newtheorem{lem}{Lemma}
+%\newtheorem*{lem*}{Lemma}
+%\newtheorem{thm}{Theorem}
+%\newtheorem{crl}{Corollary}
+%\newtheorem*{crl*}{Corollary}
+%\newtheorem{rem}{Remark}
+%\newtheorem*{rem*}{Remark}
+%\newtheorem{exm}{Example}
+%\newtheorem*{exm*}{Example}
+%\newtheorem{prb}{Problem}
+%\newtheorem*{prb*}{Problem}
+
+%%%% Abbreviations
+\newcommand{\ie}{\unskip, i.\,e.,\xspace}
+\newcommand{\eg}{\unskip, e.\,g.,\xspace}
+\newcommand{\pd}{p.\,d.\xspace}
+\newcommand{\sut}{\text{s.\,t.\,}}
+\newcommand{\wrt}{w.\,r.\,t.\xspace}
+\newcommand{\rt}{r.\,t.\xspace}
+
+%%%% Sets
+\newcommand{\N}{\ensuremath{\mathbb{N}}}
+\newcommand{\Z}{\ensuremath{\mathbb{Z}}}
+\newcommand{\Q}{\ensuremath{\mathbb{Q}}}
+\newcommand{\R}{\ensuremath{\mathbb{R}}}
+\newcommand{\C}{\ensuremath{\mathbb{C}}}
+
+\newcommand{\T}{\ensuremath{\mathbb{T}}}
+\newcommand{\X}{\ensuremath{\mathbb{X}}}
+\newcommand{\Y}{\ensuremath{\mathbb{Y}}}
+\newcommand{\F}{\ensuremath{\mathbb{F}}}
+\newcommand{\U}{\ensuremath{\mathbb{U}}}
+
+\newcommand{\sm}{\ensuremath{\setminus}}
+
+\let\oldemptyset\emptyset
+\let\emptyset\varnothing
+
+%%%% Texts
+\newcommand{\diam}{\ensuremath{\text{diam}}}
+\newcommand{\dom}{\ensuremath{\text{dom}}}
+\newcommand{\sgn}{\ensuremath{\text{sgn}}}
+\newcommand{\co}{\ensuremath{\text{co}}}
+\newcommand{\cco}{\ensuremath{\overline{\text{co}}}}
+
+%%%% Fonts
+\newcommand{\bb}[1]{\textbf{#1}}
+\newcommand{\ii}[1]{\textit{#1}}
+\newcommand{\bs}[1]{\ensuremath{\boldsymbol{#1}}}
+
+%%%% Symbols
+\newcommand{\eps}{\ensuremath{\varepsilon}}
+\newcommand*\diff{\mathop{}\!\mathrm{d}}
+\newcommand{\pdiff}[2]{ \ensuremath{ \frac{\partial {#1}}{\partial {#2}} } }
+\newcommand*\circled[1]{\tikz[baseline=(char.base)]{\node[shape=circle,draw,inner sep=1pt] (char) {#1};}}
+\newcommand{\ball}{\ensuremath{\mathcal B}}
+\newcommand{\tp}{^{\top}}			% Transpose
+\newcommand{\D}{\ensuremath{\mathcal{D}}}		% Generalized derivative
+\newcommand{\K}{\ensuremath{\mathcal{K}}\xspace}		% Capital kappa
+\newcommand{\KL}{\ensuremath{\mathcal{KL}}\xspace}		% Kappa-ell
+\newcommand{\Kinf}{\ensuremath{\mathcal{K}_{\infty}}\xspace}		% Kappa-infinity
+\DeclareMathOperator*{\argmin}{arg\,min}
+\DeclareMathOperator*{\argmax}{arg\,max}
+\DeclareMathOperator*{\arginf}{arg\,inf}
+\DeclareMathOperator*{\argsup}{arg\,sup}
+
+%%%% References
+\newcommand{\reffig}[1]{Fig.\,\ref{#1}}  
+%\newcommand{\refFig}[1]{Figure\, \ref{#1}} 
+
+%%%% Wraps
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\abs}[1]{\left\lvert#1\right\rvert}
+\newcommand{\scal}[1]{\left\langle#1\right\rangle}
+
+%%%% Probability
+\newcommand{\PP}{\ensuremath{\mathbb{P}}}
+\newcommand{\E}{\ensuremath{\mathbb{E}}}
+
+%%%% Review
+\newcommand{\red}[1]{\textcolor{red}{#1}}
+\newcommand{\blue}[1]{\textcolor{blue}{#1}}
+\definecolor{dgreen}{rgb}{0.0, 0.5, 0.0}
+\newcommand{\green}[1]{\textcolor{dgreen}{#1}}
+
+%%%% Miscellaneous
+\newcommand{\spc}{\ensuremath{\,\,}}	% Logical formula separator
+
+%%%% Environments
+\makeatletter
+\newcommand{\subalign}[1]{%
+	\vcenter{%
+		\Let@ \restore@math@cr \default@tag
+		\baselineskip\fontdimen10 \scriptfont\tw@
+		\advance\baselineskip\fontdimen12 \scriptfont\tw@
+		\lineskip\thr@@\fontdimen8 \scriptfont\thr@@
+		\lineskiplimit\lineskip
+		\ialign{\hfil$\m@th\scriptstyle##$&$\m@th\scriptstyle{}##$\crcr
+			#1\crcr
+		}%
+	}
+}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+
+%------------------- Here goes the information for the title page-------------------
+
+\title{``A stabilizing reinforcement learning approach for sampled systems with partially unknown models''} 
+\docID{Manuscript Submission No.: RNC-24-0433}
+\author{Lukas Beckenbach, Pavel Osinenko \& Stefan Streif}
+
+% to remove date from title uncomment the below line
+%\date{}
+
+
+\begin{document}
+\maketitle
+
+\section*{Summary}
+We would like to thank the Editor and the Reviewers for insightful hints and references.
+Accordingly, the major amendments are highlighted as follows:
+\begin{itemize}[noitemsep,topsep=0pt]
+	\item limitations of the approach are described in a separate section;
+	\item system behavior under the baseline controller is added;
+	\item reference list is extended, in particular following the Reviewer suggestions;
+	\item the main theorem proof now follows its statement, hence hopefully a better structure;
+	\item the computational complexity matters are discussed in the limitations section;
+	\item the assumptions are backed with references to literature.
+\end{itemize}
+
+In the manuscript, changes (excluding minor corrections and typos) are marked \blue{blue}. 
+
+% uncomment the next line of enumeration is not required for table of contents
+%\setcounter{secnumdepth}{0}
+
+% uncomment the next line if table of contents is required
+%\tableofcontents
+
+%-------------------Section for addressing the Editor's review comments-------------------
+%\section{Response to the Editor's Report}
+%
+%% when numbering for the comments are required, pass these numbers as arguments to the comment environment as shown below. When the numberings are not required, skip the arguments and use only \begin{comment} ...text \end{comment}
+%\begin{comment}[1]
+%\red{TODO}
+%\end{comment}
+%
+%
+%\begin{reply}
+%\red{THank you ...TODO}
+%\end{reply}
+
+%-------------------Section for addressing the Reviewers' review comments-------------------
+\section{Response to Reviewer 1}
+% example of a comment without numbering
+\begin{comment}
+The authors should further proofread the paper, and further polish the presentation and language.
+\end{comment}
+
+\begin{reply}
+	The manuscript was revisited and thoroughly polished with assistance of language checking tools.
+\end{reply}
+
+\begin{comment}
+	For the system model (1) in Problem Setup, some remarks should be provided to discuss the theoretical background of the model.
+\end{comment}
+
+\begin{reply}
+	Additional comments were added to the system structure, indicating its appearances in practical and theoretical control considerations. 
+\end{reply}
+
+\begin{comment}
+	Please discuss the computational complexity of your method, what were the most stringent design challenges.
+\end{comment}
+
+\begin{reply}
+	A dedicated paragraph, named ``Limitations'', was added to the manuscript in the algorithm section, with computational complexity matters highlighted.
+	Also sampling time bound computation was briefly discussed.
+	Essentially, taken at a time step instant, the computational complexity is similar to common actor-critic routines, except for a condition checker in line 13 of the Algorithm 1 listing, which does not contribute to the complexity much.
+	Hence, the primary factor of the computational complexity is, like in common actor-critic routines, with the complexity of the involved optimization algorithms.
+	Still, one may always resort to simple gradient-based rules as indicated in ``Limitations''.
+%	Furthermore, solving for the control input via optimization may increase the required computational effort though this problem can be addressed by resorting to other \eg gradient based methods.
+\end{reply}
+
+
+\begin{comment}
+	Assumptions can be discussed in light of the latest technology. What literature utilizes assumptions similar to assumptions 1, 2, and 3?
+\end{comment}
+
+\begin{reply}
+	Assumption 1 and 2 were commented on respectively. 
+	In the case of Assumption 3, we would like to point out the preceding abstract which indicates that the presented system of the case study satisfies such an assumption and is an alteration of the preceding Assumptions 1 and 2 to a system with an ISS property. 
+\end{reply}
+
+
+\begin{comment}
+	Recent references related to the technique issues of the paper are missing: ...
+\end{comment}
+
+\begin{reply}
+	We thank you for suggesting these recent works on ADP.
+	The provided reference were added to the literature review accordingly. 
+%	\red{I did not include the second one because it is ridiculous and cartel (all same author) and merely fits, if even, into the UUB section. If you want you can add it.}
+\end{reply}
+
+
+\begin{comment}
+	Please provide limitations of the work and guide future improvement scopes
+\end{comment}
+
+\begin{reply}
+	In the ``Limitations'' section mentioned above, we highlighted some design challenges, such as those related to learning rates.
+	Particular suggestions for improvement can also be found. 
+\end{reply}
+
+
+%-------------------------------------------------------------------------------------------
+%-------------------------------------------------------------------------------------------
+
+\section{Response to Reviewer 2}
+
+\begin{comment}
+In the Problem Setup, it is important to state that the uncertain parameters $\theta$ are time-invariant.
+\end{comment}
+
+\begin{reply}
+	This was added to the system description. 
+\end{reply}
+
+
+\begin{comment}
+	The backup controller $\mu$ should also be an input for Algorithm 1.
+\end{comment}
+
+\begin{reply}
+	Indeed, the controller must be an input.
+	Done accordingly. 
+\end{reply}
+
+
+\begin{comment}
+	Given the importance of Theorem 1 for the paper's contribution, the authors might consider detailing the proof right after it, instead of doing it in the appendix. In the current state, the proposed contribution seems to be hidden under the preliminary results, so it would be advisable to better highlight them.
+\end{comment}
+
+\begin{reply}
+	The proof of Theorem~1 was moved to the respective section of the theorem in order to provide details to the algorithm and highlight design conditions. 
+\end{reply}
+
+
+\begin{comment}
+	Right after (32), what is the parameter $\varrho$?
+\end{comment}
+
+\begin{reply}
+	A detailed description was provided to the manuscript specifying that the mentioned parameter was a part of a bound which concerns the ISS property of the system. 
+\end{reply}
+
+
+\begin{comment}
+	Also, it is not trivial that (32) satisfies Assumption 1, it would be interesting to state at least a brief argument.
+\end{comment}
+
+\begin{reply}
+%	While as first glance it is not easy to see that the provided Lyapunov candidate satisfies Assumption~1,
+	This Lyapunov function does indeed satisfy Assumption~1, in particular, it is parameter-independent and exhibits an appropriate decay rate as was shown in  
+	``Nakakuki, Takashi, Tielong Shen, and Katsutoshi Tamura. "Adaptive control approach to uncertain longitudinal tire slip in traction control of vehicles." Asian Journal of Control 10.1 (2008): 67-73.''
+	The respective reference was added according.
+\end{reply}
+
+
+\begin{comment}
+	On both case studies, what are the computed values for $\bar{\delta}$ and $\bar{\varepsilon}$ satisfying the hypothesis of Theorem 1? Do the considered values satisfy such hypothesis? And how about the values used for the hyperparameters such as the learning rate?
+\end{comment}
+
+\begin{reply}
+	We indicated the settings of the algorithm including the critic learning rate and actor optimization routine in the case studies section accordingly.
+	As for the sampling time bounds, those are notoriously conservative when computed rigorously from the respective theorems.
+	In practice, one just selects a value suitable empirically.
+	See, for instance, ``Braun, Philipp, Lars Grüne, and Christopher M. Kellett. "Feedback design using nonsmooth control Lyapunov functions: A numerical case study for the nonholonomic integrator." 2017 IEEE 56th Annual Conference on Decision and Control (CDC). IEEE, 2017.'' where the authors followed such an empirical setting.
+	To the best of our knowledge, ``Osinenko, Pavel, Grigory Devadze, and Stefan Streif. "Practical stability analysis of sliding‐mode control with explicit computation of sampling time." Asian Journal of Control 22.4 (2020): 1692-1699.'' is the only work which actually performed an effective computation of a sampling time bound for traction control, yet even there some heuristics about the plant were employed.
+	Their calculated value was 1 ms, yet our current case study with traction control showed satisfactory results with a value of 10 ms.
+	
+	The same considerations apply for the constraint relaxation epsilons.
+%	We thus recommend to 
+\end{reply}
+
+
+\begin{comment}
+	The trajectories obtained when only the backup controller is used could be interesting to better evaluate the contribution of the proposed method.
+\end{comment}
+
+\begin{reply}
+	A simulation in which only the backup controller is used was added to the manuscript accordingly, accompanied with an assessment.
+\end{reply}
+
+
+%-------------------------------------------------------------------------------------------
+%-------------------------------------------------------------------------------------------
+
+%\bibliographystyle{plain}
+%\bibliography{refs}
+
+\end{document}

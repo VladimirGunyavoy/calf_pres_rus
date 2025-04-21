@@ -1,0 +1,206 @@
+\subsection{Introduction to CALF}
+Let the goal $\G$ be a compact neighborhood of the origin, and let the distance to it be denoted as $\goaldist(\state) := \inf\limits_{\state' \in \G} \nrm{\state - \state'}$.
+Define $\policies_0 \subset \policies$ as the set of policies that satisfy the following $\eta$-improbable goal-reaching property, where $\eta \in [0,1)$ and $\policy_0 \in \policies$:
+\begin{equation}
+	\label{eqn_introstab}
+	\forall \state_0 \in \states \spc \PP{\goaldist(\State_t) \xrightarrow{t \ra \infty} 0 \mid \Action_t \sim \policy_0} \ge 1 - \eta.
+\end{equation}
+Here, $\goaldist(\State_t) \xrightarrow{t \ra \infty} 0$ indicates that $0$ is a limit point of $\goaldist(\State_t)$.
+In other words, for all initial states, $\policies_0$ ensures that the probability of failing to reach the goal is no greater than $\eta$.
+Different probabilistic conditions can also be considered.
+Note that $\policies_0$ is problem-specific.
+
+Additionally, under the properties of the reward function described above \ie being zero on $\G$ under zero action and strictly negative otherwise, and for $\gamma = 1$, the optimal policy $\policy^*$ belongs to $\policies_0$.
+Hence, a generic $\policy_0 \in \policies_0$ is suboptimal by default.
+Once a reinforcement learning agent reaches the performance level of such a $\policy_0$ in terms of the value $\Value^{\policy_0}$, it will naturally seek to improve upon it.
+The goal of CALF is to accelerate the learning of such an agent while preserving the goal-reaching property of $\policy_0$.
+
+CALF is summarized in \Cref{alg_calfq}.
+
+\begin{algorithm}
+	\begin{algorithmic}[1]
+		\STATE {\bfseries Setup:} MDP, nominal agent details \eg networks, actor loss \\ function $\loss_\act$, critic loss function $\loss_\crit$, critic weight space $\W$, and ${\bar \nu} > 0, \hat \kappa_\low, \hat \kappa_\up, \policy_0 \in \policies_0, \text{relaxation factor }1 > \relfact \geq 0$ \alglinelabel{algline_calfinit}
+		\STATE \textbf{Initialize}: $\state_0, \action_0 \sim \policy_0(\bullet \mid \state_0), w_0 \in \W$ \sut
+		$$
+		-\hat \kappa_\up(\nrm{\state_0}) \leq \hat q^{w_0}(\state_0) \leq -\hat \kappa_\low(\nrm{\state_0})
+		$$
+		\STATE $w^\dagger \gets w_{0}, \state^\dagger \gets \state_0, \relprob \gets \relfact$
+		\FOR {$t := 1, \dots \infty$}
+		\STATE Take action $\action_{t-1}$
+		\STATE	Update policy:	\alglinelabel{algline_calfactorupdate}
+		\[
+		\policy_{t}(\bullet \mid \state_t) \la \argmin\limits_{\policy \in \policies} \loss_\act(\policy)
+		\]		
+		If desired, $\policy_{t}$ may be taken to produce a random action with probability $\eps>0$ 
+		\STATE Get new action $\action_t$ sampled from $\policy_{t}(\bullet \mid \state_t)$		
+		\STATE Try critic update \alglinelabel{algline_calfcriticupdate}
+		\[
+		\begin{array}{lll}
+			w^*  \gets  &  \argmin\limits_{w \in \W} \loss^\crit(w) \\
+			& \sut \; \hat q^w(\state_t, \action_t) - \hat q^{w^\dagger}(\state^\dagger, \action^\dagger) \ge {\bar \nu}, \\
+			& \phantom{\sut \;} \hat \kappa_\low (\nrm{\state_t}) \le - \hat q^{w}(\state_t, \action_t) \le \hat \kappa_\up(\nrm{\state_t}) \alglinelabel{algline_calfkappas}
+		\end{array}
+		\]
+		\IF{ solution $w^*$ found} \alglinelabel{algline_calfcheck} 	 
+		\STATE $\state^\dagger \gets \state_t, \action^\dagger \gets \action_t, w^\dagger \gets w^*$
+		\ENDIF
+		\STATE $q \gets $ sampled uniformly from $[0, 1]$.
+		\IF{ solution $w^*$ not found and $q \geq \relprob$}
+		\STATE $\policy_{t}(\bullet \mid \state_t) \gets \policy_0(\bullet \mid \state_t)$ \alglinelabel{algline_recovery}	
+		\ENDIF	
+		\STATE $\relprob \gets \relfact \relprob$
+		\ENDFOR		 
+	\end{algorithmic}
+	\caption{Critic as Lyapunov function (CALF) algorithm, model-free, action-value based.}
+	\label{alg_calfq}
+\end{algorithm}
+
+
+\begin{rem}
+	\label{rem_actorloss}
+	The actor loss $\loss_\act$ be taken simply equal the negative of the critic model \ie $- \hat q^\dagger $.
+\end{rem}
+
+\begin{rem}
+	\label{rem_calfrelaxprob}
+	The variable $\relprob$ determines the probability of skipping an invocation of $\policy_0$ when it would otherwise have taken place.
+	At each time step this probability decays with rate $\relfact < 1$, also referred to as ``the relaxation factor''.
+	Larger values of $\relfact$ give the agent greater freedom during learning.
+	While the choice of $\relfact$ does not in any way affect the goal reaching property, large values of $\relfact$ may cause large worst-case reaching times.
+\end{rem}
+
+\begin{rem}
+	\label{rem_policymodel}
+	In practice, the policy will usually be represented as some $\theta$-weighted model \eg softmax or Gaussian, in which case the policy update would actually mean the weight $\theta_t$ update.
+	In case of a Markov policy, one directly updates the action $\action_t$.
+\end{rem}
+
+
+In essence, CALF imposes Lyapunov-like constraints on critic updates and includes a recovery mechanism for situations where no feasible solution is found during such updates.
+The idea is that if the constraints in line \ref{algline_calfcriticupdate} are satisfied, the resulting Lyapunov-like relation will ensure that the agent reaches $\G$, similar to how the existence of a Lyapunov function guarantees stability.
+
+If the constraints are violated, the provided baseline policy $\policy_0$ is invoked, halting control until the environment has been driven closer to $\G$, where a critic update becomes feasible again.
+Indeed, it can be observed that the constraints in line \ref{algline_calfcriticupdate} are always feasible in a sufficiently small neighborhood of the origin, provided that the critic architecture is sufficiently flexible and that $\hat q^{w^\dagger}(\state^\dagger, \action^\dagger) > {\bar \nu}$.
+
+Unlike shielding approaches commonly found in the literature, \\ \underline{CALF does not make any state-action pairs unexplorable}.
+Although a naive decision may cause $\policy_0$ to immediately halt control, the consequences of that decision can always be explored.
+The amount of ``freedom'' can be adjusted by modifying $\bar \nu$—smaller values correspond to fewer restrictions on learning and more room for exploration.
+In fact, any finite state-action sequence can be explored without interruption, as long as $\bar \nu$ is small enough and the critic architecture is reasonable \eg if the output layer includes a bias or if the critic can locally approximate constant functions.
+
+It is important to note that the goal-reaching property is preserved regardless of the chosen hyper-parameters, as long as $\policy_0$ is goal-reaching and $\bar \nu > 0$.
+
+\subsection{Lyapunov-like Constraints and Implementation \\ Details}
+CALF offers significant implementation flexibility.
+One can choose a custom critic loss function, action update routine, exploration policy, or even a custom optimizer, as long as constraint satisfaction (or the lack thereof) is monitored.
+
+\emph{These choices will not affect CALF's guarantees of goal-reaching.}
+
+Regarding the $\Kinf$-bounds (see \Cref{alg_calfq}, line \ref{algline_calfkappas}), a reasonable choice of $\hat \kappa_\low$, $\hat \kappa_\up$ would be:
+\begin{equation}
+	\label{eqn_calfq_quadkapps}
+	\hat \kappa_\low(\bullet) = C_\low \bullet^{2}, \ \hat \kappa_\up(\bullet) = C_\up \bullet^{2}, \spc 0 < C_\low < C_\up.
+\end{equation}
+The hyper-parameters $\hat \kappa_\low$, $\hat \kappa_\up$, and $\bar \nu$ determine a trade-off between learning freedom and worst-case goal-reaching time. Both $\frac{C_\low}{C_\up}$ and $\bar \nu$ affect the balance between exploration freedom and worst-case performance.
+
+The critic loss $\loss^\crit$ (see \Cref{alg_calfq}, \ref{algline_calfkappas}) can be selected based on user preference.
+For instance, a TD(1) on-policy loss could be used:
+\begin{equation}
+	\label{eqn_TD1}
+	\begin{aligned}
+		\loss^\crit(w) = & \sum_{k = 0}^\Treplay \big( \hat q^w(\state_{t_k}, \action_{t_k}) - \cost(\state_{t_k}, \action_{t_k}) - \\
+		& \quad \hat q^{w^\dagger}( \state_{t_{k+1}}, \action_{t_{k+1}} ) \big)^2 + \lrcrit^{-2}\nrm{w - w^\dagger}^2.
+	\end{aligned}
+\end{equation}
+The regularization term $\lrcrit^{-2}\nrm{w - w^\dagger}^2$ can be omitted if gradient descent-based optimization is used, as the learning rate $\lrcrit$ alone will control the weight displacement.
+It is important to note that the choice of critic loss (or learning rate) does not affect the formal guarantee of reaching $\G$, though it may influence the learning quality.
+Finally, \eqref{eqn_TD1} is similar to the critic loss in SARSA due to its on-policy nature, but an off-policy loss could also be used \eg by replacing $\action_{t_{k+1}}$ with a greedy action.
+
+\subsection{Transfer of Knowledge}
+
+CALF's knowledge transfer capabilities are noteworthy.
+First, non-goal-reaching policies are excluded from consideration, significantly narrowing the search space.
+Additionally, when the nominal policy $\policy_0$ is invoked over a sequence of $N$ states and actions, the critic is updated to reflect that the initial state of the sequence is associated with the cost incurred by the nominal policy \ie
+$$
+\hat q(\state^\dagger, \action^\dagger) \gets \sum_{i = 0}^{N - 1}\cost(\state_i, \action_i) + \hat q(\state_N, \action_N), \ \action_i \sim \policy_{t^\dagger + i}.
+$$ 
+This provides an upper bound that can be further improved in later episodes, much like how the Bellman operator refines earlier estimates of the value function.
+
+Thus, it can be argued that:
+\begin{center}
+	\textit{not only does CALF \underline{preserve the goal-reaching property}, but it also \underline{enables knowledge transfer} from the baseline to the agent being trained.}
+\end{center}
+
+\subsection{Formal Analysis}
+
+Let $\State^{\policy}_t(\state_0)$ denote the state trajectory emanating from $\state_0$ under a policy $\policy \in \policies$ \ie $\State^{\policy}_0(\state_0) = \state_0$ and for $t > 0$ it holds that $\State^{\policy}_{t}(\state_0) \sim \transit(\bullet \ | \ \State^{\policy}_{t - 1}(\state_0), \Action_{t - 1}(\state_0))$, with $\Action_{t - 1}(\state_0) \sim \policy(\bullet \mid \State^\policy(\state_0))$.
+If $\{\policy_t\}_{t=0:\infty}$ is a sequence of policies (equivalently, a non-stationary policy indexed by $t$), we will mean, by the same token, $\State^{\policy_t}_{t}(\state_0) \sim \transit(\bullet \ | \ \State^{\policy_{t-1}}_{t - 1}(\state_0), \Action_{t - 1}(\state_0))$, with $\Action_{t - 1}(\state_0) \sim \policy_{t-1}(\bullet \mid \State^{\policy_{t-1}}(\state_0))$.
+
+The main goal reaching result related to \Cref{alg_calfq} is formulated in \Cref{thm_calfstab}.
+
+\begin{thm}
+	\label{thm_calfstab}
+	Consider the problem \eqref{eqn_value} under the MDP \eqref{eqn_mdp}.
+	Let $\policy_0 \in \policies_0$ have the following goal reaching property for $\G \subset \states$ \ie
+	\begin{equation}
+		\label{eqn_stabilization}
+		\forall \state_0 \in \states \spc \PP{\goaldist(\State^{\policy_0}_t(\state_0)) \xrightarrow{t \ra \infty} 0} \ge 1 - \eta, \eta \in [0,1).
+	\end{equation}
+	Let $\policy_t$ be produced by \Cref{alg_calfq} for all $t \ge 0$.
+	Then, a similar goal reaching property is preserved under $\policy_t$ \ie
+	\begin{equation}
+		\label{eqn_stabilizationcalf}
+		\forall \state_0 \in \states \spc \PP{\goaldist(\State^{\policy_t}_t(\state_0)) \xrightarrow{t \ra \infty} 0} \ge 1 - \eta.
+	\end{equation}	
+\end{thm}
+
+\begin{rem}
+	\label{rem_Hoeffding}
+	The policy $\policy_0$ may be either derived by techniques such as \\ proportional-derivative-integral regulator \cite{Johnson2005PIDcontrol,Wang2020PIDcontrolsys}, sliding-mode regulator \cite{Perruquetti2002SlidingModeCo,Vaidyanathan2017Applicationssl}, flatness-based regulators \cite{Zhu2006Flatnessbased}, energy-based regulators \cite{Spong1996Energybasedco}, funnel regulators \cite{Berger2021Funnelcontrol}, gain schedulers \cite{Rotondo2017Advancesgains} etc., or using environment runs over a distribution of start states $\state_0$ while employing statistical
+	confidence bounds by \eg Hoeffding’s inequality in terms of the number of runs \cite{Hertneck2018Learningapprox}.
+\end{rem}
+
+\begin{rem}
+	\label{rem_initrelprob}
+	One may set $\relprob$ to some initial value in $[0, 1)$ instead of the assignment $\relprob \gets \relfact$ in line \ref{algline_calfinit} of \Cref{alg_calfq}.
+	Such an initial $\relprob$ and/or $\relfact$ may be considered episode-to-episode learnable parameters besides.
+\end{rem}
+
+\begin{rem}
+	\label{rem_calfupdates}
+	In \Cref{alg_calfq}, the critic and actor updates (lines \ref{algline_calfcriticupdate}, \ref{algline_calfactorupdate}) are fairly flexible.
+	They may be varied to the user's choice without affecting the claim of \Cref{thm_calfstab}.
+	In particular, if desired:
+	\begin{enumerate}
+		\item the constraints in line \ref{algline_calfcriticupdate} may be shifted to the loss function $\loss_\crit$ as penalties;
+		\item the constraints in line \ref{algline_calfcriticupdate} may be omitted altogether and just checked in line \ref{algline_calfcheck} instead;
+		\item the critic and policy updates (lines \ref{algline_calfcriticupdate}, \ref{algline_calfactorupdate}) may be arbitrarily event triggered.
+		In the given listing, the updates are done at every step $t$, but the they may also be triggered upon episode ends (cf. Monte-Carlo updates).
+	\end{enumerate}
+\end{rem}
+
+\begin{rem}
+	\label{rem_calfnogoal}
+	Notice no direct specification of the goal $\G$ is required in \Cref{alg_calfq}. 
+\end{rem}
+
+\begin{rem}
+	\label{rem_calfstabclaim}
+	The claim of \Cref{thm_calfstab} can be rephrased in the following way: $\state_t$ will eventually get arbitrarily close to $\G$ with probability no less than that of $\policy_0$.
+	This result is valuable, because it indicates that even a poorly trained reinforcement learning agent will still reach the goal with guarantee in all learning episodes.
+	The hypothesis, which was supported by the experiments of this work, is that such a guarantee helps boost learning.
+\end{rem}
+
+\Cref{fig_calfbehavior} schematically illustrates the idea behind the formal analysis of CALF.
+CALF exploits a mechanism of ``remembering'' the last weights with which the stated Lyapunov-like constraints were satisfied.
+During the phases where the constraints were failed to be satisfied, the nominal policy fires, but it can only fire so long.
+Eventually, either the nominal policy or the CALF policy stabilizes the system.
+\Cref{fig_calfbehavior} features a reverse critic since the original one was reward-based, but there is no essential difference to the case of costs.
+
+\begin{figure}
+	\centering
+	\input{gfx/calf/CALF-LF-schematic-lambda.pdf_tex} \\
+	\caption{The reverse critic of CALF is effectively a multi-step Lyapunov function.}
+	\label{fig_calfbehavior}
+\end{figure}
+
+The detailed proofs are provided in the appendix.

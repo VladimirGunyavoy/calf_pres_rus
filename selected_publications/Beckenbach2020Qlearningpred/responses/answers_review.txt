@@ -1,0 +1,25 @@
+Answers to the Editor's Report
+
+Comment:
+The reviewers are generally happy with the revision. However, Reviewer 2 has requested that a comparison with the infinite horizon case be made. 
+
+Response:
+We thank the Senior Editor and the reviewers for acknowledging the research work and are most delighted that the reviewers are satisfied with the quality of the manuscript.
+
+ 
+Answers to Reviewer 1
+
+Comment:
+The authors have put a significant work into revising their paper and addressing the comments, I am happy about the quality of the current document. 
+
+Response:
+Thank you very much.
+
+
+Answers to Reviewer 2
+
+Comment:
+The authors have done a considerable effort to improve the quality of the manuscript. I am mostly satisfied with their answers and I only have one remaining remark. I still think that the authors should include a comparison with the infinite horizon MPC (N = 50) in the results section. Such results should be the benchmark for the learning method, even though it is clear that the exact performance cannot be achieved due to constraints on the parameterization or initialization of the learning parameters. However, this comparison will make the main idea of the presented approach more clear and will quantify the degree of improvement with respect to a short-horizon MPC approach (N = 5) as it is currently presented in the paper. In the current version, it is not possible to know whether the achieved improvements are significant or not with respect to the achievable performance. 
+
+Response:
+That is a good advice, thank you! Comparison with an ``infinite'' horizon MPC should have been included into the result. So we followed your suggestion and tested that. It turned out, however, that the horizon $N=20$ was sufficient for this sake. Kindly refer to Section 4. We hope you and the reader can now better assess the findings.

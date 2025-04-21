@@ -1,0 +1,1032 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Recalls and definitions}
+\label{sub_recalls}
+
+Let us recall the CALF algorithm.
+
+%\setcounter{algorithm}{0}
+
+\begin{algorithm*}
+	\begin{algorithmic}[1]
+		\STATE {\bfseries Setup:} MDP, nominal agent details \eg networks, actor loss \\ function $\loss_\act$, critic loss function $\loss_\crit$, critic weight space $\W$, and ${\bar \nu} > 0, \hat \kappa_\low, \hat \kappa_\up, \policy_0 \in \policies_0, \text{relaxation factor }1 > \relfact \geq 0$ \alglinelabel{algline_calfinit}
+		\STATE \textbf{Initialize}: $\state_0, \action_0 \sim \policy_0(\bullet \mid \state_0), w_0 \in \W$ \sut
+		$$
+		-\hat \kappa_\up(\nrm{\state_0}) \leq \hat q^{w_0}(\state_0) \leq -\hat \kappa_\low(\nrm{\state_0})
+		$$
+		\STATE $w^\dagger \gets w_{0}, \state^\dagger \gets \state_0, \relprob \gets \relfact$
+		\FOR {$t := 1, \dots \infty$}
+		\STATE Take action $\action_{t-1}$
+		\STATE	Update policy:	\alglinelabel{algline_calfactorupdate}
+		\[
+		\policy_{t}(\bullet \mid \state_t) \la \argmin\limits_{\policy \in \policies} \loss_\act(\policy)
+		\]		
+		If desired, $\policy_{t}$ may be taken to produce a random action with probability $\eps>0$ 
+		\STATE Get new action $\action_t$ sampled from $\policy_{t}(\bullet \mid \state_t)$		
+		\STATE Try critic update \alglinelabel{algline_calfcriticupdate}
+		\[
+		\begin{array}{lll}
+			w^*  \gets  &  \argmin\limits_{w \in \W} \loss^\crit(w) \\
+			& \sut \; \hat q^w(\state_t, \action_t) - \hat q^{w^\dagger}(\state^\dagger, \action^\dagger) \ge {\bar \nu}, \\
+			& \phantom{\sut \;} \hat \kappa_\low (\nrm{\state_t}) \le - \hat q^{w}(\state_t, \action_t) \le \hat \kappa_\up(\nrm{\state_t}) \alglinelabel{algline_calfkappas}
+		\end{array}
+		\]
+		\IF{ solution $w^*$ found} \alglinelabel{algline_calfcheck} 	 
+		\STATE $\state^\dagger \gets \state_t, \action^\dagger \gets \action_t, w^\dagger \gets w^*$
+		\ENDIF
+		\STATE $q \gets $ sampled uniformly from $[0, 1]$.
+		\IF{ solution $w^*$ not found and $q \geq \relprob$}
+		\STATE $\policy_{t}(\bullet \mid \state_t) \gets \policy_0(\bullet \mid \state_t)$ \alglinelabel{algline_recovery}	
+		\ENDIF	
+		\STATE $\relprob \gets \relfact \relprob$
+		\ENDFOR		 
+	\end{algorithmic}
+	\caption{Critic as Lyapunov function (CALF) algorithm, model-free, action-value based.}
+%	\label{alg_calfq}
+\end{algorithm*}
+
+\begin{rem}
+%	\label{rem_initrelprob}
+	One may set $\relprob$ to some initial value in $[0, 1)$ instead of the assignment $\relprob \gets \relfact$ in line \ref{algline_calfinit} of \Cref{alg_calfq}.
+	Such an initial $\relprob$ and/or $\relfact$ may be considered learnable parameters.
+\end{rem}
+
+Our aim here is to prove \Cref{thm_calfstab}.
+
+First, let us make some recalls from the main text.
+
+We consider the following MDP:
+\begin{equation*}
+%	\label{eqn_mdp}
+	\left(\states, \actions, \transit, \reward \right),
+\end{equation*}
+where:
+\begin{enumerate}
+	\item $\states$ is the \textit{state space}, assumed as a finite-dimensional Banach space of all states of the given environment;
+	\item $\actions$ is the \textit{action space}, that is a set of all actions available to the agent, assumed to be a compact topological space;
+	\item $\transit : \states \times \actions \times \states \ \ra \ \R$ is the \textit{transition probability density function} of the environment, that is such a function that $\transit(\bullet \mid \state_t, \action_{t})$ is the probability density of the state $\state_{t + 1}$ at step $t+1$ conditioned on the current state $\state_t$ and current action $\action_{t}$;
+	\item $\reward : \states \times \actions \ra \R$ is the reward rate of the problem, that is a function that takes a state $\state_t$ and an action $\action_{t}$ and returns the immediate reward $\reward_{t}$ incurred upon the agent if it were to perform action $\action_{t}$ while in state $\state_t$.
+\end{enumerate}
+
+Let $(\Omega, \Sigma, \mathbb P)$ be a probability space underlying \eqref{eqn_mdp}, and $\mathbb E$ be the respective expected value operator.
+The problem of reinforcement learning is to find a policy $\policy$ from some space of admissible policies $\policies$ that maximizes 
+\begin{equation*}
+	\label{eqn_value}
+	\Value^{\policy}(\state) := \E[\Action \sim \policy]{\sum_{t = 0}^{\infty}\gamma^{t}\robj(\State_{t}, \Action_{t}) \mid \State_0=\state}, \state \in \states	
+\end{equation*}
+for some $\gamma \in (0, 1]$ discount factor.
+
+Let $\State^{\policy}_t(\state_0)$ denote the state trajectory emanating from $\state_0$ under a policy $\policy \in \policies$ \ie $\State^{\policy}_0(\state_0) = \state_0$ and for $t > 0$ it holds that \\ $\State^{\policy}_{t}(\state_0) \sim \transit(\bullet \ | \ \State^{\policy}_{t - 1}(\state_0), \Action_{t - 1}(\state_0))$, with $\Action_{t - 1}(\state_0) \sim \policy(\bullet \mid \State^\policy(\state_0))$.
+If $\{\policy_t\}_{t=0:\infty}$ is a sequence of policies (equivalently, a non-stationary policy indexed by $t$), we will mean, by the same token, $\State^{\policy_t}_{t}(\state_0) \sim \transit(\bullet \ | \ \State^{\policy_{t-1}}_{t - 1}(\state_0), \Action_{t - 1}(\state_0))$, with $\Action_{t - 1}(\state_0) \sim \policy_{t-1}(\bullet \mid \State^{\policy_{t-1}}(\state_0))$.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Proof of main theorem}
+\label{sub_mainthmapdx}
+
+\begin{thm}
+	\label{thm_calfstabmean}
+	Consider the problem \eqref{eqn_value} under the MDP \eqref{eqn_mdp}.
+	Let $\policy_0 \in \policies_0$ have the following goal reaching property for $\G \subset \states$ \ie
+	\begin{equation}
+		\label{eqn_stabilization}
+		\forall \state_0 \in \states \spc \PP{\goaldist(\State^{\policy_0}_t(\state_0)) \xrightarrow{t \ra \infty} 0} \ge 1 - \eta, \eta \in [0,1).
+	\end{equation}
+	Let $\policy_t$ be produced by Algorithm 1 for all $t \ge 0$.
+	Then, a similar goal reaching property is preserved under $\policy_t$ \ie
+	\begin{equation}
+		\label{eqn_stabilizationcalf}
+		\forall \state_0 \in \states \spc \PP{\goaldist(\State^{\policy_t}_t(\state_0)) \xrightarrow{t \ra \infty} 0} \ge 1 - \eta.
+	\end{equation}	
+\end{thm}
+
+\begin{prf}
+	
+	Let $\xi_t$ be the indicator of $q < \relprob$ at step $t$ and $\xi_0 := 1$. 
+	Notice that $\E{\sum_{i = 0}^{\infty}\xi_{i}} \leq \frac{1}{1 - \relfact}$, thus by Markov's inequality 
+	\begin{equation}
+		\forall C > 0 \spc \PP{\sum_{i = 0}^{\infty}\xi_{i} \geq C} \leq \frac{1}{C(1 - \relfact)},
+	\end{equation}		
+	which trivially implies
+	\begin{equation}
+		\PP{\sum_{i = 0}^{\infty}\xi_{i} = \infty} = 0.
+	\end{equation}
+	Now, let $\Omega^{\dagger} := \{ \omega \in \Omega \ | \ \sum_{i = 0}^{\infty}\xi_{i}[\omega] \neq \infty \}$, meaning the event of at most finitely many relaxed actions \ie the actions let through by the actor despite violation of the critic constraints.
+	From this point on throughout this proof it is assumed that we are working in the probability space induced on $\Omega^{\dagger}$.    
+	
+	% IF WE ALLOW RELAX ACTION AT STEP ZERO, THEN XI_0 MIGHT BE ZERO, BUT THE BOUND STILL HOLDS (IT'S CONSERVATIVE)
+	
+	Recalling \Cref{alg_calfq}, let us denote:
+	\begin{equation}
+		\label{eqn_qdagger}
+		\begin{aligned}
+			& \hat \Lambda^\dagger := \hat \Lambda^{w^\dagger}(\state^\dagger).
+		\end{aligned}
+	\end{equation}
+	
+	Next, we introduce:
+	\begin{equation}
+		\label{calftimes}
+		\begin{aligned}
+			& \hat{\mathbb T}(\omega) := \{t \in \Z_{\ge 0} : \text{successful critic update} \}, \\
+			& \tilde{\mathbb T}(\omega) := \{t \in \Z_{\ge 0} : \xi_{t}[\omega] = 1 \}, \\
+			% & \mathbb T^{\policy_0}(\omega) := \{0\} \cup \\
+			% & \qquad \left\{t \in \N : \begin{array}{l}
+				% (\text{successful critic update at } t-1 \lor \xi_{t - 1}[\omega] = 1) \spc \land \\
+				% \text{unsuccessful at } t 
+				% \end{array}
+			%\right\}.
+		\end{aligned}
+	\end{equation}
+	The former set represents the time steps at which the critic succeeds and the corresponding induced action will fire at the next step.
+	The latter set consists of the time steps after each of which the critic first failed, discarding the subsequent failures if any occurred.
+	
+	%\green{Since mathbb T pi 0 was changed, the below definition also changed, now saying ``otherwise''}
+	
+	Now, let us define:
+	\begin{equation*}
+		%    \label{eqn_calf2notation1}
+		\begin{aligned}
+			& \hat \Lambda^\dagger_t :=  \begin{cases}
+				\hat \Lambda_t, t \in \hat{\mathbb T},\\
+				\hat \Lambda^\dagger_{t-1}, \text{ otherwise}.
+			\end{cases}
+		\end{aligned}
+	\end{equation*}
+	%	and, similarly, $\hat Q^\dagger_t$ for ease of reference.
+	
+	Next, observe that there are at most
+	\begin{equation}
+		\label{eqn_CALF2_critic_reaching}
+		\hat T := \max \left\{ \frac{ \hat \Lambda^\dagger_0 - \bar \nu}{\bar \nu}, 0 \right\}
+	\end{equation}
+	critic updates until the critic stops succeeding and hence only $\policy_0$ is invoked from that moment on. Hence $\hat{\mathbb T}(\omega)$ is a finite set.
+	Furthermore, for $\omega \in \Omega^{\dagger}$ evidently $\tilde{\mathbb T}(\omega)$ is too a finite set.
+	Notice $\hat T$ was independent of $\G'$ and in turn dependent on the initial value of the critic. 
+	
+	Let $t^\dagger_{\text{final}}[\omega] = \sup \tilde{\mathbb T}[\omega] \cup \hat{\mathbb T}[\omega]$. 
+	Now notice that since $\Action_{t^{\dagger}_{\text{final}} + t + 1} \sim \policy_0(\State_{t^{\dagger}_{\text{final}} + t})$, by assumptions of the theorem it holds that 
+	\begin{equation}
+		\forall \tau \geq 0 \spc \PP{\goaldist(\State_{t^{\dagger}_{\text{final}} + t}) \xrightarrow{t \ra \infty} 0 \spc | \spc t^{\dagger}_{\text{final}} = \tau} \geq 1 - \eta.	
+	\end{equation}
+	Now, evidently by the law of total probability
+	\begin{multline}
+		\PP{\goaldist(\State_{t^{\dagger}_{\text{final}} + t}) \xrightarrow{t \ra \infty} 0} = \\ \sum_{\tau=0}^{\infty}\PP{\goaldist(\State_{t^{\dagger}_{\text{final}} + t}) \xrightarrow{t \ra \infty} 0 \spc | \spc t^{\dagger}_{\text{final}} = \tau}\PP{t^{\dagger}_{\text{final}} = \tau} \geq \\ (1 - \eta)\sum_{\tau=0}^{\infty}\PP{t^{\dagger}_{\text{final}} = \tau} = 1 - \eta.	
+	\end{multline}
+	
+	This concludes the proof.
+\end{prf}
+
+\begin{rem}
+	Since $\forall t\geq 0 \spc \goaldist(\State_t)$ is non-negative, $\goaldist(\State_t) \xrightarrow{t \ra \infty} 0$ is equivalent to $\liminf\limits_{t \ra \infty}\goaldist(\State_t)=0$.
+\end{rem}
+
+\begin{crl}
+	If $\PP{\lim\limits_{t \ra \infty}\goaldist(\State_t) = 0 \spc \vert \spc \Action_{t} \sim \policy_0(\State_t)} \geq 1 - \eta$ and $\pi_0$ also ensures a uniform bound for $\goaldist(\State_t)$\ie
+	\begin{equation}
+		\exists \bar \state \spc : \spc \Action_{t} \sim \policy_0(\State_t) \implies \forall t\geq 0 \spc \goaldist(\State_t) \leq \bar s,
+	\end{equation}
+	then 
+	\begin{equation}
+		\Action_{t} \sim \policy_t(\State_t) \implies \limsup\limits_{t\ra\infty}\E{\goaldist(\State_t)} \leq \bar s\eta.
+	\end{equation}
+\end{crl}
+
+\begin{prf}
+	Let $\Action_{t} \sim \policy_t(\State_t)$ and let $\Omega_0$ denote the convergence event \ie $\lim\limits_{t \ra \infty}\goaldist(\State_t) = 0$ under $\Action_{t} \sim \policy_0(\State_t), t \ge 0$ if $\Omega_0$ took place.
+	By law of total expectation:
+	\begin{multline}
+		\limsup\limits_{t\ra\infty}\E{\goaldist(\State_t)} = \\ \limsup\limits_{t\ra\infty}\E{\goaldist(\State_t) \spc \vert \spc \Omega_0}\PP{\Omega_0} + \limsup\limits_{t\ra\infty}\E{\goaldist(\State_t) \spc \vert \spc \neg \Omega_0}\PP{\neg \Omega_0} = \\ \eta\limsup\limits_{t\ra\infty}\E{\goaldist(\State_t) \spc \vert \spc \neg \Omega_0} \leq \eta \bar \state.
+	\end{multline}
+\end{prf}
+
+The above corollary is of interest for environments with a compact state-space or those for which a restriction to a bounded subset can be easily ensured.
+For instance, this includes all dissipative systems \eg electrical, mechanical, hydraulic.
+
+\begin{crl}
+	If $\policy_0$ is known to reach the goal in mean \ie
+	\begin{equation}
+		\Action_{t} \sim \policy_0(\State_t) \implies \lim\limits_{t \ra \infty}\E{\goaldist(\State_t)} = 0,
+	\end{equation}
+	then $\policy_0$ also has the 0-improbable goal reaching property.
+\end{crl}
+
+\begin{prf}
+	The law of total expectation yields a trivial proof by contradiction:
+	\begin{equation}
+		\lim\limits_{t\ra\infty}\E{\goaldist(\State_t)} \geq \liminf\limits_{t\ra\infty}\E{\goaldist(\State_t) \spc \vert \spc  \neg \Omega_0}\PP{\neg \Omega_0},
+	\end{equation}
+	where $\neg \Omega_0$ is the event of not reaching the goal.
+\end{prf}
+
+For the next formal results, we need some definitions.
+
+\begin{dfn}
+	\label{dfn_kappaell}
+	A continuous function $\beta : \R_{\ge0} \times \R_{\ge0} \ra \R_{\ge0}$ is said to belong to space $\KL$ if
+	\begin{itemize}
+		\item $\beta(v, \tau)$ is a $\K$ function with respect to $v$ for each fixed $\tau$. 
+		\item $\beta(v, \tau)$ is a strictly decreasing function with respect to $\tau$ for each fixed $v$.
+		\item For each fixed $v$ it holds that $\lim\limits_{\tau \ra \infty}\beta(v, \tau) = 0$.
+	\end{itemize} 
+\end{dfn}
+
+If some of the state variables were dropped from consideration, one might restrict the state space to the one spanned by the state variables of interest.
+The results derived herein are independent from it, so we simply assume $\G$ to be a compact neighborhood of the origin.
+Let $\diam(\G)$ denote the number $\sup_{\state, \state' \in \G} \nrm{\state - \state'}$.
+
+Let us, furthermore, denote $\hat \Lambda := - \hat q$.
+
+\begin{thm}
+	Consider the problem \eqref{eqn_value} under the MDP \eqref{eqn_mdp}.
+	Let $\policy_{0} \in \policies_0$ have the following strengthened goal reaching property for $\G \subset \states$ \ie
+	\begin{equation}
+		\exists \beta \in \KL \spc \forall \state_0 \in \states \spc \PP{\goaldist(\State^{\policy_0}_{t}(\state_0)) \leq \beta(\goaldist(\state_0), t)} \geq 1 - \eta.
+	\end{equation}
+	
+	Let $\bar \nu$ be such that $\hat\kappa_{\up}(\diam(\G)) < \frac{\bar \nu}{2}$. 	
+	
+	Let $\policy_t$ be produced by Algorithm 1 with the following modification:
+	\begin{equation}
+		\label{eqn_relprobdrop}
+		\relprob \gets 0, \relfact \gets 0 \text{ when } \hat\kappa_\low(\nrm{\state_t}) \leq \bar \nu,
+	\end{equation}
+	Then,  $\policy_t$  ensures the goal reaching property \eqref{eqn_stabilizationcalf} and also uniform overshoot bound \ie
+	\begin{multline}
+		\forall \eps > 0  \spc \exists \delta > 0 \spc \forall \state \in \states \ \goaldist(\state) < \delta \implies \\ \spc \PP{\goaldist(\State_{t}) \xrightarrow{t \ra \infty} 0, \spc \sup\limits_{t} \goaldist(\State_{t}) \leq \eps} \geq 1 - \eta.
+	\end{multline}
+\end{thm}
+
+\begin{prf}
+	
+	Let $\xi_t$ be the indicator of $q < \relprob$ at step $t$ and $\xi_0 := 1$. 
+	Notice that $\E{\sum_{i = 0}^{\infty}\xi_{i}} \leq \frac{1}{1 - \relfact}$, thus by Markov's inequality 
+	\begin{equation}
+		\forall C > 0 \spc \PP{\sum_{i = 0}^{\infty}\xi_{i} \geq C} \leq \frac{1}{C(1 - \relfact)},
+	\end{equation}		
+	which trivially implies
+	\begin{equation}
+		\PP{\sum_{i = 0}^{\infty}\xi_{i} = \infty} = 0.
+	\end{equation}
+	Now, let $\Omega^{\dagger} := \{ \omega \in \Omega \ | \ \sum_{i = 0}^{\infty}\xi_{i}[\omega] \neq \infty \}$, meaning the event of at most finitely many relaxed actions \ie the actions let through by the actor despite violation of the critic constraints.
+	
+	From this point on throughout this proof it is assumed that we are working in the probability space induced on $\Omega^{\dagger}$.    
+	
+	Recalling \Cref{alg_calfq}, let us denote:
+	\begin{equation}
+		\label{eqn_qdagger}
+		\begin{aligned}
+			& \hat \Lambda^\dagger := \hat \Lambda^{w^\dagger}(\state^\dagger).
+		\end{aligned}
+	\end{equation}
+	
+	Next, we introduce:
+	\begin{equation}
+		\label{calftimes}
+		\begin{aligned}
+			& \hat{\mathbb T}(\omega) := \{t \in \Z_{\ge 0} : \text{successful critic update} \}, \\
+			& \tilde{\mathbb T}(\omega) := \{t \in \Z_{\ge 0} : \xi_{t}[\omega] = 1 \},
+		\end{aligned}
+	\end{equation}
+	The former set represents the time steps at which the critic succeeds and the corresponding induced action will fire at the next step.
+	The latter set consists of the time steps after each of which the critic first failed, discarding the subsequent failures if any occurred.
+	
+	Now, let us define:
+	\begin{equation*}
+		\begin{aligned}
+			& \hat \Lambda^\dagger_t :=  \begin{cases}
+				\hat \Lambda_t, t \in \hat{\mathbb T},\\
+				\hat \Lambda^\dagger_{t-1}, \text{ otherwise}.
+			\end{cases}
+		\end{aligned}
+	\end{equation*}
+	
+	Next, observe that there are at most
+	\begin{equation}
+		\label{eqn_CALF2_critic_reaching}
+		\hat T := \max \left\{ \frac{ \hat \Lambda^\dagger_0 - \bar \nu}{\bar \nu}, 0 \right\}
+	\end{equation}
+	critic updates until the critic stops succeeding and hence only $\policy_0$ is invoked from that moment on. Hence $\hat{\mathbb T}(\omega)$ is a finite set.
+	Furthermore, for $\omega \in \Omega^{\dagger}$ evidently $\tilde{\mathbb T}(\omega)$ is too a finite set.
+	Notice $\hat T$ was independent of $\G'$ and in turn dependent on the initial value of the critic. 
+	
+	Let $t^\dagger_{\text{final}}[\omega] = \sup \tilde{\mathbb T}[\omega] \cup \hat{\mathbb T}[\omega]$. Now notice that since $\Action_{t^{\dagger}_{\text{final}} + t + 1} \sim \policy_0(\State_{t^{\dagger}_{\text{final}} + t})$.
+	Therefore, by the assumptions of the theorem 
+	\begin{equation}
+		\forall \tau \geq 0 \spc \PP{\goaldist(\State_{t^{\dagger}_{\text{final}} + t}) \leq \beta(\goaldist(\State_{t^{\dagger}_{\text{final}}}), t) \spc | \spc t^{\dagger}_{\text{final}} = \tau} \geq 1 - \eta.	
+	\end{equation}
+	Now, evidently by the law of total probability
+	\begin{multline}
+		\PP{\goaldist(\State_{t^{\dagger}_{\text{final}} + t}) \xrightarrow{t \ra \infty} 0} = \\ \sum_{\tau=0}^{\infty}\PP{\goaldist(\State_{t^{\dagger}_{\text{final}} + t}) \xrightarrow{t \ra \infty} 0 \spc | \spc t^{\dagger}_{\text{final}} = \tau}\PP{t^{\dagger}_{\text{final}} = \tau} \geq \\ (1 - \eta)\sum_{\tau=0}^{\infty}\PP{t^{\dagger}_{\text{final}} = \tau} = 1 - \eta.	
+	\end{multline}
+	
+	We now proceed to address the overshoot implication. 
+	Let us assume without loss of generality that $\delta \leq \hat\kappa_{\up}^{-1}(\bar \nu) - \diam(\G) =: \bar \delta$.
+	In that case 
+	\begin{equation}
+		\hat\kappa_{\low}(\nrm{\state_{0}}) \leq \hat\kappa_{\up}(\nrm{\state_{0}}) \leq \hat\kappa_{\up}(\goaldist(\state_{0}) + \diam(\G)) < \hat\kappa_{\up} \left(\delta + \diam(\G) \right) \leq \bar \nu,
+	\end{equation}
+	and hence $\nrm{\state_{0}} \leq \hat \kappa_{\up}^{-1}(\bar \nu)$. 
+	In this case, \eqref{eqn_relprobdrop} implies that for a $\delta$ this small $\xi_{t}$ will always be equal to zero, hence $\tilde{\mathbb{T}} = \emptyset$. The very same expression also implies that the critic will be initialized to 
+	\begin{equation}
+		\hat \Lambda^\dagger_{0} \leq \hat \kappa_{\up}(\nrm{\state_{0}}) < \bar \nu,
+	\end{equation}
+	and therefore $\hat{\mathbb{T}} = \emptyset$. Since $\tilde{\mathbb{T}} \cup \hat{\mathbb{T}} = \emptyset$ it is true that $\forall t \geq 0 \spc \Action_{t}(\state_0) \sim \policy_0(\bullet \mid \State_t)$ and thus by the assumption of the theorem
+	\begin{equation}
+		\PP{\underbrace{\goaldist(\State_{t}(\state_0)) \leq \beta(\goaldist(\state_0), t)}\limits_{=:\Omega_0}} \geq 1 - \eta.
+	\end{equation}
+	The above already implies goal reaching.
+	It remains to demonstrate that the overshoot is bounded.
+	For simplicity in the following we assume that $\Omega_0$ is already known to have happened.
+	
+	It is known that any $\KL$ function can be bounded in the following way \cite[Lemma~8]{Sontag1998Commentsintegr}:
+	\begin{equation}
+		\beta(\delta, t) \leq \kappa_{\text{dist}}(\delta)\kappa_{\text{time}}(e^{-t}), \text{where }\kappa_{\text{dist}}, \kappa_{\text{time}} \in \Kinf.
+	\end{equation}
+	Therefore $\goaldist(\State_{t}(\state_0)) \leq \beta(\delta, t) \leq \kappa_{\text{dist}}(\delta)\kappa_{\text{time}}(1)$, which in turn means that
+	\begin{equation}
+		\delta < \min\left(\kappa_{\text{dist}}^{-1}\left(\frac{\eps}{\kappa_{\text{time}}(1)}\right), \bar \delta \right) \implies \forall t \geq 0 \spc \goaldist(\State_{t}(\state_0)) < \eps.
+	\end{equation}
+	
+\end{prf}
+
+\begin{thm}
+	\label{thm_calfuniform}
+	Consider the problem \eqref{eqn_value} \ under the MDP \eqref{eqn_mdp}.
+	
+	Let $\policy_{0} \in \policies_0$ have the following strengthened goal reaching property for $\G \subset \states$ \ie
+	\begin{equation}
+		\label{eqn_strong_goal_reaching}
+		\exists \beta \in \KL \spc \forall \state_0 \in \states \spc \PP{\goaldist(\State^{\policy_0}_{t}(\state_0)) \leq \beta(\goaldist(\state_0), t)} \geq 1 - \eta.
+	\end{equation}
+	
+	Let $\transit (\bullet \ | \ \State_{t - 1}, \Action_{t - 1})$ be such that $\nrm{\State_{t}} \leq \rho(\State_{t - 1}, \Action_{t - 1})$ where $\rho \ : \ \states \times \actions \ra \mathbb{R}$ is some upper-semicontinuous function.
+	
+	Let $\bar \nu$ be such that $\hat\kappa_{\up}(\diam(\G)) < \bar \nu$. 
+	
+	Let $\policy_t$ be produced by Algorithm 1 with the following modifications:
+	\begin{enumerate}
+		\item $\relprob \gets 0, \relfact \gets 0, s^{\dagger} \gets 0$ when $\hat\kappa_\low(\nrm{\state_t}) \leq \bar \nu$,
+		\item $\relprob \gets 0, \relfact \gets 0$ when $\nrm{\state_{t}} > \hat\kappa_{\low}^{-1}(\hat\kappa_{\up}(\nrm{\state_{0}}))$.
+	\end{enumerate}
+	
+	Then,  $\Action_{t} \sim \policy_t$  ensures the following properties:
+	\begin{enumerate}
+		\item  \begin{multline}
+			\label{eqn_uniform_reaching_time}
+			\forall H > h > 0 \spc \exists \bar T^{\policy_0}(H, h) \spc \forall T_{\text{relax}} > 0\\
+			\PP{T^{\policy_t}(H, h) \ \leq T_{\text{relax}} + (\hat{T} + 1)\bar T^{\policy_0}(H, h)} \geq  (1 - \eta)(\relfact^{T_{\text{relax}}}; \spc \relfact)_{\infty},
+		\end{multline} where $T^{\policy_t}(H, h) = \inf\{T_{\text{relax}} \in \N\cup\{0\} \ \vert \ \forall t \geq T_{\text{relax}} \ \goaldist(\State_t) \leq h\}$ and $(c; \spc q)_{n}$ denotes the $q$-Pochhammer symbol.
+		% See https://en.wikipedia.org/wiki/Q-Pochhammer_symbol
+		Intuitively, $T_{\text{relax}}$ is an upper bound on the last time instant where a relax action was invoked.
+		% IF NO RELAX PROB, THEN T_RELAX IS ZERO AND 1-ETA ON THE RIGHT OF PP
+		\item There exists $\delta(\bullet) \in \Kinf$, such that \begin{equation}
+			\label{eqn_uniform_boundedness}
+			\exists \delta_{0} \geq 0 \spc \PP{\sup\limits_{t\geq 0}\goaldist({\State_{t}}) \leq \delta^{-1}(\goaldist(\state_{0}) + \delta_{0})} \geq 1 - \eta.
+		\end{equation}
+	\end{enumerate}
+\end{thm}
+
+\begin{prf}
+	Let $\xi_t$ be the indicator of $q < \relprob$ at step $t$ and $\xi_0 := 1$. 
+	Notice that $\E{\sum_{i = 0}^{\infty}\xi_{i}} \leq \frac{1}{1 - \relfact}$, thus by Markov's inequality 
+	\begin{equation}
+		\forall C > 0 \spc \PP{\sum_{i = 0}^{\infty}\xi_{i} \geq C} \leq \frac{1}{C(1 - \relfact)},
+	\end{equation}		
+	which trivially implies
+	\begin{equation}
+		\PP{\sum_{i = 0}^{\infty}\xi_{i} = \infty} = 0.
+	\end{equation}
+	Now, let $\Omega^{\dagger} := \{ \omega \in \Omega \ | \ \sum_{i = 0}^{\infty}\xi_{i}[\omega] \neq \infty \}$, meaning the event of at most finitely many relaxed actions \ie the actions let through by the actor despite violation of the critic constraints.
+	From this point on throughout this proof it is assumed that we are working in the probability space induced on $\Omega^{\dagger}$.    
+	
+	Now, let us consider $\G'$ to be a closed superset of $\G$, where the Hausdorff distance between $\G$ and $\G'$ is non-zero.
+	Let $h$ denote the said distance.
+	
+	Recalling \Cref{alg_calfq}, let us denote:
+	\begin{equation}
+		\label{eqn_qdagger}
+		\begin{aligned}
+			& \hat \Lambda^\dagger := \hat \Lambda^{w^\dagger}(\state^\dagger).
+		\end{aligned}
+	\end{equation}
+	
+	Next, we introduce:
+	\begin{equation}
+		\label{calftimes}
+		\begin{aligned}
+			& \hat{\mathbb T}(\omega) := \{t \in \Z_{\ge 0} : \text{successful critic update} \}, \\
+			& \tilde{\mathbb T}(\omega) := \{t \in \Z_{\ge 0} : \xi_{t}[\omega] = 1 \}.
+		\end{aligned}
+	\end{equation}
+	The former set represents the time steps at which the critic succeeds and the corresponding induced action will fire at the next step.
+	The latter set consists of the time steps after each of which the critic first failed, discarding the subsequent failures if any occurred.
+	
+	Now, let us define:
+	\begin{equation*}
+		\begin{aligned}
+			& \hat \Lambda^\dagger_t :=  \begin{cases}
+				\hat \Lambda_t, t \in \hat{\mathbb T},\\
+				\hat \Lambda^\dagger_{t-1}, \text{ otherwise}.
+			\end{cases}
+		\end{aligned}
+	\end{equation*}
+	
+	Next, observe that there are at most
+	\begin{equation}
+		\label{eqn_CALF2_critic_reaching}
+		\hat T := \max \left\{ \frac{ \hat \Lambda^\dagger_0 - \bar \nu}{\bar \nu}, 0 \right\}
+	\end{equation}
+	critic updates until the critic stops succeeding and hence only $\policy_0$ is invoked from that moment on. Hence $\hat{\mathbb T}(\omega)$ is a finite set.
+	Furthermore, for $\omega \in \Omega^{\dagger}$ evidently $\tilde{\mathbb T}(\omega)$ is too a finite set.
+	Notice $\hat T$ was independent of $\G'$ and in turn dependent on the initial value of the critic.
+	
+	Let $t^\dagger_{\text{final}}[\omega] = \sup \tilde{\mathbb T}[\omega] \cup \hat{\mathbb T}[\omega] + 1$.	
+	
+	Let $\states_0 := \{\state \in \states \spc \vert \spc \nrm{\state} \leq \hat\kappa_{\low}^{-1}(\hat\kappa_{\up}(\nrm{\state_{0}})) \}$. Notice that by the assumptions of the theorem
+	\begin{equation}
+		t \in \hat{\mathbb T}\cup\tilde{\mathbb{T}} \implies \goaldist({\State_{t + 1}}) \leq \nrm{\State_{t + 1}} \leq \sup_{\state \in \states_0, \spc \action \in \actions}\rho(\state, \action) =: \bar \rho.
+	\end{equation}
+	
+	Existence of $\bar \rho$ can be inferred from the extreme value theorem.
+	
+	It is evident that
+	\begin{equation}
+		\PP{\sup\limits_{t \geq 0}\goaldist(\State'_{t}(S_{t^{\dagger}_{\text{final}}}(\state_0))) \leq \beta(\bar \rho, 0)} \geq 1 - \eta,
+	\end{equation}
+	thus  setting
+	\begin{equation}
+		\delta^{-1}(\goaldist(\State_{t}) + \delta_{0}) := \beta\left(\sup\limits_{\action \in \actions, \spc \nrm{\state} \leq \hat\kappa_{\low}^{-1}(\hat\kappa_{\up}(\goaldist(\state_{0}) + \diam(\G)))}\rho(\state, \action), 0\right)
+	\end{equation} concludes the proof of \eqref{eqn_uniform_boundedness}.
+	
+	Assumption \eqref{eqn_strong_goal_reaching} implies that for $\policy_0$ there exists a uniform reaching time $T^{\policy_0}(H, h): = \beta^{-1}(H, \bullet)$ that satisfies:
+	
+	\begin{equation}
+		\forall H > h \ : \ \goaldist(\state_{0}) \leq H \implies \PP{\forall t \geq T^{\policy_0}(H, h) \spc \goaldist(\State'_{t}(\state_{0})) < h} \geq 1 - \eta.
+	\end{equation}  
+	
+	
+	Notice that 
+	\begin{equation}
+		\goaldist(\nrm{\state_{t}}) \leq \hat \kappa_{\low}^{-1}(\bar \nu) - \diam(\G) \implies \hat \kappa_{\low}(\nrm{\state_{t}}) \leq \bar \nu.
+	\end{equation}
+	
+	Let $\mathcal T^{\policy_0}(t, T)$ denote the beginning of the longest sequence of consecutive invocations of $\policy_0$ on $[t, T]$.
+	
+	Now note that if $\forall t \geq T_{\text{relax}} \ \xi_{t} = 0$ then $[T_{\text{relax}}, T_{\text{relax}} + (\hat{T} + 1)T^{\policy_0}(\goaldist(\state_{0}), h)]$ there will be at least one sequence of $T^{\policy_0}(\goaldist(\state_{0}), h)$ consecutive invocations of $\policy_0$. Therefore if $h \leq \kappa_{\low}^{-1}(\bar \nu) - \diam(\G)$, then 
+	\begin{multline}
+		\PP{\forall t \geq \mathcal T \ \goaldist(\State_{t}) \leq \beta(\goaldist(\State_{\mathcal T}), t)} \geq (1 - \eta)\prod_{i=T_{\text{relax}}}^{\infty}(1 - \relfact^{i}) \\
+		= (1 - \eta)(\relfact^{T_{\text{relax}}}; \spc \relfact)_{\infty}, \\ 
+		\text{ where } \mathcal T := \mathcal T^{\policy_0}(T_{\text{relax}}, T_{\text{relax}} + (\hat{T} + 1)T^{\policy_0}(\goaldist(\state_{0}), h)). 
+	\end{multline}
+	Note that $T^{\policy_t}(H, \min(h, \kappa_{\low}^{-1}(\bar \nu) - \diam(\G))) \geq T^{\policy_t}(H, h)$ and also that $\mathcal T \leq T_{\text{relax}} + \hat{T}T^{\policy_0}(\goaldist(\state_{0}), h)$. From this it follows that
+	\begin{multline}
+		\PP{T^{\policy_t}(H, h) \leq T_{\text{relax}} + (\hat{T} + 1)T^{\policy_0}(H, \min(h, \kappa_{\low}^{-1}(\bar \nu) - \diam(\G)))} \geq \\ (1 - \eta)\prod_{i=T_{\text{relax}}}^{\infty}(1 - \relfact^{i}) = (1 - \eta)(\relfact^{T_{\text{relax}}}; \spc \relfact)_{\infty},
+	\end{multline}
+	which allows us to set $\bar T^{\policy_0}(H, h):= T^{\policy_0}(H, \min(h, \kappa_{\low}^{-1}(\bar \nu) - \diam(\G)))$ and conclude the proof of the theorem.
+\end{prf}
+
+\begin{rem}
+	Notice that $\delta_{0} = 0$ if $\mathbb G$ is invariant under $\policy_0$.
+\end{rem}
+
+\begin{rem}
+	If $\relfact = 0$, then the reaching time bound becomes deterministic \\ $T^{\policy_t}(H, h) \leq (\hat{T} + 1)T^{\policy_0}(H, \min(h, \kappa_{\low}^{-1}(\bar \nu) - \diam(\G)))$. The latter of course occurs with probability $1 - \eta$.
+\end{rem}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{On $\omega$-uniform convergence moduli}
+\label{sub_kappaell}
+
+The following technical result will be needed later on. 
+It may be considered as a generalization of the classical results on existence of $\KL$ convergence certificates for uniformly globally stable systems by \cite{Lin1996smoothconverse}.
+
+\begin{prp}
+	\label{prp_lim2kappa}
+	Consider a function $\Phi: \R^n \times \R_{\ge 0} \ra \R_{\ge 0}$ with the property that
+	\begin{equation}
+		\label{eqn_genericlim}
+		\begin{aligned}
+			& \forall \state \in \R^n \spc \lim_{\tau \ra \infty} \Phi(\state, \tau) = 0, \\
+			& \forall \eps \ge 0 \spc \exists \delta \geq 0 \spc \nrm{\state} \le \delta \implies \forall \tau \ge 0 \spc \Phi(\state, \tau) \le \eps.
+		\end{aligned}		
+	\end{equation}
+	where $\delta$ is unbounded as a function of $\eps$ and the convergence of the limit is assumed compact with respect to $\state$ \ie
+	\begin{equation}
+		\label{eqn_comapctconv}
+		\forall \text{ compact } \states_0, \eps>0 \spc \exists \T>0 \spc\sut \forall \tau \ge \T, \state \in \states_0 \spc \Phi(\state, \tau) \le \eps.
+	\end{equation}
+	
+	Then, there exists a $\KL$ function $\beta$ with the following property:
+	\begin{equation}
+		\label{eqn_exitskl}
+		\forall \state \in \R^n, \tau \ge 0 \spc \Phi(\state, \tau) \le \beta(\nrm{\state}+C_0, \tau),
+	\end{equation}
+	where $C_0 \ge 0$ is a constant that equals zero if $\delta$ is positive outside zero as a function of $\eps$.
+\end{prp}
+
+\begin{prf}
+	First, we may assume that $\delta$ is a non-decreasing function of $\eps$.
+	To see this, fix $0 < \eps_1 \le \eps_2$.
+	Then, 
+	\[
+	\nrm{\state} \le \delta(\eps_1) \implies \forall t \ge 0 \spc \Phi(\state, \tau) \le \eps_1,
+	\]
+	from which it trivially follows that $\Phi(\state, \tau) \le \eps_2$ also.
+	Hence, redefining $\delta(\eps) := \sup\limits_{\eps' \in [0, \eps]}\delta_\text{old}(\eps')$ is valid without loss of generality.	
+	Second, $\T_{\states_0}$, for a fixed compact set $\states_0$ is a non-increasing function of $\eps$.
+	Again, fix some $0 < \eps_1 \le \eps_2$ and observe that, for $\state$ in $\states_0$,
+	\[
+	\tau \ge \T_{\states_0}(\eps_1) \implies \Phi(\state, \tau) \le \eps_1
+	\]
+	implies trivially $\Phi(\state, \tau) \le \eps_2$ whenever $\tau \ge \T_{\states_0}(\eps_2)$.
+	Now, let us consider $\T$ as a function of two arguments -- radius $v$ of the minimal ball containing the given compact set $\states_0$ and $\eps$ -- for convenience.	
+	Then, it is a non-increasing function in the first argument.
+	Yet again, fix any $0 < \eps_1 \le \eps_2$ and $v >0$.
+	Take two compact sets $\states_0, \states_0'$ with $\states_0 \subseteq \states_0'$ and $\states_0' \subseteq \ball_v, v>0$.
+	Then, for any $\eps>0$, we have
+	\[
+	\state \in \states_0', \tau \ge \T(v, \eps) \implies \Phi(\state, \tau) \le \eps
+	\]
+	and, simultaneously,
+	\[
+	\state \in \states_0, \tau \ge \T(v, \eps) \implies \Phi(\state, \tau) \le \eps.
+	\]	
+	Furthermore, we redefine $\delta$ to be continuous, strictly increasing and positive on $[v_0, \infty)$, where $v_0 := \sup \cl{\mathcal E^\delta_0}$ and $\mathcal E^\delta_0:= \{ \eps : \delta(\eps) = 0 \}$.
+	
+	To see this, observe that $\delta$ is positive everywhere outside zero, non-decreasing and bounded by one.
+	Hence, $\delta$ is Riemann integrable on the unit interval precisely because the sets of discontinuities of non-decreasing functions have measure zero on compact domains.
+	Consider a function $\hat \delta$ defined by
+	\[
+	\hat \delta(\eps) := \frac{1}{\eps + 1}\int_{0}^{\eps} \delta(\eps') \diff \eps'.
+	\]
+	Evidently, $\hat\delta$ is continuous. 
+	Notice, that $\hat\delta(\eps)$ is zero whenever $\delta(\eps)$ is zero and for $\eps - v_{0} > h > 0$ it holds due to $\delta$ being non-decreasing that
+	\begin{equation}
+		\hat\delta(\eps) = \frac{1}{\eps + 1}\int_{0}^{\eps} \delta(\eps') \diff \eps' \geq \frac{1}{\eps + 1}\int_{\eps - h}^{\eps} \delta(\eps') \geq \frac{1}{\eps + 1}h\delta(\eps - h) > 0.
+	\end{equation}
+	Therefore $\hat\delta(\eps)$ is positive whenever $\delta(\eps)$ is positive except possibly at $v_0$. 
+	Now, note that assuming $\eps > 0$ by mean value theorem we have
+	\begin{equation}
+		\hat\delta(\eps) = \frac{1}{\eps + 1}\int_{0}^{\eps} \delta(\eps') \diff \eps' \leq \frac{1}{\eps}\int_{0}^{\eps} \delta(\eps') \diff \eps'= \delta(\hat\eps) \leq \delta(\eps), \text{ where }\hat\eps \in [0, \eps].
+	\end{equation}
+	Since $\delta(0) = \hat\delta(0)$, it is true that $\hat\delta$ bounds $\delta$ from below.
+	Also, for $\eps \geq 1$ by mean value theorem
+	\begin{equation}
+		\hat\delta(\eps) = \frac{1}{\eps + 1}\int_{0}^{\eps} \delta(\eps') \geq \frac{1}{2\eps}\int_{0}^{\eps} \delta(\eps') \geq \frac{1}{4} \frac{1}{\frac{1}{2}\eps}\int_{\frac{\eps}{2}}^{\eps} \delta(\eps') \geq \frac{1}{4}\delta\left(\frac{\eps}{2}\right),
+	\end{equation}
+	therefore $\hat\delta$ is unbounded.
+	Finally, for $h > 0$, $\eps \notin \mathcal E^\delta_0$
+	\begin{equation}
+		\begin{aligned}
+			& h\int_{0}^{\eps}\delta(\eps')\diff \eps'\leq h\eps\delta(\eps) < h(\eps + 1)\delta(\eps) \leq (\eps + 1)\int_{\eps}^{\eps + h}\delta(\eps') \diff \eps'\\
+			& \implies (\eps + 1)\int_{0}^{\eps}\delta(\eps')d\eps' + h\int_{0}^{\eps}\delta(\eps')\diff \eps' < \\
+			& \mquad{2} (\eps + 1)\int_{0}^{\eps}\delta(\eps')\diff \eps' + (\eps + 1)\int_{\eps}^{\eps + h}\delta(\eps') \diff \eps'\\
+			& \implies (\eps + 1 + h)\int_{0}^{\eps}\delta(\eps')\diff \eps' < (\eps + 1)\int_{0}^{\eps + 1 + h}\delta(\eps')\diff \eps'\\
+			& \implies (\eps + 1)(\eps + 1 + h)\hat\delta(\eps) < (\eps + 1)(\eps + 1 + h)\hat\delta(\eps + h)\\
+			& \implies \hat\delta(\eps) < \hat\delta(\eps + h),
+		\end{aligned}
+	\end{equation}
+	therefore $\hat\delta$ is strictly increasing outside of $\cl{\mathcal E^\delta_0}$.	
+	
+	Let us now fix an $\state \in \R^n, \state \ne 0$. 
+	Then, by the compact convergence \eqref{eqn_comapctconv}, it holds that
+	\[
+	\forall \state' \in \ball_{\nrm{\state}}, \eps > 0, \tau \ge \T(\nrm{\state}, \eps) \spc \Phi(\state', \tau) \le \eps.
+	\]
+	Let $\eps_x := \delta\inv(\nrm{\state})$ which is possible since $\delta$ is now assumed continuous and strictly increasing outside $\cl{\mathcal E^\delta_0}$.
+	Notice $\eps_x = v_0$ if $\state=0$ by the above redefinition of $\delta$.
+	In particular, it is zero if the original $\delta$ was positive outside zero.
+	From the overshoot bound condition, second line of \eqref{eqn_genericlim}, it holds that:
+	\[
+	\forall \state' \in \ball_{\nrm{\state}}, \tau \ge 0 \spc \Phi(\state', \tau) \le \eps_x.
+	\]
+	Therefore, it is safe to assume that $\T(\nrm{\state}, \eps)$, as a function of $\eps$, has a compact support since $\eps_x$ is never exceeded by $\Phi$ as shown above.
+	
+	Now, define inductively the numbers $\eps_j, j \in \N$ starting with $\eps_1 := \eps_x$:
+	\[
+	\eps_j := 
+	\begin{cases}
+		\sup_{\tau \in [j-1, j]} \cl{\{ \mathcal E^\T_{\state,j} \}}, \text{ if } \mathcal E^\T_{\state,j} := \{ \eps : \T(\nrm{\state}, \eps) \in [j-1,j] \} \ne \emptyset, \\
+		\eps_{j-1}, \text{ otherwise}.
+	\end{cases}
+	\]	 
+	By the convergence property \eqref{eqn_genericlim}, it holds that $\limsup\limits_{\eps \ra 0} \T(\nrm{\state}, \eps) = 0$ and $\T$ is defined for any $\eps$.
+	Hence, $\T$ may not ``blow up'' into infinity at any $\eps>0$ and so the above construction of the numbers $\eps_j$ is valid.
+	
+	
+	Now, let $\beta'_v, v = \nrm{\state}$ be a function, such that its graph is a polygonal chain specified by \\
+	$(0, \eps_1), (1, \eps_1), (2, \eps_2), (3, \eps_3) \dots$ \ie
+	\begin{equation}
+		\beta'_v(\tau) = \eps_{1} + \sum_{i = 1}^{\infty}(\eps_{i + 1} - \eps_{i})\chi(\tau - i), \text{ where } \chi(\tau) = \frac{1}{2}(1 + \lvert \tau \rvert - \lvert \tau - 1 \rvert).
+	\end{equation}
+	Evidently, $\beta'_v$ is continuous.
+	A setting $\beta'_v \mapsto \beta'_v + C_1 v e^{- C_2 \tau}$, with $C_1, C_2 >0$ arbitrary, makes it also strictly decreasing.
+	Notice that any other function $\T'(\nrm{\state}, \eps)$, defined for all $\eps > 0$, with $\T' \ge \T$ and $\limsup\limits_{\eps \ra 0} \T'(\nrm{\state}, \eps) = 0$ is a valid certificate for the convergence property as per \eqref{eqn_comapctconv}.	
+	We thus see that the inverse of $\beta'_v$, which exists, is such a valid certificate. Now, let
+	
+	\begin{align}
+		& \beta(v, \tau) := (v - \floor{v})\beta_{\floor{v} + 2}(v, \tau) + (\floor{v} + 1 - v)\beta_{\floor{v} + 1}(v, \tau), \\
+		& \text{where } \beta_i(v, \tau) := 2^i\max\limits_{j = 1}^i \beta^*_j(v, \tau), \\
+		& \text{where } \beta^*_i(v, \tau) := \min(\beta'(i, \tau), \xi(v)), \\
+		& \xi(v) := \left\{\begin{array}{ll}
+			v, \text{ if }v < \delta^{-1}(0),\\
+			\delta^{-1}(v - \delta^{-1}(0)), \text{ otherwise.}
+		\end{array}\right.
+	\end{align}
+	It is true that $\beta'(i, \bullet)$ provides a valid upper bound on $\Phi(\state, \tau)$ not only for $\nrm{\state} = i$, but also for $\nrm{\state} < i$. 
+	However the largest overshoot is no greater than $\xi(\nrm{\state} + \delta^{-1}(0))$, thus $\min(\beta'(i, \tau), \xi(\nrm{\state} + \delta^{-1}(0)))$ sharpens the former bound. 
+	Evidently $\beta^*_{i}$ are bounded above by $\beta_{i}$ and therefore $\nrm{\state} \leq i$ implies $\beta_{i}(\nrm{\state} + \delta^{-1}(0), \tau) \geq \Phi(\state, \tau)$. 
+	Finally, $\beta(\nrm{\state} + \delta^{-1}(0), \bullet)$ is a convex combination of $\beta_{\lfloor \nrm{\state} \rfloor + 1}(\nrm{\state} + \delta^{-1}(0), \bullet)$ and $\beta_{\lfloor \nrm{\state} \rfloor + 2}(\nrm{\state} + \delta^{-1}(0), \bullet)$, which are both upper bounds for $\Phi(\state, \tau)$. 
+	The latter thus also applies to $\beta(\nrm{\state} + \delta^{-1}(0), \bullet)$.
+	
+	Note that $\beta_i$ are composed of continuous functions and therefore are continuous themselves. 
+	At the same time, when $\beta$ is restricted to an arbitrary segment $[l - 1, l + 1], \ l \in \mathbb{N},$ it can be represented as $\chi_3(v - l + 1, \beta_{l}(v,\tau), \beta_{l + 1}(v,\tau), \beta_{l + 2}(v, \tau))$ where $\chi_3(t, k_{1}, k_{2}, k_{3}) = k_{1} + (k_{2} - k_{1})\chi(t - 1) + (k_{3} - k_{2})\chi(t - 2)$.
+	Since $\chi$ and $\beta_{i}$ are continuous, then $\beta$ is continuous on an arbitrary segment $[l - 1, l + 1], \ l \in \mathbb{N},$ and thus $\beta$ is continuous on the entirety of its domain.
+	Notice, that $\beta^*_{i}$ are non-decreasing w.r.t $v$ and thus so are $\beta_{i}$.
+	Now, let $0 < v < v' < \lfloor v\rfloor + 1$ and observe that
+	\begin{multline}
+		\beta(v', \tau) - \beta(v, \tau) \geq (v'- v)\beta_{\lfloor v \rfloor + 2}(v, \tau) + (v - v' )\beta_{\lfloor v\rfloor + 1}(v, \tau) = \\ 
+		(v' - v)(\beta_{\lfloor v \rfloor + 2}(v, \tau) - \beta_{\lfloor v\rfloor + 1}(v, \tau)) \geq (v' - v)(2\beta_{\lfloor v \rfloor + 1}(v, \tau) - \beta_{\lfloor v\rfloor + 1}(v, \tau)) = \\ 
+		(v' - v)\beta_{\lfloor v \rfloor + 1}(v, \tau) \geq (v' - v)\min(\beta'(\lfloor v \rfloor + 1, \tau), \delta^{-1}(v)) > 0.
+	\end{multline}
+	By continuity, this also extends to $v = 0$, therefore $\beta$ is increasing \wrt $v$.
+	Also note that for $l \in \mathbb{N}$
+	\begin{equation}
+		\beta(l, \tau) = \beta_{l + 1}(l, \tau) \geq 2^{l + 1} \min(\beta'(2, \tau), \delta^{-1}(1)),
+	\end{equation}
+	thus $\beta$ is unbounded \wrt $v$ for every $\tau$.
+	
+	It is true that $v = 0$ if and only if $\beta(v, \tau) = 0$.
+	Indeed,
+	\begin{align}
+		& \beta(0, \tau) = 2 \min(\beta'(1, \tau), \delta^{-1}(0)) = 0; \\ 
+		& v > 0 \implies \beta(v, \tau) \geq \beta'(\lfloor v\rfloor + 1, \tau) > 0  \ \lor \ \beta(v, \tau) \geq \delta^{-1}(v) > 0.
+	\end{align}
+	Trivially for $\alpha > 0, v > 0$, function $\alpha\beta_{i}(v, \bullet)$ is decreasing, positive and tending to $0$. 
+	For whole values of $v$, it is true that $\beta(v, \bullet) = \beta_{v + 1}(v, \bullet)$, otherwise $\beta(v, \bullet)$ can be represented as $\alpha_{1}\beta_i(v, \bullet) + \alpha_{2}\beta_j(v, \bullet)$, thus $\beta(v, \tau)$ is decreasing, positive and tending to $0$ \wrt $\tau$ for every fixed $v > 0$ since the same applies to the terms.
+	
+	Thus it has been established that $\beta$ is a $\Kinf$ function \wrt $v$ for each $\tau$, while also being decreasing, positive and tending to $0$ w.r.t. $\tau$, which proves that $\beta$ is indeed a $\KL$-function. 
+	At the same time it has been demonstrated that $\Phi(\state, \tau) \leq \beta(\nrm{\state} + C_0, \tau)$, where $C_0 = \delta^{-1}(0)$.
+	
+\end{prf}
+
+\begin{rem}
+	\label{rem_brokenlinedelta}
+	The continuous and strictly increasing redefinition of $\delta$ by means of Riemann integrals admits an alternative construction as follows.
+	Define for each interval $[k, k+1], k \in \Z_{\ge 0}$, the numbers:
+	\[
+	d_{k+1} := \inf_{\eps \in [k, k+1]} \cl{\{ \delta(\eps) \}}.
+	\]
+	This setting is possible due to the fact that $\delta$ is bounded for all $\eps$ and $\lim\limits_{\eps \ra \infty} \delta(\eps) = \infty$.
+	That $\delta$ is bounded for any $\eps$ and tends to infinity as $\eps$ does follows from the trivial observation that $\delta \le \eps$ always and $\delta$ was assumed unbounded.
+	Notice that any other unbounded function $\delta'$ with $\delta' \le \delta$ is a valid certificate for the overshoot bound property as per the second line of \eqref{eqn_genericlim}.
+	Hence, we safely redefine $\delta$ to be such that its graph is a polygonal chain specified by $(0, d_1), (1, d_1), (2, d_2), (3, d_3) \dots$\ie
+	\begin{equation}
+		\delta(\eps) := d_{1} + \sum_{i = 1}^{\infty}(d_{i + 1} - d_{i})\chi(t - i), \text{ where } \chi(\eps) := \frac{1}{2}(1 +  \abs{\eps}  -  \abs{\eps-1} ).
+	\end{equation}
+	Notice neither the original nor the thus redefined $\delta$ needs to be zero at zero and/or strictly increasing.
+	However, we can make it strictly increasing on $[v_0, \infty)$ by defining $\delta$ to be
+	\[
+	\hat \delta(\eps) := \int_{0}^{\eps} \delta(\eps') \diff \eps'.
+	\]
+	similar to the construction in the proof, except for the factor, and defined only on the unit interval.
+	To this end, let us assume, without loss of generality, that $\cl{\mathcal E^\delta_0}$ is well contained in the unit interval.
+	Hence, unlike the polygonal chain construction above, we do not redefine $\delta$ to be the horizontal line segment on the unit interval.
+	We take the line segment $\mathcal E^\delta_0$ instead and carry out the above Riemann integral construction.
+	Evidently, if $v_0=0$, the so redefined $\delta$ is a $\Kinf$ function.
+\end{rem}
+
+\begin{rem}
+	\label{rem_ifeps0}
+	If the uniform overshoot condition in \eqref{eqn_genericlim} read
+	\begin{equation*}
+		\begin{aligned}
+			& \forall \state \in \R^n \spc \lim_{\tau \ra \infty} \Phi(\state, \tau) = 0, \\
+			& \exists \eps_0 > 0 \spc \forall \eps \ge \eps_0 \spc \exists \delta \geq 0 \spc \nrm{\state} \le \delta \implies \forall \tau \ge 0 \spc \Phi(\state, \tau) \le \eps,
+		\end{aligned}		
+	\end{equation*}
+	then the $C_0$ would have to be set so as to account for the $\eps_0$ offset.
+	In practice, if $\Phi$ were to refer to the distance to some goal under a some given policy, existence of an offset $\eps_0$ would mean that the said policy could not render the goal forward-invariant \ie some overshoot would exist even when starting inside the goal set. 
+\end{rem}
+
+For uniform goal reaching, it is crucial to have a uniform $\KL$ bound to estimate overshoot.
+By \Cref{prp_lim2kappa}, existence of a uniform goal reaching policy $\policy_0$ (cf. strengthened goal reaching property as per \eqref{eqn_strong_goal_reaching}) would imply:
+
+\begin{equation}
+	\label{eqn_klreachprob}
+	\forall \state_0 \in \states \spc \PP{ \exists \beta \in \KL \spc \goaldist(\State_t) \le \beta(\goaldist(\state_0)+C_0, t) \mid \Action_t \sim \policy_0(\bullet \mid \state_t)} \geq 1 - \eta,
+\end{equation}
+where a constant $C_0$ accounts for the $\eps_0$ offset above.
+
+Notice each such $\beta$ depends on the sample variable $\omega$ in general.
+This fact would prevent us from uniformly bounding an overshoot.
+The reason is that general $\KL$ functions may be rather bizarre despite the common intuition of them being akin to, say, exponentials or something similarly behaved.
+In fact, a $\KL$ may entail extremely slow convergence which cannot be described by any polynomial, elementary or even computable functions.
+It may formally entail \eg a construction based on the busy beaver function.
+We have to avoid such exotic cases.
+Hence, we consider special classes of $\KL$ functions which we will refer to as tractable.
+
+First, we need some definitions.
+
+Let us denote a function $\beta$ that depends continuously on some $M \in \N$ parameters besides its main arguments, say, $v, \tau \in \R$ as $\beta\left[\vartheta^{0:M-1}\right](v, \tau)$.
+Notice the upper index of the parameter variable $\vartheta$ refers to the respective parameter component, not an exponent. 
+
+\begin{dfn}
+	\label{dfn_kappaellfinitely}
+	Let $\kappa, \xi$ be of space $\Kinf$ and $M \in \N$.
+	A subspace $\KL[\kappa, \xi, M]$ of $\KL$ functions is called \textit{fixed-asymptotic tractable} if it is continuously finitely parametrizable \wrt $\kappa, \xi$ as follows: for any $\beta$ from $\KL[\kappa, \xi, M]$ there exist $M$ real numbers $\vartheta^{0:M-1}$ \sut
+	\[
+	\forall v, t \spc \beta(v, t) = \kappa\left[\vartheta^{0:M-2}\right](v) \xi\left( e^{-\vartheta^{M-1} t} \right),
+	\]
+	where $\kappa$ depends continuously on $\vartheta^{0:M-2}$.
+\end{dfn}
+
+\begin{exm}
+	\label{exm_kappaellfinitely}
+	Exponential functions $C v e^{ - \relfact t }$ with parameters $C \ge 0, \relfact \ge 0$ form a fixed-asymptotic tractable $\KL$ subspace.
+\end{exm}
+
+The next proposition allows to extract $\omega$-uniform $\KL$ bounds from policies that yield fixed-asymptotic tractable $\KL$ bounds.
+
+\begin{prp}
+	\label{prp_fixasymtractpolicy}
+	Let $\KL[\kappa, \xi, M]$ be fixed-asymptotic tractable.
+	Let $\policy_0$ satisfy
+	\begin{equation}
+		\label{eqn_fixasymtractstab}
+		\begin{aligned}
+			\forall \state_0 \in \states \spc \PP{ \exists \beta \in \KL[\kappa, \xi, M] \spc \goaldist(\State_t) \le \beta(\goaldist(\state_0)+C_0, t) \mid \Action_t \sim \policy_0(\bullet \mid \state_t)} \\
+			\pushright{\geq 1 - \eta, \eta \in [0,1), C_0>0}.	
+		\end{aligned}
+	\end{equation}
+	
+	Then, for each $\eta'>0$, there exists a $\KL$ function $\beta'$ \sut
+	\begin{equation}
+		\forall \state_0 \in \states \spc \PP{\goaldist(\State_t) \le \beta'(\goaldist(\state_0)+C'_0, t) \mid \Action_t \sim \policy_0(\bullet \mid \state_t)} \geq 1 - \eta - \eta', C'_0>0. 
+	\end{equation}
+	Notice that the existence quantifier for $\beta'$ in the latter statement stays before the probability operator, whence uniformity over compacts of the sample space $\Omega$.
+\end{prp}
+
+\begin{prf}
+	Recall $(\Omega, \Sigma, \mathbb P)$, the probability space underlying \eqref{eqn_mdp} and denote the state trajectory induced by the policy $\policy_0$ emanating from $\state_0$ as $\Traj_{0:\infty}^{\policy_0}(\state_0)$ with single elements thereof denoted $\Traj_t^{\policy_0}(\state_0)$.
+	Let us explicitly specify the sample variable in the trajectory $\Traj_{0:\infty}^{\policy_0}(\state_0)$ emanating from $\state_0$ as follows: $\Traj_{0:\infty}^{\policy_0}(\state_0)[\omega], \omega \in \Omega$.
+	Define, the subset $\Omega_0$ of elements $\omega \in \Omega$ to satisfy:
+	\begin{equation}
+		\label{eqn_omegastar}
+		\Omega_0(\state_0) := \left\{ \exists \beta \in \KL[\kappa, \xi, M] \spc \goaldist\left( \Traj_t^{\policy_0}(\state_0)[\omega] \right) \le \beta(\state_0, t) \right\}.
+	\end{equation}	
+	We argue here assuming a fixed $\state_0$, so we omit the $\state_0$ argument in $\Omega_0$ for brevity.
+	In other words, for every $\omega \in \Omega_0$, there exists a $\KL$ function $\beta^\omega$ from $\KL[\kappa, \xi, M]$ \sut 
+	\begin{equation}
+		\label{eqn_betaomega}
+		\forall t \in \Z_{\ge 0} \spc \goaldist\left( \Traj_t^{\policy_0}(\state_0)[\omega] \right) \le \beta^\omega(\goaldist(\state_0), t).
+	\end{equation}
+	By the condition of the lemma, $\PP{\Omega_0} \ge 1 - \eta$.
+	
+	Now, let $\vartheta_{k=0:\infty}$ be a dense sequence in $\R^{M}$.
+	
+	Then, let $\{\beta_k\}_{k=0:\infty}$ be the sequence defined by \\ $\beta_k(v, t) := \kappa\left[\vartheta^{0:M-2}_k\right](v) \xi\left( e^{-\vartheta^{M-1}_k t}, \right)$ for all $v, t$.
+	First, observe that $\{\beta_k\}_{k=0:\infty}$ is dense in $\image(\beta[ \bullet ])$ since the dependence of $\kappa\left[\vartheta^{0:M-2}_k\right](v) \xi\left( e^{-\vartheta^{M-1}_k t} \right)$ on the parameters $\vartheta^{0:M-1}$ is continuous and continuous functions map dense sets into dense sets.
+	
+	Define a sequence of functions $\{\hat \beta_k\}_{k=0:\infty}$ by \\
+	$\hat \beta_k(v, t) := \left( \kappa\left[\vartheta^{0:M-2}_k\right](v) + 1 \right) \xi\left( e^{-\vartheta^{M-1}_k t} \right)$ for all $v, t$.
+	These are $\KL$ functions with an offset along the $v$-dimension.
+	
+	The reason for such an offset will be revealed in \eqref{eqn_supbound}.
+	
+	%%%%%%%%%%%% NO WAY TO AVOID AN OFFSET (BY, E.G, 1) HERE.
+	% JUST DENSITY IS NOT ENOUGH TO ENSURE AN UPPER BOUND BY A KAPPA FROM A 
+	% SELECTED SEQUENCE. THERE CAN ALWAYS BE A KAPPA THAT GROWS FASTER THAN ANY GIVEN ONE
+	% FROM A COUNTABLE SET, DISREGARDING FINITE PARAMETRIZATION.
+	
+	Let $\hat \Omega_0^{(k)}, j \in \Z_{\ge 0}$ be defined via
+	\[
+	\forall \omega \in \hat \Omega_0^{(k)} \spc \forall \state_0 \in \states, t \ge 0 \spc \goaldist\left( \Traj_t^{\policy_0}(\state_0)[\omega] \right) \le \hat \beta_k(\goaldist(\state_0), t).
+	\]
+	Then, 
+	\[
+	\hat \Omega_0^{(\infty)} := \bigcap_{k=0:\infty} \hat \Omega_0^{(k)}
+	\]
+	is an event, since it is a countable intersection.
+	Now, to any $\beta^\omega$ there corresponds some $\hat \beta_k$ \sut $\hat \beta_k \ge \beta^\omega$.
+	To see this, consider
+	\[
+	\beta^\omega(v, t) = \kappa\left[\vartheta^{0:M-2}\right](v) \xi\left( e^{-\vartheta^{M-1} t}, \right)
+	\] 
+	as a function of $v, t$ with fixed $\vartheta^{0:M-1}$.
+	By the density of $\{\beta_k\}_{k=0:\infty}$ in $\image(\beta[ \bullet ])$, there exists some $\beta_l, l \in \Z_{\ge 0}$ \sut 
+	\begin{equation}
+		\label{eqn_supbound}
+		\sup_{v, t} \nrm{ \kappa\left[\vartheta^{0:M-2}\right](v) \xi\left( e^{-\vartheta^{M-1} t} \right) - \kappa\left[\vartheta^{0:M-2}_l\right](v) \xi\left( e^{-\vartheta^{M-1}_l t} \right) } \le \frac{\xi(1)} {2}.
+	\end{equation}
+	Now, take $\vartheta_k$ \sut $\vartheta^{0:M-2}_k := \vartheta^{0:M-2}_l$ and $\vartheta^{M-1}_k \le \vartheta^{M-1}$.
+	From \eqref{eqn_supbound}, it is now clear how an offset by one in $\hat \beta$s along with the approximation bound $\frac{\xi(1)} {2}$ ensure $\hat \beta_k \ge \beta^\omega$.
+	Namely, \eqref{eqn_supbound} implies
+	\[
+	\sup_{v} \nrm{ \kappa\left[\vartheta^{0:M-2}\right](v) - \kappa\left[\vartheta^{0:M-2}_l\right](v) } \le \frac{1}{2}.
+	\]
+	This in turn implies that
+	\[
+	\forall v \spc \kappa\left[\vartheta^{0:M-2}\right](v) \le \kappa\left[\vartheta^{0:M-2}_l\right](v) + 1.
+	\]
+	This together with the fact that
+	\[
+	\forall t \spc \xi\left( e^{-\vartheta^{M-1} t} \right) \le \xi\left( e^{-\vartheta_k^{M-1} t} \right)
+	\]
+	ensures $\hat \beta_k \ge \beta^\omega$.
+	
+	%%%%%%%%%%%% IF XI WERE ITSELF ARBITRARILY PARAMETRIZED AND NOT FIXED, WE COULD NOT CONTROL THE ASYMPTOTIC AND FOR ANY COUNTABLE CONTRUCTION OF KL FUNCTIONS, THERE WOULD BE A PARAMETER SET OF XI THAT WOULD YIELD SLOWER DECAY THAN ANY OF THE KL FUNCTIONS
+	
+	%%%%%%%%%%%% THE OFFSET IN KAPPA OF BETA HAT ENSURES THE ABOVE CONSTRUCTION TO WORK
+	
+	%%%%%%%%%%%% FOR LF CONVERSE: ONE MAY ENLARGE GOAL SET ARBITRARILY LITTLE AND CHOOSE A PROPER OFFSET TO MAKE THE CONSTRUCTIONS HEREIN TO WORK ALSO
+	
+	Then, it holds that $\Omega_0 \subseteq \hat \Omega_0^{(\infty)}$.
+	
+	Define a new sequence $\{\bar \beta_k\}_{k=0:\infty}$ as follows:
+	\begin{equation}
+		\label{eqn_barbetasqn}
+		\begin{aligned}
+			\forall v, t \spc \bar \beta_k(v, t) := \sum_{j \le k} \hat \beta_j(v, t),
+		\end{aligned}
+	\end{equation}	
+	which is still a $\KL$ function with an offset along the $v$-dimension since it is a sum of finitely many $\KL$ functions with offsets along the $v$-dimension.
+	
+	%%%%%%%%%%%% ALTERNATIVE CONSTRUCTION IS VIA MAX INSTEAD OF A SUM PLUS A FALLING EXPONENT TO ENSURE STRICT DECREASE
+	
+	Then it holds that $\bar \beta_{k+1} \ge \bar \beta_k$ meaning $\forall v \in \R_{\ge 0}, \forall t \ge 0 \spc \bar \beta_{k+1}(v, t) \ge \bar \beta_{k}(v, t)$.
+	Then, evidently
+	\begin{equation}
+		\label{eqn_omegastarin}
+		\Omega_0 \subseteq \bar \Omega_0^{(\infty)} := \bigcap_{k=0:\infty} \bar \Omega_0^{(k)},
+	\end{equation}
+	where $\bar \Omega_0^{(k)}$ is defined similarly to $\hat \Omega_0^{(k)}$ with $\bar \beta_k$ in place of $\hat \beta_k$.
+	
+	Too see this, fix an arbitrary $k \in \Z_{\ge 0}$ and observe that for any $\omega$
+	\[
+	\forall t \in \Z_{\ge 0}, \state_0 \in \states \spc \goaldist\left( \Traj_t^{\policy_0}(\state_0)[\omega] \right) \le \bar \beta_k(\goaldist(\state_0))
+	\]
+	implies
+	\[
+	\forall t \in \Z_{\ge 0}, \state_0 \in \states \spc \goaldist\left( \Traj_t^{\policy_0}(\state_0)[\omega] \right) \le \hat \beta_k(\goaldist(\state_0))
+	\]
+	hence an event $\bar \Omega_0^{(k)}$ implies an event $\hat \Omega_0^{(k)}$.
+	
+	By the construction \eqref{eqn_barbetasqn}, 
+	\[
+	\forall k \in \Z_{\ge 0} \spc \bar \Omega_0^{(k)}  \subseteq \bar \Omega_{k+1}.
+	\]
+	Furthermore, by \eqref{eqn_omegastarin}
+	\begin{equation}
+		\label{eqn_limbaromegaprob}
+		\PP{\bar \Omega_\infty} \ge \PP{\Omega_0}. 
+	\end{equation}
+	
+	Notice $\bar \beta_k$ was constructed uniform on the respective $\bar \Omega_0^{(k)}$ in terms of $\omega$.
+	Intuitively, $\bar \Omega_0^{(k)}$ are the sets of outcomes for which there is a uniform convergence modulus.
+	
+	For any $k \in \Z_{\ge 0}$ we have $\PP{\bar \Omega_0^{(k)}} \ge 1 - \eta + \eta_k$ where $\eta_k$ is a real number.
+	
+	The condition $\PP{\bar \Omega_0^{(k)}} \le \PP{\bar \Omega_{k+1}}$ implies that the sequence $\{\eta_k\}_{k=0:\infty}$ is a monotone increasing sequence which is bounded above.
+	Hence, $\lim_{k \ra \infty} \eta_k$ exists.
+	It also holds that $\lim_{k \ra \infty} \eta_k \le 0$ by \eqref{eqn_limbaromegaprob}.
+	
+	We thus argue that with probability not less than $1 - \eta + \eta_k$, the policy $\policy_0$ is a uniform stabilizer with an $\omega$-uniform $\KL$ bound.
+	
+	Fix any $k \in \Z_{\ge 0}$ and take the corresponding $\bar \beta_k$.
+	It has the form
+	\[
+	\bar \beta_k(v, t) = \sum_{j \le k} \left( \kappa\left[\vartheta^{0:M-2}_j\right](v) + 1 \right) \xi\left( e^{-\vartheta^{M-1}_j t} \right).
+	\]
+	Let $\tilde \beta_k$ be defined as
+	\[
+	\tilde \beta_k(v, t) = \sum_{j \le k} \left( \kappa\left[\vartheta^{0:M-2}_j\right](v+C'_0) \right) \xi\left( e^{-\vartheta^{M-1}_j t} \right),
+	\]
+	where $C'_0$ is chosen \sut $\tilde \beta_k \equiv \bar \beta_k$.
+	
+	Finally, $\tilde \beta$ is a $\KL$ function sought to satisfy the claim of the proposition.
+	
+	% CONSTR -- The argumentation on Omega_k series convergence here is constructively void	
+\end{prf}
+
+\begin{rem}
+	\label{rem_zerooffset}
+	Let us assume $C_0=0$.
+	The construction \\ $\hat \beta_k(v, t) := \left( \kappa\left[\vartheta^{0:M-2}_k\right](v) + 1 \right) \xi\left( e^{-\vartheta^{M-1}_k t} \right)$ for all $v, t$, necessarily leads to a non-zero offset $C_0'$ in the final $\KL$ function $\tilde \beta$, namely, it satisfies
+	\[
+	\sum_{j \le k} \kappa\left[\vartheta^{0:M-2}_j\right](C'_0) \xi\left( 1 \right) = k \xi(1).
+	\]
+	We cannot in general eliminate such an offset -- the density argument does not suffice here since for any fixed sequence of $\KL$ functions, there can always be one that grows faster than any selected one from the sequence in a vicinity of zero.
+	However, the offset can be made arbitrarily small leading to an arbitrary small relaxation of the goal set to which stabilization is of interest.
+	
+	This can be done \eg by setting
+	\[
+	\hat \beta_k(v, t) := \left( \kappa\left[\vartheta^{0:M-2}_k\right](v) + \lambda_\kappa^{k+1} \right) \xi\left( e^{-\vartheta^{M-1}_k t} \right),
+	\]
+	where $0<\lambda_\kappa<1$ can be chosen arbitrarily small.
+	Then, the offset will not exceed
+	\[
+	\frac{\lambda_\kappa}{1-\lambda_\kappa} \xi(1)
+	\]
+	leading to the respective arbitrarily small constant $C'_0$.
+\end{rem}
+
+Now, we address subspaces of $\KL$ functions called \textit{weakly tractable}.
+First, let introduce the following relation on the space of two scalar argument functions:
+
+\begin{dfn}
+	\label{dfn_orderonkappas}
+	A function of two arguments $\beta_2$ is said to precede another function of two arguments $\beta_1$, with the respective relation denoted as $\beta_1 \succ \beta_2$, if $\forall v, t \spc \beta_1(v,t) > \beta_2(v, t)$.
+\end{dfn}
+
+Next, we consider a special notion of continuity on the space of parametric maps into $\KL$ functions made handy afterwards.
+Let $\mathcal P = \R^M, M \in \N$.
+
+\begin{dfn}
+	\label{dfn_klcontparammaps}
+	A parametric map $\beta[\bullet]: \mathcal P \ra \KL$ is called $\KL$-continuous if for any $\KL$ function $\xi$ there exists $\delta>0$ \sut $\forall \vartheta_1, \vartheta_2 \in \mathcal P$ with $\nrm{\vartheta_1 - \vartheta_2} \le \delta$ it holds that $\abs{ \beta[\vartheta'] - \beta[\vartheta] } \prec \xi$.
+\end{dfn}
+
+Finally, we introduce proper $\KL$-continuous maps which avoid pathological cases where $\beta[\bullet]$ could get ``saturated'' with the parameter, in other words, have a finite limit superior in the $\KL$-continuity sense.
+
+\begin{dfn}
+	\label{dfn_klproperparammaps}
+	A parametric map $\beta[\bullet]: \mathcal P \ra \KL$ is called proper if it is continuous and for any $\vartheta \in \mathcal P$ there exists a $\vartheta' \in \mathcal P$ \sut $\beta[\vartheta'] \succ \beta[\vartheta]$.
+\end{dfn}
+
+Notice that the condition $\beta[\vartheta'] \succ \beta[\vartheta]$ implies existence of a $\KL$ function $\xi$ \sut $\beta[\vartheta'] \succeq \beta[\vartheta]+\xi$.
+Take \eg $\xi := \frac{\beta[\vartheta'] + \beta[\vartheta]}{2}$.
+
+\begin{dfn}
+	\label{dfn_weaktractkl}
+	A subspace $\mathcal F$ of $\KL$ is called weakly tractable if there exists a proper parametric map $\beta[\bullet]: \mathcal P \ra \KL$ \sut $\image(\beta[\bullet]) = \mathcal F$.
+\end{dfn}
+
+\begin{exm}
+	A fixed-asymptotic tractable $\KL$ subspace consisting of functions of the form
+	\[
+	\forall v, t \spc \beta(v, t) = \kappa\left[\vartheta^{0:M-2}\right](v) \xi\left( e^{-\vartheta^{M-1} t} \right),
+	\]	
+	where $\xi$ is unbounded \wrt $\vartheta^{M-1}$, and for any $\vartheta_1$ there exists $\vartheta_2$ \sut $\forall v \spc \kappa\left[\vartheta_1^{0:M-2}\right](v) < \kappa\left[\vartheta_2^{0:M-2}\right](v)$, is weakly tractable.
+	However, a general fixed-asymptotic tractable $\KL$ subspace is not necessarily weakly tractable.
+\end{exm}
+
+Now, the following may be claimed.
+
+\begin{prp}
+	\label{prp_weaktractpolicy}
+	Let $\mathcal F$ be weakly tractable.
+	Let $\policy_0$ satisfy
+	\begin{equation}
+		\label{eqn_weaktractstab}
+		\begin{aligned}
+			& \forall \state_0 \in \states \spc \PP{ \exists \beta \in \mathcal F \spc \goaldist(\State_t) \le \beta(\goaldist(\state_0)+C_0, t) \mid \Action_t \sim \policy_0(\bullet \mid \state_t)} \geq 1 - \eta, \\
+			& \pushright{\eta \in (0,1), C_0>0.	}
+		\end{aligned}
+	\end{equation}
+	
+	Then, for each $\eta'>0$, there exists a $\KL$ function $\beta'$ \sut
+	\begin{equation}
+		\forall \state_0 \in \states \spc \PP{\goaldist(\State_t) \le \beta'(\goaldist(\state_0)+C_0, t) \mid \Action_t \sim \policy_0(\bullet \mid \state_t)} \geq 1 - \eta - \eta'. 
+	\end{equation}
+	Notice that the existence quantifier for $\beta'$ in the latter statement stays before the probability operator, whence uniformity over compacts of the sample space $\Omega$.
+\end{prp}
+
+\begin{prf}
+	The proof follows the same ideas as the one for \Cref{prp_fixasymtractpolicy}, yet many constructions become simpler.
+	We again choose a dense sequence $\{\vartheta_k\}_k$ in $\mathcal P$.
+	Then, for a given $\beta^\omega$ from $\mathcal F$, we find a $\hat \beta \in \mathcal F$ \sut $\hat \beta \succeq \beta^\omega + \xi$ for some $\KL$ function $\xi$ using the fact that $\beta[\bullet]$ is proper. 
+	Using $\KL$-continuity of $\beta[\bullet]$, take a $\xi/2$-close neighbor to $\hat \beta$ from $\{\beta[\vartheta_k]\}_k$.
+	The rest of the proof is essentially the same as for \Cref{prp_fixasymtractpolicy}.	
+\end{prf}
+
+\begin{rem}
+	\label{rem_zerooffsetweaktract}
+	Notice that the final $\KL$ function possesses the same offset as in the condition \eqref{eqn_weaktractstab}, in contrast to the fixed-asymptotic case.
+\end{rem}
+
+Let us refer to goal reaching policies which yield fixed-asymptotic or weakly tractable $\KL$ bounds as per \eqref{eqn_fixasymtractstab}, \eqref{eqn_weaktractstab} fixed-asymptotic and, respectively, weakly tractable.
+
+\begin{exm}
+	\label{exm_expstab}
+	For a controlled Markov chain 
+	\begin{equation}
+		\label{eqn_linmdp}
+		\State_{t + 1} = F \State_t + G \Action_t + \Noise_t, F, G \text{ being matrices of proper dimension},
+	\end{equation}
+	where $\Noise_t$ is uniformly distributed on $[-\bar \noise, \bar \noise]^n, n \in \N, \bar \noise < \diam(\G)$, a condition
+	\begin{equation}
+		\label{eqn_expstab}
+		\PP{\lim_{t \ra \infty} \goaldist(\State_t) = 0 \mid \Action_t \sim \policy_0(\bullet \mid \state_t)} \ge 1-\eta, \eta \in (0,1)
+	\end{equation}	
+	implies $\policy_0$ is a stabilizer with the respective exponential fixed-asymptotic tractable $\KL$ subspace as per \Cref{exm_kappaellfinitely}.
+\end{exm}
+
+Hence, if $\policy_0$ is fixed-asymptotic or weakly tractable goal reaching, then \Cref{thm_calfuniform} applies.
+
+\begin{rem}
+	To verify statistical goal reaching properties in practice, one may use confidence bounds by \eg Hoeffding’s Inequality in terms of the environment episodes \cite{Hertneck2018Learningapprox}.
+\end{rem}
+
+\begin{rem}
+	It follows that \Cref{alg_calfq} qualitatively retains the goal reaching property of $\policy_0$, although the exact reaching times may be different.
+\end{rem}

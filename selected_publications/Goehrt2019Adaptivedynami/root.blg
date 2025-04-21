@@ -1,0 +1,66 @@
+This is BibTeX, Version 0.99d (TeX Live 2023/Debian)
+Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
+The top-level auxiliary file: root.aux
+The style file: IEEEtran.bst
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated wiz_functions (elt_size=4) to 6000 items from 3000.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Database file #1: bib/ADP-and-RL.bib
+Database file #2: bib/opt-ctrl.bib
+Database file #3: bib/extremum-seeking.bib
+Database file #4: bib/DP.bib
+Database file #5: bib/nonlin-ctrl.bib
+Database file #6: bib/stabilization.bib
+Database file #7: bib/dyn-sys.bib
+Database file #8: bib/opt-algo.bib
+-- IEEEtran.bst version 1.14 (2015/08/26) by Michael Shell.
+-- http://www.michaelshell.org/tex/ieeetran/bibtex/
+-- See the "IEEEtran_bst_HOWTO.pdf" manual for usage information.
+Warning--empty journal in nevistic1996-constrained-converse
+Warning--empty journal in primbs1996-converse
+
+Done.
+You've used 27 entries,
+            4087 wiz_defined-function locations,
+            1005 strings with 12025 characters,
+and the built_in function-call counts, 21171 in all, are:
+= -- 1756
+> -- 437
+< -- 220
++ -- 255
+- -- 68
+* -- 1010
+:= -- 3132
+add.period$ -- 56
+call.type$ -- 27
+change.case$ -- 22
+chr.to.int$ -- 504
+cite$ -- 29
+duplicate$ -- 1472
+empty$ -- 1648
+format.name$ -- 83
+if$ -- 4947
+int.to.chr$ -- 0
+int.to.str$ -- 27
+missing$ -- 228
+newline$ -- 104
+num.names$ -- 27
+pop$ -- 485
+preamble$ -- 1
+purify$ -- 0
+quote$ -- 2
+skip$ -- 1660
+stack$ -- 0
+substring$ -- 1198
+swap$ -- 1272
+text.length$ -- 52
+text.prefix$ -- 0
+top$ -- 5
+type$ -- 27
+warning$ -- 2
+while$ -- 104
+width$ -- 29
+write$ -- 282
+(There were 2 warnings)

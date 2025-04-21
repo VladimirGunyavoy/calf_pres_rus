@@ -1,0 +1,53 @@
+\contentsline {section}{\numberline {1}Acknowledgment}{5}{section.1}%
+\contentsline {section}{\numberline {2}Glossary}{6}{section.2}%
+\contentsline {section}{\numberline {3}Introduction}{9}{section.3}%
+\contentsline {section}{\numberline {4}Brief History of Modern Control, with Focus on Adaptive and Optimal control}{10}{section.4}%
+\contentsline {subsection}{\numberline {4.1}Introduction}{10}{subsection.4.1}%
+\contentsline {subsection}{\numberline {4.2}Rise of Optimal Control}{10}{subsection.4.2}%
+\contentsline {subsection}{\numberline {4.3}Dynamic Programming}{11}{subsection.4.3}%
+\contentsline {subsection}{\numberline {4.4}Emergence of Adaptive Control}{12}{subsection.4.4}%
+\contentsline {subsection}{\numberline {4.5}Historical Outlook}{12}{subsection.4.5}%
+\contentsline {section}{\numberline {5}Brief History of Artificial Intelligence and Reinforcement Learning}{14}{section.5}%
+\contentsline {subsection}{\numberline {5.1}On Physiological Research Roots of Reinforcement Learning}{14}{subsection.5.1}%
+\contentsline {subsection}{\numberline {5.2}On more Technical Roots of Reinforcement Learning}{15}{subsection.5.2}%
+\contentsline {section}{\numberline {6}Conclusion of Historical Overviews}{17}{section.6}%
+\contentsline {section}{\numberline {7}Contribution and Related Publications}{18}{section.7}%
+\contentsline {subsection}{\numberline {7.1}Related Publications}{20}{subsection.7.1}%
+\contentsline {section}{\numberline {8}Related Work}{24}{section.8}%
+\contentsline {subsection}{\numberline {8.1}Introduction}{24}{subsection.8.1}%
+\contentsline {subsection}{\numberline {8.2}Popular Baselines}{24}{subsection.8.2}%
+\contentsline {subsection}{\numberline {8.3}Reinforcement Learning with Guarantees}{25}{subsection.8.3}%
+\contentsline {subsection}{\numberline {8.4}Concluding Analysis of Related Work}{27}{subsection.8.4}%
+\contentsline {subsection}{\numberline {8.5}Popular Software}{27}{subsection.8.5}%
+\contentsline {section}{\numberline {9}Critic as Lyapunov Function}{28}{section.9}%
+\contentsline {subsection}{\numberline {9.1}Technical Description of Problem}{28}{subsection.9.1}%
+\contentsline {subsection}{\numberline {9.2}Introduction to CALF}{30}{subsection.9.2}%
+\contentsline {subsection}{\numberline {9.3}Lyapunov-like Constraints and Implementation \\ Details}{32}{subsection.9.3}%
+\contentsline {subsection}{\numberline {9.4}Transfer of Knowledge}{33}{subsection.9.4}%
+\contentsline {subsection}{\numberline {9.5}Formal Analysis}{33}{subsection.9.5}%
+\contentsline {subsection}{\numberline {9.6}Simulation Studies with CALF}{34}{subsection.9.6}%
+\contentsline {subsection}{\numberline {9.7}Experimental Studies with CALF}{36}{subsection.9.7}%
+\contentsline {subsection}{\numberline {9.8}Conclusion from Studies with CALF}{39}{subsection.9.8}%
+\contentsline {section}{\numberline {10}Stacked Reinforcement Learning}{39}{section.10}%
+\contentsline {section}{\numberline {11}Stabilization, Formal Control and Applications}{42}{section.11}%
+\contentsline {section}{\numberline {12}Summary and Research Outlook}{45}{section.12}%
+\contentsline {section}{\numberline {A}Details of Formal Analysis of CALF}{46}{appendix.A}%
+\contentsline {subsection}{\numberline {A.1}Recalls and definitions}{46}{subsection.A.1}%
+\contentsline {subsection}{\numberline {A.2}Proof of main theorem}{47}{subsection.A.2}%
+\contentsline {subsection}{\numberline {A.3}On $\omega $-uniform convergence moduli}{53}{subsection.A.3}%
+\contentsline {section}{References}{63}{section*.24}%
+\contentsline {section}{\numberline {B}Main Publications in Full Text Supporting the Dissertation}{74}{appendix.B}%
+\contentsline {subsection}{\numberline {B.1}\blx@tocontentsinit {0}\fullcite {Beckenbach2024stabilizingrei}}{74}{subsection.B.1}%
+\contentsline {subsection}{\numberline {B.2}\blx@tocontentsinit {0}\fullcite {Osinenko2023actorcriticfr}}{99}{subsection.B.2}%
+\contentsline {subsection}{\numberline {B.3}\blx@tocontentsinit {0}\fullcite {Osinenko2023generalizedsta}}{117}{subsection.B.3}%
+\contentsline {subsection}{\numberline {B.4}\blx@tocontentsinit {0}\fullcite {Dobriborsci2023Predictiverein}}{126}{subsection.B.4}%
+\contentsline {subsection}{\numberline {B.5}\blx@tocontentsinit {0}\fullcite {Osinenko2022stochasticstab}}{143}{subsection.B.5}%
+\contentsline {subsection}{\numberline {B.6}\blx@tocontentsinit {0}\fullcite {Osinenko2021constructiveex}}{151}{subsection.B.6}%
+\contentsline {subsection}{\numberline {B.7}\blx@tocontentsinit {0}\fullcite {Schmidt2021infconvolution}}{160}{subsection.B.7}%
+\contentsline {subsection}{\numberline {B.8}\blx@tocontentsinit {0}\fullcite {Osinenko2021Towardsconstru}}{169}{subsection.B.8}%
+\contentsline {subsection}{\numberline {B.9}\blx@tocontentsinit {0}\fullcite {Osinenko2021Effectssamplin}}{176}{subsection.B.9}%
+\contentsline {subsection}{\numberline {B.10}\blx@tocontentsinit {0}\fullcite {Beckenbach2020Qlearningpred}}{185}{subsection.B.10}%
+\contentsline {subsection}{\numberline {B.11}\blx@tocontentsinit {0}\fullcite {Goehrt2019Adaptivedynami}}{198}{subsection.B.11}%
+\contentsline {subsection}{\numberline {B.12}\blx@tocontentsinit {0}\fullcite {Osinenko2018Practicalsampl}}{205}{subsection.B.12}%
+\contentsline {subsection}{\numberline {B.13}\blx@tocontentsinit {0}\fullcite {Beckenbach2019Modelpredictiv}}{212}{subsection.B.13}%
+\contentsline {subsection}{\numberline {B.14}\blx@tocontentsinit {0}\fullcite {Osinenko2021stochasticstab}}{219}{subsection.B.14}%

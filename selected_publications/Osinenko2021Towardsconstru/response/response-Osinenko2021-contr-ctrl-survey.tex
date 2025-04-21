@@ -1,0 +1,171 @@
+\documentclass[letterpaper, 10 pt, conference]{ieeeconf}  % Comment this line out if you need a4paper
+%\documentclass[letterpaper, 10 pt, journal, twoside]{ieeetran}
+
+\IEEEoverridecommandlockouts                              % This command is only needed if 
+                                                          % you want to use the \thanks command
+
+\overrideIEEEmargins                                      % Needed to meet printer requirements.
+
+%In case you encounter the following error:
+%Error 1010 The PDF file may be corrupt (unable to open PDF file) OR
+%Error 1000 An error occurred while parsing a contents stream. Unable to analyze the PDF file.
+%This is a known problem with pdfLaTeX conversion filter. The file cannot be opened with acrobat reader
+%Please use one of the alternatives below to circumvent this error by uncommenting one or the other
+%\pdfobjcompresslevel=0
+%\pdfminorversion=4
+
+% See the \addtolength command later in the file to balance the column lengths
+% on the last page of the document
+
+\usepackage{graphics} % for pdf, bitmapped graphics files
+\usepackage{epsfig} % for postscript graphics files
+\usepackage{epstopdf}
+%\usepackage{mathptmx} % assumes new font selection scheme installed
+%\usepackage{times} % assumes new font selection scheme installed
+\usepackage{amsmath} % assumes amsmath package installed
+\usepackage{amssymb}  % assumes amsmath package installed
+%\usepackage{amsthm}
+\usepackage{amsfonts}
+\usepackage{subfigure}
+
+\include{preamble-AIDA}
+
+\newtheorem{dfn}{Definition}
+\newtheorem{asm}{Assumption}
+\newtheorem{fct}{Fact}
+\newtheorem{prp}{Proposition}
+\newtheorem{lem}{Lemma}
+\newtheorem{thm}{Theorem}
+\newtheorem{crl}{Corollary}
+\newtheorem{rem}{Remark}
+\newtheorem{exm}{Example}
+\newtheorem{prb}{Problem}
+
+\let\proof\relax
+\let\endproof\relax
+\usepackage{amsthm}
+
+\newtheoremstyle%
+ {comment-style}%
+ {}{}%
+ {\color{red}\itshape}
+ {}%
+ {\color{red}\bfseries}%
+ {\color{red}.}%
+ { }{}
+
+\newtheoremstyle%
+ {comment-style}%
+ {}{}%
+ {\color{red}\itshape}
+ {}%
+ {\color{red}\bfseries}%
+ {\color{red}.}%
+ { }{}
+
+\theoremstyle{comment-style}
+\newtheorem{cmt}{Comment}
+
+\theoremstyle{plain}
+\newtheorem{ans}{Answer}
+
+\theoremstyle{comment-style}
+\newtheorem*{cmt*}{Comment}
+
+\theoremstyle{plain}
+\newtheorem*{ans*}{Answer}
+
+\newcommand{\D}{\ensuremath{\mathcal{D}}}
+\newcommand{\A}{\ensuremath{\mathbb{A}}}
+\newcommand{\B}{\ensuremath{\mathbb{B}}}
+\newcommand{\J}{\ensuremath{\mathbb{J}}}
+\newcommand{\cube}{\ensuremath{\mathcal{H}}}
+
+\newcommand{\wrt}{w.~r.~t.\xspace}
+\newcommand{\wlg}{w.~l.~g.\xspace}
+
+\newcommand{\sea}{\searrow}
+
+% Fix the IEEE's wrong \endthebibliography
+\makeatletter
+\def\endthebibliography{%
+  \def\@noitemerr{\@latex@warning{Empty `thebibliography' environment}}%
+  \endlist
+}
+\makeatother
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\title{Response letter for the manuscript \\ \textit{``Towards a constructive framework for control theory''}}
+
+\author{Pavel Osinenko% <-this % stops a space
+\thanks{The author is with the Computational and Data Science and Engineering Center, Skolkovo Institute of Science and Technology, email: \texttt{p.osinenko@skoltech.ru}
+}}
+
+\begin{document}
+
+\maketitle
+\thispagestyle{empty}
+\pagestyle{empty}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%\begin{abstract}
+%The authors 
+%\end{abstract}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Reviewer \#8}
+
+\begin{cmt*}
+The cnanges mostly address my concerns. There are still some issues in Section 5: Change $\cup_i\mathbb{B}_i$ to $\bigcup_i\mathbb{B}_i$. Disjoint blocks implies locally finite! Still not clear: $\partial_\mathcal{E} \Subset \mathbb{J}\setminus \partial_\mathcal{E}$ can't be true since is implies $\partial E \subset \partial E$. A "well-contained" in B presumably means cl(A) compact and cl(A) subset int(B). 
+\end{cmt*}
+
+\begin{ans*}
+Changed cups to bigcups.
+Regarding $\partial_\mathcal{E} \Subset \mathbb{J}\setminus \partial_\mathcal{E}$: thanks a lot!
+That's a typo, we apologize.
+Corrected to $\partial_{\mathcal E} \Subset \J \sm \partial_{\mathcal \J}$.
+That is, the boundary of $\mathcal E$ is well-contained in $\J$ without \textbf{its} boundary.
+Clarified ``well-contained'' (constructively, it needs a witness).
+Regarding disjoint blocks imply locally finite: we thank you again, it should have read any block is inside finitely many $\B_i$s.
+Fixed according to the previous work \cite{Osinenko2018-constr-sel-thm}.
+\end{ans*}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Reviewer \#9}
+
+\begin{cmt*}
+The paragraph above Definition 1, please direct a reader where to find
+a strict definition of "well contained". How does it differ from
+"contained"? (It seems not given in [28] neither). The paragraph is
+clear other than that. 
+\end{cmt*}
+
+\begin{ans*}
+Added necessary details!
+\end{ans*}
+
+\begin{cmt*}
+There is a typo in the same paragraph "closure{E}" instead of
+"closure{$\varepsilon$}". (where "closure" here stands for "boundary"
+marked with $\partial$ in the paragraph).
++ some other typos
+\end{cmt*}
+
+\begin{ans*}
+Fixed and proofread! Thanks.
+\end{ans*}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%\addtolength{\textheight}{-12cm}   % This command serves to balance the column lengths
+%                                  % on the last page of the document manually. It shortens
+%                                  % the textheight of the last page by a suitable amount.
+%                                  % This command does not take effect until the next page
+%                                  % so it should come on the page before the last. Make
+                                  % sure that you do not shorten the textheight too much.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\bibliography{bib/adversarial,bib/analysis,bib/automated-reasoning,bib/computable,bib/constr-math,bib/diff-games,bib/Filippov-sol,bib/formal-ctrl,bib/lin-ctrl,bib/logic,bib/model-reduction,bib/MPC,bib/nonlin-ctrl,bib/nonsmooth-analysis,bib/opt-ctrl,bib/Osinenko,bib/perturb-thr,bib/selector-misc,bib/semiconcave,bib/sensitivity,bib/set-thr,bib/sliding-mode,bib/soft,bib/stabilization,bib/stochastic,bib/topology,bib/uncertainty,bib/verified-integration,bib/viability,bib/metric-spaces,bib/DP,bib/constructing-LFs} 
+\bibliographystyle{IEEEtran}
+
+\end{document}

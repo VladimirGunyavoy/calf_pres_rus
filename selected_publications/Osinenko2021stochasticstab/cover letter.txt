@@ -1,0 +1,14 @@
+Dear Editor, dear Reviewer,
+
+the attached paper is to be considered as a short publication in IEEE/CAA Journal of Automatica Sinica.
+It addressed the problem of stochastic stabilization by means of sample-and-hold control.
+So far, this issue has not been addressed directly.
+We offer a stochastic generalization of the results by Clarke, Sontag and collaborators on practical stabilization in sample-and-hold sense.
+This generalization is not trivial and we believe it to be a valuable contribution.
+The challenge is two-fold. First, one cannot use the classical Lyapunov techniques due to Khasminskii since a decay of the subject Lyapunov function cannot be guaranteed at all times. Second, the technique of Clarke used certain bounds on the norm trajectory, which are unavailable in the herein considered case, precisely due to the presence of unbounded noise (the Brownian motion).
+As a consequence, certain assumptions have to hold, but they seem unavoidable, and this is explained in the paper.
+However, we demonstrate how these assumptions can be discarded when the noise model is bounded. We offer an overview of the respective stochastic models.
+Finally, an experimental study demonstrating the effects of the sampling time and noise power is presented.
+
+Sincerely,
+Authors

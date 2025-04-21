@@ -1,0 +1,172 @@
+\begin{thebibliography}{10}
+\providecommand{\url}[1]{#1}
+\csname url@rmstyle\endcsname
+\providecommand{\newblock}{\relax}
+\providecommand{\bibinfo}[2]{#2}
+\providecommand\BIBentrySTDinterwordspacing{\spaceskip=0pt\relax}
+\providecommand\BIBentryALTinterwordstretchfactor{4}
+\providecommand\BIBentryALTinterwordspacing{\spaceskip=\fontdimen2\font plus
+\BIBentryALTinterwordstretchfactor\fontdimen3\font minus
+  \fontdimen4\font\relax}
+\providecommand\BIBforeignlanguage[2]{{%
+\expandafter\ifx\csname l@#1\endcsname\relax
+\typeout{** WARNING: IEEEtran.bst: No hyphenation pattern has been}%
+\typeout{** loaded for the language `#1'. Using the pattern for}%
+\typeout{** the default language instead.}%
+\else
+\language=\csname l@#1\endcsname
+\fi
+#2}}
+
+\bibitem{silver18}
+D.~Silver, T.~Hubert, J.~Schrittwieser, I.~Antonoglou, M.~Lai, A.~Guez,
+  M.~Lanctot, L.~Sifre, D.~Kumaran, T.~Graepel, T.~Lillicrap, K.~Simonyan, and
+  D.~Hassabis, ``A general reinforcement learning algorithm that masters chess,
+  shogi, and go through self-play,'' \emph{Science}, vol. 362, no. 6419, pp.
+  1140--1144, 2018.
+
+\bibitem{berner2019dota}
+C.~Berner, G.~Brockman, B.~Chan, V.~Cheung, P.~D{k{e}}biak, C.~Dennison,
+  D.~Farhi, Q.~Fischer, S.~Hashme, C.~Hesse, \emph{et~al.}, ``Dota 2 with large
+  scale deep reinforcement learning,'' \emph{arXiv preprint arXiv:1912.06680},
+  2019.
+
+\bibitem{Vinyals2019}
+O.~Vinyals \emph{et~al.}, ``Grandmaster level in {StarCraft} {II} using
+  multi-agent reinforcement learning,'' \emph{Nature}, vol. 575, no. 7782, pp.
+  350--354, 2019.
+
+\bibitem{kober2013reinforcement}
+J.~Kober, J.~A. Bagnell, and J.~Peters, ``Reinforcement learning in robotics: A
+  survey,'' \emph{The International Journal of Robotics Research}, vol.~32,
+  no.~11, pp. 1238--1274, 2013.
+
+\bibitem{luong2019applications}
+N.~C. Luong, D.~T. Hoang, S.~Gong, D.~Niyato, P.~Wang, Y.-C. Liang, and D.~I.
+  Kim, ``Applications of deep reinforcement learning in communications and
+  networking: A survey,'' \emph{IEEE Communications Surveys \& Tutorials},
+  vol.~21, no.~4, pp. 3133--3174, 2019.
+
+\bibitem{Lazic18Advances}
+\BIBentryALTinterwordspacing
+N.~Lazic, C.~Boutilier, T.~Lu, E.~Wong, B.~Roy, M.~Ryu, and G.~Imwalle, ``Data
+  center cooling using model-predictive control,'' in \emph{Advances in Neural
+  Information Processing Systems}, S.~Bengio, H.~Wallach, H.~Larochelle,
+  K.~Grauman, N.~Cesa-Bianchi, and R.~Garnett, Eds., vol.~31.\hskip 1em plus
+  0.5em minus 0.4em\relax Curran Associates, Inc., 2018, pp. 3814--3823.
+  [Online]. Available:
+  \url{https://proceedings.neurips.cc/paper/2018/file/059fdcd96baeb75112f09fa1dcc740cc-Paper.pdf}
+\BIBentrySTDinterwordspacing
+
+\bibitem{Hrovat12development}
+D.~{Hrovat}, S.~{Di Cairano}, H.~E. {Tseng}, and I.~V. {Kolmanovsky}, ``The
+  development of model predictive control in automotive industry: A survey,''
+  in \emph{2012 IEEE International Conference on Control Applications}, 2012,
+  pp. 295--302.
+
+\bibitem{Forbes15Model}
+M.~G. Forbes, R.~S. Patwardhan, H.~Hamadah, and R.~B. Gopaluni, ``Model
+  predictive control in industry: Challenges and opportunities,''
+  \emph{IFAC-PapersOnLine}, vol.~48, no.~8, pp. 531 -- 538, 2015, 9th IFAC
+  Symposium on Advanced Control of Chemical Processes ADCHEM 2015.
+
+\bibitem{kouro2015model}
+S.~Kouro, M.~A. Perez, J.~Rodriguez, A.~M. Llor, and H.~A. Young, ``Model
+  predictive control: Mpc's role in the evolution of power electronics,''
+  \emph{IEEE Industrial Electronics Magazine}, vol.~9, no.~4, pp. 8--21, 2015.
+
+\bibitem{vazquez2016model}
+S.~Vazquez, J.~Rodriguez, M.~Rivera, L.~G. Franquelo, and M.~Norambuena,
+  ``Model predictive control for power converters and drives: Advances and
+  trends,'' \emph{IEEE Transactions on Industrial Electronics}, vol.~64, no.~2,
+  pp. 935--947, 2016.
+
+\bibitem{Berkenkamp2017safe}
+F.~Berkenkamp, M.~Turchetta, A.~Schoellig, and A.~Krause, ``Safe model-based
+  reinforcement learning with stability guarantees,'' vol. 2017-December, 2017,
+  pp. 909--919.
+
+\bibitem{Song20learning}
+Y.~Song and D.~Scaramuzza, ``Learning high-level policies for model predictive
+  control.''
+
+\bibitem{napat20practical}
+K.~Napat, M.~I. Valls, D.~Hoeller, and M.~Hutter, ``Practical reinforcement
+  learning for mpc: Learning from sparse objectives in under an hour on a real
+  robot,'' in \emph{2nd Annual Conference on Learning for Dynamics and Control
+  (L4DC 2020)}, 2020.
+
+\bibitem{hoeller20deep}
+D.~Hoeller, F.~Farshidian, and M.~Hutter, ``Deep value model predictive
+  control,'' in \emph{Conference on Robot Learning}, 2020, pp. 990--1004.
+
+\bibitem{lenz15deep}
+I.~Lenz, R.~A. Knepper, and A.~Saxena, ``Deepmpc: Learning deep latent features
+  for model predictive control,'' in \emph{Robotics: Science and Systems},
+  2015.
+
+\bibitem{Drews17aggressive}
+\BIBentryALTinterwordspacing
+P.~Drews, G.~Williams, B.~Goldfain, E.~A. Theodorou, and J.~M. Rehg,
+  ``Aggressive deep driving: Combining convolutional neural networks and model
+  predictive control,'' in \emph{Proceedings of the 1st Annual Conference on
+  Robot Learning}, ser. Proceedings of Machine Learning Research, S.~Levine,
+  V.~Vanhoucke, and K.~Goldberg, Eds., vol.~78.\hskip 1em plus 0.5em minus
+  0.4em\relax PMLR, 13--15 Nov 2017, pp. 133--142. [Online]. Available:
+  \url{http://proceedings.mlr.press/v78/drews17a.html}
+\BIBentrySTDinterwordspacing
+
+\bibitem{Zanon2021safe}
+M.~Zanon and S.~Gros, ``Safe reinforcement learning using robust mpc,''
+  \emph{IEEE Transactions on Automatic Control}, vol.~66, no.~8, pp.
+  3638--3652, 2021.
+
+\bibitem{bhardwaj20blending}
+M.~Bhardwaj, S.~Choudhury, and B.~Boots, ``Blending mpc \& value function
+  approximation for efficient reinforcement learning,'' \emph{arXiv preprint
+  arXiv:2012.05909}, 2020.
+
+\bibitem{primbs1999nonlinear}
+\BIBentryALTinterwordspacing
+J.~A. Primbs, V.~Nevistić, and J.~C. Doyle, ``Nonlinear optimal control: A
+  control lyapunov function and receding horizon perspective,'' \emph{Asian
+  Journal of Control}, vol.~1, no.~1, pp. 14--24, 1999. [Online]. Available:
+  \url{https://onlinelibrary.wiley.com/doi/abs/10.1111/j.1934-6093.1999.tb00002.x}
+\BIBentrySTDinterwordspacing
+
+\bibitem{Osinenko2017stacked}
+P.~Osinenko, T.~Göhrt, G.~Devadze, and S.~Streif, ``Stacked adaptive dynamic
+  programming with unknown system model,'' \emph{IFAC-PapersOnLine}, vol.~50,
+  no.~1, pp. 4150--4155, 2017.
+
+\bibitem{osinenko2020reinforcement}
+P.~Osinenko, L.~Beckenbach, T.~G{\"o}hrt, and S.~Streif, ``A reinforcement
+  learning method with closed-loop stability guarantee,'' \emph{arXiv preprint
+  arXiv:2006.14034}, 2020.
+
+\bibitem{beckenbach2020closed}
+L.~Beckenbach, P.~Osinenko, and S.~Streif, ``On closed-loop stability of model
+  predictive controllers with learning costs,'' in \emph{2020 European Control
+  Conference (ECC)}.\hskip 1em plus 0.5em minus 0.4em\relax IEEE, 2020, pp.
+  184--189.
+
+\bibitem{beckenbach2018constrained}
+L.~Beckenbach, P.~Osinenko, T.~G{\"o}hrt, and S.~Streif, ``Constrained and
+  stabilizing stacked adaptive dynamic programming and a comparison with model
+  predictive control,'' in \emph{2018 European Control Conference (ECC)}.\hskip
+  1em plus 0.5em minus 0.4em\relax IEEE, 2018, pp. 1349--1354.
+
+\bibitem{Tallec19making}
+C.~{Tallec}, L.~{Blier}, and Y.~{Ollivier}, ``Making deep q-learning methods
+  robust to time discretization,'' in \emph{International Conference on Machine
+  Learning}, 2019.
+
+\bibitem{Doya00reinforcement}
+K.~{Doya}, ``Reinforcement learning in continuous time and space,'' vol.~12,
+  no.~1, pp. 219--245, 2000.
+
+\bibitem{Khalil1996-nonlin-sys}
+H.~Khalil, \emph{Nonlinear {S}ystems}.\hskip 1em plus 0.5em minus 0.4em\relax
+  Prentice-Hall. 2nd edition, 1996.
+
+\end{thebibliography}

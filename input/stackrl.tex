@@ -1,0 +1,190 @@
+In this section, we briefly sketch the principles of stacked reinforcement learning.
+Essentially, it is an approach inspired my model-predictive control where the cost is substituted for a learnable model.
+Recall from \Cref{sec_sota} that fusion of reinforcement learning with model-predictive control is among the most powerful approaches to providing guarantees, especially when it comes to safety constraints.
+
+Let us briefly recall the common types of safety constraints here.
+Let $\states_\safe, \actions_\safe$ denote, respectively, the state and action safe sets within the respective spaces.
+
+\begin{itemize}
+	\item State safety:
+		\begin{itemize}
+			\item (sure constraint, only in deterministic environments): $\forall t \ge 0 \spc \state_t \in \states_\safe$ 
+			\item (chance constraint): $\forall t \ge 0 \spc \PP{\State_t \in \states_\safe} \ge 1-\eps$ 
+			\item (average constraint): $\forall t \ge 0 \spc \E{\State_t} \in \states_\safe$ 
+		\end{itemize}
+	\item Action safety:		
+		\begin{itemize}
+			\item (sure constraint, if Markov policy): $\forall t \in \Z_{\ge 0} \spc \action_t \in \actions_\safe$ 
+			\item (chance constraint): $\forall t \in \Z_{\ge 0} \spc \PP{\Action_t \in \actions_\safe} \ge 1-\eps$ 
+			\item (average constraint): $\forall t \in \Z_{\ge 0} \spc \E{\Action_t} \in \actions_\safe$ 
+		\end{itemize}
+\end{itemize}
+
+\begin{figure}
+	\label{fig_safety}
+	\centering
+	\input{gfx/safety.pdf_tex}
+	\caption{Schematic illustration of safety concepts.}
+\end{figure}
+
+Up to date, the best way to ensure safety is to use model-predictive control.
+In contrast to reinforcement learning, it is common to consider model-predictive control as cost-minimizing methodology, so we switch to costs $\cost$ in this section.
+Let the environment be deterministic for a moment \ie
+\[
+\state_{t+1} = \transit(\state_{t}, \action_{t})
+\]
+A simple model-predictive control now reads as per \Cref{alg_mpc}.
+
+\begin{algorithm}
+	\begin{algorithmic}
+		\STATE {\bfseries Input:} horizon $\tfin \in \N$		
+		\FOR {Time step $t := 0 \dots \infty$}
+		\STATE Solve 
+		\[
+		\begin{array}{ll}
+			\min \limits_{\action_t, \dots, \action_{t+\tfin-1}} & \sum \limits_{k=t}^{t+\tfin-1} \cost( \state_{k}, \action_{k} ) \\
+			& \sut \forall k \in [t:t+\tfin] \spc \state_{k} \in \states_\safe \\
+			& \hphantom{\sut} \forall k \in [t:t+\tfin] \spc \action_{k} \in \actions_\safe
+		\end{array}
+		\]	
+		\STATE Apply $\action_t$, the first action from the solution sequence
+		\ENDFOR
+	\end{algorithmic}
+	\caption{A simple scheme of model-predictive control.}	
+	\label{alg_mpc}
+\end{algorithm}
+
+Besides safety constraint machinery, model-predictive control has an established stability theory, including stochastic variants thereof.
+This is usually achieved via introducing additional stability constraints and terminal costs\footnote{Another line of attack is to take a sufficiently long horizon, but a beforehand computation of respective bounds is complicated}.
+The latter cost is usually taken as a local stochastic Lyapunov function $\lyap$ with a decay rate expressed as like $\E{\lyap(\State_{t+1})} - \lyap(\state) < 0$ etc.
+It should be mentioned here that stabilizing machinery for stochastic model-predictive control is itself a developing topic.
+Conditions on the problem setup in the deterministic case do not generalize easily here.
+Still, options are available if the driving noise is bounded almost surely or the environment is linear with multiplicative noise \cite{Mayne2015Robuststochast}. 
+
+Now, for instance, if we augment model-predictive control with a terminal constraint (see \Cref{alg_mpcterminal}), we can guarantee system stabilization\footnote{Asymptotically into the origin \ie $\lim_{t \ra \infty} \state_t = 0$ assuming it is contained in the safe set} and safety constraint satisfaction at all times.
+
+\begin{algorithm}
+	\begin{algorithmic}
+		\STATE {\bfseries Input:} horizon $\tfin \in \N$		
+		\FOR {Time step $t := 0 \dots \infty$}
+		\STATE Solve 
+		\[
+		\begin{array}{ll}
+			\min \limits_{\action_t, \dots, \action_{t+\tfin-1}} & \sum \limits_{k=t}^{t+\tfin-1} \cost( \state_{k}, \action_{k} ) \\
+			& \sut \forall k \in [t:t+\tfin] \spc \state_{k} \in \states_\safe \\
+			& \hphantom{\sut} \forall k \in [t:t+\tfin] \spc \action_{k} \in \actions_\safe \\
+			& \red{\text{Stabilizing constraint: } \state_{t+\tfin-1} = 0 } 
+		\end{array}
+		\]	
+		\STATE Apply $\action_t$, the first action from the solution sequence
+		\ENDFOR
+	\end{algorithmic}
+	\caption{Model-predictive control with a terminal constraint.}	
+	\label{alg_mpcterminal}
+\end{algorithm}
+
+One may relax the terminal constraint $\state_{t+\tfin-1} = 0$ if there is a local control Lyapunov function:
+
+\[
+\begin{aligned}
+	& \exists \lyap: \states \ra \R_{\ge 0}, \eta: \states \ra \actions \spc \exists \B \subset \states, \\
+	& \forall \state \in \B \spc \D_{\transit(\state, \eta(\state))} \lyap(\state) \le - \cost(\state, \eta(\state)),
+\end{aligned}	
+\]
+with some basin of attraction $\B$ and where the first difference is meant under $\D$ \ie $\D_{\transit(\state, \eta(\state))} \lyap(\state) = \lyap(\transit(\state, \eta(\state))) - \lyap(\state)$.
+
+\begin{figure}[H]
+	\label{fig_localclf}
+	\centering
+	\input{gfx/local-CLF.pdf_tex}	
+	\caption{A local control Lyapunov function.}
+\end{figure}
+
+Local control Lyapunov functions enable to consider a more general version of stabilizing model-predictive control of \Cref{alg_mpcterminalclf}.
+
+\begin{algorithm}
+	\begin{algorithmic}
+		\STATE {\bfseries Input:} horizon $\tfin \in \N$		
+		\FOR {Time step $t := 0 \dots \infty$}
+		\STATE Solve 
+		\[
+		\begin{array}{ll}
+			\min \limits_{\action_t, \dots, \action_{t+\tfin-1}} & \sum \limits_{k=t}^{t+\tfin-2} \cost( \state_{k}, \action_{k} ) + \red{ \underbrace{\lyap(\state_{t+\tfin-1})}_{\text{Terminal cost}} }\\
+			& \sut \forall k \in [t:t+\tfin] \spc \state_{k} \in \states_\safe \\
+			& \hphantom{\sut} \forall k \in [t:t+\tfin] \spc \action_{k} \in \actions_\safe \\
+			& \red{\text{Stabilizing constraint: } \state_{t+\tfin-1} \in \B } 
+		\end{array}
+		\]	
+		\STATE Apply $\action_t$, the first action from the solution sequence
+		\ENDFOR
+	\end{algorithmic}	
+	\caption{Model-predictive control with a local control Lyapunov function.}
+	\label{alg_mpcterminalclf}
+\end{algorithm}
+
+The research track along the lines of model-predictive control, discussed in \Cref{sec_contribution}, led to the following generalized stacked reinforcement learning approach (see \Cref{alg_prelest})\footnote{The approach is applicable to both discrete- and continuous-time systems, refer to \cite{Osinenko2023generalizedsta}}.
+
+\begin{algorithm}
+		\begin{algorithmic}
+			\STATE {\bfseries Input:} horizon $\tfin \in \N$, arbitrary decay function $\dkappa \in \Kinf$		
+			\FOR {Time step $t := 0 \dots \infty$}
+			\STATE Solve 
+			\[
+			\begin{array}{rl}
+				\min \limits_{\action_t, \dots, \action_{t+\tfin-1}} & \sum \limits_{k=t}^{t+\tfin-2} \hat \cost^{w_{t,k}}( \state_{k}, \action_{k} ) + \red{ \underbrace{\hat \lyap^{v_t}(\state_{t+\tfin-1})}_{\text{Learned terminal cost}} }\\
+				\sut & \forall k \in [t:t+\tfin] \spc \state_{k} \in \states_\safe \\
+				& \forall k \in [t:t+\tfin] \spc \action_{k} \in \actions_\safe \\
+				& \red{\text{Stabilizing constraint: } \state_{t+\tfin-1} \in \B } 
+			\end{array}
+			\]	
+			\STATE Get optimal predicted state sequence $\state^*_{t:t+\tfin-1}$
+			\STATE Learning weights: solve
+			\[
+			\hspace*{-1cm}
+			\begin{array}{rl}
+				\min \limits_{w_{t+1,t}, \dots, w_{t+1,t+\tfin-2}, \action_{\text{term}}, v_{t+1}} & \text{User-defined loss} \\
+				\sut & \action_{\text{term}} \in \actions_\safe, \transit( \state^*_{t+\tfin-1}, \action_{\text{term}} ) \in \B \\
+				& \sum \limits_{k=t+1}^{t+\tfin-2} \left( \hat \cost^{w_{t+1,k-1}}( \state^*_{k}, \action_{k} ) - \hat \cost^{w_{t,k}}( \state^*_{k}, \action_{k} ) \right) + \\
+				& \qquad \hat \lyap^{v_{t+1}}( \transit( \state^*_{t+\tfin-1}, \action_{\text{term}} ) ) - \hat \lyap^{v_t}(\state^*_{t+\tfin-1}) + \\
+				& \qquad \qquad \cost^{w_{t+1,t+\tfin-2}} ( \state^*_{t+\tfin-1}, \action_{\text{term}} )) \le 0
+			\end{array}
+			\]			
+			\STATE Apply $\action_t$, the first action from the solution sequence
+			\ENDFOR
+		\end{algorithmic}
+	\caption{Algorithm of generalized stacked reinforcement learning.}
+\label{alg_prelest}
+\end{algorithm}
+
+The following key features of stacked reinforcement learning are noteworthy:
+\begin{itemize}
+	\item the local control Lyapunov function may have an arbitrary decay rate unlike in stabilizing model-predictive control;
+	\item like stabilizing model-predictive control, no knowledge of a local stabilizer is required;
+	\item thanks to ``learnable'' costs, value could be improved greatly compared to nominal stabilizing model-predictive control as was demonstrated in a multitude of simulative and experimental studies, including those featured in such reputable venues like Journal of Intelligent Manufacturing.
+\end{itemize}
+
+Hence, stacked reinforcement learning is highly flexible and versatile approach.
+It may be used in those cases where a system model is available or effectively learnable from replay data.
+In other cases, CALF or SARSA-m may recommended.
+
+In multiple studies, both simulative and experimental, as highlighted in the key publications of \Cref{sub_keypubl}, stacked reinforcement learning demonstrated superiority in terms of performance (in terms of value) compared not only to model-predictive controllers with the same prediction horizons, but also to roll-out agents where only the terminal cost was learnable.
+\Cref{fig_JIMpapercontour} and \Cref{fig_JIMpapercontour} show an example of a study with a mobile robot.
+
+\begin{figure}
+	\label{fig_JIMpapervalue}
+	\centering
+	\includegraphics[width=0.5\textwidth]{JIMpapervalue.pdf}
+	\caption{Confidence plots of accumulation of value (as cost) vs. time under a stacked reinforcement learning agent (based on Q-function in this case) and a model-predictive controller.
+	Results of experiments of mobile robot navigation in presence of obstacles \cite{Dobriborsci2023Predictiverein}.}
+\end{figure}
+
+\begin{figure}
+	\label{fig_JIMpapercontour}
+	\centering
+	\includegraphics[width=0.5\textwidth]{JIMpapercontour.pdf}
+	\caption{Contour plot of the ratio between the value (as cost) achieved by a a model-predictive controller divided by the one achieved by a stacked reinforcement learning agent (based on Q-function in this case).
+	Each point on the contour plot indicates the starting position of the robot on the plane.
+	The white spots are obstacles.
+	Results of experiments of mobile robot navigation in presence of obstacles \cite{Dobriborsci2023Predictiverein}.}
+\end{figure}
+

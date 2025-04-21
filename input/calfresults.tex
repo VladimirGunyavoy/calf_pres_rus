@@ -1,0 +1,143 @@
+\subsection{Simulation Studies with CALF}
+Experiments with CALF were conducted both in simulation and with mobile robots.
+We first present the results from six simulated environments: pendulum, inverted pendulum, two-tank system, non-holonomic three-wheel robot, omnidirectional robot (omnibot), and lunar lander.
+These were tested using seven agents, in addition to $\policy_0$: REINFORCE, VPG, DDPG, PPO, SAC, TD3, and CALF\footnote{This is the state-value variant of CALF, a slight modification of \Cref{alg_calfq}, detailed in \cite{Osinenko2024approachimprov}}. Dense quadratic rewards were applied to each problem.
+
+The MDPs for the tested environments were generated from discretized differential equations representing the systems' dynamics.
+The objective was to maximize the cumulative reward per episode.
+All results are presented in terms of the final sum of rewards, starting from a designated initial condition or its vicinity. DDPG, VPG, REINFORCE, PPO, and CALF were implemented using the Regelum framework, primarily via PyTorch and CasADi \cite{Andersson2018CasADisoftware} backbones, while SAC and TD3 were based on CleanRL \cite{Huang2022CleanRLHighqu}.
+
+For the pendulum environment, the Gymnasium environment was used as a foundation, with modified parameters such as mass and length to simulate a pendulum closer to a physical test stand by Quanser Inc. \cite{Quanser2024QuanserRotary}.
+We observed that TD3 and SAC converged to near-optimal policies in approximately the same number of time steps as in the default Gymnasium environment.
+CALF significantly outperformed the baselines in terms of learning dynamics.
+
+In the inverted pendulum experiments, we removed episode termination upon pole fall, making the problem slightly more challenging compared to the default Gymnasium setup.
+SAC required around 80,000 time steps to converge, compared to roughly 20,000 in the default environment \cite{Huang2022CleanRLHighqu}.
+Nonetheless, our agent achieved near-optimal performance in far fewer than 20,000 time steps.
+
+A baseline policy $\policy_0$ was designed for each environment using energy-based and PID regulators.
+We aimed to pretrain each benchmarking agent (REINFORCE, VPG, DDPG, PPO, TD3, SAC) to at least match the performance of $\policy_0$ in every experiment.
+The learning curves of agents that succeeded in this task are shown in \Cref{fig_6envlearncurves}.
+The accumulated rewards are displayed relative to the performance of $\policy_0$, so the plots essentially illustrate how much better the agents performed compared to $\policy_0$.
+
+We observed that PPO and VPG converged in the lunar lander environment after about 500,000 agent-environment interaction steps, consistent with previous results \cite{Huang2024PPOClipAttain,Park2024UnveilingSigni}.
+In the inverted pendulum environment, SAC required fewer than 100,000 time steps to converge \cite{Huang2022CleanRLHighqu}.
+
+Overall, CALF demonstrated superior or comparable final performance across all environments, while significantly outperforming the baselines in terms of learning dynamics—even when the baselines were pretrained to match the value of $\policy_0$.
+
+In our experiments, the relaxation probability was treated as a learnable parameter, and it had a significant impact.
+The code for these experiments is available at \\ \href{https://github.com/osinenkop/regelum-calf}{\texttt{https://github.com/osinenkop/regelum-calf}}.
+
+\begin{figure}[H]
+	\centering
+	\centerline{\includesvg[width=\textwidth]{gfx/calf/calf6envslearning__relative2nom.svg}}
+	\caption{
+		The plots show smoothed learning curves, representing accumulated episodic reward versus the number of environment
+		steps. 
+		The plots represent median performance over 10 random seeds relative to the baseline policy $\policy_0$, with the accumulated
+		reward of $\policy_0$ subtracted for clarity. 
+		Each plot is smoothed using a rolling median followed by Bezier interpolation. 
+		Plots are truncated starting when policy gradient algorithms (PPO, DDPG, VPG, REINFORCE, SAC, TD3) reach $\policy_0$ performance in value, while for CALF, full learning plots are shown. 
+	}
+	\label{fig_6envlearncurves}
+\end{figure}
+
+\subsection{Experimental Studies with CALF}
+We evaluated CALF's performance by benchmarking it against other methods, including model-predictive control, SARSA-m (see \Cref{sec_contribution}), PPO, and the nominal policy $\policy^0$, which is based on PID and serves as the baseline for CALF.
+
+A brief note on SARSA-m is necessary: this algorithm is essentially a variant of CALF obtained by removing line \ref{algline_recovery} in \Cref{alg_calfq}.
+Comparing CALF to SARSA-m is important for verifying the significance of knowledge transfer between $\policy^0$ and CALF's critic.
+We observed no success with plain SARSA, indicating that CALF's stabilizer-free modifications show promise.
+
+CALF, SARSA-m, and PPO were trained over at least 40 episodes, with each episode consisting of 50 time units (at a controller sampling period of 0.1 seconds).
+For a fair comparison, SARSA-m and PPO were \underline{pre-trained} to match the performance of the nominal policy at episode zero.
+However, this pre-training does not guarantee goal-reaching behavior afterward.
+
+The experiments were conducted using a nonholonomic wheeled mobile robot, the TurtleBot3 Burger by Robotis (the author expresses his gratitude to Dmitrii Dobriborsci, Deggendorf Institute of Technology, for supporting the experiments).
+A snapshot of the testbed, along with a demonstration of the best results, is shown in \Cref{fig_calfrobottestbed}.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=\linewidth]{calfrobottestbed.png}
+	\caption{Real-world runs reproducing best episodes of respective algorithms (overlayed).
+		MPC: model-predictive controller, CALF: critic as Lyapunov function (new agent), PPO: proximal policy optimization.
+		PPO hit the high-cost area and traveled noticeably slower to the target than CALF and MPC.
+}
+	\label{fig_calfrobottestbed}
+\end{figure}
+
+\begin{figure}[H]
+	%	\vspace{0.4cm}
+	\centering
+	\begin{subfigure}[t]{0.75\textwidth}
+			\centering
+			\includesvg[width=0.99\textwidth]{report_learning_curves}
+			\caption{Total accumulated cost vs. episode.
+				Solid lines are median values of top 25\% best episodes, shaded: confidence intervals.}
+			%         	The costs attained by model-predictive control and the nominal policy are provided for reference.}
+	\end{subfigure}
+	\\
+	%\hfill
+	\centering
+	\begin{subfigure}[t]{0.75\textwidth}
+		\centering
+		\includegraphics[width=0.99\textwidth]{report_acc_costs.pdf}
+		\caption{value vs. time step (within episodes) with 95\% confidence intervals (solid: median).
+			%         	Solid lines are median values.
+			The plots are shown until goal reaching was achieved.}
+	\end{subfigure}
+	\caption{Learning curves of CALF, PPO, SARSA-m obtained via 20 seeds [1\dots20].}
+	\label{fig_calfrobotcost}
+\end{figure}
+	
+\begin{figure}[H]
+	\centering
+	\begin{subfigure}[b]{0.625\textwidth}
+		\centering
+		\includesvg[width=\linewidth]{report_CALF_trajectory}
+		%         \caption{CALF and references}
+	\end{subfigure}
+	\\
+	\begin{subfigure}[b]{0.625\textwidth}
+		\centering
+		\includesvg[width=\linewidth]{report_SARSA-m_trajectory}
+		%         \caption{SARSA-m and references.}
+	\end{subfigure}
+	\\
+	\begin{subfigure}[b]{0.625\textwidth}
+		\centering
+		\includesvg[width=\linewidth]{report_PPO_trajectory}
+		%         \caption{PPO and references.}
+	\end{subfigure}
+	\caption{Robot trajectories in best episodes over 20 random seeds.
+		The succeess rate of goal reaching was 100 \% of episodes by CALF, as expected, not more than 30 \% by PPO, and about 50 \% by SARSA-m.
+		%        	 It should be noted that CALF reached the goal in every episode, not just in the depicted episodes, unlike PPO and SARSA-m.
+		%        Overall, the success rate of goal reaching in our experiments did not exceed 30 \% of episodes by PPO, and higher by SARSA-m.}
+		}
+		\label{fig_calfrobottraj}
+\end{figure}
+
+\Cref{fig_calfrobotcost} and \Cref{fig_calfrobottraj} present the learning curves and best trajectories, respectively.
+It is unsurprising that model-predictive control with a relatively large horizon (10) yielded near-optimal results, which is why it was chosen as a benchmark.
+CALF reached the goal more quickly and maintained a safe distance from the high-cost area.
+It is worth noting that the studied variant of CALF is model-free, while model-predictive control with long horizons can be computationally expensive.
+
+PPO demonstrated potential in learning an optimal path to the goal while avoiding obstacles.
+However, it did not fully exploit the robot's maximum velocity within the limited number of episodes and occasionally failed to reach the target.
+On the other hand, SARSA-m generally maintained a safe distance from obstacles but often exhibited erratic behavior when approaching the goal.
+
+Three key observations can be made:
+\begin{itemize}
+	\item Both PPO and SARSA-m outperformed the nominal baseline after learning convergence.
+	\item CALF outperformed both SARSA-m and PPO.
+	\item CALF’s performance was comparable to model-predictive control with a large horizon (10).
+\end{itemize}
+
+Given that CALF, PPO, and SARSA-m all started with equal initial conditions, it is fair to conclude that CALF is superior in terms of sample efficiency in this few-episode setting.
+Notably, even in the first few episodes, CALF quickly leveraged the information from the nominal policy, significantly surpassing both the baseline and other reinforcement learning algorithms.
+Unlike PPO, CALF never missed the target, despite exhibiting slightly wider confidence intervals.
+
+\subsection{Conclusion from Studies with CALF}
+We thus saw how CALF demonstrated not just goal-reaching guarantee fulfillment in practice, but also exhibited remarkable learning potential greatly outperforming reinforcement learning baselines in both computational and experimental studies.
+Notably, CALF, being a model-free agent, factually achieved the performance of a long-horizon model-predictive controller (with horizon 10) , which arguably may be considered near-optimal for the considered mobile robot optimal control problem.
+These observations signify the claimed contribution of the current dissertation work.

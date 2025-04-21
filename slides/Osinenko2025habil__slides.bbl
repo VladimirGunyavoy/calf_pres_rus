@@ -1,0 +1,489 @@
+% $ biblatex auxiliary file $
+% $ biblatex bbl format version 3.3 $
+% Do not modify the above lines!
+%
+% This is an auxiliary file used by the 'biblatex' package.
+% This file may safely be deleted. It will be recreated by
+% biber as required.
+%
+\begingroup
+\makeatletter
+\@ifundefined{ver@biblatex.sty}
+  {\@latex@error
+     {Missing 'biblatex' package}
+     {The bibliography requires the 'biblatex' package.}
+      \aftergroup\endinput}
+  {}
+\endgroup
+
+
+\refsection{0}
+  \datalist[entry]{ydnt/global//global/global/global}
+    \entry{Osinenko2024CriticasLyapua}{inproceedings}{}{}
+      \name{author}{6}{}{%
+        {{hash=dff9a238e24e6aac2fafd3be68c57e55}{%
+           family={Osinenko},
+           familyi={O\bibinitperiod},
+           given={Pavel},
+           giveni={P\bibinitperiod}}}%
+        {{hash=9a5ccb95d403bf9a40d5acc13759cda6}{%
+           family={Yaremenko},
+           familyi={Y\bibinitperiod},
+           given={Grigory},
+           giveni={G\bibinitperiod}}}%
+        {{hash=4b51006776f64646b8bdbf0231863854}{%
+           family={Zashchitin},
+           familyi={Z\bibinitperiod},
+           given={Roman},
+           giveni={R\bibinitperiod}}}%
+        {{hash=f485c16b9abe4de1a591c5a1108824a0}{%
+           family={Bolychev},
+           familyi={B\bibinitperiod},
+           given={Anton},
+           giveni={A\bibinitperiod}}}%
+        {{hash=05426934a541e018110e2759150e4a61}{%
+           family={Ibrahim},
+           familyi={I\bibinitperiod},
+           given={Sinan},
+           giveni={S\bibinitperiod}}}%
+        {{hash=b521190a1fdf7bb7ccc40fa2893c65b5}{%
+           family={Dobriborsci},
+           familyi={D\bibinitperiod},
+           given={Dmitrii},
+           giveni={D\bibinitperiod}}}%
+      }
+      \strng{namehash}{261d0302c5d799313e67cbb704ccc822}
+      \strng{fullhash}{2bbec588bf07ab53cb9b31c68c1f6560}
+      \strng{fullhashraw}{2bbec588bf07ab53cb9b31c68c1f6560}
+      \strng{bibnamehash}{261d0302c5d799313e67cbb704ccc822}
+      \strng{authorbibnamehash}{261d0302c5d799313e67cbb704ccc822}
+      \strng{authornamehash}{261d0302c5d799313e67cbb704ccc822}
+      \strng{authorfullhash}{2bbec588bf07ab53cb9b31c68c1f6560}
+      \strng{authorfullhashraw}{2bbec588bf07ab53cb9b31c68c1f6560}
+      \field{labelalpha}{Osi+24}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{Conference on Decision and Control (CDC)}
+      \field{note}{To appear in Proceedings of 63rd IEEE Conference on Decision and Control}
+      \field{title}{Critic as Lyapunov function (CALF): a model-free, stability-ensuring agent}
+      \field{year}{2024}
+      \verb{urlraw}
+      \verb https://www.arxiv.org/abs/2409.09869
+      \endverb
+      \verb{url}
+      \verb https://www.arxiv.org/abs/2409.09869
+      \endverb
+      \keyw{conference}
+    \endentry
+    \entry{Osinenko2023generalizedsta}{article}{}{}
+      \name{author}{4}{}{%
+        {{hash=dff9a238e24e6aac2fafd3be68c57e55}{%
+           family={Osinenko},
+           familyi={O\bibinitperiod},
+           given={Pavel},
+           giveni={P\bibinitperiod}}}%
+        {{hash=b521190a1fdf7bb7ccc40fa2893c65b5}{%
+           family={Dobriborsci},
+           familyi={D\bibinitperiod},
+           given={Dmitrii},
+           giveni={D\bibinitperiod}}}%
+        {{hash=9a5ccb95d403bf9a40d5acc13759cda6}{%
+           family={Yaremenko},
+           familyi={Y\bibinitperiod},
+           given={Grigory},
+           giveni={G\bibinitperiod}}}%
+        {{hash=4bfd2ee85f7f8b82c141bd5fb025f299}{%
+           family={Malaniya},
+           familyi={M\bibinitperiod},
+           given={Georgiy},
+           giveni={G\bibinitperiod}}}%
+      }
+      \strng{namehash}{86a4f394384c342a7ef1a677ae1a12ee}
+      \strng{fullhash}{86a4f394384c342a7ef1a677ae1a12ee}
+      \strng{fullhashraw}{86a4f394384c342a7ef1a677ae1a12ee}
+      \strng{bibnamehash}{86a4f394384c342a7ef1a677ae1a12ee}
+      \strng{authorbibnamehash}{86a4f394384c342a7ef1a677ae1a12ee}
+      \strng{authornamehash}{86a4f394384c342a7ef1a677ae1a12ee}
+      \strng{authorfullhash}{86a4f394384c342a7ef1a677ae1a12ee}
+      \strng{authorfullhashraw}{86a4f394384c342a7ef1a677ae1a12ee}
+      \field{labelalpha}{Osi+23}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{day}{27}
+      \field{journaltitle}{IEEE Transactions on Automatic Control}
+      \field{month}{2}
+      \field{title}{A generalized stacked reinforcement learning method for sampled systems}
+      \field{year}{2023}
+      \field{dateera}{ce}
+      \field{pages}{1\bibrangedash 8}
+      \range{pages}{8}
+      \verb{urlraw}
+      \verb https://ieeexplore.ieee.org/document/10054472
+      \endverb
+      \verb{url}
+      \verb https://ieeexplore.ieee.org/document/10054472
+      \endverb
+      \keyw{Osinenko,journal,Q1,D10}
+    \endentry
+    \entry{Zanon2019Practicalreinf}{inproceedings}{}{}
+      \name{author}{3}{}{%
+        {{hash=2525f9026ef45ecf380a0dbfa06564c8}{%
+           family={Zanon},
+           familyi={Z\bibinitperiod},
+           given={Mario},
+           giveni={M\bibinitperiod}}}%
+        {{hash=44e1e7ec43c64a51085ea5567e7429e7}{%
+           family={Gros},
+           familyi={G\bibinitperiod},
+           given={Sébastien},
+           giveni={S\bibinitperiod}}}%
+        {{hash=08cd00186045f5193f38f238d6caee47}{%
+           family={Bemporad},
+           familyi={B\bibinitperiod},
+           given={Alberto},
+           giveni={A\bibinitperiod}}}%
+      }
+      \strng{namehash}{52dfb3c4fdc4c05c0eac7d1bc135e83e}
+      \strng{fullhash}{52dfb3c4fdc4c05c0eac7d1bc135e83e}
+      \strng{fullhashraw}{52dfb3c4fdc4c05c0eac7d1bc135e83e}
+      \strng{bibnamehash}{52dfb3c4fdc4c05c0eac7d1bc135e83e}
+      \strng{authorbibnamehash}{52dfb3c4fdc4c05c0eac7d1bc135e83e}
+      \strng{authornamehash}{52dfb3c4fdc4c05c0eac7d1bc135e83e}
+      \strng{authorfullhash}{52dfb3c4fdc4c05c0eac7d1bc135e83e}
+      \strng{authorfullhashraw}{52dfb3c4fdc4c05c0eac7d1bc135e83e}
+      \field{labelalpha}{ZGB19}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{2019 18th European Control Conference (ECC)}
+      \field{title}{Practical reinforcement learning of stabilizing economic MPC}
+      \field{year}{2019}
+      \field{pages}{2258\bibrangedash 2263}
+      \range{pages}{6}
+    \endentry
+    \entry{Chow2018Lyapunovbased}{inproceedings}{}{}
+      \name{author}{4}{}{%
+        {{hash=a0fcfdf5e7e58acd4c51ebfdf2a4e0b3}{%
+           family={Chow},
+           familyi={C\bibinitperiod},
+           given={Yinlam},
+           giveni={Y\bibinitperiod}}}%
+        {{hash=3fdbcb94c087d48425327cdfdb5f0827}{%
+           family={Nachum},
+           familyi={N\bibinitperiod},
+           given={Ofir},
+           giveni={O\bibinitperiod}}}%
+        {{hash=a91982f0f5ef85800fd75faae8e215b8}{%
+           family={Duenez-Guzman},
+           familyi={D\bibinithyphendelim G\bibinitperiod},
+           given={Edgar},
+           giveni={E\bibinitperiod}}}%
+        {{hash=8e24dffc0a2bc85a7ea0c453c0cd2cc5}{%
+           family={Ghavamzadeh},
+           familyi={G\bibinitperiod},
+           given={Mohammad},
+           giveni={M\bibinitperiod}}}%
+      }
+      \name{editor}{6}{}{%
+        {{hash=9b411b6c9cefdde16ffea77ecf612142}{%
+           family={Bengio},
+           familyi={B\bibinitperiod},
+           given={S.},
+           giveni={S\bibinitperiod}}}%
+        {{hash=1444141e07dd9549dbb4b8530fe4ec15}{%
+           family={Wallach},
+           familyi={W\bibinitperiod},
+           given={H.},
+           giveni={H\bibinitperiod}}}%
+        {{hash=6c15b92d4ebdbfae091f6548dc7543ae}{%
+           family={Larochelle},
+           familyi={L\bibinitperiod},
+           given={H.},
+           giveni={H\bibinitperiod}}}%
+        {{hash=4f2317ca7fb46f798c6c220e39e332a0}{%
+           family={Grauman},
+           familyi={G\bibinitperiod},
+           given={K.},
+           giveni={K\bibinitperiod}}}%
+        {{hash=9bc86e7523b9aaf7183c5f7e7634048f}{%
+           family={Cesa-Bianchi},
+           familyi={C\bibinithyphendelim B\bibinitperiod},
+           given={N.},
+           giveni={N\bibinitperiod}}}%
+        {{hash=36b98b7ab533936cf1b5716148de704f}{%
+           family={Garnett},
+           familyi={G\bibinitperiod},
+           given={R.},
+           giveni={R\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {Curran Associates, Inc.}%
+      }
+      \strng{namehash}{ddbb06840cab1c0243552ac4c47309e5}
+      \strng{fullhash}{ddbb06840cab1c0243552ac4c47309e5}
+      \strng{fullhashraw}{ddbb06840cab1c0243552ac4c47309e5}
+      \strng{bibnamehash}{ddbb06840cab1c0243552ac4c47309e5}
+      \strng{authorbibnamehash}{ddbb06840cab1c0243552ac4c47309e5}
+      \strng{authornamehash}{ddbb06840cab1c0243552ac4c47309e5}
+      \strng{authorfullhash}{ddbb06840cab1c0243552ac4c47309e5}
+      \strng{authorfullhashraw}{ddbb06840cab1c0243552ac4c47309e5}
+      \strng{editorbibnamehash}{233f4c9ba2f85af3db1eed171136508c}
+      \strng{editornamehash}{233f4c9ba2f85af3db1eed171136508c}
+      \strng{editorfullhash}{f08403ac24c2e0a0ae72822c0c0afda6}
+      \strng{editorfullhashraw}{f08403ac24c2e0a0ae72822c0c0afda6}
+      \field{labelalpha}{Cho+18}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{Advances in Neural Information Processing Systems}
+      \field{title}{A Lyapunov-based Approach to Safe Reinforcement Learning}
+      \field{volume}{31}
+      \field{year}{2018}
+    \endentry
+    \entry{Fulton2018Safereinforcem}{inproceedings}{}{}
+      \name{author}{2}{}{%
+        {{hash=a336cc4042441dd2b1f4d3a635b9ac48}{%
+           family={Fulton},
+           familyi={F\bibinitperiod},
+           given={Nathan},
+           giveni={N\bibinitperiod}}}%
+        {{hash=0fb7e4129542e3e84c6115bee2a2b227}{%
+           family={Platzer},
+           familyi={P\bibinitperiod},
+           given={André},
+           giveni={A\bibinitperiod}}}%
+      }
+      \strng{namehash}{b4e9ef6e2c9776fd79a330c3c5a948fe}
+      \strng{fullhash}{b4e9ef6e2c9776fd79a330c3c5a948fe}
+      \strng{fullhashraw}{b4e9ef6e2c9776fd79a330c3c5a948fe}
+      \strng{bibnamehash}{b4e9ef6e2c9776fd79a330c3c5a948fe}
+      \strng{authorbibnamehash}{b4e9ef6e2c9776fd79a330c3c5a948fe}
+      \strng{authornamehash}{b4e9ef6e2c9776fd79a330c3c5a948fe}
+      \strng{authorfullhash}{b4e9ef6e2c9776fd79a330c3c5a948fe}
+      \strng{authorfullhashraw}{b4e9ef6e2c9776fd79a330c3c5a948fe}
+      \field{labelalpha}{FP18}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{Proceedings of the AAAI Conference on Artificial Intelligence}
+      \field{number}{1}
+      \field{title}{Safe reinforcement learning via formal methods: Toward safe control through proof and learning}
+      \field{volume}{32}
+      \field{year}{2018}
+    \endentry
+    \entry{Berkenkamp2017SafeModelbase}{inproceedings}{}{}
+      \name{author}{4}{}{%
+        {{hash=f4ae4e1b98238dc65fbd8f910ab983b2}{%
+           family={Berkenkamp},
+           familyi={B\bibinitperiod},
+           given={Felix},
+           giveni={F\bibinitperiod}}}%
+        {{hash=28f40706cceba223187cf6581fc83419}{%
+           family={Turchetta},
+           familyi={T\bibinitperiod},
+           given={Matteo},
+           giveni={M\bibinitperiod}}}%
+        {{hash=9256b818f8831156e66c6643d7f647d6}{%
+           family={Schoellig},
+           familyi={S\bibinitperiod},
+           given={Angela},
+           giveni={A\bibinitperiod}}}%
+        {{hash=112eb0b147c4a7f674d015a86e5dea70}{%
+           family={Krause},
+           familyi={K\bibinitperiod},
+           given={Andreas},
+           giveni={A\bibinitperiod}}}%
+      }
+      \name{editor}{7}{}{%
+        {{hash=e7e74de725116358b68a6e890c026145}{%
+           family={Guyon},
+           familyi={G\bibinitperiod},
+           given={I.},
+           giveni={I\bibinitperiod}}}%
+        {{hash=56e73897155d476124481b099f125669}{%
+           family={Luxburg},
+           familyi={L\bibinitperiod},
+           given={U.\bibnamedelimi V.},
+           giveni={U\bibinitperiod\bibinitdelim V\bibinitperiod}}}%
+        {{hash=9b411b6c9cefdde16ffea77ecf612142}{%
+           family={Bengio},
+           familyi={B\bibinitperiod},
+           given={S.},
+           giveni={S\bibinitperiod}}}%
+        {{hash=1444141e07dd9549dbb4b8530fe4ec15}{%
+           family={Wallach},
+           familyi={W\bibinitperiod},
+           given={H.},
+           giveni={H\bibinitperiod}}}%
+        {{hash=f3857e15544199442f3d4fb2cf6645b4}{%
+           family={Fergus},
+           familyi={F\bibinitperiod},
+           given={R.},
+           giveni={R\bibinitperiod}}}%
+        {{hash=c73f06e2fc98c9b0bf52eb5fdce61943}{%
+           family={Vishwanathan},
+           familyi={V\bibinitperiod},
+           given={S.},
+           giveni={S\bibinitperiod}}}%
+        {{hash=36b98b7ab533936cf1b5716148de704f}{%
+           family={Garnett},
+           familyi={G\bibinitperiod},
+           given={R.},
+           giveni={R\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {Curran Associates, Inc.}%
+      }
+      \strng{namehash}{ba7cc59f46aae8b8908c36c06137a79d}
+      \strng{fullhash}{ba7cc59f46aae8b8908c36c06137a79d}
+      \strng{fullhashraw}{ba7cc59f46aae8b8908c36c06137a79d}
+      \strng{bibnamehash}{ba7cc59f46aae8b8908c36c06137a79d}
+      \strng{authorbibnamehash}{ba7cc59f46aae8b8908c36c06137a79d}
+      \strng{authornamehash}{ba7cc59f46aae8b8908c36c06137a79d}
+      \strng{authorfullhash}{ba7cc59f46aae8b8908c36c06137a79d}
+      \strng{authorfullhashraw}{ba7cc59f46aae8b8908c36c06137a79d}
+      \strng{editorbibnamehash}{7cffda9a379be8eb9063eee4eb0f58b3}
+      \strng{editornamehash}{7cffda9a379be8eb9063eee4eb0f58b3}
+      \strng{editorfullhash}{d19b63f60b76ff116a8eb515123b5698}
+      \strng{editorfullhashraw}{d19b63f60b76ff116a8eb515123b5698}
+      \field{labelalpha}{Ber+17}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{Advances in Neural Information Processing Systems}
+      \field{title}{Safe Model-based Reinforcement Learning with Stability Guarantees}
+      \field{volume}{30}
+      \field{year}{2017}
+    \endentry
+    \entry{Saunders2017TrialerrorTow}{article}{}{}
+      \name{author}{4}{}{%
+        {{hash=7173c96904fbae796aea158ab03efeb7}{%
+           family={Saunders},
+           familyi={S\bibinitperiod},
+           given={William},
+           giveni={W\bibinitperiod}}}%
+        {{hash=3c1d9a663596faaf544c1a65aac581be}{%
+           family={Sastry},
+           familyi={S\bibinitperiod},
+           given={Girish},
+           giveni={G\bibinitperiod}}}%
+        {{hash=12182e4d93611ceec452d3b58c2e528f}{%
+           family={Stuhlmueller},
+           familyi={S\bibinitperiod},
+           given={Andreas},
+           giveni={A\bibinitperiod}}}%
+        {{hash=6b07bfe62c5870808c4d460a3275f391}{%
+           family={Evans},
+           familyi={E\bibinitperiod},
+           given={Owain},
+           giveni={O\bibinitperiod}}}%
+      }
+      \strng{namehash}{98fc3294be45aafb03074d7c531fb2e3}
+      \strng{fullhash}{98fc3294be45aafb03074d7c531fb2e3}
+      \strng{fullhashraw}{98fc3294be45aafb03074d7c531fb2e3}
+      \strng{bibnamehash}{98fc3294be45aafb03074d7c531fb2e3}
+      \strng{authorbibnamehash}{98fc3294be45aafb03074d7c531fb2e3}
+      \strng{authornamehash}{98fc3294be45aafb03074d7c531fb2e3}
+      \strng{authorfullhash}{98fc3294be45aafb03074d7c531fb2e3}
+      \strng{authorfullhashraw}{98fc3294be45aafb03074d7c531fb2e3}
+      \field{labelalpha}{Sau+17}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{arXiv preprint arXiv:1707.05173}
+      \field{title}{Trial without error: Towards safe reinforcement learning via human intervention}
+      \field{year}{2017}
+    \endentry
+    \entry{Vamvoudakis2015Asymptotically}{article}{}{}
+      \name{author}{3}{}{%
+        {{hash=ab901f98ce459f5a031158404dd92b6a}{%
+           family={Vamvoudakis},
+           familyi={V\bibinitperiod},
+           given={Kyriakos\bibnamedelima G},
+           giveni={K\bibinitperiod\bibinitdelim G\bibinitperiod}}}%
+        {{hash=15b632f1ba44f8fff7795b94f4c543dc}{%
+           family={Miranda},
+           familyi={M\bibinitperiod},
+           given={Marcio\bibnamedelima Fantini},
+           giveni={M\bibinitperiod\bibinitdelim F\bibinitperiod}}}%
+        {{hash=e95570ac8cb108324ae9dce083443200}{%
+           family={Hespanha},
+           familyi={H\bibinitperiod},
+           given={João\bibnamedelima P},
+           giveni={J\bibinitperiod\bibinitdelim P\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {IEEE}%
+      }
+      \strng{namehash}{714e091cd37bfadabf1d11d1117537a2}
+      \strng{fullhash}{714e091cd37bfadabf1d11d1117537a2}
+      \strng{fullhashraw}{714e091cd37bfadabf1d11d1117537a2}
+      \strng{bibnamehash}{714e091cd37bfadabf1d11d1117537a2}
+      \strng{authorbibnamehash}{714e091cd37bfadabf1d11d1117537a2}
+      \strng{authornamehash}{714e091cd37bfadabf1d11d1117537a2}
+      \strng{authorfullhash}{714e091cd37bfadabf1d11d1117537a2}
+      \strng{authorfullhashraw}{714e091cd37bfadabf1d11d1117537a2}
+      \field{labelalpha}{VMH15}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{IEEE transactions on neural networks and learning systems}
+      \field{number}{11}
+      \field{title}{Asymptotically stable adaptive--optimal control algorithm with saturating actuators and relaxed persistence of excitation}
+      \field{volume}{27}
+      \field{year}{2015}
+      \field{pages}{2386\bibrangedash 2398}
+      \range{pages}{13}
+    \endentry
+    \entry{Vrabie2012OptimalAdaptiv}{book}{}{}
+      \name{author}{3}{}{%
+        {{hash=095a38e6bbc6604253b2e8c79af15da7}{%
+           family={Vrabie},
+           familyi={V\bibinitperiod},
+           given={D.},
+           giveni={D\bibinitperiod}}}%
+        {{hash=017ea35c8e7846f02e9613e37b809b5c}{%
+           family={Vamvoudakis},
+           familyi={V\bibinitperiod},
+           given={K.\bibnamedelimi G.},
+           giveni={K\bibinitperiod\bibinitdelim G\bibinitperiod}}}%
+        {{hash=447816e93a08cf74e37ab20725168438}{%
+           family={Lewis},
+           familyi={L\bibinitperiod},
+           given={F.\bibnamedelimi L.},
+           giveni={F\bibinitperiod\bibinitdelim L\bibinitperiod}}}%
+      }
+      \list{publisher}{2}{%
+        {Institution of Engineering}%
+        {Technology}%
+      }
+      \strng{namehash}{0be89e7330181605e6b9093b4f504b95}
+      \strng{fullhash}{0be89e7330181605e6b9093b4f504b95}
+      \strng{fullhashraw}{0be89e7330181605e6b9093b4f504b95}
+      \strng{bibnamehash}{0be89e7330181605e6b9093b4f504b95}
+      \strng{authorbibnamehash}{0be89e7330181605e6b9093b4f504b95}
+      \strng{authornamehash}{0be89e7330181605e6b9093b4f504b95}
+      \strng{authorfullhash}{0be89e7330181605e6b9093b4f504b95}
+      \strng{authorfullhashraw}{0be89e7330181605e6b9093b4f504b95}
+      \field{labelalpha}{VVL12}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Optimal Adaptive Control and Differential Games by Reinforcement Learning Principles}
+      \field{year}{2012}
+    \endentry
+  \enddatalist
+\endrefsection
+\endinput
+

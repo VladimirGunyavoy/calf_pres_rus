@@ -1,0 +1,584 @@
+% Document style settings goes here
+\documentclass[11pt,onecolumn]{article}
+\usepackage[left=2cm,right=2cm,top=2cm,bottom=2cm]{geometry}
+\usepackage[nottoc,numbib]{tocbibind}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%% ACSD: New Environements for Review letter %%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% New environment for writing the review comments
+\newenvironment{comment}[1][\unskip] % settings for new environment
+{%begin settings
+	\noindent	
+	\textbf{Comment #1:}
+	\begin{itshape}}
+	{%end settings
+		\vskip 7pt
+\end{itshape}}
+
+% New environment for writing the replies to review comments
+\newenvironment{reply} % settings for new environment
+{%begin settings
+	\noindent
+	\textbf{Response:}}
+% currently does not contain any settings
+{%end settings
+	\vskip 10pt
+}
+
+% change style of sections
+\renewcommand{\thesection}{\arabic{section})}
+
+% Review letter header 
+\makeatletter
+\newcommand*{\docID}[1]{\gdef\@docID{#1}}
+\renewcommand{\maketitle}{
+			\begin{center}
+%			\vspace*{-3cm} 
+			\@date
+			\vskip 10pt
+			\LARGE{Response letter}
+			\vskip 10pt
+			\Large
+			\@title
+			\vskip 5pt
+			\normalsize
+			\@docID
+			\par\vspace{1ex}
+			\begin{tabular}[t]{c}
+				\@author
+			\end{tabular}	
+		\end{center}
+}
+\makeatother
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+%-------------------additional packages used for the template. Can be commented if not required-------------------
+\usepackage{enumitem}
+%\usepackage{siunitx}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% ACSD %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%%% Packages
+\usepackage{xspace}
+\usepackage{soul}
+\usepackage{mathtools}
+\usepackage{makecell}
+\usepackage{cite}
+\usepackage{nicefrac}
+\usepackage{float}
+\usepackage{wrapfig}
+\usepackage{amsthm}
+\usepackage{xcolor}
+
+%%%% Arrows
+\newcommand{\ra}{\rightarrow}
+\newcommand{\rra}{\rightrightarrows}
+\newcommand{\la}{\leftarrow}
+\newcommand{\Ra}{\Rightarrow}
+\newcommand{\La}{\Leftarrow}
+\newcommand{\LRa}{\LeftRightarrow}
+
+%%%% Theorems
+%\newtheorem{dfn}{Definition}
+%\newtheorem{asm}{Assumption}
+%\newtheorem{fct}{Fact}
+%\newtheorem*{fct*}{Fact}
+%\newtheorem{prp}{Proposition}
+%\newtheorem*{prp*}{Proposition}
+%\newtheorem{lem}{Lemma}
+%\newtheorem*{lem*}{Lemma}
+%\newtheorem{thm}{Theorem}
+%\newtheorem{crl}{Corollary}
+%\newtheorem*{crl*}{Corollary}
+%\newtheorem{rem}{Remark}
+%\newtheorem*{rem*}{Remark}
+%\newtheorem{exm}{Example}
+%\newtheorem*{exm*}{Example}
+%\newtheorem{prb}{Problem}
+%\newtheorem*{prb*}{Problem}
+
+%%%% Abbreviations
+\newcommand{\ie}{\unskip, i.\,e.,\xspace}
+\newcommand{\eg}{\unskip, e.\,g.,\xspace}
+\newcommand{\pd}{p.\,d.\xspace}
+\newcommand{\sut}{\text{s.\,t.\,}}
+\newcommand{\wrt}{w.\,r.\,t.\xspace}
+\newcommand{\rt}{r.\,t.\xspace}
+
+%%%% Sets
+\newcommand{\N}{\ensuremath{\mathbb{N}}}
+\newcommand{\Z}{\ensuremath{\mathbb{Z}}}
+\newcommand{\Q}{\ensuremath{\mathbb{Q}}}
+\newcommand{\R}{\ensuremath{\mathbb{R}}}
+\newcommand{\C}{\ensuremath{\mathbb{C}}}
+
+\newcommand{\T}{\ensuremath{\mathbb{T}}}
+\newcommand{\X}{\ensuremath{\mathbb{X}}}
+\newcommand{\Y}{\ensuremath{\mathbb{Y}}}
+\newcommand{\F}{\ensuremath{\mathbb{F}}}
+\newcommand{\U}{\ensuremath{\mathbb{U}}}
+
+\newcommand{\sm}{\ensuremath{\setminus}}
+
+\let\oldemptyset\emptyset
+\let\emptyset\varnothing
+
+%%%% Texts
+\newcommand{\diam}{\ensuremath{\text{diam}}}
+\newcommand{\dom}{\ensuremath{\text{dom}}}
+\newcommand{\sgn}{\ensuremath{\text{sgn}}}
+\newcommand{\co}{\ensuremath{\text{co}}}
+\newcommand{\cco}{\ensuremath{\overline{\text{co}}}}
+
+%%%% Fonts
+\newcommand{\bb}[1]{\textbf{#1}}
+\newcommand{\ii}[1]{\textit{#1}}
+\newcommand{\bs}[1]{\ensuremath{\boldsymbol{#1}}}
+
+%%%% Symbols
+\newcommand{\eps}{\ensuremath{\varepsilon}}
+\newcommand*\diff{\mathop{}\!\mathrm{d}}
+\newcommand{\pdiff}[2]{ \ensuremath{ \frac{\partial {#1}}{\partial {#2}} } }
+\newcommand*\circled[1]{\tikz[baseline=(char.base)]{\node[shape=circle,draw,inner sep=1pt] (char) {#1};}}
+\newcommand{\ball}{\ensuremath{\mathcal B}}
+\newcommand{\tp}{^{\top}}			% Transpose
+\newcommand{\D}{\ensuremath{\mathcal{D}}}		% Generalized derivative
+\newcommand{\K}{\ensuremath{\mathcal{K}}\xspace}		% Capital kappa
+\newcommand{\KL}{\ensuremath{\mathcal{KL}}\xspace}		% Kappa-ell
+\newcommand{\Kinf}{\ensuremath{\mathcal{K}_{\infty}}\xspace}		% Kappa-infinity
+\DeclareMathOperator*{\argmin}{arg\,min}
+\DeclareMathOperator*{\argmax}{arg\,max}
+\DeclareMathOperator*{\arginf}{arg\,inf}
+\DeclareMathOperator*{\argsup}{arg\,sup}
+
+%%%% References
+\newcommand{\reffig}[1]{Fig.\,\ref{#1}}  
+%\newcommand{\refFig}[1]{Figure\, \ref{#1}} 
+
+%%%% Wraps
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\abs}[1]{\left\lvert#1\right\rvert}
+\newcommand{\scal}[1]{\left\langle#1\right\rangle}
+
+%%%% Probability
+\newcommand{\PP}{\ensuremath{\mathbb{P}}}
+\newcommand{\E}{\ensuremath{\mathbb{E}}}
+
+%%%% Review
+\newcommand{\red}[1]{\textcolor{red}{#1}}
+\newcommand{\blue}[1]{\textcolor{blue}{#1}}
+\definecolor{dgreen}{rgb}{0.0, 0.5, 0.0}
+\newcommand{\green}[1]{\textcolor{dgreen}{#1}}
+
+%%%% Miscellaneous
+\newcommand{\spc}{\ensuremath{\,\,}}	% Logical formula separator
+
+%%%% Environments
+\makeatletter
+\newcommand{\subalign}[1]{%
+	\vcenter{%
+		\Let@ \restore@math@cr \default@tag
+		\baselineskip\fontdimen10 \scriptfont\tw@
+		\advance\baselineskip\fontdimen12 \scriptfont\tw@
+		\lineskip\thr@@\fontdimen8 \scriptfont\thr@@
+		\lineskiplimit\lineskip
+		\ialign{\hfil$\m@th\scriptstyle##$&$\m@th\scriptstyle{}##$\crcr
+			#1\crcr
+		}%
+	}
+}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+
+%------------------- Here goes the information for the title page-------------------
+
+\title{A Q-learning predictive control scheme with guaranteed stability} 
+\docID{Manuscript Submission No.: EJCON\_2019\_279}
+\author{Lukas Beckenbach, Pavel Osinenko, Stefan Streif}
+
+% to remove date from title uncomment the below line
+%\date{}
+
+
+\begin{document}
+\maketitle
+
+\section*{Summary}
+The authors would like to thank the Senior Editor and the Reviewers for a thorough analysis of the submitted work as well as precise and constructive comments which helped better organize and polish the manuscript.
+
+%-------------------Here goes a brief description of major changes as bullet points-------------------
+
+The contributions were expressed more clearly throughout the manuscript via:
+\begin{itemize}[noitemsep,topsep=0pt]
+	\item a reworked abstract which motivates the use of model-based Q-learning in MPC and vice versa,
+	\item an extended introduction to stress the model-based nature of the approach,
+	\item an extended literature review to elaborate on closed-stability issues and smoothen the transition to the proposed approach, 
+	\item a clearer distinction between the optimality and the stability aspect of the proposed approach,
+	\item inclusion of a feasibility inspection to complete the (stability) analysis of the scheme,
+	\item an elaboration of possible variations of the overall procedure as well as the update objective for the approximation parameters involved in the scheme. 
+\end{itemize}
+
+For the reworked manuscript, the authors have extended the analysis and discussions to address all comments of the Senior Editor and the reviewers. 
+In particular, the motivation for the proposed approach has been elaborated on to stress the closed-loop stability focus of the current work, which is still an open topic in online learning even in case the model is known perfectly. 
+The proposed approach exploits the possibility to encode the optimal control in the optimal finite-horizon cost making the approach motivated by the optimality aspect of finite-horizon predictive controllers. 
+However, one prerequisite for this setting is perfect approximation of the Q-function, which is impractical and hence requires certain modifications of the learning and control computations in terms of constraints. 
+At this point, stability of the origin under the scheme is analyzed taking into account that a thorough closed-loop stability analysis under explicit use of parameters is usually omitted in the literature, that assumes the model to be known. 
+To guarantee that there exists constraint satisfying parameters along the trajectory, a feasibility analysis has been added. 
+% uncomment the next line of enumeration is not required for table of contents
+%\setcounter{secnumdepth}{0}
+
+All ``major'' changes to the manuscript according to the concerns of the Senior Editor and the reviewer have been highlighted in blue. 
+
+% uncomment the next line if table of contents is required
+%\tableofcontents
+
+%-------------------Section for addressing the Editor's review comments-------------------
+\section*{Response to the Editor's Report}
+
+% when numbering for the comments are required, pass these numbers as arguments to the comment environment as shown below. When the numberings are not required, skip the arguments and use only \begin{comment} ...text \end{comment}
+\begin{comment}%[1]
+Both reviewers have pointed out that the motivation for the paper is not entirely clear, since there is no plant-model mismatch in the proposed papers, whereas Q-learning assumes that there is plant-model mismatch. Please address this point carefully. They have a number of further, more specific comments - please address these as best as possible. 
+\end{comment}
+
+
+\begin{reply}
+	We thank the Senior Editor and the reviewers for highlighting this important aspect. 
+	The abstract, introduction and intermediate paragraphs of the manuscript have been reworked accordingly to stress the model-based nature of the proposed approach. 
+	The review of present literature analyzes in Sec. 2.1 has been extended to depict the necessity of a closed-loop stability analysis even for the case the model is known perfectly. 
+	Even in this case, closed-loop stability issues may arise under the explicit use of approximations as required properties of the (parameterized) approximant are commonly left unchecked and the depicted procedures \eg policy iteration, are executed somewhat incautiously. 
+\end{reply}
+
+
+
+
+%-------------------Section for addressing the Reviewers' review comments-------------------
+\section*{Response to Reviewer 1}
+% example of a comment without numbering
+\begin{comment}[1]
+	I have a philosophical question regarding the proposed work. The mathematical developments suggest that the proposed approach requires deterministic dynamics (e.g. equations (18)) and the exact knowledge of these dynamics via the model f (e.g. equations (19), (24)). The proposed theory appears to assume a perfect match between the model and the real system trajectories. In that context I don’t fully understand the need to adapt the parameters of the MPC scheme, apart from obtaining a better approximation of the $\infty$-horizon problem with a limited NMPC horizon. It would strengthen the paper to explain clearly in the abstract / introduction what is the motivation for the proposed method.
+\end{comment}
+
+
+\begin{reply}
+	Aside stability in online learning, the current work also tackles the performance of MPC, which, despite full knowledge of the dynamics, cannot be stated definitely in advance. 
+	Though there are certain research results on bounding the infinite-horizon cost under the predictive controller (refer to \eg \cite{Gruene2008,Gruene2009,Gruene2012}), a precise a priori evaluation of the performance is usually not possible without any further computation and assumptions as \eg the asymptotic controllability \cite{Gruene2009,Reble2011}. 
+	A clear, motivating statement has been added to the abstract and the introduction has been extended accordingly.
+\end{reply}
+
+
+\begin{comment}[2]
+	It would be good to specify - at the latest in the abstract - that the discussion is centered around nominal stability (i.e. closed-loop stability assuming that the MPC scheme model matches perfectly the real dynamics).
+\end{comment}
+
+
+\begin{reply}
+	The aspect of nominal stability has been added to the abstract accordingly.
+\end{reply}
+
+
+\begin{comment}[3]
+ 	The notation is fairly heavy. While the mathematical discussion is clearly involved and may warrant complex notations, generally speaking the authors could think whether it is possible to minimize the syntaxic complexity of the equations.
+\end{comment}
+
+
+\begin{reply}
+	In order to avoid false relations, an extensive notation is needed unfortunately. However, where it was possible, syntax complexity has been reduced. 
+	For example, the subindex ``$\infty$'', that has been used to represent association with the infinite-horizon problem, is dropped as no specific subindex for a finite-horizon problem associated value or function is used. 
+\end{reply}
+
+
+\begin{comment}[4]
+	The text has some grammatical mistakes. A very thorough revision of the text would be useful to eliminate them.
+\end{comment}
+
+
+\begin{reply}
+	The manuscript has been thoroughly checked for grammar and language. 
+\end{reply}
+
+
+\begin{comment}[5]
+	The proposed setup uses a time-varying stage cost (equ. (16), parameters $\theta_k(i)$), whereby the stage cost parameters (presumably) vary according to Q-learning. The authors do not seem to explain why this setup is needed (as opposed to using a constant parameter over the prediction horizon). I presume the motivation is to make the NMPC policy/cost evolution coincide with the one of the RL scheme (evolution of the parameters), and therefore make it easier to study the resulting closed-loop stability. Can the authors explain/comment on that? And also comment on the difficulty of establishing similar results if the parameters are held constant over the NMPC horizon? It is not obvious to the reader how difficult the stability of the latter approaches is to prove.
+\end{comment}
+
+
+\begin{reply}
+	We thank the reviewer in pointing out this aspect. 
+	Much effort has been done in evaluating and bounding the infinite-horizon cost under the MPC control law, i.e., its performance (see \eg \cite{Gruene2008,Gruene2009,Reble2011,Gruene2012}). 
+	The motivation of the presented setup arises from the fact that such bounds for the performance of MPC cannot be addressed explicitly in a direct way \eg one only knows that in the unconstrained terminal state case the cost converges to the infinite-horizon optimal one for the horizon limiting to infinity. 
+	This means, further computations using, e.g., an asymptotic controllability assumption (refer to \eg \cite{Gruene2009}), are needed to evaluate the performance. 
+	According to Lemma 1 of the current work, however, it could be possible to explicitly encode the optimal controller (yielding the optimal infinite-horizon cost) into the finite-horizon optimization problem. 
+	Hence, ideally, the same parameter should be utilized over the prediction horizon. 
+	However, similarly to the minimizer of a single Q-function approximant, the minimizer of the finite-horizon problem need not be stabilizing, in general, under approximation. 
+	Due to the constraints incorporated in the predictive control optimization and those of the critic, feasibility issues may arise if the parameters are held constant over the horizon. 
+	Therefore, for generality, a variable parameter set is used -– a feasibility analysis and a discussion on the commented topic has been added accordingly (see Sec. 2.2 and 3.1). 
+\end{reply}
+
+
+\begin{comment}[6]
+ 	The control law(s) $\tilde{\kappa}_{\infty}(x)$ are presumably functions of $\theta$, as they are obtained from (12). Making this dependency explicitly clear in the notation would be helpful for the read, in my opinion.
+\end{comment}
+
+\begin{reply}
+	The dependence of the approximate controller on the parameter vector $\theta$ has now been explicitly stated wherever it is demanded.
+\end{reply}
+
+
+\begin{comment}[7]
+	In Eqn. (14), the cost accumulation is running over $x_{k,\dotsc,\infty}$. However, the sequence provided by $\mathbf{x}_k$ is limited in time. Where are the remaining $x_{k+N,\dotsc,\infty}$ coming from?
+\end{comment}
+
+\begin{reply}
+	Given the states $\{x_k,\dotsc,x_{k+N-1}\}$ of $\mathbf{x}_k$, the subsequent state sequences -- which are independent from one another, indicated by ``forall'' -- follow from applying the control policies $\{\kappa_{k+i}(\cdot)\}$ in system (1). This has been added accordingly.
+\end{reply}
+
+
+\begin{comment}[8]
+	It is not fully clear where the sequence $\mathbf{x}_k=\{x_k,...,x_{k+N-1}\} $ is coming from. Presumably, Lemma 1 should have a $\forall \mathbf{x}_k$?
+\end{comment}
+
+\begin{reply}
+	The obtained result of Lemma 1 holds for all sequences $\mathbf{x}_k$ (whose elements need not be related to one another), i.e., $\forall \mathbf{x}_k$. 
+\end{reply}
+
+
+\begin{comment}[9]
+	The statement ``For the update . . . is analysed separately'' (pp. 13 in the end – 14 in the beginning) is not very easy to grasp (though I believe I got it after a while), and arguably quite important for the remaining of the paper. Can you clarify a bit? E.g. at this stage of the paper, I think it could be useful to make a schematic or at least a very clear description of the learning procedure that is envisioned, such as ``what policy is used on the real system'', and how the different expressions are evaluated.
+\end{comment}
+
+\begin{reply}
+	The learning procedure is divided into two available cases: one, in which the parameter sequence is updated based on the control sequence of the previous time step (and corresponding state sequence starting at the current state) and the other, where first the optimal control sequence is computed while the parameter update is based thereon and on the corresponding optimal state sequence. 
+	That is, only the available data, i.e., state-input pairs, for parameter updating in the temporal difference are distinct for either case. 
+	To elaborate on this matter, a diagram depicting both cases has been added in Fig. 1 and the preceding discussion has been extended. 
+	In the progress of the review, the analysis of the (Critic-Actor) variant has been omitted due to readability of the work and to prevent deceptive interpretations. 
+	However, the procedure of the analysis is analogous to that of the (Actor-Critic) variant, while only other state-input values are used in the critic. 
+	In the light of the reviewer’s comment and to avoid loosing respective content, the differences between both approaches have been elaborated on at the beginning of Sec. 3 and then again before the discussion in Sec. 3.5, commenting on the changes of the analysis and the corresponding stability result for the other case. 
+\end{reply}
+
+
+\begin{comment}[10]
+	The parameter sequence $\theta_k(i)$ does not seem to be clearly defined alongside (16). From the context, one expects it to evolve through Q-learning, but it would be helpful to clearly state how. As stated now, it is believable that $\theta_k(i)$ is adjusted based on the MPC predicted trajectories themselves, in which case their trajectories appear to be implicit, as they both depend on and influence the state-input trajectories selected by the NMPC scheme. If that is the case, the authors could comment on that.
+\end{comment}
+
+\begin{reply}
+	In online learning, the parameter update occurs using solely the values of the online trajectory taken throughout the (control) process. 
+	The parameter sequence is updated explicitly in dependence on the previous parameters and the state-input pairs along the prediction horizon. 
+	Naturally, an interdependence occurs in that the parameters influence the trajectory and vice versa. 
+	The newly added diagram in Fig. 1 aims to illustrate the update dependencies of the control and parameter sequences. 
+	Then in (16) ((15) in the reworked manuscript), the parameters $\theta_k(i)$ influence the optimal control sequence $\mathbf{u}_k^Q$, while simultaneously being influenced by the latest control sequence $\mathbf{u}_{k-1}^Q$ which in turn are affected by $\theta_{k-1}(i)$. 
+	This interdependence becomes apparent in the critic, in particular the temporal difference. 
+\end{reply}
+
+
+\begin{comment}[11]
+	Discussion 3.3 seems interesting, but it is difficult to follow the argument without conjecturing on the intended meaning. It would be useful to take some more space and expose very clearly the message.
+\end{comment}
+
+\begin{reply}
+	The addressed discussion in Sec. 3.3 (now 3.5) has been modified and its desired content has been elaborated on accordingly. 
+	A short summary of the motivation and the subsequent analysis is given and some differences to standard analyzes in the field of RL \eg bypassing the necessity of convergence of the parameters for stability, are briefly commented on. 
+\end{reply}
+
+
+\begin{comment}[12]
+	The general idea of parametrizing the cost function of an NMPC scheme and adapting its parameters via Q-learning methods has been described in detail for generic Economic Nonlinear Model Predictive Control schemes in ``Data-driven Economic NMPC using Reinforcement Learning'' (Transaction on Automatic Control 2019), including the specific assumptions needed to be able to do that when the NMPC model does not match the real dynamics. These ideas are additionally linked to the stability theory of Economic NMPC (where no assumption is made on the reward function) which could be useful to generalise the results presented here. The conference paper ``Practical Reinforcement Learning of Stabilizing Economic MPC'' (ECC 2019) discusses similar ideas. These two papers should be cited by the proposed contribution.
+\end{comment}
+
+\begin{reply}
+	The approach in the works mentioned by the reviewer tackle economic MPC combined with Reinforcement Learning in a MDP environment. There, conversely to the current work, the Q-function is approximated using a finite-horizon (E)NMPC cost as basis while in the current setup, the MPC cost is constructed using Q-function approximations. Although the parameter update, that corresponds to the cost ``rotation'' and adjust the stage cost, is given through a commonly used gradient-based update rule, a parameterized constraint function $h_{\theta}$ is involved in the calculation, which therefore influences the subsequent parameters as to take state and input constraints into account. 
+	A more similar setting to the critic of the current work can be found, however, in (8) of ``Practical Reinforcement Learning of Stabilizing Economic MPC'' (ECC 2019), where properties of the Q-function e.g. positive-definiteness, are explicitly enforced and the critic is expressed as an optimization problem. 
+	As commonly done in ENMPC, stability can be achieved by incorporating the concept of strict dissipativity, as utilized in ``Data-driven Economic NMPC using Reinforcement Learning'' (Transaction on Automatic Control 2019). In the current work, on the contrary, stability is enforced by means of a terminal set constraint instead. 
+	Both papers have been cited in the reworked manuscript accordingly. 
+	Lastly, it should be mentioned that the optimal policy can be recovered, due to Lemma 1 of the manuscript, if learning of the Q-function approximant, which could be performed model-free, takes place without parameter constraints and the parameterized architecture perfectly approximates the Q-function \eg converged iteration. 
+	This entails for erroneous models that constraints similar to those of the works mentioned by the reviewer could be employed throughout such learning process -- we thank the reviewer for commenting on this aspect. 
+\end{reply}
+
+
+
+\section*{Response to Reviewer 2}
+
+\begin{comment}[1]
+	My main concern is related to the way the paper is presented, which I consider to be misleading. The authors somehow claim to give rigorousness and propose a stabilizing framework for Q-learning. However, Q-learning is a model-free approach, and that is also the reason why it is difficult (or not possible) to provide stabilizing guarantees in the general case. The authors assume perfect knowledge of the model. Under model uncertainty, the stability guarantees are not valid anymore. This means that the “learning” component is only related to increase performance, as the authors also say. But if the model is perfectly known, the only possible improvement with respect to an MPC approach is to have a better approximation of the infinite horizon problem. While the authors mention most of these aspects, e.g. in the conclusion, it is in my opinion not clear at all that the merit proposed method is basically a better approximation of the infinite horizon problem while guaranteeing stability. This should be done much clearer from the very beginning of the paper.
+\end{comment}
+
+\begin{reply}
+	The authors thank the reviewer for addressing this matter. 
+	The learning component of the current work tackles the issue of dealing with a system (1), as opposed to finite state-action space MDPs, for which Q-learning has been developed. While in MDPs, Q-learning may assume a look-up table (as mentioned in \cite{Watkins1992}) to save and also update performance information that is collected while progressing through the MDP, infinite-dimensional problems require e.g. NNs, for an approximate evaluation. 
+	However, in the latter case as well as in deterministic systems of the form (1), the entire state and input space for the Q-function approximation update is needed (this was also mentioned in a recent publication \cite{Wei2017b}). 
+	To circumvent this issue, ``behavior'' samples are collected, which in general leads to a control offset at certain states and inputs not captured by the samples -- even in the case of model-based adaptation, in which ``infinite'' information can be generated to train the NN, learning commonly takes place over finite samples. 
+	It is precisely this loss of information which leads to stability issues, in particular in online learning, which is tackled in the current work. 
+	Simultaneously, incorporating the Q-function into the MPC cost is observed to reduce the infinite-horizon cost in certain cases (please refer to the simulation study), even though restriction on the learning part are taken into account. 
+	To clarify these aspects, the introduction has been extended. 
+	Furthermore, the motivation of enhancing the MPC performance has been picked up in several places in the manuscript while also stressing the primary need to ensure closed-loop stability under approximation. 
+\end{reply}
+
+\begin{comment}[2]
+	Based on the previous point, one could question whether the provided numerical example actually shows the merit of the approach. In my opinion, a non-conclusive test for different initial conditions is not really showing if the approach is working as intended. I suggest that the authors show in the example that the learning part actually works -- making a better approximation of the infinite horizon cost.
+\end{comment}
+
+\begin{reply}
+	The authors concur with the reviewer's concern and approve that further insights on this particular approach are required. 
+	Though the approach is inspired by the desire to improve a base MPC scheme, the parameter constraint, which are required to provide stability of the learning scheme, may harm the performance. 
+	There is unfortunately no guarantee that the infinite-horizon cost can be reduced solely by adjustment of the parameters. 
+	This is mainly due to the fact that convergence results may become invalid under the presented constraints, noting again that for unconstrained updating global properties of the Q-function may be lost under approximation. 
+	Only in the case, the Q-function can be captured perfectly by the approximation, the cost can be reduced to the infinite-horizon optimal one. 
+	The example utilizes such basis functions in the regressor which ease constraining the parameters such that the approximant is positive-definite for the entire space. 
+	This choice may additionally decrease the approximation quality of the Q-function -- a more ``sophisticated'' set of basis functions however amounts to inspect global properties of the regressor in more detail and to find the parameter space which yields the desired property of the Q-function approximant. 
+	Despite these restrictions, the simulations for distinct initial states reveal that the presented setup could reduce stabilization cost by some margin, which can be regarded as proof of concept. 
+\end{reply}
+
+
+\begin{comment}[3]
+	The main novelty of the paper is the additional condition on the parameters $\theta$ of the Q-function approximation that guarantee the desired descent condition. Is it guaranteed that such condition can be satisfied? Under which conditions does this occur? Is recursively feasibility guaranteed? In my opinion, such questions should be included in the stability analysis for it to be complete.
+\end{comment}
+
+\begin{reply}
+	To complete the stability analysis, a feasibility analysis has been added to one particular setting (Actor-Critic), while a full analysis of the (Critic-Actor) variant has been omitted for readability and clarity of the work. 
+	Respective results for the later variant are discussed at various places in the manuscript (beginning of Sec. 3, before Sec. 3.5), specifically pointing out the differences to the presented results (please also refer to the answers of Comment 9 to Reviewer 1). 
+	For that matter, a technical Assumption 4 has been added containing information of former Remark 3 of the previous submission. 
+	The assumption does not disrupt or invalidate the stability analysis or the simulation results (it should be remarked that the lower bound on the parameters in the simulation study included the specified lower bounding vector – a strict inequality was mistakenly given). 
+	In providing the feasibility analysis, it could also be pointed out why the approximants over the prediction horizon do not use the same parameters, which was commented on by Reviewer 1 (please refer to Comment 5). 
+	The key of the feasibility analysis is to utilize the current parameter sequence as feasible solution to the critic, while the last parameter vector $\theta(N-1)$ is associated with the decay of the local LF. There, it must be guaranteed that the Q-function approximant may achieve the necessary inequality, which is satisfied by the design of the regressor $\varphi$ according to the mild Assumption 4. 
+\end{reply}
+
+
+\begin{comment}[4]
+	Adding an additional constraint to guarantee the descent property has been extensively studied also in the framework of classical MPC approaches, for example, under the name of ``contractive MPC'' (Kothare \& Morari, IEEE TAC 2000) or Lyapunov-based MPC (Christofides et al.). It looks like the proposed scheme is very related to those. What are the main differences or merits of the proposed approach?
+\end{comment}
+
+\begin{reply}
+	The constraint on the actor is only one particular option to provide a LF of MPC. Yet, for it to work in the presented scheme, constraints in the critic must be added. Similarly, once another approach is taken e.g. through demanding contraction, other restrictions arise. The constraints of the critic, in particular Eq. (19), resembles a Lyapunov-based approach, in which the optimal input is enforced to satisfy a decay condition of a known LF. 
+	Here, however, it is only required that stack of Q-function approximants decays over time (for a fixed sequence of states and inputs only) as opposed to, e.g., an individual decay of each approximant over time, or demanding the control sequence to satisfy some known decay of a (global) LF. 
+	%To evaluate whether the presented setup in fact delivers merits, one needs to establish parameter conditions for the other cases analogously, which has not been the focus of the current work. 
+	A respective elaboration on the topics addressed by the reviewer has been added after Eq. (19). 
+\end{reply}
+
+
+\begin{comment}[5]
+	The authors also claim that it is possible to use past state and input sequences. How would this work in more detail?
+\end{comment}
+
+\begin{reply}
+	The update objective of the critic has been elaborated on. 
+	It now includes a specific depiction of the cases where past sequence values are stored in a buffer and may be used for the update (please refer to Sec. 3.1 of the reworked manuscript). 
+\end{reply}
+
+
+\begin{comment}[6]
+	The parametrization of the Q function approximation in (9) is linear on the parameters $\theta$. Why is this necessary? In fact, many Q-learning approaches take advantage of nonlinear parametrizations, in the form, for example, of neural networks.
+\end{comment}
+
+\begin{reply}
+	Using approximation structures in the form of (8) (presumably, instead of (9)) is fairly standard in ADP and Q-learning literature, starting, e.g., with the works \cite{Sutton1988,Tsitsiklis1997,Boyan1999}, up to date with \cite{Lewis2009,Luo2016}. 
+	Forms of deep neural nets are possible and have been used in recent publications \cite{Wei2017b,Li2019}, but are omitted to avoid a cumbersome notation.  
+	%Starting with e.g. Sutton88, Tsitsiklis 97,Boyan99, up to Lewis09 and Luo16 etc., single layer NN with linear parameter dependence have been used ever since in the context of ADP and Q-learning. 
+	%Though one may assume a ``deep'' neural net, which the presented case even is sometimes referred to \red{cite}, no distinct benefit for the analysis is acquired. 
+	%\red{Bib include}
+\end{reply}
+
+
+\begin{comment}[7]
+	Lines 149 and 151 talk about F(x). I think this refers to the terminal cost that is denoted.
+\end{comment}
+
+\begin{reply}
+	Has been corrected accordingly. 
+\end{reply}
+
+
+\begin{comment}[8]
+Typos: 
+\begin{itemize}
+\item Line 316: ``Appear in both side'' $\rightarrow$ both sides
+\item Line 326 ``analyzes'' $\rightarrow$ analysis
+\item Line 415: Using the constraint (19), is holds ashould be it
+\item Line 546: ``It should to be pointed out''
+\end{itemize}
+\end{comment}
+
+\begin{reply}
+	All addressed typos have been corrected and the manuscript has been thoroughly checked for any further errors. 
+\end{reply}
+
+
+
+
+%\section{Response to Reviewer 3}
+%
+%\begin{comment}
+%Three substantial reviews have been received. Overall, they are in agreement
+%that the proposed technique warrants publication. However, they highlight a
+%number of editorial and technical points that require further attention.
+%\end{comment}
+%
+%
+%\begin{reply}
+%	We thank the editor for the evaluation of the paper and the valuable feedback. We revised the manuscript according to your and the reviewers' suggestions, putting additional emphasis on the novel aspects and resulting MPC formulation.
+%\end{reply}
+
+%-------------------Section for including list of changes-------------------
+
+%\section{List of Changes}
+%Please find a list of main changes below. The list is roughly ordered by the position of the changes in the manuscript.
+%
+%\red{Please change the enumeration and structure according to your manuscripts.}
+%\begin{enumerate}[label=\Roman*]
+%	\item Introduction
+%		\begin{enumerate}
+%			\item Modified the introduction highlighting the differences between \cite{ESTERHUIZEN_2016} and our approach.
+%			\item Reworked the outline w.r.t. new structure.			
+%		\end{enumerate}
+%	\item Methods
+%	\begin{enumerate}
+%		\item Added a remark clarifying and discussing Assumption 4 and simplified the statement for $Z_{\infty}$.
+%		\item Added comment on choice and design of PRS (small and aligned with constraints) and for the specific choice in the example.			
+%	\end{enumerate}
+%	\item Results and Discussions
+%	\begin{enumerate}
+%		\item Added a comment stating the required online computation times in the example and briefly discussing increased computational demand under different choices of PRS.		
+%	\end{enumerate}	
+%\end{enumerate}
+
+
+
+%-------------------include any references-------------------
+\appendix
+\renewcommand{\thesection}{\Alph{section})}
+%define the style used for references
+\bibliographystyle{IEEEtran}
+% include the bib file
+\bibliography{bibliography}
+
+%-------------------include appendix if required-------------------
+%\section{Appendix}
+%\subsection*{Plant (Lactuca sativa)-Larvae (Hermetia Illucens) model Parameters}
+%\begin{tabular}{|c|c|c|c|}
+%	\hline
+%	$\alpha$ &     $1/k1$     & \num{1.4468e-07} & $[s^{-1}]$ \\ \hline
+%	$\beta$  & $k_4/(k_6k_7)$ & \num{1.6075e-05} & $[{kgs}^{-1}]$ \\ \hline
+%	$\delta$ & $\eta_1\beta$  & \num{5.1440e-06} & $[{kgs}^{-1}]$ \\ \hline
+%	$\gamma$ &     $1/k2$     & \num{3.8580e-07} & $[s^{-1}]$ \\ \hline
+%\end{tabular} 
+%
+%\subsection*{Larvae (Hermetia Illucens)-Fish (Oreochromis niloticus) model Parameters}
+%\begin{tabular}{|c|c|c|c|}
+%	\hline 
+%	$\alpha$ &    $1/k2$     & \num{3.8580e-07} & $[s^{-1}]$ \\ \hline
+%	$\beta$  & $k5/(k_7k_8)$ & \num{0.0030} & $[{kgs}^{-1}]$ \\ \hline
+%	$\delta$ & $\eta_2\beta$ & \num{0.0018} & $[{kgs}^{-1}]$ \\ \hline
+%	$\gamma$ &    $1/k3$     & \num{5.1440e-08} & $[s^{-1}]$ \\ \hline
+%\end{tabular} 
+
+
+\end{document}

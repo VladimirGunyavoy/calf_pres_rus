@@ -1,0 +1,211 @@
+\begin{thebibliography}{10}
+
+\bibitem{Abbasi2017-backstepping}
+W.~Abbasi, F.~Ur~Rehman, and I.~Shah.
+\newblock Backstepping based nonlinear adaptive control for the extended
+  nonholonomic double integrator.
+\newblock {\em Kybernetika}, 53(4):578--594, 2017.
+
+\bibitem{Astolfi1996-discontinuous}
+A.~Astolfi.
+\newblock Discontinuous control of nonholonomic systems.
+\newblock {\em Systems \& Control Letters}, 27(1):37--45, 1996.
+
+\bibitem{Aastrom2013-adaptive}
+K.~J. {\AA}str{\"o}m and B.~Wittenmark.
+\newblock {\em Adaptive Control}.
+\newblock Courier Corporation, 2013.
+
+\bibitem{Baier2012-linear}
+R.~Baier, L.~Gr{\"u}ne, and S.~Hafstein.
+\newblock Linear programming based {L}yapunov function computation for
+  differential inclusions.
+\newblock {\em Discrete and Continuous Dynamical Systems-Series B},
+  17(1):33--56, 2012.
+
+\bibitem{Baier2014-num-CLF}
+R.~Baier and S.~Hafstein.
+\newblock Numerical computation of control {L}yapunov functions in the sense of
+  generalized gradients.
+\newblock In {\em Proceedings of the 21st International Symposium on
+  Mathematical Theory of Networks and Systems}, pages 1173--1180, 2014.
+
+\bibitem{Bianchini2018-merging}
+F.~Bianchini, F.~Fabiani, and S.~Grammatico.
+\newblock On merging constraint and optimal control-{L}yapunov functions.
+\newblock In {\em 2018 IEEE Conference on Decision and Control (CDC)}, pages
+  2328--2333. IEEE, 2018.
+
+\bibitem{Bloch1996-stabilization}
+A.~Bloch and S.~Drakunov.
+\newblock Stabilization and tracking in the nonholonomic integrator via sliding
+  modes.
+\newblock {\em Systems \& Control Letters}, 29(2):91--99, 1996.
+
+\bibitem{blondel2009-unsolved}
+V.~Blondel and A.~Megretski.
+\newblock {\em Unsolved problems in mathematical systems and control theory}.
+\newblock Princeton University Press, 2009.
+
+\bibitem{Braun2017-SH-stabilization-Dini-aim}
+P.~Braun, L.~Gr{\"u}ne, and C.~Kellett.
+\newblock Feedback design using nonsmooth control {L}yapunov functions: A
+  numerical case study for the nonholonomic integrator.
+\newblock In {\em Proceedings of the 56th IEEE Conference on Decision and
+  Control}, 2017.
+
+\bibitem{Brockett1983-stabilization}
+R.~Brockett.
+\newblock Asymptotic stability and feedback stabilization.
+\newblock {\em Differential geometric control theory}, 27(1):181--191, 1983.
+
+\bibitem{Clarke2004-lyapunov}
+F.~Clarke.
+\newblock Lyapunov functions and feedback in nonlinear control.
+\newblock In {\em Optimal control, stabilization and nonsmooth analysis}, pages
+  267--282. Springer, 2004.
+
+\bibitem{Clarke2011-discont-stabilization}
+F.~Clarke.
+\newblock Lyapunov functions and discontinuous stabilizing feedback.
+\newblock {\em {A}nnual {R}eviews in {C}ontrol}, 35(1):13--33, 2011.
+
+\bibitem{Clarke1997-stabilization}
+F.~Clarke, Y.~Ledyaev, E.~Sontag, and A.~Subbotin.
+\newblock Asymptotic controllability implies feedback stabilization.
+\newblock {\em IEEE Transactions on Automatic Control}, 42(10):1394--1407,
+  1997.
+
+\bibitem{Clarke2008-nonsmooth-analys}
+F.~Clarke, Y.~Ledyaev, R.~Stern, and P.~Wolenski.
+\newblock {\em Nonsmooth Analysis and Control Theory}, volume 178.
+\newblock Springer Science \& Business Media, 2008.
+
+\bibitem{Clarke2009-slid-mode-stab}
+F.~Clarke and R.~Vinter.
+\newblock Stability analysis of sliding-mode feedback control.
+\newblock {\em {C}ontrol and {C}ybernetics}, 4(38):1169--1192, 2009.
+
+\bibitem{Cortes2008-discont-dyn-sys}
+J.~Cortes.
+\newblock Discontinuous dynamical systems.
+\newblock {\em IEEE Control Systems Magazine}, 28(3):36--73, 2008.
+
+\bibitem{delaPena2008-lyapunov}
+D.~M. de~la Pe{\~n}a and P.~D. Christofides.
+\newblock Lyapunov-based model predictive control of nonlinear systems subject
+  to data losses.
+\newblock {\em IEEE Transactions on Automatic Control}, 53(9):2076--2089, 2008.
+
+\bibitem{Filippov2013-discont-dyn-sys}
+A.~Filippov.
+\newblock {\em Differential {E}quations with {D}iscontinuous {R}ighthand
+  {S}ides: {C}ontrol {S}ystems}.
+\newblock Springer Science \& Business Media, 1988.
+
+\bibitem{Fontes2003-opt-ctrl-discont}
+F.~Fontes.
+\newblock Discontinuous feedbacks, discontinuous optimal controls, and
+  continuous-time model predictive control.
+\newblock {\em International Journal of Robust and Nonlinear Control},
+  13(3-4):191--209, 2003.
+
+\bibitem{Gao2014-descriptive}
+S.~Gao.
+\newblock Descriptive control theory: {A} proposal.
+\newblock {\em CoRR}, abs/1409.3560, 2014.
+
+\bibitem{Giesl2015-review}
+P.~Giesl and S.~Hafstein.
+\newblock Review on computational methods for {L}yapunov functions.
+\newblock {\em Discrete and Continuous Dynamical Systems-Series B},
+  20(8):2291--2331, 2015.
+
+\bibitem{Kellett2004-Dini-aim}
+C.~Kellett, H.~Shim, and A.~Teel.
+\newblock Further results on robustness of (possibly discontinuous) sample and
+  hold feedback.
+\newblock {\em IEEE Transactions on Automatic Control}, 49(7):1081--1089, 2004.
+
+\bibitem{Kellett2000-Dini-aim}
+C.~Kellett and A.~Teel.
+\newblock Uniform asymptotic controllability to a set implies locally
+  {L}ipschitz control-{L}yapunov function.
+\newblock In {\em Proceedings of the 39th IEEE Conference on Decision and
+  Control}, volume~4, pages 3994--3999, 2000.
+
+\bibitem{Khalil2002-nonlin-sys}
+H.~Khalil.
+\newblock {\em Nonlinear {S}ystems}.
+\newblock Prentice-Hall. 3nd edition, 2002.
+
+\bibitem{Ledyaev1997-stabilization-meas-err}
+Y.~S. Ledyaev and E.~Sontag.
+\newblock A remark on robust stabilization of general asymptotically
+  controllable systems.
+\newblock In {\em Proceedings of Conference on Information Sciences and
+  Systems, Johns Hopkins, Baltimore}, volume 246, page 251, 1997.
+
+\bibitem{Leith2000-survey}
+D.~Leith and W.~Leithead.
+\newblock Survey of gain-scheduling analysis and design.
+\newblock {\em International Journal of Control}, 73(11):1001--1025, 2000.
+
+\bibitem{Lemarechal1997-practical}
+C.~Lemar{\'e}chal and C.~Sagastiz{\'a}bal.
+\newblock Practical aspects of the {M}oreau--{Y}osida regularization:
+  Theoretical preliminaries.
+\newblock {\em SIAM Journal on Optimization}, 7(2):367--385, 1997.
+
+\bibitem{Malisoff2009-constructing-strict-LF}
+M.~Malisoff and F.~Mazenc.
+\newblock {\em Constructions of strict {L}yapunov functions}.
+\newblock Springer Science \& Business Media, 2009.
+
+\bibitem{Matsumoto2015-position}
+R.~Matsumoto, H.~Nakamura, Y.~Satoh, and S.~Kimura.
+\newblock Position control of two-wheeled mobile robot via semiconcave function
+  backstepping.
+\newblock In {\em IEEE Conference on Control Applications (CCA)}, pages
+  882--887, 2015.
+
+\bibitem{Morin1999-design}
+P.~Morin, J.B. Pomet, and C.~Samson.
+\newblock Design of homogeneous time-varying stabilizing control laws for
+  driftless controllable systems via oscillatory approximation of lie brackets
+  in closed loop.
+\newblock {\em SIAM Journal on Control and Optimization}, 38(1):22--49, 1999.
+
+\bibitem{Osinenko2018-practical-SH}
+P.~Osinenko, L.~Beckenbach, and S.~Streif.
+\newblock Practical sample-and-hold stabilization of nonlinear systems under
+  approximate optimizers.
+\newblock {\em IEEE Control Systems Letters (L-CSS)}, 2(4):569--574, 2018.
+
+\bibitem{Pascoal2002-practical}
+A.~Pascoal and A.~Aguiar.
+\newblock Practical stabilization of the extended nonholonomic double
+  integrator.
+\newblock {\em Proc. 10th Mediterranean Conferenceon Control and Automation},
+  2002.
+
+\bibitem{Pomet1992-dyn-stabilization}
+J.-B. Pomet.
+\newblock Explicit design of time-varying stabilizing control laws for a class
+  of controllable systems without drift.
+\newblock {\em Systems \& Control Letters}, 18(2):147--158, 1992.
+
+\bibitem{Sankaranarayanan2009-switched}
+V.~Sankaranarayanan and A.~Mahindrakar.
+\newblock Switched control of a nonholonomic mobile robot.
+\newblock {\em Communications in Nonlinear Science and Numerical Simulation},
+  14(5):2319--2327, 2009.
+
+\bibitem{Sontag1999-stability-disturb}
+E.~Sontag.
+\newblock Stability and stabilization: discontinuities and the effect of
+  disturbances.
+\newblock In {\em Nonlinear {A}nalysis, {D}ifferential {E}quations and
+  {C}ontrol}, pages 551--598. Springer, 1999.
+
+\end{thebibliography}

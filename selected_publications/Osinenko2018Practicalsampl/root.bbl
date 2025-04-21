@@ -1,0 +1,109 @@
+\begin{thebibliography}{10}
+
+\bibitem{Braun2017-SH-stabilization-Dini-aim}
+P.~Braun, L.~Gr{\"u}ne, and C.~Kellett.
+\newblock Feedback design using nonsmooth control lyapunov functions: A
+  numerical case study for the nonholonomic integrator.
+\newblock In {\em Proceedings of the 56th IEEE Conference on Decision and
+  Control}. IEEE, 2017.
+
+\bibitem{Brockett1983-stabilization}
+R.~Brockett.
+\newblock Asymptotic stability and feedback stabilization.
+\newblock {\em Differential geometric control theory}, 27(1):181--191, 1983.
+
+\bibitem{Clarke2011-discont-stabilization}
+F.~Clarke.
+\newblock Lyapunov functions and discontinuous stabilizing feedback.
+\newblock {\em {A}nnual {R}eviews in {C}ontrol}, 35(1):13--33, 2011.
+
+\bibitem{Clarke1997-stabilization}
+F.~Clarke, Y.~Ledyaev, E.~Sontag, and A.~Subbotin.
+\newblock Asymptotic controllability implies feedback stabilization.
+\newblock {\em IEEE Transactions on Automatic Control}, 42(10):1394--1407,
+  1997.
+
+\bibitem{Clarke2008-nonsmooth-analys}
+F.~Clarke, Y.~Ledyaev, R.~Stern, and P.~Wolenski.
+\newblock {\em Nonsmooth Analysis and Control Theory}, volume 178.
+\newblock Springer Science \& Business Media, 2008.
+
+\bibitem{Clarke2009-slid-mode-stab}
+F.~Clarke and R.~Vinter.
+\newblock Stability analysis of sliding-mode feedback control.
+\newblock {\em {C}ontrol and {C}ybernetics}, 4(38):1169--1192, 2009.
+
+\bibitem{Cortes2008-discont-dyn-sys}
+J.~Cortes.
+\newblock Discontinuous dynamical systems.
+\newblock {\em IEEE {C}ontrol {C}ystems}, 28(3), 2008.
+
+\bibitem{Fontes2001-MPC-SH}
+F.~Fontes.
+\newblock A general framework to design stabilizing nonlinear model predictive
+  controllers.
+\newblock {\em Systems \& Control Letters}, 42(2):127--143, 2001.
+
+\bibitem{Fontes2003-opt-ctrl-discont}
+F.~Fontes.
+\newblock Discontinuous feedbacks, discontinuous optimal controls, and
+  continuous-time model predictive control.
+\newblock {\em International Journal of Robust and Nonlinear Control},
+  13(3-4):191--209, 2003.
+
+\bibitem{Gregory1980-subdiff-cont}
+D.~Gregory.
+\newblock Upper semicontinuity of subdifferential mappings.
+\newblock {\em Canadian Mathematical Bulletin}, 23:11--19, 1980.
+
+\bibitem{Kellett2004-Dini-aim}
+C.~Kellett, H~Shim, and A.~Teel.
+\newblock Further results on robustness of (possibly discontinuous) sample and
+  hold feedback.
+\newblock {\em IEEE Transactions on Automatic Control}, 49(7):1081--1089, 2004.
+
+\bibitem{Kellett2000-Dini-aim}
+C.~Kellett and A.~Teel.
+\newblock Uniform asymptotic controllability to a set implies locally
+  {L}ipschitz control-{L}yapunov function.
+\newblock In {\em Proceedings of the 39th IEEE Conference on Decision and
+  Control}, volume~4, pages 3994--3999. IEEE, 2000.
+
+\bibitem{Khalil1996-nonlin-sys}
+H.~Khalil.
+\newblock {\em Nonlinear {S}ystems}.
+\newblock Prentice-Hall. 2nd edition, 1996.
+
+\bibitem{Ledyaev1997-stabilization-meas-err}
+Y.~S. Ledyaev and E.~Sontag.
+\newblock A remark on robust stabilization of general asymptotically
+  controllable systems.
+\newblock In {\em Proc. of Conf. on Information Sciences and Systems, Johns
+  Hopkins, Baltimore}, volume 246, page 251, 1997.
+
+\bibitem{Sontag1990-stabilization-survey}
+E.~Sontag.
+\newblock Feedback stabilization of nonlinear systems.
+\newblock In {\em Robust control of linear systems and nonlinear control},
+  pages 61--81. Springer, 1990.
+
+\bibitem{Sontag1999-stabilization-disturb}
+E.~Sontag.
+\newblock Stability and stabilization: discontinuities and the effect of
+  disturbances.
+\newblock In {\em Nonlinear {A}nalysis, {D}ifferential {E}quations and
+  {C}ontrol}, pages 551--598. Springer, 1999.
+
+\bibitem{Sontag1995-nonsmooth-CLF}
+E.~Sontag and H.~Sussmann.
+\newblock Nonsmooth control-{L}yapunov functions.
+\newblock In {\em Proc. of IEEE Conf. on Decision and Control}, volume~3, pages
+  2799--2805. IEEE, 1995.
+
+\bibitem{Zalinescu2007-subdiff-cont}
+C.~Zalinescu.
+\newblock Continuity properties for the subdifferential and
+  $\varepsilon$-subdifferential of a convex function and its conjugate.
+\newblock {\em Journal of Convex Analysis}, 14(3):479--514, 2007.
+
+\end{thebibliography}

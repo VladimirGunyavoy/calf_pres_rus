@@ -1,0 +1,99 @@
+@inproceedings{lenz15deep,
+  title={DeepMPC: Learning Deep Latent Features for Model Predictive Control},
+  author={I. Lenz and Ross A. Knepper and A. Saxena},
+  booktitle={Robotics: Science and Systems},
+  year={2015}
+}
+@ARTICLE{Zanon2021safe,
+  author={Zanon, Mario and Gros, Sebastien},
+  journal={IEEE Transactions on Automatic Control}, 
+  title={Safe Reinforcement Learning Using Robust MPC}, 
+  year={2021},
+  volume={66},
+  number={8},
+  pages={3638-3652},
+  doi={10.1109/TAC.2020.3024161}}
+
+@CONFERENCE{Berkenkamp2017safe,
+author={Berkenkamp, F. and Turchetta, M. and Schoellig, A.P. and Krause, A.},
+title={Safe model-based reinforcement learning with stability guarantees},
+journal={Advances in Neural Information Processing Systems},
+year={2017},
+volume={2017-December},
+pages={909-919},
+document_type={Conference Paper},
+source={Scopus},
+}
+
+@inproceedings{Drews17aggressive,
+  title = 	 {Aggressive Deep Driving: Combining Convolutional Neural Networks and Model Predictive Control},
+  author = 	 {Paul Drews and Grady Williams and Brian Goldfain and Evangelos A. Theodorou and James M. Rehg},
+  booktitle = 	 {Proceedings of the 1st Annual Conference on Robot Learning},
+  pages = 	 {133--142},
+  year = 	 {2017},
+  editor = 	 {Sergey Levine and Vincent Vanhoucke and Ken Goldberg},
+  volume = 	 {78},
+  series = 	 {Proceedings of Machine Learning Research},
+  month = 	 {13--15 Nov},
+  publisher =    {PMLR},
+  pdf = 	 {http://proceedings.mlr.press/v78/drews17a/drews17a.pdf},
+  url = 	 {http://proceedings.mlr.press/v78/drews17a.html},
+  abstract = 	 {We present a framework for vision-based model predictive control (MPC) for the task of aggressive, high-speed autonomous driving. Our approach uses deep convolutional neural networks to predict cost functions from input video which are directly suitable for online trajectory optimization with MPC. We demonstrate the method in a high speed autonomous driving scenario, where we use a single monocular camera and a deep convolutional neural network to predict a cost map of the track in front of the vehicle. Results are demonstrated on a 1:5 scale autonomous vehicle given the task of high speed, aggressive driving.}
+}
+
+@Article{Song20learning,
+  author       = {Yunlong Song and Davide Scaramuzza},
+  title        = {Learning High-Level Policies for Model Predictive Control},
+  abstract     = {The combination of policy search and deep neural networks holds the promise of automating a variety of decision-making tasks. Model Predictive Control~(MPC) provides robust solutions to robot control tasks by making use of a dynamical model of the system and solving an optimization problem online over a short planning horizon. In this work, we leverage probabilistic decision-making approaches and the generalization capability of artificial neural networks to the powerful online optimization by learning a deep high-level policy for the MPC~(High-MPC). Conditioning on robot's local observations, the trained neural network policy is capable of adaptively selecting high-level decision variables for the low-level MPC controller, which then generates optimal control commands for the robot. First, we formulate the search of high-level decision variables for MPC as a policy search problem, specifically, a probabilistic inference problem. The problem can be solved in a closed-form solution. Second, we propose a self-supervised learning algorithm for learning a neural network high-level policy, which is useful for online hyperparameter adaptations in highly dynamic environments. We demonstrate the importance of incorporating the online adaption into autonomous robots by using the proposed method to solve a challenging control problem, where the task is to control a simulated quadrotor to fly through a swinging gate. We show that our approach can handle situations that are difficult for standard MPC.},
+  date         = {2020-07-20},
+  eprint       = {2007.10284},
+  eprintclass  = {cs.RO},
+  eprinttype   = {arXiv},
+  file         = {:http\://arxiv.org/pdf/2007.10284v1:PDF},
+  journaltitle = {IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS), Las Vegas, 2020},
+  keywords     = {cs.RO, cs.LG},
+}
+
+@article{east20,
+  title={Infinite-Horizon Differentiable Model Predictive Control},
+  author={East, Sebastian and Gallieri, Marco and Masci, Jonathan and Koutn{\'\i}k, Jan and Cannon, Mark},
+  journal={arXiv preprint arXiv:2001.02244},
+  year={2020}
+}
+
+@article{bhardwaj20blending,
+  title={Blending MPC \& Value Function Approximation for Efficient Reinforcement Learning},
+  author={Bhardwaj, Mohak and Choudhury, Sanjiban and Boots, Byron},
+  journal={arXiv preprint arXiv:2012.05909},
+  year={2020}
+}
+
+@inproceedings{hoeller20deep,
+  title={Deep Value Model Predictive Control},
+  author={Hoeller, David and Farshidian, Farbod and Hutter, Marco},
+  booktitle={Conference on Robot Learning},
+  pages={990--1004},
+  year={2020}
+}
+
+@inproceedings{napat20practical,
+  title={Practical Reinforcement Learning For MPC: Learning from sparse objectives in under an hour on a real robot},
+  author={Napat, Karnchanachari and Valls, Miguel I and Hoeller, David and Hutter, Marco},
+  booktitle={2nd Annual Conference on Learning for Dynamics and Control (L4DC 2020)},
+  year={2020}
+}
+
+@article{primbs1999nonlinear,
+author = {Primbs, James A. and Nevistić, Vesna and Doyle, John C.},
+title = {NONLINEAR OPTIMAL CONTROL: A CONTROL LYAPUNOV FUNCTION AND RECEDING HORIZON PERSPECTIVE},
+journal = {Asian Journal of Control},
+volume = {1},
+number = {1},
+pages = {14-24},
+keywords = {Nonlinear optimal control, control Lyapunov function, receding horizon control, predictive control},
+doi = {https://doi.org/10.1111/j.1934-6093.1999.tb00002.x},
+url = {https://onlinelibrary.wiley.com/doi/abs/10.1111/j.1934-6093.1999.tb00002.x},
+eprint = {https://onlinelibrary.wiley.com/doi/pdf/10.1111/j.1934-6093.1999.tb00002.x},
+abstract = {Two well known approaches to nonlinear control involve the use of control Lyapunov functions (CLFs) and receding horizon control (RHC), also known as model predictive control (MPC). The on-line Euler-Lagrange computation of receding horizon control is naturally viewed in terms of optimal control, whereas researchers in CLF methods have emphasized such notions as inverse optimality. We focus on a CLF variation of Sontag's formula, which also results from a special choice of parameters in the so-called pointwise minnorm formulation. Viewed this way, CLF methods have direct connections with the Hamilton-Jacobi-Bellman formulation of optimal control. A single example is used to illustrate the various limitations of each approach. Finally, we contrast the CLF and receding horizon points of view, arguing that their strengths are complementary and suggestive of new ideas and opportunities for control design. The presentation is tutorial, emphasizing concepts and connections over details and technicalities.},
+year = {1999}
+}

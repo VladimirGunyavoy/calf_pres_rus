@@ -1,0 +1,67 @@
+This is BibTeX, Version 0.99d (TeX Live 2023/Debian)
+Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
+The top-level auxiliary file: publ-2022-ind-manufacturing.aux
+The style file: elsarticle-num.bst
+Database file #1: lit/predictive-rl.bib
+Database file #2: lit/ML.bib
+Database file #3: lit/MPC.bib
+Database file #4: lit/opt-ctrl.bib
+Database file #5: lit/Osinenko.bib
+Database file #6: lit/MR.bib
+Database file #7: lit/soa-mr.bib
+Database file #8: lit/compare-tables.bib
+Database file #9: lit/survey.bib
+Database file #10: lit/MPC-ML.bib
+Database file #11: lit/dobri.bib
+Warning--empty pages in Mirowski2018LearningTN
+Warning--empty pages in zhu2017icra
+Warning--empty booktitle in Berkenkamp2017safe
+Warning--empty journal in Song20learning
+Warning--empty pages in napat20practical
+Warning--empty pages in lenz15deep
+Warning--empty booktitle in dobriborsci2022experimental
+Warning--empty pages in dobriborsci2022experimental
+Warning--empty pages in Quigley09ros
+Warning--empty pages in Osinenko2016-stacked-ADP
+You've used 54 entries,
+            2937 wiz_defined-function locations,
+            1021 strings with 18617 characters,
+and the built_in function-call counts, 19774 in all, are:
+= -- 1724
+> -- 883
+< -- 16
++ -- 330
+- -- 276
+* -- 1506
+:= -- 2657
+add.period$ -- 77
+call.type$ -- 54
+change.case$ -- 52
+chr.to.int$ -- 0
+cite$ -- 64
+duplicate$ -- 630
+empty$ -- 2150
+format.name$ -- 328
+if$ -- 5082
+int.to.chr$ -- 0
+int.to.str$ -- 54
+missing$ -- 50
+newline$ -- 200
+num.names$ -- 56
+pop$ -- 420
+preamble$ -- 1
+purify$ -- 0
+quote$ -- 0
+skip$ -- 1248
+stack$ -- 0
+substring$ -- 994
+swap$ -- 226
+text.length$ -- 16
+text.prefix$ -- 0
+top$ -- 0
+type$ -- 0
+warning$ -- 10
+while$ -- 116
+width$ -- 56
+write$ -- 498
+(There were 10 warnings)
