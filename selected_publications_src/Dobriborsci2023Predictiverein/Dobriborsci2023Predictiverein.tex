@@ -1,37 +1,23 @@
-\documentclass[review]{elsarticle}
-%\documentclass[final,5p,times,twocolumn]{elsarticle}
+%\documentclass[review]{elsarticle}
+\documentclass[final,5p,times,twocolumn]{elsarticle}
+
+% ------- tight margins (≈ 1 cm) ----------
+%\usepackage[
+%a4paper,              % or letterpaper, as appropriate
+%left=1.2cm,           % ⇦ tweak numbers until you like the result
+%right=1.2cm,
+%top=1.2cm,
+%bottom=1.2cm,
+%includeheadfoot,      % keep headers/footers inside the text block
+%heightrounded         % nicer rounding of text height
+%]{geometry}
+% -----------------------------------------
 
 \usepackage{lineno,hyperref}
-\modulolinenumbers[5]
+%\modulolinenumbers[5]
 
 \journal{Control Engineering Practice}
 
-%%%%%%%%%%%%%%%%%%%%%%%
-%% Elsevier bibliography styles
-%%%%%%%%%%%%%%%%%%%%%%%
-%% To change the style, put a % in front of the second line of the current style and
-%% remove the % from the second line of the style you would like to use.
-%%%%%%%%%%%%%%%%%%%%%%%
-
-%% Numbered
-%\bibliographystyle{model1-num-names}
-
-%% Numbered without titles
-%\bibliographystyle{model1a-num-names}
-
-%% Harvard
-%\bibliographystyle{model2-names.bst}\biboptions{authoryear}
-
-%% Vancouver numbered
-%\usepackage{numcompress}\bibliographystyle{model3-num-names}
-
-%% Vancouver name/year
-%\usepackage{numcompress}\bibliographystyle{model4-names}\biboptions{authoryear}
-
-%% APA style
-%\bibliographystyle{model5-names}\biboptions{authoryear}
-
-%% Nina
 %% \SetKwInput{KwInput}{Input} % Set the Input
 \usepackage{parskip} %% <-- added
 \usepackage{ulem}
@@ -74,51 +60,69 @@
 %%%%%%%%%%%%%%%%%%%%%%%
 \input{preamble-AIDA}
 \input{preamble_tikz}
+
 \begin{document}
 
 \begin{frontmatter}
 
-\title{Predictive reinforcement learning: map-less navigation method for mobile robot}
+\title{Predictive reinforcement learning: map‑less navigation method for mobile robot\tnoteref{t1}}
+\tnotetext[t1]{\textbf{Accepted manuscript.} Rights holder for the print version: Springer Nature.\\
+	Cite as: Dobriborsci, D., Zashchitin, R., Kakanov, M., Aumer, W., Osinenko, P.\ (2024). Predictive reinforcement learning: map‑less navigation method for mobile robot. \textit{Journal of Intelligent Manufacturing}, 35, 4217–4232. \url{https://doi.org/10.1007/s10845-023-02197-y}}
 
-%% Group authors per affiliation:
-\author{Dmitrii~Dobriborsci\fnref{myfootnote}, Maksim Pankratov\fnref{myfootnote}, Nina Aleskerova\fnref{myfootnote}, Roman Zashchitin\fnref{myfootnote}, Mikhail Kakanov\fnref{myfootnote}, Wolfgang Aumer\fnref{myfootnote}, Pavel Osinenko\fnref{myfootnote}}
-\address{Badstrasse 21, Cham, Deutschland, 93413}
-%\fntext[myfootnote]{Since 2011.}
+% ----- authors & affiliations -----
+\author[thd]{Dmitrii~Dobriborsci\corref{cor1}}
+\author[thd]{Roman~Zashchitin}
+\author[thd]{Mikhail~Kakanov}
+\author[thd]{Wolfgang~Aumer}
+\author[skt]{Pavel~Osinenko}
 
-%% or include affiliations in footnotes:
-\author[mymainaddress]{Deggendorf Institute of Technology}
-\ead[url]{th-deg.de}
+\address[thd]{Deggendorf Institute of Technology, Deggendorf, Germany}
+\address[skt]{Skolkovo Institute of Science and Technology, Moscow, Russia}
 
-\author[mysecondaryaddress]{Global Customer Service\corref{mycorrespondingauthor}}
-\cortext[mycorrespondingauthor]{Dmitrii Dobriborsci}
-\ead{dmitrii.dobriborsci@th-deg.de}
+\cortext[cor1]{Corresponding author, email: \texttt{dmitrii.dobriborsci@th-deg.de}}
 
-%\address[mymainaddress]{Badstrasse 21, Cham, Deutschland, 93413}
-%\address[mysecondaryaddress]{360 Park Avenue South, New York}
+%\ead{p.osinenko@yandex.ru} 
+%\ead{2}
+%\ead{3}
+%\ead{4}
+%\ead{dmitrii.dobriborsci@th-deg.de}
 
 \begin{abstract}
-The application of reinforcement learning in mobile robotics faces the challenges of real-world physical environments, in contrast to playground setups like video games.
-In a mobile robot motion control, it is not always possible to perform episodes of pre-training in large amounts due to time, resource limitations or other concerns.
-At the same time, control methods that rely on a prior explicit map may be impractical or even impossible to use for new dynamic environments. 
-In this paper, we present a method of local navigation approach for driving a robot to a desired position without relying on an explicit map of the environment.
-The only laser scan measurements were used to determine the obstacles.
-Therefore, we focus in this work on online methods of reinforcement learning which do not require running the robot in full episodes until success or failure.
-However, the price for such an online capability is that some model knowledge about the environment has to be utilized.
-In this paper, we propose an algorithm called \textit{stacked Q-learning}, which unifies aspects of standard reinforcement learning techniques with model-based predictive agents.
-We compare this algorithm to a so-called \textit{roll-out Q-learning} and classical \textit{model predictive controller}.
-The comparison focuses on the accumulated cost of parking the robot while avoiding obstacles.
-The results look promising as the stacked Q-learning beat its counterpart, the roll-out Q-learning, yet being of the same computational complexity, whereas both beat the model-predictive controller's baseline.
-The suggested agent design of stacked Q-learning can thus be taken as a foundation for a class of predictive reinforcement learning methods.
+The application of reinforcement learning in mobile robotics faces the challenges of real-world physical environments, in
+contrast to playground setups like video games. In a mobile robot motion control, it is not always possible to perform episodes
+of pre-training in large amounts due to time, resource limitations or other concerns. Control methods that rely on a prior explicit
+map may be impractical or even impossible to use for new dynamic environments. In this paper, we present a method of local
+navigation approach for driving a robot to a desired position without relying on an explicit map of the environment. Only the
+laser scan measurements were used to determine the obstacles. We focus in this work on online methods of reinforcement
+learning which do not require running the robot in full episodes until success or failure. However, the price for such an
+online capability is that some model knowledge about the environment has to be utilized. Here, we propose an algorithm
+called stacked Q-learning, which unifies aspects of standard reinforcement learning techniques with model-based predictive
+agents. We compare this algorithm to a classical model predictive controller. The comparison focuses on the accumulated
+cost of parking the robot avoiding obstacles. The results look promising as the stacked Q-learning beat its counterpart, model
+predictive control, yet being of the same computational complexity. The suggested agent design of stacked Q-learning can
+thus be taken as a foundation for a class of predictive reinforcement learning methods.	
+%The application of reinforcement learning in mobile robotics faces the challenges of real-world physical environments, in contrast to playground setups like video games.
+%In a mobile robot motion control, it is not always possible to perform episodes of pre-training in large amounts due to time, resource limitations or other concerns.
+%At the same time, control methods that rely on a prior explicit map may be impractical or even impossible to use for new dynamic environments. 
+%In this paper, we present a method of local navigation approach for driving a robot to a desired position without relying on an explicit map of the environment.
+%The only laser scan measurements were used to determine the obstacles.
+%Therefore, we focus in this work on online methods of reinforcement learning which do not require running the robot in full episodes until success or failure.
+%However, the price for such an online capability is that some model knowledge about the environment has to be utilized.
+%In this paper, we propose an algorithm called \textit{stacked Q-learning}, which unifies aspects of standard reinforcement learning techniques with model-based predictive agents.
+%We compare this algorithm to a so-called \textit{roll-out Q-learning} and classical \textit{model predictive controller}.
+%The comparison focuses on the accumulated cost of parking the robot while avoiding obstacles.
+%The results look promising as the stacked Q-learning beat its counterpart, the roll-out Q-learning, yet being of the same computational complexity, whereas both beat the model-predictive controller's baseline.
+%The suggested agent design of stacked Q-learning can thus be taken as a foundation for a class of predictive reinforcement learning methods.
 \end{abstract}
 
 \begin{keyword}
-reinforcement learning\sep mobile robotics\sep predictive control\sep mapless\sep navigation
+reinforcement learning\sep mobile robotics\sep predictive control\sep mapless navigation
 %\MSC[2010] 00-01\sep  99-00
 \end{keyword}
 
 \end{frontmatter}
 
-\linenumbers
+%\linenumbers
 
 \section{Introduction}
 % The very first letter is a 2 line initial drop letter followed
@@ -143,56 +147,20 @@ The required number of interactions with the environment is quite large, which c
 For example, many RL approaches, even for low-order systems and relatively simple dynamics, require thousands of training iterations.
 For this reason, in problems of control of technical systems (in particular, robotics), the use of such approaches becomes almost impossible, let alone more complex cases.
 
-RL methods achieved great results in recent decade in multiple tasks and competitions, such as Go (strategy board game), chess, shogi (also known as Japanese chess), and even {StarCraft} {II} and Rubic's Cube (\cite{akkaya2019solving, silver16mastering, silver18, vinyals19}).
+Over the past decade, RL methods achieved great results in multiple tasks and competitions, such as Go (strategy board game), chess, shogi (also known as Japanese chess), and even {StarCraft} {II} and Rubic's Cube (\cite{akkaya2019solving, silver16mastering, silver18, vinyals19}).
 % at some of which they are nowadays easily beating humans
-However, only recently RL started moving from rather intuitive playgrounds to technically sound settings such as robot manipulation (\cite{kumar2016optimal, borno2013trajectory, tassa2012synthesis}) and mobile robot navigation \cite{surmann2020deep, dobrevski2021deep, guldenring2020learning}.
+While some of
+these tasks are now easily beatable by RL agents, recently, RL
+has started moving towards technically-sound settings like
+robot manipulation (\cite{kumar2016optimal, borno2013trajectory, tassa2012synthesis}) and mobile robot navigation \cite{surmann2020deep, dobrevski2021deep, guldenring2020learning}.
 
-Here, we can note the similarity of the proposed approach to \textit{model predictive control} (MPC), which has already been well studied and widely developed and implemented.
-The use of predictive models in RL is already gaining popularity in real-world applications.
-Thus, RL can be divided into two large classes: model-free (\cite{degris2012model, gullapalli1994acquiring, davari2017learning}) and model-based (\cite{szita2010model, huang2020continual, lambert2020learning}). 
+Here, we can note the similarity of the proposed approach
+to model predictive control (MPC), which has already been
+well studied and widely developed and implemented. The
+use of predictive models in RL is already gaining popularity
+in real-world applications. Thus, RL can be divided into two
+large classes: model-free (\cite{degris2012model, gullapalli1994acquiring, davari2017learning}) and model-based (\cite{szita2010model, huang2020continual, lambert2020learning}). 
 
-% \subsection{Model-based vs. Model-free}
-
-% \textbf{Model-free RL} One of the most effective approaches turned out to be the actor-critic model. 
-% Let one neural network (actor) at its input receive the system state, and at the output, it issues actions that should lead to the reward increasing (or minimize stage cost). 
-% So far, these actions are random and depend on the passage of the signal within the network since the neural network is not trained yet. 
-% Let the second neural network (critic) also receive the state of the system as input and the actions from the output of the first network. 
-% At the output, let it predict only the reward (stage cost) that will be received if these actions are applied.
-% Now watch your hands: what the optimal actions leading to an increase the reward should be at the output of the first network, we do not know. 
-% Therefore, we cannot train the error using the back propagation algorithm. 
-% But the second neural network can very well predict the exact value of the reward (or rather, usually its change), which it receives if we now apply actions. 
-% So let's take the gradient of the error change from the second mesh and apply it to the first one.
-% In this way, you can train the first neural network using the classical back propagation method. 
-% We take the error not from the outputs of the first network but from the outputs of the second.
-
-% As a result, the first neural network will learn to generate optimal actions, leading to increased rewards. 
-% If the critic was wrong and predicted a smaller reward than it turned out in reality, then the gradient of this difference will move the actor's actions in the direction so that the critic more accurately predicts the reward. 
-% It means in the order of more optimal actions (after all, they will lead to the fact that the critic will accurately predict a higher reward). 
-% A similar principle works in the opposite direction: if the critic overestimated the expected reward, the difference between expectation and reality will lower the outputs of actions in the first neural network, which led to this overestimated reward reading in the second network.
-
-% They also have disadvantages. 
-% Since actions are taught directly from the reward signal, many training examples are needed. 
-% It may take tens of millions of examples, even for straightforward cases. 
-% They do not work well on problems with a large number of degrees of freedom. 
-% If the algorithm fails to identify the key factors among the high-dimensional landscape immediately, it will most likely not learn. 
-% Also, model-free methods can exploit vulnerabilities in the system, looping in a non-optimal action (if gradient descent converges to it), ignoring other environmental factors. 
-% For even slightly different model-free tasks, the methods have to be retrained completely.
-
-
-% \textbf{Model-based RL} methods are fundamentally different from the approach described above. 
-% In model-based, the neural network only predicts what will happen next and does not offer any action. 
-% It is simply a model of reality (hence the "model" -based in the name). And not at all by a decision-making system.
-
-% The model-based neural networks input the current state of the system state and what actions we want to perform. 
-% The neural network predicts how the state will change in the future after applying these actions. 
-% It can also predict what the reward will be as a result of these actions. 
-% Further, this output state can be fed back to the input of the neural network (along with new intended actions), and so recursively predict the change in the external environment many steps forward.
-% Therefore, the model-based controllers uses all existing examples for its training, and not only those that lead to an increase or decrease in reward, as is the case in model-free. 
-% This is the reason why model-based controllers need far fewer examples to train.
-% The only drawback is that the model-based controllers must study the real dynamics of the system, which means it must have sufficient capacity for this. 
-% A model-free neural network can converge on key factors, ignoring the rest, and therefore be a simple network (if the task is, in principle, solved with fewer resources).
-% An improved version applicable to robot motion control is not to use random actions but to preserve the previous motion, adding randomness along with a normal distribution. 
-% Since the motions of the robots are usually smooth, this reduces the number of brute force attacks. 
 Each approach has its own merits and demerits (see Table~\ref{table:mb-mf}). 
 
 \begin{table*}
@@ -245,7 +213,8 @@ Each approach has its own merits and demerits (see Table~\ref{table:mb-mf}).
 % 	\end{tabular}
 % \end{table*}
 
-In this paper, we study the effectiveness of online RL-based autonomous navigation of a mobile robot. 
+In this paper, we study the effectiveness of online RL-
+based autonomous navigation of a mobile robot (Fig.~\ref{fig:obstacles}). 
 % A mobile robot is located in a workspace, say, in a room with various kinds of obstacles.
 % We provide the agent with additional information about the environment in the form of an abstract 2D- "map" built using online laser range sensor measurements.
 % That reflects the landscape of the environment and the starting and target position.
@@ -258,6 +227,7 @@ In this paper, we study the effectiveness of online RL-based autonomous navigati
 	\caption{Robot with obstacles in the test environment.}
 	\label{fig:obstacles}
 \end{figure}
+
 In this regard, the embedding of a priori known information about the system model of the control object looks promising.
 However, it is often difficult to identify the dynamic model in itself and can lead to limited steady-state errors due to inaccuracies.
 Nevertheless, a well-identified model will allow the agent to learn online much faster, thus minimizing or eliminating trial runs.
@@ -277,65 +247,115 @@ Despite the abundance of approaches to the navigation problem it is still a chal
 
 \subsubsection{RL-based mapless navigation}
 
-Undoubtedly, there are many solutions to map-less navigation, using various methods of environment exploration.
-The authors of this paper focused their attention on Laser Range Finder based approaches, as they are the closest to the one considered in this paper.
-Nevertheless, there are also Vision-based approaches, e.g. \cite{Mirowski2018LearningTN, kulhanek2021visual, zhu2017icra}, but they are somewhat out of the scope of this work.
+There are several meth-
+ods for achieving map-less navigation, and this section
+focuses on laser range finder-based approaches, which are
+closely related to the methods under study. While there are
+also vision-based approaches \cite{Mirowski2018LearningTN, kulhanek2021visual, zhu2017icra}, they are not within the
+scope of this work.
 
-Considered motion planners are map-free and realize the unification of the global planner and the local planner. 
-Researchers do not need to construct and maintain a prior geometric map of the operating environment that directly affects the final effect of the motion planning. 
-In addition, compared with some supervised learning-based map-less motion planning methods \cite{qureshi2019motion, ichter2019robot}, RL-based motion planning methods can learn and evolve directly from the interaction data between robots and external environments. 
-This mode avoids the construction process of the complex labeled expert data-set.
-In \cite{zhelo2018curiosity}, Oleksii Zhelo et~al. invesigate exploration of Deep RL methods to learn navigation problem for wheeled mobile robots by introducing \textit{intrinsic reward}. 
-The approaches were tested for different scenarios in a map-less navigation problem without explicit occupancy map of the environment. 
-The same approach was developed in \cite{haobin2020end}, where a Deep RL-based navigation strategy was proposed.
-They also introduce the intrinsic curiosity module and present a more general end-to-end motion planner based on the A3C framework with the input of the sparse Lidar data. 
-They successfully deploy their planner from the physical engine to the realistic mixed scene. 
-The approaches mentioned above have some advantages in their class, but they all require a pre-training procedure, that is unacceptable sometimes.
-To avoid the energy-consuming pre-training stage, the authors of this paper propose a hybridization of RL methods with the well-proven apparatus of the optimal control theory, such as MPC.
+The motion planners considered in this section are map-
+free and unify the global planner and local planner. This
+approach eliminates the need to create and maintain a prior
+geometric map of the environment, which can have a significant impact on the final outcome of the motion planning.
+Additionally, compared to supervised learning-based map-less motion planning methods, RL-based methods can learn
+and evolve directly from the interaction data between robots
+and external environments, avoiding the need for the construction of complex labeled expert data-sets.
+One example of such an RL-based approach is the exploration of deep RL methods for learning navigation problems
+for wheeled mobile robots using intrinsic reward, as investigated in Zhelo et al. \cite{zhelo2018curiosity}. 
+The approach was tested in
+different scenarios without an explicit occupancy map of the
+environment. Another example is the deep RL-based navigation strategy proposed in \cite{haobin2020end}, which uses
+an intrinsic curiosity module as a more general end-to-end
+motion planner based on the A3C framework with sparse
+Lidar data input. The proposed planner was successfully
+deployed in a realistic mixed scene.
+While these approaches have their advantages, they
+require a pre-training procedure, which may not always be
+feasible or practical. To address this issue, a hybridization
+of RL methods with the optimal control theory’s well-established apparatus, such as MPC, is studied in this paper.
 
+This approach combines the benefits of RL-based learning
+with the explicit computations of MPC, allowing for efficient and effective map-less navigation without the need for
+pre-training.
 
 \subsubsection{Fusion of RL and MPC}
-There is some promising research on hybridization of MPC with RL and, generally, learning-based methods.
-Offline learning hybrids of RL and MPC have been proposed in an attempt to augment the learning based estimation peculiar to RL with explicit computations of MPC (see \eg \cite{Berkenkamp2017safe, Song20learning, napat20practical, hoeller20deep}). Certain challenging control engineering tasks have been handled using novel online RL-MPC approaches \cite{lenz15deep}, \cite{Drews17aggressive}. An online RL-MPC hybrid is known to produce safe policies for general affine systems with a quadratic stage cost \cite{Zanon2021safe}. Another online RL-MPC approach has been studied for nonlinear systems with discounted stage cost \cite{bhardwaj20blending}.
-It can be seen that, although RL and MPC start off with fundamentally different optimal control problems (finite horizon vs. infinite horizon \cite{primbs1999nonlinear}), there is plenty of options to blend them for the sake of gaining the advantages of both.
-In this work, we study so-called \textit{stacked RL} first proposed in \cite{Osinenko2017stacked} in the Q-learning format for discrete-time systems. Stacked RL is an approach that combines model-based computation of trajectories peculiar to MPC with learnable critics peculiar to RL. Unlike conventional methods of RL such as Q-learning and policy iteration, stacked RL is an online-learning method and thus it is intended to work ``out of the box'' without any pretraining, much like in the case of MPC.
-This work concentrates on studying the performance of the suggested agents in experiments with a mobile robot, while the question of incorporating safety and stability constraints was addressed in \cite{Osinenko20, beckenbach2020closed, Beckenbach18}.
+Research into the hybridization
+of reinforcement learning methods is attracting more and
+more attention from scientists worldwide. There are attempts
+to combine functional properties of RL, such as accumulating
+prior knowledge and the computational features of MPC (see \eg \cite{Berkenkamp2017safe, Song20learning, napat20practical, hoeller20deep}).
+
+There are also some advances not only in theoretical
+research. For example, applications of new online methods
+in the context of complex engineering problems are studied
+in \cite{lenz15deep}, \cite{Drews17aggressive}.
+More details on
+the prospects for hybridizing these two general approaches
+and their benefits are outlined in several papers, e.g., here \cite{Zanon2021safe}, \cite{bhardwaj20blending}, \cite{primbs1999nonlinear}.
+
+The primary focus of this work is to investigate the performance of the recommended agents in experiments involving
+a mobile robot. Previous research has already addressed
+the issue of integrating safety and stability constraints, as
+demonstrated in publications such as \cite{Osinenko20, beckenbach2020closed, Beckenbach18}.
 
 % This paper examines the practical implementation of the stacked QL (SQL) \cite{Beckenbach18} compared to the rollout QL (RQL) \cite{Bertsekas19}, and MPC.
 
 \subsection{Contribution}
-This paper presents the results of experimental studies of previously proposed model-based RL algorithms for the mobile robot navigation problem with obstacle avoidance.
-The peculiarity of the approach is that there is no need to construct the environment map in advance, which allows applying these approaches in an unknown environment.
-Moreover, the approach under study does not require prior training of the agent, which also removes the energy-consuming pre-training and sim2real transfer problems. 
-As a payment for such a feature, prior knowledge of the models' structure is required. 
-The difference from our previously published works is the implementing of an obstacle recognition module based on laser rangefinder measurements.
-Whereas in the paper (\cite{osinenko2021effects}) we carried out exclusively simulation studies on the effects of prediction horizon and sampling. 
-In the paper (\cite{dobriborsci2022experimental}), we present experimental studies without obstacle avoidance.
-Thus, this paper presents a generalization of previously obtained results in the context of the map-less navigation task of mobile robots.
-Note that the work confirms the previously obtained results, which are summarized below.
-All necessary code and instructions for reproducing the results are provided as an open-source framework \red{(see \cite{rcognita2020})}.
-This repository is a kind of snapshot of the \textit{Rcognita} \cite{rcognita2020} framework with an additional ROS-preset (\textit{Robot Operating System \cite{Quigley09ros}}).
-This framework \textit{Rcognita} has wide versatility and allows benchmarking of algorithms for different models, whether a wheeled robot, a walking robot, or any other dynamical system
 
 
-The main results can be summarized as follows.
-All methods showed better performance at a longer prediction horizon, which was expected.
-% too short sampling time leads to poor performance (in terms of accumulative costs), which can be explained by a too short-sighted prediction.
-Both RQL and SQL beat the baseline MPC in terms of the cost.
-Still, the stacked variant beat its roll-out counterpart, yet having the same computational complexity.
-This shows potential of stacked approaches as viable predictive RL modifications.
+This paper presents the results of experimental studies of previously proposed
+model‑based RL algorithms for the mobile‑robot navigation problem with obstacle
+avoidance.  The peculiarity of the approach is that there is no need to
+construct the environment map in advance, which allows applying these
+approaches in an unknown environment.  Moreover, the approach under study does
+not require prior training of the agent, which also removes the
+energy‑consuming pre‑training and \emph{sim2real} transfer problems.  As a
+payment for such a feature, prior knowledge of the models’ structure is
+required.  The difference from our previously published works is the
+implementation of an obstacle‑recognition module based on laser‑range‑finder
+measurements.  Based on the sensory data, constraint equations were formulated
+and incorporated into the controller structure.  At the same time, the
+computational complexity of the proposed RL‑based \emph{Stacked
+	Q‑learning} (SQL) algorithm is the same as that of the classical MPC.  This is
+explained by the identity of the optimality property of SQL and conventional
+dynamic programming.  Thus, SQL is a legitimate Hamilton–Jacobi–Bellman
+optimal‑control method.  Whereas in \cite{osinenko2021effects} exclusively
+simulation studies on the effects of prediction horizon and sampling were
+carried out, and in \cite{dobriborsci2022experimental} experimental studies without
+obstacle avoidance were considered, the present paper generalises those results
+to the full map‑less navigation problem for mobile robots.
+
+Note that the work confirms the previously obtained results, which are
+summarized below.  All necessary code and instructions for reproducing the
+results are provided as an open‑source framework (see \cite{rcognita2020}).
+This repository is a snapshot of the \textit{Rcognita} framework
+\cite{rcognita2020} with an additional ROS preset (Robot Operating
+System \cite{Quigley09ros}).  The framework \textit{Rcognita} has wide
+versatility and allows algorithms benchmarking for different models, whether a
+wheeled robot, a walking robot, or any other dynamical system.
+
+The main results can be summarized as follows.  Both methods (MPC as a baseline
+and the proposed Stacked RL) showed better performance at a longer prediction
+horizon, which was expected, while SQL beat the baseline MPC in terms of the
+cost.  This shows the potential of stacked approaches as viable predictive‑RL
+modifications.
 
 \section{Preliminaries and background}
 \label{sec:prel}
 \subsection{Kinematic model of a nonholonomic model}
 
-In this work we use a nonholonomic wheeled mobile robot (WMR) Robotis$^{\copyright}$ Turtlebot3 Burger to validate our predictive RL-based motion controller in both simulation and real-world experiments.
-% The differential-drive robot, or diff-drive, is perhaps the simplest wheeled mobile robot architecture.
-% A  diff-drive  robot  consists  of  two  independently driven wheels of radius r that rotate about the same axis, as well as one or more caster wheels, ball casters, or low-friction sliders that keep the robot horizontal.
-The origin of the local coordinate frame (base) of the robot is at the point $(x(t), y(t)$) of the world coordinate frame at time $t$. 
-The direction of motion is given by the linear velocity $v(t)$ along the $x$-axis, while the rotation is given by the angular velocity $\omega(t)$ (see Fig.~\ref{fig:kinematic}). 
+Our study aims to validate our predictive RL-based motion controller using a nonholonomic wheeled mobile robot (WMR) Robotis Turtlebot3 Burger through real-world and simulation experiments.
+At time $t$, the origin of the local coordinate frame (base) of the robot is located at the point $(x(t), y(t))$ of the world coordinate frame.
+The robot’s linear velocity $v(t)$ along the axes determines the direction of motion, while the angular velocity $\omega(t)$ determines the rotation (refer to Fig.~\ref{fig:kinematic}).
+The state vector $x \in \mathbb R^3$ and the control input vector $u \in \mathbb R^2$ are defined as
+
+%In this work we use a nonholonomic wheeled mobile robot (WMR) Robotis$^{\copyright}$ Turtlebot3 Burger to validate our predictive RL-based motion controller in both simulation and real-world experiments.
+
+%The origin of the local coordinate frame (base) of the robot is at the point $(x(t), y(t)$) of the world coordinate frame at time $t$. 
+%The direction of motion is given by the linear velocity $v(t)$ along the $x$-axis, while the rotation is given by the angular velocity $\omega(t)$ (see Fig.~\ref{fig:kinematic}). 
 % Thus, the input of the system is a vector of two components $u(t) = \begin{bmatrix} v(t) & \omega(t) \end{bmatrix}$.
-We define the state vector $\mathbf{x} \in \R^3$ and the control input vector $\mathbf{u} \in \R^2$ as
+%We define the state vector $\mathbf{x} \in \R^3$ and the control input vector $\mathbf{u} \in \R^2$ as
 
 \begin{equation}
 \label{eq:state-input}
@@ -399,21 +419,42 @@ The kinematic model of the WMR can be represented in a state-space form as
 where $f(\cdot)$ denotes a nonlinear function of states and control inputs, $x$ -- $x$-coordinate [m], $y$ -- $y$-coordinate [m], $\theta$ -- orientation of the robot [rad], $v$ -- velocity [m/s], $\omega$ -- angular velocity [rad/s].
 Two advantages of a WMR robot are its simplicity (typically the motor is attached directly to the axle of each wheel) and high maneuverability (the robot can spin in place by rotating the wheels in opposite directions). Casters are often not appropriate for outdoor use, however.
 
-The states and control inputs of the robot may be subject to particular constraints. 
-For instance, if a robot is constrained to navigate in a bounded environment, then its state vector must evolve within the limits $\mathbf{x_{min}}$ and $\mathbf{x_{max}}$ defined by the coordinates of the boundaries. 
-Moreover, in real-world implementations, the control inputs of the robot are constrained by a lower limit $\mathbf{u_{min}}$ and an upper limit $\mathbf{u_{max}}$, which are determined by the capabilities of the robots’ actuators.
-For the dynamic positioning problem the main goal is to stabilize the mobile robot into a desired pose.
-In the current work, this task will be solved via reinforcement learning, considered as particular case of optimal control problem.
-The details follow in the next section.
+The robot’s states and control inputs may have specific constraints.  
+If the robot operates in a bounded workspace, its state vector must stay inside the
+limits $\mathbf{x}_{\min}$ and $\mathbf{x}_{\max}$ that describe the boundary
+coordinates.  Likewise, real‑world control actions are bounded by the actuator
+capabilities, i.e.\ $\mathbf{u}_{\min}\le \mathbf{u}(t)\le \mathbf{u}_{\max}$.
+
+The control objective is to devise a law that guarantees
+%
+\begin{equation}
+	\lim_{t\to\infty}\lvert e(t)\rvert \;\le\; \Delta ,\tag{3}
+\end{equation}
+%
+where $e(t)=\mathbf{x}(t)-\mathbf{x}_{\mathrm{des}}(t)$ is the position error and
+$\Delta$ is the admissible accuracy.
+
+In \emph{dynamic positioning} the goal is thus to stabilise the robot at a
+desired pose.  We tackle this challenge with reinforcement learning, viewed
+here as a special case of an optimal–control problem.
+
+\paragraph{Notation}  
+For any quantity $z$, write
+$\{z_{i|k}\}_{i}^{N}=\{z_{1|k},\dots,z_{N|k}\}
+= \{z_k,\dots,z_{k+N-1}\}$.  
+If the starting index $k$ is not emphasised we abbreviate
+$\{z_i\}^{N}=\{z_1,\dots,z_N\}$.  
+If $N$ is omitted, the sequence is understood to be infinite.
+The shorthand $[N]$ denotes the set $\{1,2,\dots,N\}$.
+
 
 \section{Methodology}
 \label{sec:methods}
 
-This section presents the three algorithms used in the experimental study.
-It begins with a general (digital) optimal control and transitions to MPC followed by the rollout and stacked Q-learning.
+This section presents the algorithms used in the experimental study.
+It begins with a general (digital) optimal control and transitions to MPC followed by the stacked Q-learning.
 
-In general, predictive control algorithms are designed to improve the overall performance of the control system and to improve quality indicators
-by using the future states of the system.
+In general, predictive control algorithms are designed to improve the overall performance of the control system and to improve quality indicators by using the future states of the system.
 % The prediction step size can be described in the following example: if it is two times bigger than the sampling time then the state prediction is two times finer than the sampled control actions.
 Evidently, higher prediction horizons lead to higher computational complexity.
 At the same time, too short horizon may lead to a failure to even stabilize the system.
@@ -499,34 +540,87 @@ It seeks to approximate the value function (or something related like Q-function
 While starting with different formalisms, integration of predictive, ``MPC-esque'' elements into RL may actually be viable.
 The next two subsections present the respective algorithms of this work.
 
-\subsection{Rollout Q-learning}
-\begin{algorithm*}[h]
-    \caption{A practical implementation of RQL}
-    \label{alg:nroll}
-    \begin{algorithmic}
-       \State {\bfseries Input:} System state $x$ 
-       \While{$t < \tau$}
-    %   \State Sample with time-step $\delta$
-    %   \State System output prediction: $\mathcal{D}^{+} x = f(x, u^{\delta}), y = h(x)$
-       \State Critic update: $ \vartheta_k^* := \argmin \limits_{\vartheta} J^{c} = \dfrac{1}{2} \sum \limits_{k = 1}^{N_{c}} e_i^2(\vartheta)$ see \eqref{eq:critic-cost}.
-       \State Actor update: $ \{u^*_{i|k}\}^{N}_{i} = \argmin \limits_{\{u_{i|k}\}^{N}_{i}} J^a_{RQL} \left( x_k|\{u_{i|k}\}_{i}^{N}; \vartheta_k^* \right)  = \sum \limits_{i=1}^{N-1} \rho(\hat x_{i|k}, u_{i|k}) + \hat Q(\hat x_{N|k}, u_{N|k}; \vartheta_k^*) $
-       \State Apply $u^*_{1|k}$ to the system
-       \EndWhile
-    \end{algorithmic}
-\end{algorithm*}
+%\subsection{Rollout Q-learning}
+%\begin{algorithm*}[h]
+%    \caption{A practical implementation of RQL}
+%    \label{alg:nroll}
+%    \begin{algorithmic}
+%       \State {\bfseries Input:} System state $x$ 
+%       \While{$t < \tau$}
+%    %   \State Sample with time-step $\delta$
+%    %   \State System output prediction: $\mathcal{D}^{+} x = f(x, u^{\delta}), y = h(x)$
+%       \State Critic update: $ \vartheta_k^* := \argmin \limits_{\vartheta} J^{c} = \dfrac{1}{2} \sum \limits_{k = 1}^{N_{c}} e_i^2(\vartheta)$ see \eqref{eq:critic-cost}.
+%       \State Actor update: $ \{u^*_{i|k}\}^{N}_{i} = \argmin \limits_{\{u_{i|k}\}^{N}_{i}} J^a_{RQL} \left( x_k|\{u_{i|k}\}_{i}^{N}; \vartheta_k^* \right)  = \sum \limits_{i=1}^{N-1} \rho(\hat x_{i|k}, u_{i|k}) + \hat Q(\hat x_{N|k}, u_{N|k}; \vartheta_k^*) $
+%       \State Apply $u^*_{1|k}$ to the system
+%       \EndWhile
+%    \end{algorithmic}
+%\end{algorithm*}
+%
+%A basic online, value iteration, on-policy QL reads: 
+%\begin{equation}
+%    \label{eqn:QL}
+%    \begin{array}{lll}
+%        % \min_{\theta}
+%        u_k & := & \argmin \limits_u \hat Q(x_k, u; \vartheta_k), \\
+%        \vartheta_k & := & \argmin \limits_\vartheta \frac 1 2 \big( \hat Q(x_k, u_k; \vartheta) - \\
+%        & & \hat Q(x_{k-1}, u_k; \vartheta^-) - \rho(x_k, u_k) \big)^2, \\
+%%        \min_{\vartheta} \quad & J_{c} (x_{k+1}|\vartheta) =  \hat{Q}_{i+1}(x_k, u, \vartheta) -  \\
+%%        & Q_i \left(x_{k+1}, \kappa_i(x_{k+1}) \right) - \rho(x_k, u), \\
+%%        \textrm{where} \quad & Q(x, u) := \rho(x, u) + J(x_{+}^{u}), \\
+%%        \hat x_{k+1} & := & \Phi(\delta, x_k, u_k), \\
+%    \end{array}
+%\end{equation}
+%where $\vartheta$ is vector of the critic neural network weights to be optimized, $\vartheta^-$ is the vector of the weights from the previous time step $k-1$, $\hat Q(\bullet, \bullet; \vartheta)$ -- Q-function approximation parameterized by $\vartheta$.
+%The latter approximation is effectively done via the temporal difference (TD) in the value iteration form.
+%It may be generalized to a custom size experience replay.
+%Let $e_{j}(\vartheta) := \vartheta \varphi( x_{j-1}, u_{j-1} ) - \vartheta^- \varphi(x_{j}, u_{j}) - \rho(x_{j-1}, u_{j-1}), j \in \N$ denote the temporal difference at time step $k$.
+%Then, a more general critic cost function may be formulated as
+%\begin{equation}
+%	\label{eq:critic-cost}
+%	J^{c}_k(\vartheta) = \dfrac{1}{2} \sum_{i = k}^{k+M-1} e_{i}^{2}(\vartheta),
+%\end{equation}
+%where $M$ is the experience replay \ie buffer, size.
+%
+%A Rollout Q-learning (RQL) is a form of sequential optimization that can be thought of as being a MPC with a terminal cost as the Q-function (see Alg. ~\Ref{alg:nroll}).
+%
+%\begin{equation}
+%    \begin{aligned}
+%        \min_{\{u_{i|k}\}_{i}^{N}} & J^a_{\text{RQL}} \left( x_k|\{u_{i|k}\}_{i}^{N}; \vartheta_k \right) := \\ 
+%        & \sum_{i=1}^{N-1} \rho(\hat x_{i|k}, u_{i|k}) + \hat{Q}(\hat x_{N|k}, u_{N|k}; \vartheta_k), \\
+%        \textrm{s.t.} \quad & \hat x_{i+1|k} = \Phi(\delta, \hat x_{i|k}, u_{i|k}). \\
+%    \end{aligned}
+%\end{equation}
+%
+%% For discrete tasks, this can be seen as follows: the baseline policy is just a heuristic, and the deployment policy consists of reapplying that heuristic.
+%% The idea is to evaluate several possible next steps to find the best one that maximizes the value function.
+%% The rollout policy is guaranteed to improve the performance of the baseline policy \cite{Bertsekas19}.
+%RQL with $N=1$ amounts to the simple data-driven QL \eqref{eqn:QL}.
+%
+%% Thus, RQL optimization problem reads:
+%% \begin{equation}
+%%     \begin{aligned}
+%%         \min_{\{u_{i|k}\}_{i}^{N}} & J_{a} = 
+%%         \sum_{i=1}^{N-1} \gamma^{i-1} \rho(\hat y_{i|k}, u_{i|k}) + \hat{Q}(\hat y_{N|k}, u_{N|k}; \vartheta_k)\\
+%%         % \textrm{s.t.} \quad & \mathcal{D}^{+} x = f(x, u^{\delta}), \\
+%%         % & y = h(x), \\
+%%     \end{aligned}
+%% \end{equation}
+
+\subsection{Stacked Q-learning}
+
 A basic online, value iteration, on-policy QL reads: 
 \begin{equation}
     \label{eqn:QL}
     \begin{array}{lll}
-        % \min_{\theta}
-        u_k & := & \argmin \limits_u \hat Q(x_k, u; \vartheta_k), \\
-        \vartheta_k & := & \argmin \limits_\vartheta \frac 1 2 \big( \hat Q(x_k, u_k; \vartheta) - \\
-        & & \hat Q(x_{k-1}, u_k; \vartheta^-) - \rho(x_k, u_k) \big)^2, \\
-%        \min_{\vartheta} \quad & J_{c} (x_{k+1}|\vartheta) =  \hat{Q}_{i+1}(x_k, u, \vartheta) -  \\
-%        & Q_i \left(x_{k+1}, \kappa_i(x_{k+1}) \right) - \rho(x_k, u), \\
-%        \textrm{where} \quad & Q(x, u) := \rho(x, u) + J(x_{+}^{u}), \\
-%        \hat x_{k+1} & := & \Phi(\delta, x_k, u_k), \\
-    \end{array}
+	        % \min_{\theta}
+	        u_k & := & \argmin \limits_u \hat Q(x_k, u; \vartheta_k), \\
+	        \vartheta_k & := & \argmin \limits_\vartheta \frac 1 2 \big( \hat Q(x_k, u_k; \vartheta) - \\
+	        & & \hat Q(x_{k-1}, u_k; \vartheta^-) - \rho(x_k, u_k) \big)^2, \\
+	%        \min_{\vartheta} \quad & J_{c} (x_{k+1}|\vartheta) =  \hat{Q}_{i+1}(x_k, u, \vartheta) -  \\
+	%        & Q_i \left(x_{k+1}, \kappa_i(x_{k+1}) \right) - \rho(x_k, u), \\
+	%        \textrm{where} \quad & Q(x, u) := \rho(x, u) + J(x_{+}^{u}), \\
+	%        \hat x_{k+1} & := & \Phi(\delta, x_k, u_k), \\
+	    \end{array}
 \end{equation}
 where $\vartheta$ is vector of the critic neural network weights to be optimized, $\vartheta^-$ is the vector of the weights from the previous time step $k-1$, $\hat Q(\bullet, \bullet; \vartheta)$ -- Q-function approximation parameterized by $\vartheta$.
 The latter approximation is effectively done via the temporal difference (TD) in the value iteration form.
@@ -539,33 +633,6 @@ Then, a more general critic cost function may be formulated as
 \end{equation}
 where $M$ is the experience replay \ie buffer, size.
 
-A Rollout Q-learning (RQL) is a form of sequential optimization that can be thought of as being a MPC with a terminal cost as the Q-function (see Alg. ~\Ref{alg:nroll}).
-
-\begin{equation}
-    \begin{aligned}
-        \min_{\{u_{i|k}\}_{i}^{N}} & J^a_{\text{RQL}} \left( x_k|\{u_{i|k}\}_{i}^{N}; \vartheta_k \right) := \\ 
-        & \sum_{i=1}^{N-1} \rho(\hat x_{i|k}, u_{i|k}) + \hat{Q}(\hat x_{N|k}, u_{N|k}; \vartheta_k), \\
-        \textrm{s.t.} \quad & \hat x_{i+1|k} = \Phi(\delta, \hat x_{i|k}, u_{i|k}). \\
-    \end{aligned}
-\end{equation}
-
-% For discrete tasks, this can be seen as follows: the baseline policy is just a heuristic, and the deployment policy consists of reapplying that heuristic.
-% The idea is to evaluate several possible next steps to find the best one that maximizes the value function.
-% The rollout policy is guaranteed to improve the performance of the baseline policy \cite{Bertsekas19}.
-RQL with $N=1$ amounts to the simple data-driven QL \eqref{eqn:QL}.
-
-% Thus, RQL optimization problem reads:
-% \begin{equation}
-%     \begin{aligned}
-%         \min_{\{u_{i|k}\}_{i}^{N}} & J_{a} = 
-%         \sum_{i=1}^{N-1} \gamma^{i-1} \rho(\hat y_{i|k}, u_{i|k}) + \hat{Q}(\hat y_{N|k}, u_{N|k}; \vartheta_k)\\
-%         % \textrm{s.t.} \quad & \mathcal{D}^{+} x = f(x, u^{\delta}), \\
-%         % & y = h(x), \\
-%     \end{aligned}
-% \end{equation}
-
-
-\subsection{Stacked Q-learning}
 \begin{algorithm*}
      \caption{A practical implementation of stacked Q-learning}
      \label{alg:sql}
@@ -634,22 +701,26 @@ Compare it to a single Q-function case:
     Q^{\kappa}(x_{k}, u_k) = \rho \left(x_k, u_k \right) + \sum_{j=k+1}^{\infty} \rho \left(x_{j},\kappa (x_j) \right).
     \label{eq:value-function}
 \end{equation}
-The next lemma shows that SQL is effectively a variant of dynamic programming, just like the ordinary QL.
-Namely, the optimal policy of the ordinary QL and, respectively, SQL yield the same cost.
-\begin{lemma}[\cite{Beckenbach18}]
-% \begin{theorem}
-% \begin{lemma}
-For the time step $k$, let Q-function $Q(x,u)$ be defined by %\eqref{equiv:Gamma-V} and 
-\eqref{eq:value-function}
-and the stacked Q-function $\bar{Q}(x,u)$ by
-\eqref{eq:stacked-value-function}. Then
 
-\begin{align}
-    \bar{Q} \left(x_k, \{ u_{i|k}\}_{N} \right) =  \sum_{i=1}^{N} Q(x_{i|k}, u_{i|k}) , \quad \forall k \in \N_{\geq 0},				% \leq
-    \label{lemma:V*-leq-Gamma}
-\end{align}
-where $Q$ is the single optimal Q-function and $\bar{Q}$ is the stacked optimal Q-function. 
-\end{lemma}
+For a theoretical analysis of the SQL optimality, please refer
+to Beckenbach et al. \cite{Beckenbach18}.
+
+%The next lemma shows that SQL is effectively a variant of dynamic programming, just like the ordinary QL.
+%Namely, the optimal policy of the ordinary QL and, respectively, SQL yield the same cost.
+%\begin{lemma}[\cite{Beckenbach18}]
+%% \begin{theorem}
+%% \begin{lemma}
+%For the time step $k$, let Q-function $Q(x,u)$ be defined by %\eqref{equiv:Gamma-V} and 
+%\eqref{eq:value-function}
+%and the stacked Q-function $\bar{Q}(x,u)$ by
+%\eqref{eq:stacked-value-function}. Then
+%
+%\begin{align}
+%    \bar{Q} \left(x_k, \{ u_{i|k}\}_{N} \right) =  \sum_{i=1}^{N} Q(x_{i|k}, u_{i|k}) , \quad \forall k \in \N_{\geq 0},				% \leq
+%    \label{lemma:V*-leq-Gamma}
+%\end{align}
+%where $Q$ is the single optimal Q-function and $\bar{Q}$ is the stacked optimal Q-function. 
+%\end{lemma}
 % \end{theorem}
 Finally, a practical, neural network-based SQL actor reads:
 \begin{equation}
@@ -665,33 +736,32 @@ The main idea is in evaluating the finite part of the infinite time horizon by s
 This can be characterized as generalized predictive controller. 
 This option provides an opportunity to evaluate the influence of the current action to not only $N$ future steps but to all successive steps, due to the Q-function properties. 
 
-\textit{Roll-out Q-learning (RQL) } is another modification of MPC by fusion with the principle of roll-outs. 
-It complements the target function of $N-1$- time horizon MPC by adding Q-function characterizing an ultimate cost in the form of Q-function approximation and estimating the infinite tail of the total discounted cost. 
-It is worth noting that RQL with value $N = 1$ represents simple Q-learning.\\
+%\textit{Roll-out Q-learning (RQL) } is another modification of MPC by fusion with the principle of roll-outs. 
+%It complements the target function of $N-1$- time horizon MPC by adding Q-function characterizing an ultimate cost in the form of Q-function approximation and estimating the infinite tail of the total discounted cost. 
+%It is worth noting that RQL with value $N = 1$ represents simple Q-learning.\\
 For the reader's convenience, these differences are summarized in the Table~\ref{table:rl_alg}.
 The following sections describes the obstacle recognition module and experimental part of this work.
 
-\begin{table}[h!]
+\begin{table*}[h!]
 \centering
 \begin{adjustbox}{max width=\textwidth}
 \begin{tabular}
-{|p{1.8cm}|p{3.6cm}|p{3.3cm}|p{4cm}|}
+{|p{1.8cm}|p{3.6cm}|p{3.3cm}|}
 \hline
-Controller & MPC & SQL & RQL \\ 
+Controller & MPC & SQL \\ 
 \hline
-\multicolumn{1}{|c}{System dynamics} & \multicolumn{3}{|c|}{$x_{k+1} = f(x_k, u_k)$}\\
+\multicolumn{1}{|c}{System dynamics} & \multicolumn{2}{|c|}{$x_{k+1} = f(x_k, u_k)$}\\
 \hline
-\multicolumn{1}{|c}{Model} & \multicolumn{3}{|c|}{$x_{k+1} = A \cdot x_k + B \cdot u_k$}\\
+\multicolumn{1}{|c}{Model} & \multicolumn{2}{|c|}{$x_{k+1} = A \cdot x_k + B \cdot u_k$}\\
 \hline
 Optimal problem & $\min\limits_{a_k} \sum\limits^{k + N}_{i=k+1} \gamma^{i-1}r(x_i, u_i)$ 
-                & $\min\limits_{a_k} \sum\limits^{k + N}_{i=k+1} Q(x_i, u_i)$ 
-                & $\min\limits_{a_k} \sum\limits^{k + N}_{i=k+1} \gamma^{i-1}r(x_i, u_i) + Q(x_{k+N+1}, u_{k+N+1})$ \\
+                & $\min\limits_{a_k} \sum\limits^{k + N}_{i=k+1} Q(x_i, u_i)$ \\
 \hline
 \end{tabular}
 \end{adjustbox}
 \caption{Controller algorithms comparison.}
 \label{table:rl_alg}
-\end{table}
+\end{table*}
 
 \section{Obstacle recognition}
 \label{sec:obstacle}
@@ -710,13 +780,13 @@ Therefore, the algorithms of obstacle detection and avoidance should be easily i
 The input data for the algorithm is the laser scan data from robot's LIDAR sensor received with some frequency. This data contains information about the surrounding of the robot. Then it undergoes the transformation consisting of the following steps: 
 preprocessing, segmentation, merging, splitting and classification. As a result of this procedure, the set of circular and rectangular obstacles is obtained. 
 This set is further used for constructing functions having a special form so that they could be passed to the conditional optimization problem as constraints imposed on the state space. 
-The optimization problem consists in finding the minimum of the target function (cost function) on the available part of space in order to define the next action that would lead the robot closer to the goal point whereas saving it from going into the restricted area. The techniques to apply \blue{these} constraints \blue{to} the state space can be various and will be discussed later.
+The optimization problem consists in finding the minimum of the target function (cost function) on the available part of space in order to define the next action that would lead the robot closer to the goal point whereas saving it from going into the restricted area. The techniques to apply these constraints to the state space can be various and will be discussed later.
 
 \subsection{Data processing}
-\blue{At} this step, the \blue{stages} of sensor readings processing are performed, starting \blue{with} obtaining data from LIDAR sensor. 
-\blue {These processes are performed according to the algorithms taken from \cite{Dong2021realtime} and \cite{Przybyla2017Detection}, that have been} combined, slightly modified and with hyperparameters adjusted.\\
+At this step, the stages of sensor readings processing are performed, starting with obtaining data from LIDAR sensor. 
+These processes are performed according to the algorithms taken from \cite{Dong2021realtime} and \cite{Przybyla2017Detection}, that have been combined, slightly modified and with hyperparameters adjusted.\\
 Lidar scans the entire space around robot with a $360^{\circ}$ view, so the date comes in the form of a set of $N_R$ subsequent geometric points depicted in polar coordinates and successively equidistant in angular distance from each other. 
-This set is ordered so that the position of any point is defined by the angle counted from the direction of the robot, equal to the serial number, multiplied by a constant \blue{unit} angle, which is the angular distance between \blue{two} adjacent points. \\
+This set is ordered so that the position of any point is defined by the angle counted from the direction of the robot, equal to the serial number, multiplied by a constant unit angle, which is the angular distance between two adjacent points. \\
 In order to describe the process of obstacle recognition, let us introduce the following definition:
 
 \begin{Def}
@@ -735,7 +805,7 @@ where
     \item $\mathbb{C}$ is a set of circular obstacles
 \end{itemize}
 
-As it was discussed above, this simple classification is more multipurpose than using \blue{\sout{of}} the convex hull of the point set, which provides more freedom in the choice of integration mechanism of obstacle avoidance method into RL algorithms.
+As it was discussed above, this simple classification is more multipurpose than using the convex hull of the point set, which provides more freedom in the choice of integration mechanism of obstacle avoidance method into RL algorithms.
 
 The first step of the environment map construction is Data pre-processing and segmentation.\\
 Here, the set of points becomes more compact and filtered from extra data points. 
@@ -750,7 +820,7 @@ In order to describe a segmentation process, a distance between two consecutive 
 
 \begin{gather}
 \label{form:polar_distance}
-    d(\blue{x_i}, x_{i+1}) = \sqrt{x_i^2 + x_{i+1}^2 - 2 x_i \cdot x_{i+1}\cdot \cos{\Delta \phi}},
+    d(x_i, x_{i+1}) = \sqrt{x_i^2 + x_{i+1}^2 - 2 x_i \cdot x_{i+1}\cdot \cos{\Delta \phi}},
 \end{gather}
 where 
 \begin{itemize}
@@ -774,8 +844,8 @@ In order to perform this process, these segments are artificially unified by add
 Then the polar coordinates for the range and angle for $i$-th compensated point can be defined as follows:
 
 \begin{gather}
-     r_i \blue{=} r_p + i \cdot \frac{r_q - r_p}{N} \\
-    \theta_i  \blue{=} \theta_p + i \cdot \frac{\theta_q - \theta_p}{N}
+     r_i = r_p + i \cdot \frac{r_q - r_p}{N} \\
+    \theta_i  = \theta_p + i \cdot \frac{\theta_q - \theta_p}{N}
 \end{gather}
 where
 \begin{itemize}
@@ -784,7 +854,7 @@ where
 \end{itemize}
 
 
-\blue{The process of segments splitting, followed by merging, is performed according to the algorithm \ref{alg:split}}.
+The process of segments splitting, followed by merging, is performed according to the algorithm \ref{alg:split}.
 
 %\begin{algorithm*}[h]
 %	\caption{Segments splitting into subsets}
@@ -802,63 +872,52 @@ where
 %	\end{algorithmic}
 %\end{algorithm*}
 
-%\begin{algorithm}
-%\caption{Segments splitting into subsets}
-%\label{alg:split}
-%\KwData{
-%
-%$N$ - the number of points in a block $B \triangleq \{p_i\}, i \in [1, N]$;
-%
-%$T_n$ - the threshold;
-%
-%$D_m$ - the maximum value of the distances between each point and the line fit by two endpoints;
-%
-%$d_{split}$ - the threshold for splitting (a hyperparameter, set customly);
-%
-%$d_p$ - the distance proportion (a hyperparameter, set customly);
-%
-%$R_{avg}$ - the average range of point ranges in a laser scan point cloud block;
-%
-%$S$ - the distance between two endpoints;
-%
-%$V_{result}$ - the vector storing the laser scan point cloud block with $N$ satisfying the condition $\lfloor 0.8 \cdot R_{avg} N\rfloor < T_n$;
-%
-%$V_c$ - the vector storing the laser scan point cloud block with $\lfloor 0.8 \cdot R_{avg} N\rfloor > T_n$;
-%
-%$N_c$ - the size of $V_c$;
-%
-%$N_{c0}$ - the size of $V_c[0]$;
-%}
-%
-%Place $B$ into $V_c$
-%
-%\While{$N_c \neq 0$}{
-%  \eIf{$0.8 \cdot R_{avg} N_{c0} > T_n$ }{
-%    Calculate $D_m$ of $V_c[0]$\\
-%    Obtain $p_k$ and $R_k$ corresponding to $D_m$\\
-%    \eIf{$D_m > d_{split} + R_k \cdot d_p$}{
-%      Split $V_c[0]$ into $B_1 \triangleq \{p_1, p_2, \dots, p_k\}$\\ and $B_2 \triangleq \{p_k, p_{k+1}, \dots, p_{N_c0}\}$\\
-%      \eIf{$\lfloor 0.8 \cdot R_{avg_1} k\rfloor > T_n$}{
-%        Place $B_1$ to $V_c$
-%      }{
-%        Place $B_1$ to $V_{result}$
-%      }
-%      \eIf{$\lfloor 0.8 \cdot R_{avg_1} (n - k + 1)\rfloor > T_n$}{
-%        Place $B_2$ to $V_c$
-%      }{
-%        Place $B_2$ to $V_{result}$
-%      }
-%      Delete $V_c[0]$
-%    }{
-%      Delete $V_c[0]$
-%    }
-%  }{
-%    Delete $V_c[0]$ in $V_c$\\
-%    Place $V_c[0]$ to $V_{result}$
-%  }
-%}
-%\KwResult{$V_{result}$}
-%\end{algorithm}
+\begin{algorithm}[t]
+	\caption{Segments splitting into subsets}
+	\label{alg:split}
+	\begin{algorithmic}[1]        % line numbers
+		% ---------- requirements ----------
+		\Require $N$—the number of points in a block $B \triangleq \{p_i\},\, i\in[1,N]$;
+		\Require $D_m$—the maximum value of the distances between each point and the line fit by two endpoints, $S$—the distance between two endpoints;
+		\Require $d_{\text{split}}$—the threshold for splitting (a hyperparameter, set customly);
+		\Require $d_p$—the distance proportion (a hyperparameter, set customly);
+		\Require $R_{\text{avg}}$—the average range of point ranges in a laser‑scan point‑cloud block;
+		\Require $V_{\text{result}},V_c$—the vectors storing a laser‑scan point‑cloud block for which
+		$\lfloor0.8\cdot R_{\text{avg}}N\rfloor < T_n$ and
+		$\lfloor0.8\cdot R_{\text{avg}}N\rfloor > T_n$, respectively, where $T_n$ is a threshold;
+		\Require $N_c$—the size of $V_c$, $N_{c0}$—the size of $V_c[0]$;
+		% ---------- algorithm body ----------
+		\State Place $B$ into $V_c$
+		\While{$N_c \neq 0$}
+		\If{$0.8\cdot R_{\text{avg}}\,N_{c0} > T_n$}
+		\State Calculate $D_m$ of $V_c[0]$; obtain $p_k$ and $R_k$ corresponding to $D_m$
+		\If{$D_m > d_{\text{split}} + R_k\cdot d_p$}
+		\State Split $V_c[0]$ into
+		$B_1 \triangleq \{p_1,p_2,\dots,p_k\}$ and
+		$B_2 \triangleq \{p_k,p_{k+1},\dots,p_{N_{c0}}\}$
+		\If{$\lfloor0.8\cdot R_{\text{avg}_1}\,k\rfloor > T_n$}
+		\State Place $B_1$ to $V_c$
+		\Else
+		\State Place $B_1$ to $V_{\text{result}}$
+		\EndIf
+		\If{$\lfloor0.8\cdot R_{\text{avg}_1}\,(n-k+1)\rfloor > T_n$}
+		\State Place $B_2$ to $V_c$
+		\Else
+		\State Place $B_2$ to $V_{\text{result}}$
+		\EndIf
+		\State Delete $V_c[0]$
+		\Else
+		\State Delete $V_c[0]$
+		\EndIf
+		\Else
+		\State Delete $V_c[0]$ in $V_c$ and place $V_c[0]$ to $V_{\text{result}}$
+		\EndIf
+		\EndWhile
+		\Ensure $V_{\text{result}}$
+	\end{algorithmic}
+\end{algorithm}
+
+
 
 After the described procedures a set of point clouds describing obstacles is obtained the classification of obstacles is performed. 
 The types of obstacles utilized in this work were described above. 
@@ -866,12 +925,12 @@ The choice of two simplest shapes - line and circle - is stipulated by several f
 The first one is resource economy accompanied by computational complexity reduction. 
 The shape of obstacles affect conditional optimization complexity significantly. 
 Another one is maintaining the size of the available area since complicated shapes would increase the restricted area and narrow the admissible action space.\\
-The process of obstacles classification is described in algorithm \blue{\ref{alg:split}}. If $$N_{mod} = \lfloor 0.8 \cdot R_{avg} N\rfloor > T_N = 10$$  the line segment or segments is constructed and added to the set $\mathbb{L}$.
+The process of obstacles classification is described in algorithm \ref{alg:split}. If $$N_{mod} = \lfloor 0.8 \cdot R_{avg} N\rfloor > T_N = 10$$  the line segment or segments is constructed and added to the set $\mathbb{L}$.
 If $N_{mod} < T_N$, which means a relatively small sized point cloud, it is considered to be circular obstacle. To obtain the radius of the circle extracted from a laser scan point cloud block, the center of the circle as the midpoint of line segment connecting the first and the last points of the block is obtained and the distance between the center and the farthest point in the block is defined as radius. The formed circle-type obstacle is appended to the set $\mathbb{O}$.\\
 Considering that robot equipment is unable to detect obstacles located too close to the sensors and the time required to change the trajectory, accompanied by the waiting time for odometry and lidar readings a safe buffer was being added to every obstacle by increasing the radius of circular objects and sizes of linear objects in both dimensions. Therefore, the circular obstacles expanded in size whereas linear obstacles transformed into rectangles. \\
 In Fig.~\ref{fig:points_process} the realization of all the described operations can be observed on the example. In this example, two linear (rectangular) and two circular obstacles are located in the environment in which robot operates. 
 
-\begin{figure}[tbh]
+\begin{figure*}[tbh]
 \center
 \begin{minipage}[t]{1\textwidth}
     \center
@@ -879,8 +938,7 @@ In Fig.~\ref{fig:points_process} the realization of all the described operations
     \caption{Steps of lidar data processing. First, the points are merged into blocks, Output of the algorithm is the array of obstacles: lines and circles}
     \label{fig:points_process}
 \end{minipage}
-\end{figure}
-
+\end{figure*}
 
 In the next section, we continue with constraint functions design.
 
@@ -930,7 +988,7 @@ In the case of polygons with sides that in general are not parallel to the axes,
 In this form, the function takes the positive values only in the prohibited area (inside a buffer surrounding an obstacle). 
 It is the required form for the optimization method utilized in the algorithm. An example of this function work in practice can be observed on the figure \ref{fig:inequalities}. 
 
-\begin{figure}[tbh]
+\begin{figure*}[tbh]
 \center
 \begin{minipage}[t]{0.9\textwidth}
     \center
@@ -938,7 +996,7 @@ It is the required form for the optimization method utilized in the algorithm. A
     \caption{The constraint function visualization - the negative values (green points) in the permitted area, the positive values (red points) in the forbidden area}
     \label{fig:inequalities}
 \end{minipage}
-\end{figure}
+\end{figure*}
 
 \subsection{Different ways of setting obstacle avoidance}
 \label{sec:setting_avoidance}
@@ -991,10 +1049,19 @@ Therefore, the hyper-parameters tuning is required for providing favorable condi
 \section{Experimental setup}
 \label{sec:setup}
 
-The objective of the study is to test mentioned above RL-based algorithms for mobile robot motion control. 
-The robot is to act as a medium to test the software in a live environment.
-Implementation of MPC, RQL, and SQL were done using a custom Python package, developed specifically for hybrid simulation of RL agents \footnote{\url{https://github.com/AIDynamicAction/rcognita}}.
-This package was extended to account for integration with the Robot Operating System (ROS), which is a common tool in rapid prototyping in robotics. 
+The study’s aim is to evaluate RL-based algorithms for
+mobile robot motion control. To test the software in a real
+environment, the robot is utilized as a testing medium. MPC
+and SQL are implemented using a custom Python package
+developed explicitly for hybrid simulation of RL agents.1
+This package was further developed to integrate with the
+Robot Operating System (ROS), a widely-used tool for rapid
+prototyping in robotics (see Fig.~\ref{fig:setup}) 
+
+%The objective of the study is to test mentioned above RL-based algorithms for mobile robot motion control. 
+%The robot is to act as a medium to test the software in a live environment.
+%Implementation of MPC, RQL, and SQL were done using a custom Python package, developed specifically for hybrid simulation of RL agents \footnote{\url{https://github.com/AIDynamicAction/rcognita}}.
+%This package was extended to account for integration with the Robot Operating System (ROS), which is a common tool in rapid prototyping in robotics. 
 
 \subsection{Robotis Turtlebot3}
 \begin{figure*}[h!]
@@ -1010,13 +1077,24 @@ This package was extended to account for integration with the Robot Operating Sy
 \caption{Experimental system overview}
 \label{fig:setup}
 \end{figure*}
-The  hardware  forms  the  central  unit  of  the  robot  platform.  
-With  the  sensors,  the  robot platform  can  perceive  the  environment  and  interact  with  it through  its  actuators.  
-For  a  simple  integration  of  the  whole system, it was essential to ensure that the hardware and sensors are  compatible  with  ROS.  
-The  base  of  the  robot  platform  is the Turtlebot 3. 
-It is a robot that is easy to configure, and with its simple plate design, the hardware and the sensors can be placed arbitrarily. 
-Due to its ROS  compatibility,  the  Turtlebot  can  be  easily  controlled.  
-It can reach a linear velocity of 0.22 m/s, an angular velocity of 2.48 rad/s and can carry a payload of up to 15 kg.
+
+\textbf{Robotis Turtlebot3}.\\
+
+The TurtleBot3 Burger is a popular nonholonomic wheeled
+mobile robot developed by Robotis. It is a compact and
+affordable robot that can perform various tasks such as mapping, navigation, and object detection. The robot is equipped
+with a powerful onboard computer, a 360-degree LIDAR sensor for obstacle avoidance and mapping, and various other
+sensors for tracking its position and orientation. Its compact size enable it to move smoothly in tight spaces and navigate
+around obstacles. It is often used for educational and research
+purposes due to its ease of use and versatility.
+
+%The  hardware  forms  the  central  unit  of  the  robot  platform.  
+%With  the  sensors,  the  robot platform  can  perceive  the  environment  and  interact  with  it through  its  actuators.  
+%For  a  simple  integration  of  the  whole system, it was essential to ensure that the hardware and sensors are  compatible  with  ROS.  
+%The  base  of  the  robot  platform  is the Turtlebot 3. 
+%It is a robot that is easy to configure, and with its simple plate design, the hardware and the sensors can be placed arbitrarily. 
+%Due to its ROS  compatibility,  the  Turtlebot  can  be  easily  controlled.  
+%It can reach a linear velocity of 0.22 m/s, an angular velocity of 2.48 rad/s and can carry a payload of up to 15 kg.
 
 % \begin{figure}[h]
 %     \centering
@@ -1025,15 +1103,63 @@ It can reach a linear velocity of 0.22 m/s, an angular velocity of 2.48 rad/s an
 %     \label{fig:tb3}
 % \end{figure}
 
-The lidar is a $360^\circ$ laser scanner that sends laser beam out and calculates distance by the amount of time for the laser to return. 
-The lidar provided a fast accurate object distance from the object to the robot \cite{karp2012fundamentals}. 
-The IMU is usefully for making a closed system. 
-The IMU can be used to speed and direction control. 
-Additionally, the IMU tracked location on a global plane, allowing for accurate map location for path planning
-
+%The lidar is a $360^\circ$ laser scanner that sends laser beam out and calculates distance by the amount of time for the laser to return. 
+%The lidar provided a fast accurate object distance from the object to the robot \cite{karp2012fundamentals}. 
+%The IMU is usefully for making a closed system. 
+%The IMU can be used to speed and direction control. 
+%Additionally, the IMU tracked location on a global plane, allowing for accurate map location for path planning
 
 \section{Results and discussion}
 \label{sec:sim}
+
+The running cost was chosen in the quadratic form  
+\begin{equation}
+	\rho \;=\; \boldsymbol{\chi}^{\mathsf T} R\,\boldsymbol{\chi}, 
+	\qquad 
+	\boldsymbol{\chi}=\begin{bmatrix}x\\ u\end{bmatrix},
+	\tag{19}
+\end{equation}
+where $R$ is a positive‑definite diagonal matrix.
+
+The critic was implemented as a quadratic approximator
+\begin{equation}
+	\label{eq:critic}
+	\hat Q\bigl(x,u;\vartheta\bigr)\;:=\;\vartheta\,\varphi^{\mathsf T}(x,u),
+	\qquad
+	\varphi(x,u)\;:=\;
+	\operatorname{vec}\!\bigl(\mathcal U_u\bigl([x\mid u]\otimes[x\mid u]\bigr)\bigr),
+	\tag{20}
+\end{equation}
+where $\vartheta$ is the weight vector to be learned,  
+$\varphi(\,\cdot\,)$ is the critic activation,  
+$\mathcal U_u(\,\cdot\,)$ keeps the upper‑triangular part of a matrix,  
+$\operatorname{vec}(\,\cdot\,)$ stacks that part column‑wise,  
+$[x\mid u]$ denotes the column‑wise concatenation of $x$ and~$u$,  
+and $\otimes$ is the Kronecker product.
+
+Prediction of the robot’s future states was performed with the
+kinematic model~\eqref{eqn:3w-robot}.  Four different initial
+poses (cf.\ Fig.~\ref{fig:rob-stat}b) were tested.
+
+Initially, the robot pose
+$p_{b}^{w}=\bigl[x\;y\;\theta\bigr]^{\mathsf T}$ and the goal
+$p_{g}^{w}=\bigl[x_{g}\;y_{g}\;\theta_{g}\bigr]^{\mathsf T}$ are given
+in the world frame (Fig.~\ref{fig:kinematic}).  To express the robot
+coordinates in the goal frame we apply the homogeneous
+transformation
+\begin{equation}
+	T(\theta_g)=
+	\begin{bmatrix}
+		\cos\theta_g & -\sin\theta_g & 0 & x_g\\
+		\sin\theta_g &  \cos\theta_g & 0 & y_g\\
+		0            &  0            & 1 & 0  \\
+		0            &  0            & 0 & 1
+	\end{bmatrix},
+\end{equation}
+so that
+\begin{equation}
+	p_{b}^{g}=T(\theta_g)\,p_{b}^{w}.
+\end{equation}
 
 Experiments of the mobile robot parking problem with obstacle avoidance were performed. 
 For MPC and SQL algorithms, $120$ tests were performed on $x = [-2, 2]$ and $y = [-2, 2]$ regions with five obstacles each. 
@@ -1089,6 +1215,19 @@ The behavior of the norm for the linear coordinates of the robot's position is s
 
 Finally, based on the data presented, we can conclude that the SQL agent is superior to the MPC for a shorter control horizon in the given task of parking a mobile robot with obstacle avoidance.
 
+\section{Conclusion}
+
+This study demonstrates the promise of implementing RL-based algorithms in robotics applications. The work extends
+the previously obtained and simulation-validated results to
+the level of experimental studies with added value. In particular, the effectiveness of constrained SQL is shown and
+compared to the well-known MPC. The proposed solution
+does not require a known map and path planning, which
+may be promising for dynamic obstacles. Note that the proposed approach works online (no pre-training is required),
+significantly reducing the computational load and completely
+removing the requirements for datasets’ availability. However, implementing the algorithm requires a mathematical
+model of the control object. The proposed method performed
+better regarding accumulated cost results than the baseline
+while maintaining the same computational complexity.
 
 \bibliography{lit/predictive-rl, lit/ML,lit/MPC,lit/opt-ctrl,lit/Osinenko,lit/MR,lit/soa-mr, lit/compare-tables, lit/survey, lit/MPC-ML, lit/dobri}
 \end{document}
