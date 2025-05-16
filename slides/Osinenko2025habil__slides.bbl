@@ -483,6 +483,42 @@
       \field{title}{Optimal Adaptive Control and Differential Games by Reinforcement Learning Principles}
       \field{year}{2012}
     \endentry
+    \entry{Sontag1998Commentsintegr}{article}{}{}
+      \name{author}{1}{}{%
+        {{hash=7feb6b8c21c43545012178b1bdb5ac6d}{%
+           family={Sontag},
+           familyi={S\bibinitperiod},
+           given={Eduardo\bibnamedelima D.},
+           giveni={E\bibinitperiod\bibinitdelim D\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {Elsevier {BV}}%
+      }
+      \strng{namehash}{7feb6b8c21c43545012178b1bdb5ac6d}
+      \strng{fullhash}{7feb6b8c21c43545012178b1bdb5ac6d}
+      \strng{fullhashraw}{7feb6b8c21c43545012178b1bdb5ac6d}
+      \strng{bibnamehash}{7feb6b8c21c43545012178b1bdb5ac6d}
+      \strng{authorbibnamehash}{7feb6b8c21c43545012178b1bdb5ac6d}
+      \strng{authornamehash}{7feb6b8c21c43545012178b1bdb5ac6d}
+      \strng{authorfullhash}{7feb6b8c21c43545012178b1bdb5ac6d}
+      \strng{authorfullhashraw}{7feb6b8c21c43545012178b1bdb5ac6d}
+      \field{labelalpha}{Son98}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Systems and Control Letters}
+      \field{month}{5}
+      \field{number}{1-2}
+      \field{title}{Comments on integral variants of {ISS}}
+      \field{volume}{34}
+      \field{year}{1998}
+      \field{pages}{93\bibrangedash 100}
+      \range{pages}{8}
+      \verb{doi}
+      \verb 10.1016/s0167-6911(98)00003-6
+      \endverb
+    \endentry
   \enddatalist
 \endrefsection
 \endinput

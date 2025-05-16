@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999997 (TeX Live 2025) (preloaded format=xelatex 2025.3.29)  21 APR 2025 18:53
+This is XeTeX, Version 3.141592653-2.6-0.999997 (TeX Live 2025) (preloaded format=xelatex 2025.3.29)  14 MAY 2025 17:42
 entering extended mode
  \write18 enabled.
  %&-line parsing enabled.
@@ -1755,8 +1755,6 @@ Overfull \vbox (6.67043pt too high) detected at line 1566
 [22
 
 ]
-File: ../gfx/calf/calf6envslearning__relative2nom.pdf Graphic file (type pdf)
-<use ../gfx/calf/calf6envslearning__relative2nom.pdf>
 File: ./svg-inkscape/RL-hedgehog-apple-w_svg-raw.pdf Graphic file (type pdf)
 <use ./svg-inkscape/RL-hedgehog-apple-w_svg-raw.pdf>
 
@@ -1771,10 +1769,8 @@ File: ./svg-inkscape/RL-hedgehog-apple-w_svg-raw.pdf Graphic file (type pdf)
 [24
 
 ]
-File: ../gfx/stackrl/contour-short-RQLV.pdf Graphic file (type pdf)
-<use ../gfx/stackrl/contour-short-RQLV.pdf>
-File: ../gfx/stackrl/tb3-scene.jpg Graphic file (type bmp)
-<../gfx/stackrl/tb3-scene.jpg>
+File: ../gfx/calf/calf6envslearning__relative2nom.pdf Graphic file (type pdf)
+<use ../gfx/calf/calf6envslearning__relative2nom.pdf>
 File: ./svg-inkscape/RL-hedgehog-apple-w_svg-raw.pdf Graphic file (type pdf)
 <use ./svg-inkscape/RL-hedgehog-apple-w_svg-raw.pdf>
 
@@ -1789,13 +1785,31 @@ File: ./svg-inkscape/RL-hedgehog-apple-w_svg-raw.pdf Graphic file (type pdf)
 [26
 
 ]
+File: ../gfx/stackrl/contour-short-RQLV.pdf Graphic file (type pdf)
+<use ../gfx/stackrl/contour-short-RQLV.pdf>
+File: ../gfx/stackrl/tb3-scene.jpg Graphic file (type bmp)
+<../gfx/stackrl/tb3-scene.jpg>
+File: ./svg-inkscape/RL-hedgehog-apple-w_svg-raw.pdf Graphic file (type pdf)
+<use ./svg-inkscape/RL-hedgehog-apple-w_svg-raw.pdf>
+
+
+[27
+
+]
+File: ./svg-inkscape/RL-hedgehog-apple-w_svg-raw.pdf Graphic file (type pdf)
+<use ./svg-inkscape/RL-hedgehog-apple-w_svg-raw.pdf>
+
+
+[28
+
+]
 LaTeX Font Info:    Font shape `T1/Nunito-TOsF/b/n' will be
 (Font)              scaled to size 10.95pt on input line 1785.
 File: ./svg-inkscape/RL-hedgehog-apple-w_svg-raw.pdf Graphic file (type pdf)
 <use ./svg-inkscape/RL-hedgehog-apple-w_svg-raw.pdf>
 
 
-[27
+[29
 
 ]
 \tf@nav=\write7
@@ -1820,12 +1834,12 @@ Package logreq Info: Writing requests to 'Osinenko2025habil__slides.run.xml'.
 
  ) 
 Here is how much of TeX's memory you used:
- 38634 strings out of 473832
- 811353 string characters out of 5729481
- 1684346 words of memory out of 5000000
- 60961 multiletter control sequences out of 15000+600000
+ 38648 strings out of 473832
+ 811654 string characters out of 5729481
+ 1684792 words of memory out of 5000000
+ 60975 multiletter control sequences out of 15000+600000
  750935 words of font info for 100 fonts, out of 8000000 for 9000
  1348 hyphenation exceptions out of 8191
- 128i,21n,123p,1202b,6092s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 128i,21n,123p,1202b,6147s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on Osinenko2025habil__slides.pdf (27 pages).
+Output written on Osinenko2025habil__slides.pdf (29 pages).

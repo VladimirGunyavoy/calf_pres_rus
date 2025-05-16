@@ -2381,8 +2381,9 @@
     <bcf:citekey order="6" intorder="1">Zanon2019Practicalreinf</bcf:citekey>
     <bcf:citekey order="7" intorder="1">Vamvoudakis2015Asymptotically</bcf:citekey>
     <bcf:citekey order="8" intorder="1">Osinenko2024CriticasLyapua</bcf:citekey>
-    <bcf:citekey order="9" intorder="1">Osinenko2023generalizedsta</bcf:citekey>
-    <bcf:citekey order="10" intorder="1">Osinenko2024CriticasLyapua</bcf:citekey>
+    <bcf:citekey order="9" intorder="1">Sontag1998Commentsintegr</bcf:citekey>
+    <bcf:citekey order="10" intorder="1">Osinenko2023generalizedsta</bcf:citekey>
+    <bcf:citekey order="11" intorder="1">Osinenko2024CriticasLyapua</bcf:citekey>
   </bcf:section>
   <!-- SORTING TEMPLATES -->
   <bcf:sortingtemplate name="ydnt">

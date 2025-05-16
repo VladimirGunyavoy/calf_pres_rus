@@ -1,28 +1,29 @@
 [0] Config.pm:308> INFO - This is Biber 2.20
 [0] Config.pm:311> INFO - Logfile is 'Osinenko2025habil__slides.blg'
-[68] biber:340> INFO - === Mon Apr 21, 2025, 18:53:47
-[80] Biber.pm:420> INFO - Reading 'Osinenko2025habil__slides.bcf'
-[138] Biber.pm:994> INFO - Found 9 citekeys in bib section 0
-[149] Biber.pm:4463> INFO - Processing section 0
-[157] Biber.pm:4654> INFO - Looking for bibtex file '../bib/AIDA__Apr2025.bib' for section 0
-[184] bibtex.pm:1713> INFO - LaTeX decoding ...
-[907] bibtex.pm:1519> INFO - Found BibTeX data source '../bib/AIDA__Apr2025.bib'
-[1029] Biber.pm:4654> INFO - Looking for bibtex file '../bib/Osinenko__Apr2025.bib' for section 0
-[1033] bibtex.pm:1713> INFO - LaTeX decoding ...
-[1123] bibtex.pm:1519> INFO - Found BibTeX data source '../bib/Osinenko__Apr2025.bib'
-[1165] UCollate.pm:68> INFO - Overriding locale 'en-US' defaults 'variable = shifted' with 'variable = non-ignorable'
-[1165] UCollate.pm:68> INFO - Overriding locale 'en-US' defaults 'normalization = NFD' with 'normalization = prenormalized'
-[1165] Biber.pm:4283> INFO - Sorting list 'ydnt/global//global/global/global' of type 'entry' with template 'ydnt' and locale 'en-US'
-[1165] Biber.pm:4289> INFO - No sort tailoring available for locale 'en-US'
-[1179] bbl.pm:676> INFO - Writing 'Osinenko2025habil__slides.bbl' with encoding 'UTF-8'
-[1184] bbl.pm:779> INFO - Output to Osinenko2025habil__slides.bbl
-[1184] Biber.pm:131> WARN - Possible typo (case mismatch) between datasource keys: 'Perkins2002LyapunovDesign' and 'Perkins2002Lyapunovdesign' in file '../bib/AIDA__Apr2025.bib'
-[1184] Biber.pm:131> WARN - Possible typo (case mismatch) between datasource keys: 'Polydoros2017Surveymodelba' and 'Polydoros2017SurveyModelBa' in file '../bib/AIDA__Apr2025.bib'
-[1184] Biber.pm:131> WARN - Possible typo (case mismatch) between datasource keys: 'Han2020ActorCriticRe' and 'Han2020Actorcriticre' in file '../bib/AIDA__Apr2025.bib'
-[1184] Biber.pm:131> WARN - BibTeX subsystem: /tmp/biber_tmp_Fp9u/2293463a67bf15af38bc39f4ae09cb52_64563.utf8, line 78, warning: 376 characters of junk seen at toplevel
-[1184] Biber.pm:131> WARN - BibTeX subsystem: /tmp/biber_tmp_Fp9u/2293463a67bf15af38bc39f4ae09cb52_64563.utf8, line 5835, warning: 150 characters of junk seen at toplevel
-[1184] Biber.pm:131> WARN - BibTeX subsystem: /tmp/biber_tmp_Fp9u/2293463a67bf15af38bc39f4ae09cb52_64563.utf8, line 5878, warning: 320 characters of junk seen at toplevel
-[1184] Biber.pm:131> WARN - BibTeX subsystem: /tmp/biber_tmp_Fp9u/2293463a67bf15af38bc39f4ae09cb52_64563.utf8, line 6944, warning: 56 characters of junk seen at toplevel
-[1184] Biber.pm:131> WARN - BibTeX subsystem: /tmp/biber_tmp_Fp9u/2293463a67bf15af38bc39f4ae09cb52_64563.utf8, line 6932, warning: undefined macro "lovich"
-[1184] Biber.pm:131> WARN - BibTeX subsystem: /tmp/biber_tmp_Fp9u/2293463a67bf15af38bc39f4ae09cb52_64563.utf8, line 7360, warning: undefined macro "lovich"
-[1184] Biber.pm:133> INFO - WARNINGS: 9
+[55] biber:340> INFO - === Wed May 14, 2025, 17:42:07
+[68] Biber.pm:420> INFO - Reading 'Osinenko2025habil__slides.bcf'
+[125] Biber.pm:994> INFO - Found 10 citekeys in bib section 0
+[135] Biber.pm:4463> INFO - Processing section 0
+[143] Biber.pm:4654> INFO - Looking for bibtex file '../bib/AIDA__Apr2025.bib' for section 0
+[166] bibtex.pm:1713> INFO - LaTeX decoding ...
+[827] bibtex.pm:1519> INFO - Found BibTeX data source '../bib/AIDA__Apr2025.bib'
+[941] Biber.pm:4654> INFO - Looking for bibtex file '../bib/Osinenko__Apr2025.bib' for section 0
+[945] bibtex.pm:1713> INFO - LaTeX decoding ...
+[1022] bibtex.pm:1519> INFO - Found BibTeX data source '../bib/Osinenko__Apr2025.bib'
+[1062] UCollate.pm:68> INFO - Overriding locale 'en-US' defaults 'normalization = NFD' with 'normalization = prenormalized'
+[1062] UCollate.pm:68> INFO - Overriding locale 'en-US' defaults 'variable = shifted' with 'variable = non-ignorable'
+[1062] Biber.pm:4283> INFO - Sorting list 'ydnt/global//global/global/global' of type 'entry' with template 'ydnt' and locale 'en-US'
+[1062] Biber.pm:4289> INFO - No sort tailoring available for locale 'en-US'
+[1074] bbl.pm:676> INFO - Writing 'Osinenko2025habil__slides.bbl' with encoding 'UTF-8'
+[1079] bbl.pm:779> INFO - Output to Osinenko2025habil__slides.bbl
+[1079] Biber.pm:131> WARN - Possible typo (case mismatch) between datasource keys: 'Perkins2002LyapunovDesign' and 'Perkins2002Lyapunovdesign' in file '../bib/AIDA__Apr2025.bib'
+[1079] Biber.pm:131> WARN - Possible typo (case mismatch) between datasource keys: 'Polydoros2017Surveymodelba' and 'Polydoros2017SurveyModelBa' in file '../bib/AIDA__Apr2025.bib'
+[1079] Biber.pm:131> WARN - Possible typo (case mismatch) between datasource keys: 'Han2020ActorCriticRe' and 'Han2020Actorcriticre' in file '../bib/AIDA__Apr2025.bib'
+[1079] Biber.pm:131> WARN - legacy month field 'may' in entry 'Sontag1998Commentsintegr' is not an integer - this will probably not sort properly.
+[1079] Biber.pm:131> WARN - BibTeX subsystem: /tmp/biber_tmp_dSpA/2293463a67bf15af38bc39f4ae09cb52_323448.utf8, line 78, warning: 376 characters of junk seen at toplevel
+[1079] Biber.pm:131> WARN - BibTeX subsystem: /tmp/biber_tmp_dSpA/2293463a67bf15af38bc39f4ae09cb52_323448.utf8, line 5835, warning: 150 characters of junk seen at toplevel
+[1079] Biber.pm:131> WARN - BibTeX subsystem: /tmp/biber_tmp_dSpA/2293463a67bf15af38bc39f4ae09cb52_323448.utf8, line 5878, warning: 320 characters of junk seen at toplevel
+[1079] Biber.pm:131> WARN - BibTeX subsystem: /tmp/biber_tmp_dSpA/2293463a67bf15af38bc39f4ae09cb52_323448.utf8, line 6944, warning: 56 characters of junk seen at toplevel
+[1079] Biber.pm:131> WARN - BibTeX subsystem: /tmp/biber_tmp_dSpA/2293463a67bf15af38bc39f4ae09cb52_323448.utf8, line 6932, warning: undefined macro "lovich"
+[1079] Biber.pm:131> WARN - BibTeX subsystem: /tmp/biber_tmp_dSpA/2293463a67bf15af38bc39f4ae09cb52_323448.utf8, line 7360, warning: undefined macro "lovich"
+[1079] Biber.pm:133> INFO - WARNINGS: 10
