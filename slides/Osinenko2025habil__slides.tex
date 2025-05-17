@@ -1495,8 +1495,11 @@ We may relax the terminal constraint $\state_{t+\tfin-1} = 0$ if we require know
 \end{frame}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%  
+
+
+
 \begin{frame}[label=calf]
-	\frametitle{CALF algorithm}
+	\frametitle{CALF algorithm update}
 	
 	\begin{block}{Model-free CALF}
 		%\begin{algorithmic}
@@ -1525,37 +1528,30 @@ We may relax the terminal constraint $\state_{t+\tfin-1} = 0$ if we require know
 		%\end{algorithmic}
 		{\tiny
 			\begin{algorithmic}
-				\STATE {\bfseries Setup:} MDP, nominal agent details \eg networks, actor loss \\ function $\loss_\act$, critic loss function $\loss_\crit$, critic weight space $\W$, and ${\bar \nu} > 0, \hat \kappa_\low, \hat \kappa_\up, \policy_0 \text{ stabilizer}, \text{relaxation factor }1 > \relfact \geq 0$
-				\STATE \textbf{Initialize}: $\state_0, \action_0 \sim \policy_0(\bullet \mid \state_0), w_0 \in \W$ \sut
-				$$
-				-\hat \kappa_\up(\nrm{\state_0}) \leq \hat q^{w_0}(\state_0) \leq -\hat \kappa_\low(\nrm{\state_0})
-				$$
-				\STATE $w^\dagger \gets w_{0}, \state^\dagger \gets \state_0, \relprob \gets \relfact$
-				\FOR {$t := 1, \dots \infty$}
-				\STATE Take action $\action_{t-1}$
-				\STATE	Update policy:~~~
-				$
-				\policy_{t}(\bullet \mid \state_t) \la \argmin\limits_{\policy \in \policies} \loss_\act(\policy)
-				$
-				
-				If desired, $\policy_{t}$ may be taken to produce a random action with probability $\eps>0$ 
-				\STATE Get new action $\action_t$ sampled from $\policy_{t}(\bullet \mid \state_t)$		
-				\STATE Try critic update
-				\[
-				\begin{array}{lll}
-					w^*  \gets  &  \argmin\limits_{w \in \W} \loss^\crit(w) \\
-					& \sut \; \hat q^w(\state_t, \action_t) - \hat q^{w^\dagger}(\state^\dagger, \action^\dagger) \ge {\bar \nu}, \\
-					& \phantom{\sut \;} \hat \kappa_\low (\nrm{\state_t}) \le - \hat q^{w}(\state_t, \action_t) \le \hat \kappa_\up(\nrm{\state_t}) \alglinelabel{algline_calfkappas}
-				\end{array}
-				\]
-				\IF{ solution $w^*$ found}	 
-				\STATE $\state^\dagger \gets \state_t, \action^\dagger \gets \action_t, w^\dagger \gets w^*$
+				\STATE {\bfseries Setup:} MDP, nominal agent details \eg networks, actor loss \\ function $\loss_\act$, actor policy $\policy^{\theta}$ with parameters $\theta$, critic loss function $\loss_\crit$, critic $\Value^w$ value function with weights $w \in \W$, ${\bar \nu} > 0, \hat \policy_0 \text{ stabilizer}, \text{relaxation factor }1 \geq \relfact \geq 0, \text{ relaxation probability } \relprob \in [0, 1]$
+				\STATE \textbf{Initialize}: $\State_0 = \state_0, w_0, \theta_0, \relprob, \relfact, \Value^{\dagger} \gets -\infty$
+				\FOR {$t := 0, \dots \infty$}
+				\STATE Sample action $\Action$ from $\policy^{\theta_t}(\bullet \mid \state_t)$ but do not apply it yet
+				\STATE Sample $U_t$ from $\text{Uniform}[0, 1]$
+				\IF{ $\Value^{\dagger} + \bar \nu < \Value^w(\state_t)$ \textbf{ or } $U_t \le \relprob \relfact ^ t$}
+				\STATE Apply action $\Action=:\Action_t$ to the environment and get $\State_{t+1}$
+				\IF{ $\Value^{\dagger} + \bar \nu < \Value^w(\state_t)$}
+				\STATE $\Value^{\dagger} \gets \Value^w(\state_t)$
 				\ENDIF
-				\STATE $q \gets $ sampled uniformly from $[0, 1]$.
-				\IF{ solution $w^*$ not found and $q \geq \relprob$}
-				\STATE $\policy_{t}(\bullet \mid \state_t) \gets \policy_0(\bullet \mid \state_t)$	
-				\ENDIF	
-				\STATE $\relprob \gets \relfact \relprob$
+				\ELSE 
+				\STATE Sample action $\Action_t$ from $\hat \policy_0(\bullet \mid \state_t)$
+				\STATE Apply $\Action_t$ to the environment and get $\State_{t+1}$
+				\ENDIF
+
+				\STATE If it is time to update the policy, then make the gradient update(s):
+				$
+				\theta_{t+1} \gets \theta_t - \eta \nabla_\theta \loss_\act(\policy^{\theta_t})
+				$	
+				\STATE If it is time to update the critic, then make the gradient update(s):
+				$
+				w_{t+1} \gets w_t - \eta \nabla_w \loss_\crit(w_t)
+				$
+				\STATE If it is time to reset the environment, then reset and set $\Value^{\dagger} \gets -\infty$
 				\ENDFOR		 
 			\end{algorithmic}
 			%	\caption{Critic as Lyapunov function (CALF) algorithm, model-free, action-value based.}
@@ -1610,6 +1606,9 @@ We may relax the terminal constraint $\state_{t+\tfin-1} = 0$ if we require know
 	\end{block}
 	
 \end{frame}
+
+
+
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%  
 \begin{frame}[label=calfthmunifformal]

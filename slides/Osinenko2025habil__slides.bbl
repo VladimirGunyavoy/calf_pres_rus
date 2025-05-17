@@ -1,5 +1,5 @@
 % $ biblatex auxiliary file $
-% $ biblatex bbl format version 3.3 $
+% $ biblatex bbl format version 3.2 $
 % Do not modify the above lines!
 %
 % This is an auxiliary file used by the 'biblatex' package.
@@ -18,8 +18,8 @@
 
 
 \refsection{0}
-  \datalist[entry]{ydnt/global//global/global/global}
-    \entry{Osinenko2024CriticasLyapua}{inproceedings}{}{}
+  \datalist[entry]{ydnt/global//global/global}
+    \entry{Osinenko2024CriticasLyapua}{inproceedings}{}
       \name{author}{6}{}{%
         {{hash=dff9a238e24e6aac2fafd3be68c57e55}{%
            family={Osinenko},
@@ -54,12 +54,10 @@
       }
       \strng{namehash}{261d0302c5d799313e67cbb704ccc822}
       \strng{fullhash}{2bbec588bf07ab53cb9b31c68c1f6560}
-      \strng{fullhashraw}{2bbec588bf07ab53cb9b31c68c1f6560}
       \strng{bibnamehash}{261d0302c5d799313e67cbb704ccc822}
       \strng{authorbibnamehash}{261d0302c5d799313e67cbb704ccc822}
       \strng{authornamehash}{261d0302c5d799313e67cbb704ccc822}
       \strng{authorfullhash}{2bbec588bf07ab53cb9b31c68c1f6560}
-      \strng{authorfullhashraw}{2bbec588bf07ab53cb9b31c68c1f6560}
       \field{labelalpha}{Osi+24}
       \field{sortinit}{2}
       \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
@@ -77,7 +75,7 @@
       \endverb
       \keyw{conference}
     \endentry
-    \entry{Osinenko2023generalizedsta}{article}{}{}
+    \entry{Osinenko2023generalizedsta}{article}{}
       \name{author}{4}{}{%
         {{hash=dff9a238e24e6aac2fafd3be68c57e55}{%
            family={Osinenko},
@@ -102,12 +100,10 @@
       }
       \strng{namehash}{86a4f394384c342a7ef1a677ae1a12ee}
       \strng{fullhash}{86a4f394384c342a7ef1a677ae1a12ee}
-      \strng{fullhashraw}{86a4f394384c342a7ef1a677ae1a12ee}
       \strng{bibnamehash}{86a4f394384c342a7ef1a677ae1a12ee}
       \strng{authorbibnamehash}{86a4f394384c342a7ef1a677ae1a12ee}
       \strng{authornamehash}{86a4f394384c342a7ef1a677ae1a12ee}
       \strng{authorfullhash}{86a4f394384c342a7ef1a677ae1a12ee}
-      \strng{authorfullhashraw}{86a4f394384c342a7ef1a677ae1a12ee}
       \field{labelalpha}{Osi+23}
       \field{sortinit}{2}
       \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
@@ -129,7 +125,7 @@
       \endverb
       \keyw{Osinenko,journal,Q1,D10}
     \endentry
-    \entry{Zanon2019Practicalreinf}{inproceedings}{}{}
+    \entry{Zanon2019Practicalreinf}{inproceedings}{}
       \name{author}{3}{}{%
         {{hash=2525f9026ef45ecf380a0dbfa06564c8}{%
            family={Zanon},
@@ -149,12 +145,10 @@
       }
       \strng{namehash}{52dfb3c4fdc4c05c0eac7d1bc135e83e}
       \strng{fullhash}{52dfb3c4fdc4c05c0eac7d1bc135e83e}
-      \strng{fullhashraw}{52dfb3c4fdc4c05c0eac7d1bc135e83e}
       \strng{bibnamehash}{52dfb3c4fdc4c05c0eac7d1bc135e83e}
       \strng{authorbibnamehash}{52dfb3c4fdc4c05c0eac7d1bc135e83e}
       \strng{authornamehash}{52dfb3c4fdc4c05c0eac7d1bc135e83e}
       \strng{authorfullhash}{52dfb3c4fdc4c05c0eac7d1bc135e83e}
-      \strng{authorfullhashraw}{52dfb3c4fdc4c05c0eac7d1bc135e83e}
       \field{labelalpha}{ZGB19}
       \field{sortinit}{2}
       \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
@@ -166,7 +160,7 @@
       \field{pages}{2258\bibrangedash 2263}
       \range{pages}{6}
     \endentry
-    \entry{Chow2018Lyapunovbased}{inproceedings}{}{}
+    \entry{Chow2018Lyapunovbased}{inproceedings}{}
       \name{author}{4}{}{%
         {{hash=a0fcfdf5e7e58acd4c51ebfdf2a4e0b3}{%
            family={Chow},
@@ -226,16 +220,13 @@
       }
       \strng{namehash}{ddbb06840cab1c0243552ac4c47309e5}
       \strng{fullhash}{ddbb06840cab1c0243552ac4c47309e5}
-      \strng{fullhashraw}{ddbb06840cab1c0243552ac4c47309e5}
       \strng{bibnamehash}{ddbb06840cab1c0243552ac4c47309e5}
       \strng{authorbibnamehash}{ddbb06840cab1c0243552ac4c47309e5}
       \strng{authornamehash}{ddbb06840cab1c0243552ac4c47309e5}
       \strng{authorfullhash}{ddbb06840cab1c0243552ac4c47309e5}
-      \strng{authorfullhashraw}{ddbb06840cab1c0243552ac4c47309e5}
       \strng{editorbibnamehash}{233f4c9ba2f85af3db1eed171136508c}
       \strng{editornamehash}{233f4c9ba2f85af3db1eed171136508c}
       \strng{editorfullhash}{f08403ac24c2e0a0ae72822c0c0afda6}
-      \strng{editorfullhashraw}{f08403ac24c2e0a0ae72822c0c0afda6}
       \field{labelalpha}{Cho+18}
       \field{sortinit}{2}
       \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
@@ -246,7 +237,7 @@
       \field{volume}{31}
       \field{year}{2018}
     \endentry
-    \entry{Fulton2018Safereinforcem}{inproceedings}{}{}
+    \entry{Fulton2018Safereinforcem}{inproceedings}{}
       \name{author}{2}{}{%
         {{hash=a336cc4042441dd2b1f4d3a635b9ac48}{%
            family={Fulton},
@@ -261,12 +252,10 @@
       }
       \strng{namehash}{b4e9ef6e2c9776fd79a330c3c5a948fe}
       \strng{fullhash}{b4e9ef6e2c9776fd79a330c3c5a948fe}
-      \strng{fullhashraw}{b4e9ef6e2c9776fd79a330c3c5a948fe}
       \strng{bibnamehash}{b4e9ef6e2c9776fd79a330c3c5a948fe}
       \strng{authorbibnamehash}{b4e9ef6e2c9776fd79a330c3c5a948fe}
       \strng{authornamehash}{b4e9ef6e2c9776fd79a330c3c5a948fe}
       \strng{authorfullhash}{b4e9ef6e2c9776fd79a330c3c5a948fe}
-      \strng{authorfullhashraw}{b4e9ef6e2c9776fd79a330c3c5a948fe}
       \field{labelalpha}{FP18}
       \field{sortinit}{2}
       \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
@@ -278,7 +267,7 @@
       \field{volume}{32}
       \field{year}{2018}
     \endentry
-    \entry{Berkenkamp2017SafeModelbase}{inproceedings}{}{}
+    \entry{Berkenkamp2017SafeModelbase}{inproceedings}{}
       \name{author}{4}{}{%
         {{hash=f4ae4e1b98238dc65fbd8f910ab983b2}{%
            family={Berkenkamp},
@@ -343,16 +332,13 @@
       }
       \strng{namehash}{ba7cc59f46aae8b8908c36c06137a79d}
       \strng{fullhash}{ba7cc59f46aae8b8908c36c06137a79d}
-      \strng{fullhashraw}{ba7cc59f46aae8b8908c36c06137a79d}
       \strng{bibnamehash}{ba7cc59f46aae8b8908c36c06137a79d}
       \strng{authorbibnamehash}{ba7cc59f46aae8b8908c36c06137a79d}
       \strng{authornamehash}{ba7cc59f46aae8b8908c36c06137a79d}
       \strng{authorfullhash}{ba7cc59f46aae8b8908c36c06137a79d}
-      \strng{authorfullhashraw}{ba7cc59f46aae8b8908c36c06137a79d}
       \strng{editorbibnamehash}{7cffda9a379be8eb9063eee4eb0f58b3}
       \strng{editornamehash}{7cffda9a379be8eb9063eee4eb0f58b3}
       \strng{editorfullhash}{d19b63f60b76ff116a8eb515123b5698}
-      \strng{editorfullhashraw}{d19b63f60b76ff116a8eb515123b5698}
       \field{labelalpha}{Ber+17}
       \field{sortinit}{2}
       \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
@@ -363,7 +349,7 @@
       \field{volume}{30}
       \field{year}{2017}
     \endentry
-    \entry{Saunders2017TrialerrorTow}{article}{}{}
+    \entry{Saunders2017TrialerrorTow}{article}{}
       \name{author}{4}{}{%
         {{hash=7173c96904fbae796aea158ab03efeb7}{%
            family={Saunders},
@@ -388,12 +374,10 @@
       }
       \strng{namehash}{98fc3294be45aafb03074d7c531fb2e3}
       \strng{fullhash}{98fc3294be45aafb03074d7c531fb2e3}
-      \strng{fullhashraw}{98fc3294be45aafb03074d7c531fb2e3}
       \strng{bibnamehash}{98fc3294be45aafb03074d7c531fb2e3}
       \strng{authorbibnamehash}{98fc3294be45aafb03074d7c531fb2e3}
       \strng{authornamehash}{98fc3294be45aafb03074d7c531fb2e3}
       \strng{authorfullhash}{98fc3294be45aafb03074d7c531fb2e3}
-      \strng{authorfullhashraw}{98fc3294be45aafb03074d7c531fb2e3}
       \field{labelalpha}{Sau+17}
       \field{sortinit}{2}
       \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
@@ -403,7 +387,7 @@
       \field{title}{Trial without error: Towards safe reinforcement learning via human intervention}
       \field{year}{2017}
     \endentry
-    \entry{Vamvoudakis2015Asymptotically}{article}{}{}
+    \entry{Vamvoudakis2015Asymptotically}{article}{}
       \name{author}{3}{}{%
         {{hash=ab901f98ce459f5a031158404dd92b6a}{%
            family={Vamvoudakis},
@@ -426,12 +410,10 @@
       }
       \strng{namehash}{714e091cd37bfadabf1d11d1117537a2}
       \strng{fullhash}{714e091cd37bfadabf1d11d1117537a2}
-      \strng{fullhashraw}{714e091cd37bfadabf1d11d1117537a2}
       \strng{bibnamehash}{714e091cd37bfadabf1d11d1117537a2}
       \strng{authorbibnamehash}{714e091cd37bfadabf1d11d1117537a2}
       \strng{authornamehash}{714e091cd37bfadabf1d11d1117537a2}
       \strng{authorfullhash}{714e091cd37bfadabf1d11d1117537a2}
-      \strng{authorfullhashraw}{714e091cd37bfadabf1d11d1117537a2}
       \field{labelalpha}{VMH15}
       \field{sortinit}{2}
       \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
@@ -445,7 +427,7 @@
       \field{pages}{2386\bibrangedash 2398}
       \range{pages}{13}
     \endentry
-    \entry{Vrabie2012OptimalAdaptiv}{book}{}{}
+    \entry{Vrabie2012OptimalAdaptiv}{book}{}
       \name{author}{3}{}{%
         {{hash=095a38e6bbc6604253b2e8c79af15da7}{%
            family={Vrabie},
@@ -469,12 +451,10 @@
       }
       \strng{namehash}{0be89e7330181605e6b9093b4f504b95}
       \strng{fullhash}{0be89e7330181605e6b9093b4f504b95}
-      \strng{fullhashraw}{0be89e7330181605e6b9093b4f504b95}
       \strng{bibnamehash}{0be89e7330181605e6b9093b4f504b95}
       \strng{authorbibnamehash}{0be89e7330181605e6b9093b4f504b95}
       \strng{authornamehash}{0be89e7330181605e6b9093b4f504b95}
       \strng{authorfullhash}{0be89e7330181605e6b9093b4f504b95}
-      \strng{authorfullhashraw}{0be89e7330181605e6b9093b4f504b95}
       \field{labelalpha}{VVL12}
       \field{sortinit}{2}
       \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
@@ -483,7 +463,7 @@
       \field{title}{Optimal Adaptive Control and Differential Games by Reinforcement Learning Principles}
       \field{year}{2012}
     \endentry
-    \entry{Sontag1998Commentsintegr}{article}{}{}
+    \entry{Sontag1998Commentsintegr}{article}{}
       \name{author}{1}{}{%
         {{hash=7feb6b8c21c43545012178b1bdb5ac6d}{%
            family={Sontag},
@@ -496,12 +476,10 @@
       }
       \strng{namehash}{7feb6b8c21c43545012178b1bdb5ac6d}
       \strng{fullhash}{7feb6b8c21c43545012178b1bdb5ac6d}
-      \strng{fullhashraw}{7feb6b8c21c43545012178b1bdb5ac6d}
       \strng{bibnamehash}{7feb6b8c21c43545012178b1bdb5ac6d}
       \strng{authorbibnamehash}{7feb6b8c21c43545012178b1bdb5ac6d}
       \strng{authornamehash}{7feb6b8c21c43545012178b1bdb5ac6d}
       \strng{authorfullhash}{7feb6b8c21c43545012178b1bdb5ac6d}
-      \strng{authorfullhashraw}{7feb6b8c21c43545012178b1bdb5ac6d}
       \field{labelalpha}{Son98}
       \field{sortinit}{1}
       \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
