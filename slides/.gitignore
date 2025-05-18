@@ -19,3 +19,6 @@
 *.fls
 *.fls(busy)
 *.snm
+*.bcf
+*.run.xml
+*.xdv

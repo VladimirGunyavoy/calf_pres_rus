@@ -1499,59 +1499,38 @@ We may relax the terminal constraint $\state_{t+\tfin-1} = 0$ if we require know
 
 
 \begin{frame}[label=calf]
-	\frametitle{CALF algorithm update}
+	\frametitle{CALF algorithm}
 	
-	\begin{block}{Model-free CALF}
-		%\begin{algorithmic}
-		%\STATE {\bfseries Input:} ${\bar \nu} > 0, \beta > 0, \eta(\bullet) \text{ -- known stabilizer}$
-		%\STATE Init.: $\state_0, \action_0 := \eta(\state_0), w_0$
-		%\STATE $w^\dagger \gets w_{0}, \state^\dagger \gets \state_0, \action^\dagger \gets \action_0$
-		%\FOR {$t := 1, \dots \infty$}
-		%	\STATE Take action $\action_{t -1}$, get state $\state_t$
-		%   	\STATE Update action: $\action^* \gets \argmin\limits_{\action \in \actions} \hat Q^{w^\dagger}(\state_t, \action)$ 		
-		%	\STATE Try critic update
-		%	\vspace*{-\baselineskip}
-		%	\[
-		%	\begin{array}{lll}
-			% 		w^*  \gets  &  \argmin\limits_{w \in \W} \loss^c(w) \\
-			%			& \sut \hat Q^w(\state_t, \action_t) - \hat Q^{w^\dagger}(\state^\dagger, \action^\dagger) \le - {\bar \nu} \deltau, \\
-			%			& \quad \hat \kappa_\low (\nrm{\state_t}) \le \hat Q^{w}(\state_t, \action_t) \le \hat \kappa_\up(\nrm{\state_t});
-			%	\end{array}
-		%	\]
-		%	\vspace*{-\baselineskip}
-		%	\IF{ solution $w^*$ found}	
-		%	\STATE $\state^\dagger \gets \state_t, \action^\dagger \gets \action_t, w^\dagger \gets w^*$
-		%	\ELSE
-		%	\STATE Replace action for stabilizer: $\action_t \gets \eta(\state_t)$	
-		%	\ENDIF
-		%\ENDFOR
-		%\end{algorithmic}
+	\begin{block}{CALF}
 		{\tiny
 			\begin{algorithmic}
-				\STATE {\bfseries Setup:} MDP, nominal agent details \eg networks, actor loss \\ function $\loss_\act$, actor policy $\policy^{\theta}$ with parameters $\theta$, critic loss function $\loss_\crit$, critic $\Value^w$ value function with weights $w \in \W$, ${\bar \nu} > 0, \hat \policy_0 \text{ stabilizer}, \text{relaxation factor }1 \geq \relfact \geq 0, \text{ relaxation probability } \relprob \in [0, 1]$
-				\STATE \textbf{Initialize}: $\State_0 = \state_0, w_0, \theta_0, \relprob, \relfact, \Value^{\dagger} \gets -\infty$
+				\STATE {\bfseries Setup:} 
+				\begin{itemize}
+					\item actor loss function $\loss_\act$, actor policy $\policy^{\theta}$ with parameters $\theta$
+					\item critic loss function $\loss_\crit$, critic $\Value^w$ function estimate with weights $w \in \W$
+					\item $\hat \policy_0 \text{ --- stabilizer}$
+					\item ${\bar \nu} > 0$ - minimal improvement threshold for updating of the best critic value $\Value^{\dagger}_t$
+					\item $\text{relaxation factor }1 \geq \relfact \geq 0, \text{ relaxation probability } \relprob \in [0, 1]$ with their non-decreasing update rules $f_{\relfact}: \Z_{\geq 0} \ra [0, 1]$ and $f_{\relprob}: \Z_{\geq 0} \ra [0, 1]$
+				\end{itemize}
+				\STATE \textbf{Initialize}: $\State_0 \gets \state_0, w \gets w_0, \theta \gets \theta_0, \relprob \gets f_{\relprob}(0) , \relfact \gets f_{\relfact}(0), \Value^{\dagger}_0 \gets \Value^{w_0}(\State_0)$
 				\FOR {$t := 0, \dots \infty$}
-				\STATE Sample action $\Action$ from $\policy^{\theta_t}(\bullet \mid \state_t)$ but do not apply it yet
 				\STATE Sample $U_t$ from $\text{Uniform}[0, 1]$
-				\IF{ $\Value^{\dagger} + \bar \nu < \Value^w(\state_t)$ \textbf{ or } $U_t \le \relprob \relfact ^ t$}
-				\STATE Apply action $\Action=:\Action_t$ to the environment and get $\State_{t+1}$
-				\IF{ $\Value^{\dagger} + \bar \nu < \Value^w(\state_t)$}
-				\STATE $\Value^{\dagger} \gets \Value^w(\state_t)$
-				\ENDIF
+				\IF{ $\Value^{\dagger}_t + \bar \nu < \Value^{w_t}(\State_t)$ \textbf{ or } $U_t < \relprob$}
+				\STATE Apply action $\Action_t \sim \policy^{\theta_t}(\bullet \mid \State_t)$ to the environment and get $\State_{t+1}$
 				\ELSE 
-				\STATE Sample action $\Action_t$ from $\hat \policy_0(\bullet \mid \state_t)$
-				\STATE Apply $\Action_t$ to the environment and get $\State_{t+1}$
+				\STATE Apply action $\Action_t \sim \hat \policy_0(\bullet \mid \State_t)$ to the environment and get $\State_{t+1}$
 				\ENDIF
-
+				\STATE \textbf{if} $\Value^{\dagger}_t + \bar \nu < \Value^{w_t}(\State_t, \Action)$ \textbf{then} $\Value^{\dagger}_{t+1} \gets \Value^{w_t}(\State_t, \Action)$ \textbf{else} $\Value^{\dagger}_{t+1} \gets \Value^{\dagger}_t$
+				\STATE $\relprob \gets \relprob \cdot \relfact$
 				\STATE If it is time to update the policy, then make the gradient update(s):
 				$
-				\theta_{t+1} \gets \theta_t - \eta \nabla_\theta \loss_\act(\policy^{\theta_t})
+				\theta_{t+1} \gets \theta_t - \eta_{\text{act}} \nabla_\theta \loss_\act(\theta) \big|_{\substack{\theta = \theta_t}}
 				$	
 				\STATE If it is time to update the critic, then make the gradient update(s):
 				$
-				w_{t+1} \gets w_t - \eta \nabla_w \loss_\crit(w_t)
+				w_{t+1} \gets w_t - \eta_{\text{crit}} \nabla_w \loss_\crit(w) \big|_{\substack{w = w_t}}
 				$
-				\STATE If it is time to reset the environment, then reset and set $\Value^{\dagger} \gets -\infty$
+				\STATE If it is time to reset the environment, then $\relprob \gets f_{\relprob}(t + 1), \relfact \gets f_{\relfact}(t + 1), \Value^{\dagger}_{t+1} \gets \Value^{w_t}(\State_{t+1})$
 				\ENDFOR		 
 			\end{algorithmic}
 			%	\caption{Critic as Lyapunov function (CALF) algorithm, model-free, action-value based.}
@@ -1573,8 +1552,8 @@ We may relax the terminal constraint $\state_{t+\tfin-1} = 0$ if we require know
 			$\forall \state_0 \in \states \spc \PP{\goaldist(\State^{\policy_0}_t(\state_0)) \xrightarrow{t \ra \infty} 0} \ge 1 - \eps, \eps	\in [0,1).$
 %		\end{equation}
 		\\
-		Let $\policy_t$ be produced by CALF for all $t \ge 0$.
-		Then, a similar goal reaching property is preserved under $\policy_t$ \ie
+		Let $\policy_t$ be produced by CALF for all $t \ge 0$ and environment never resets.
+		Then, if $\lambda < 1$ and $\Value^{w_t}(\cdot)$ is upper bounded by some constant $\bar \Value$, a similar goal reaching property is preserved under $\policy_t$ \ie
 %		\begin{equation}
 %			\label{eqn_stabilizationcalf}
 			$\forall \state_0 \in \states \spc \PP{\goaldist(\State^{\policy_t}_t(\state_0)) \xrightarrow{t \ra \infty} 0} \ge 1 - \eps.$
@@ -1585,23 +1564,12 @@ We may relax the terminal constraint $\state_{t+\tfin-1} = 0$ if we require know
 	\begin{block}{Proof outline}
 		{\tiny
 %		\centering
-		Let $\hat \Lambda^w := - \hat q^w$, and $\xi_t$ be the indicator of $q < \relprob$ at step $t$ and $\xi_0 := 1$.
-		From Markov's inequality: $\PP{\sum_{i = 0}^{\infty}\xi_{i} = \infty} = 0$.
-		Set $\Omega^{\dagger} := \{ \omega \in \Omega \ | \ \sum_{i = 0}^{\infty}\xi_{i}[\omega] \neq \infty \}$, meaning the event of at most finitely many relaxed actions \ie the actions let through by the actor despite violation of the critic constraints.
-		Denote $\hat \Lambda^\dagger := \hat \Lambda^{w^\dagger}(\state^\dagger)$, $\hat{\mathbb T}(\omega) := \{t \in \Z_{\ge 0} : \text{successful critic update} \}$, $\tilde{\mathbb T}(\omega) := \{t \in \Z_{\ge 0} : \xi_{t}[\omega] = 1 \}$,
-		\begin{equation*}
-		%    \label{eqn_calf2notation1}
-		\begin{aligned}
-			& \hat \Lambda^\dagger_t :=  \begin{cases}
-				\hat \Lambda_t, t \in \hat{\mathbb T},\\
-				\hat \Lambda^\dagger_{t-1}, \text{ otherwise}.
-			\end{cases}
-		\end{aligned}
-		\end{equation*}		
-		Observe that there are at most critic updates until the critic stops succeeding and hence only $\policy_0$ is invoked from that moment on.
-		Hence $\hat{\mathbb T}(\omega)$ is a finite set.
-		Let $t^\dagger_{\text{final}}[\omega] = \sup \tilde{\mathbb T}[\omega] \cup \hat{\mathbb T}[\omega]$. 
-		By the assumptions and the law of total probability, $\PP{\goaldist \left(\State_{t^{\dagger}_{\text{final}} + t}\right) \xrightarrow{t \ra \infty} 0} = \sum_{k=0}^{\infty}\PP{\goaldist\left(\State_{t^{\dagger}_{\text{final}} + t}\right) \xrightarrow{t \ra \infty} 0 \spc | \spc t^{\dagger}_{\text{final}} = k}\PP{t^{\dagger}_{\text{final}} = k} \geq (1 - \eps)\sum_{k=0}^{\infty}\PP{t^{\dagger}_{\text{final}} = k} = 1 - \eps$.
+		The total number of applied actions from $\policy^{\theta_t}$ is finite almost surely, since it is upper bounded by
+		\[
+			\sum_{t=0}^{\infty} \mathbf{1}\{\Value^{\dagger}_t + \bar \nu < \Value^{w_t}(\State_t)\} + \sum_{t=0}^{\infty} \mathbf{1}\{U_t < \relfact^t\}
+		\]
+		which is finite by the assumptions. Indeed, the first term can be upper bounded by $[(\bar \Value - \Value(\State_0)) / \bar \nu]$, and the second term is finite by Borel-Cantelli lemma since $\sum_{t=0}^{\infty} \relfact^t < \infty$. Thus, there exists an almost surely finite stopping time $\mathcal{T}$ such that for all $t \ge \mathcal{T}$ all actions are applied from $\hat \policy_0$. 
+		Therefore, the goal reaching property for $\policy_t$ is preserved, since it is preserved for $\hat \policy_0$.
 	}
 	\end{block}
 	
@@ -1622,16 +1590,14 @@ We may relax the terminal constraint $\state_{t+\tfin-1} = 0$ if we require know
 %		\end{equation}
 		%where the convergence in limit is assumed compact in $\state_0$ and $\delta$ is unbounded as a function of $\eps$.	
 		
-		Let $\bar \nu$ be such that $\hat\kappa_{\up}(\diam(\G)) < \frac{\bar \nu}{2}$. 	
-		Let $\policy_t$ satisfy the following modification:
-%		\begin{equation}
-%			\label{eqn_relprobdrop}
-			$\relprob \gets 0, \relfact \gets 0 \text{ when } \hat\kappa_\low(\nrm{\state_t}) \leq \bar \nu.$
-%		\end{equation}
-		Then,  $\policy_t$  ensures the goal reaching property and also uniform overshoot bound \ie
+		Let $\policy_t$ satisfy the following modification. Whenever $\Value^{w_t}(\State_t) < \Value^{w_t}(\State_0)$ we apply action from $\hat \policy_0$ instead of $\policy^{\theta_t}$ no matter what.
+		Let also suppose that $\goaldist(\State_{0}) < d^{\circ}$ for some $d^{\circ} > 0$. 
+		Assume that $-v^{w_t}(\cdot)$ is radially unbounded.
+		Then, $\policy_t$ ensures the strengthened goal reaching property, has an uniform overshoot bound \ie
 		\begin{equation}
 			\forall d^\circ > 0  \spc \exists \delta(d^\circ) > 0 \spc \forall \state \in \states \ \goaldist(\state) < \delta(d^\circ) \implies \PP{\goaldist(\State_{t}) \xrightarrow{t \ra \infty} 0, \spc \sup\limits_{t} \goaldist(\State_{t}) \leq d^\circ} \geq 1 - \eps.
-		\end{equation}		
+		\end{equation}
+		and there exists an almost surely finite reaching time $T(d^{\circ}, \delta)$ such that for all $t \ge \mathcal{T}$ all actions are applied from $\hat \policy_0$.
 		}	
 	\end{block}
 	
