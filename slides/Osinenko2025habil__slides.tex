@@ -279,6 +279,7 @@
 	]{biblatex}
 \addbibresource{../bib/AIDA__Apr2025.bib}
 \addbibresource{../bib/Osinenko__Apr2025.bib}
+\addbibresource{../bib/calfwrapper.bib}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% PREAMBLE 
@@ -406,7 +407,7 @@
 %\includeonlyframes{titlepage,toc,agentenv,congoal,mdpexm,reinforce,pgdemo,dp,vi,td,hjb,stability,safety,whysafety,mpc,mpcstab,locclf,mpcclf,sota1,sota2,calf,calfthm,calfresult,prelest,prelestresult,outlook,conclusion}
 
 % Selection for defense (full)
-\includeonlyframes{titlepage,toc,agentenv,congoal,mdpexm,reinforce,pgdemo,dp,vi,td,hjb,stability,safety,whysafety,mpc,mpcstab,locclf,mpcclf,sota1,sota2,calf,calf_with_q,calfthm,calfthmformal,calfthmunifformal,calfuniformproofoutline,calfresult,calfresulttd3calf,calfresultmcalf,calfresultcalfwrapper,prelest,prelestresult,outlook,conclusion}
+\includeonlyframes{titlepage,toc,agentenv,congoal,mdpexm,reinforce,pgdemo,dp,vi,td,hjb,stability,safety,whysafety,mpc,mpcstab,locclf,mpcclf,sota1,sota2,sota3,calf,calf_with_q,calfthm,calfthmformal,calfthmunifformal,calfuniformproofoutline,calfresult,calfresulttd3calf,calfresultmcalf,calfresultcalfwrapper,prelest,prelestresult,outlook,conclusion}
 
 % Selection for students
 %\includeonlyframes{titlepage,agentenv,congoal,mdpexm,reinforce,pgdemo,vi,acvalue,acdemo,stability,safety,whysafety,calf,calfthm,calfresult,prelest,prelestresult,conclusion,tasks}
@@ -1465,6 +1466,19 @@ We may relax the terminal constraint $\state_{t+\tfin-1} = 0$ if we require know
 \end{itemize}
 
 \red{Currently either well-calibrated environment models are needed, or approaches implicitly require stability from the start}
+
+\end{frame}
+
+\begin{frame}[label=sota3]
+	\frametitle{RL + safety and stability (part 3)}
+
+\begin{itemize}
+\item Safety architectures\footfullcite{seto1998} enable safe online controller tuning through switching between safety and experimental controllers
+\item Control barrier function frameworks\footfullcite{ames2019} provide theoretical foundations but face computational challenges
+\item Runtime safety supervisors\footfullcite{alshiekh2018shielding} implement action filtering mechanisms\footfullcite{dalal2018continuous, cheng2019endtoend}
+\end{itemize}
+
+\red{These approaches require explicit system dynamics knowledge and often rely on online optimization for action correction}
 
 \end{frame}
 
