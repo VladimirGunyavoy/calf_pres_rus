@@ -1659,22 +1659,37 @@ The proof proceeds in three key steps:
 \begin{frame}[label=calfresulttd3calf]
 \frametitle{CALF results: TD3 version of CALF}
 
-The TD3 version of CALF demonstrates improved performance through a gradual relaxation strategy. During training, we systematically increase both the relaxation factor $\relfact$ and the relaxation probability $\relprob$ until they reach unity. This approach allows the algorithm to transition from a conservative, stability-guaranteed policy to a more aggressive learning policy. The resulting policy achieves superior performance compared to both the baseline policy and the standard TD3 reinforcement learning approach, while maintaining stability during the learning phase.
+{\tiny
+The TD3 version of CALF demonstrates improved performance through a gradual relaxation strategy. During training, we systematically increase both the relaxation factor $\relfact$ and the relaxation probability $\relprob$ until they reach unity. This approach allows the algorithm to transition from a conservative, stability-guaranteed policy to a more aggressive learning policy. The resulting policy achieves superior performance compared to both the baseline policy and the standard TD3 reinforcement learning approach, while maintaining stability during the learning phase. Link to the repo: \url{https://github.com/aidagroup/calf-enhance}
+}
 
+\begin{center}
+\includegraphics[width=0.55\textwidth]{episode_return_calf_td3_vs_td3.pdf}
+\end{center}
 \end{frame}
 
 \begin{frame}[label=calfresultmcalf]
 	\frametitle{CALF results: Multi-CALF}
 
-The Multi-CALF approach extends the core CALF methodology to a policy mixing framework. In this extension, we eliminate the need for a nominal stabilizing policy $\hat \policy_0$ by replacing it with an additional reinforcement learning policy. 
+The Multi-CALF approach extends the core CALF methodology to a policy mixing framework. In this extension, we eliminate the need for a nominal stabilizing policy $\hat \policy_0$ by replacing it with an additional reinforcement learning policy. Link to the repo: \url{https://github.com/aidagroup/multi-calf}
+
+\begin{center}
+\includegraphics[width=\textwidth]{Multi-calf.png}
+\end{center}
 
 \end{frame}
 
 \begin{frame}[label=calfresultcalfwrapper]
 	\frametitle{CALF results: CALF wrapper}
 
-	Consider a deployment scenario where policy training is not permitted during operation. In this setting, we have access to 2 policies: a suboptimal nominal policy $\hat \policy_0$ and a reinforcement learning policy $\policy_b$. The challenge is to construct a new policy that combines the stability guarantees of the nominal policy with the performance benefits of the learning policy, while ensuring the resulting policy outperforms both individual policies. The CALF wrapper provides an effective solution to this problem by implementing a carefully designed policy switching mechanism.
-
+	
+	{\tiny
+	Consider a deployment scenario where policy training is not permitted during operation. In this setting, we have access to 2 policies: a suboptimal nominal policy $\hat \policy_0$ and a reinforcement learning policy $\policy_b$. The challenge is to construct a new policy that combines the stability guarantees of the nominal policy with the performance benefits of the learning policy, while ensuring the resulting policy outperforms both individual policies. Link to the repo: \url{https://github.com/aidagroup/calf-wrapper}
+	}
+	\begin{center}
+	\includegraphics[width=0.55\textwidth]{cartpole.pdf}
+	\includegraphics[width=0.55\textwidth]{pendulum.pdf}
+	\end{center}
 \end{frame}
 
 % \begin{frame}[label=calfresult]
