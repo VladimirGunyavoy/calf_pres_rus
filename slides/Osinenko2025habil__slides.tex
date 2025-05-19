@@ -406,7 +406,7 @@
 %\includeonlyframes{titlepage,toc,agentenv,congoal,mdpexm,reinforce,pgdemo,dp,vi,td,hjb,stability,safety,whysafety,mpc,mpcstab,locclf,mpcclf,sota1,sota2,calf,calfthm,calfresult,prelest,prelestresult,outlook,conclusion}
 
 % Selection for defense (full)
-\includeonlyframes{titlepage,toc,agentenv,congoal,mdpexm,reinforce,pgdemo,dp,vi,td,hjb,stability,safety,whysafety,mpc,mpcstab,locclf,mpcclf,sota1,sota2,calf,calfthm,calfthmformal,calfthmunifformal,calfresult,prelest,prelestresult,outlook,conclusion}
+\includeonlyframes{titlepage,toc,agentenv,congoal,mdpexm,reinforce,pgdemo,dp,vi,td,hjb,stability,safety,whysafety,mpc,mpcstab,locclf,mpcclf,sota1,sota2,calf,calf_with_q,calfthm,calfthmformal,calfthmunifformal,calfuniformproofoutline,calfresult,calfresulttd3calf,calfresultmcalf,calfresultcalfwrapper,prelest,prelestresult,outlook,conclusion}
 
 % Selection for students
 %\includeonlyframes{titlepage,agentenv,congoal,mdpexm,reinforce,pgdemo,vi,acvalue,acdemo,stability,safety,whysafety,calf,calfthm,calfresult,prelest,prelestresult,conclusion,tasks}
@@ -1520,7 +1520,7 @@ We may relax the terminal constraint $\state_{t+\tfin-1} = 0$ if we require know
 				\ELSE 
 				\STATE Apply action $\Action_t \sim \hat \policy_0(\bullet \mid \State_t)$ to the environment and get $\State_{t+1}$
 				\ENDIF
-				\STATE \textbf{if} $\Value^{\dagger}_t + \bar \nu < \Value^{w_t}(\State_t, \Action)$ \textbf{then} $\Value^{\dagger}_{t+1} \gets \Value^{w_t}(\State_t, \Action)$ \textbf{else} $\Value^{\dagger}_{t+1} \gets \Value^{\dagger}_t$
+				\STATE \textbf{if} $\Value^{\dagger}_t + \bar \nu < \Value^{w_t}(\State_t)$ \textbf{then} $\Value^{\dagger}_{t+1} \gets \Value^{w_t}(\State_t)$ \textbf{else} $\Value^{\dagger}_{t+1} \gets \Value^{\dagger}_t$
 				\STATE $\relprob \gets \relprob \cdot \relfact$
 				\STATE If it is time to update the policy, then make the gradient update(s):
 				$
@@ -1530,7 +1530,11 @@ We may relax the terminal constraint $\state_{t+\tfin-1} = 0$ if we require know
 				$
 				w_{t+1} \gets w_t - \eta_{\text{crit}} \nabla_w \loss_\crit(w) \big|_{\substack{w = w_t}}
 				$
-				\STATE If it is time to reset the environment, then $\relprob \gets f_{\relprob}(t + 1), \relfact \gets f_{\relfact}(t + 1), \Value^{\dagger}_{t+1} \gets \Value^{w_t}(\State_{t+1})$
+				\STATE If reset happens, then 
+				\begin{itemize}
+					\item get reset state and save it as $\State_{t+1}$
+					\item Set $\relprob \gets f_{\relprob}(t + 1)$, $\relfact \gets f_{\relfact}(t + 1)$, $\Value^{\dagger}_{t+1} \gets \Value^{w_t}(\State_{t+1})$
+				\end{itemize}
 				\ENDFOR		 
 			\end{algorithmic}
 			%	\caption{Critic as Lyapunov function (CALF) algorithm, model-free, action-value based.}
@@ -1540,6 +1544,14 @@ We may relax the terminal constraint $\state_{t+\tfin-1} = 0$ if we require know
 	
 \end{frame}
 
+
+\begin{frame}[label=calf_with_q]
+\frametitle{Reformulating CALF for critic representation by Q-function}
+
+The CALF algorithm can be extended to use Q-functions instead of value functions. This extension involves replacing the value function estimates $\Value^{w_t}(\State_t)$ with Q-function estimates $Q^{w_t}(\State_t, \Action_t)$, where the action $\Action_t$ is sampled from the current policy $\policy^{\theta_t}(\bullet \mid \State_t)$.
+
+\end{frame}
+
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%  
 \begin{frame}[label=calfthmformal]
 	\frametitle{CALF ensures environment stability}
@@ -1547,17 +1559,15 @@ We may relax the terminal constraint $\state_{t+\tfin-1} = 0$ if we require know
 	\begin{block}{Theorem (pathwise stabilization)}
 		{\tiny
 		Let $\policy_0$ have the following goal reaching property for $\G \subset \states$ \ie
-%		\begin{equation}
-%			\label{eqn_stabilization}
-			$\forall \state_0 \in \states \spc \PP{\goaldist(\State^{\policy_0}_t(\state_0)) \xrightarrow{t \ra \infty} 0} \ge 1 - \eps, \eps	\in [0,1).$
-%		\end{equation}
+			$
+			\forall \state_0 \in \states \spc \PP{\goaldist(\State^{\policy_0}_t(\state_0)) \xrightarrow{t \ra \infty} 0} \ge 1 - \eps, \eps	\in [0,1).
+			$
 		\\
 		Let $\policy_t$ be produced by CALF for all $t \ge 0$ and environment never resets.
-		Then, if $\lambda < 1$ and $\Value^{w_t}(\cdot)$ is upper bounded by some constant $\bar \Value$, a similar goal reaching property is preserved under $\policy_t$ \ie
-%		\begin{equation}
-%			\label{eqn_stabilizationcalf}
-			$\forall \state_0 \in \states \spc \PP{\goaldist(\State^{\policy_t}_t(\state_0)) \xrightarrow{t \ra \infty} 0} \ge 1 - \eps.$
-%		\end{equation}	
+		Then, if $\lambda < 1$ and $\Value^{w_t}(\cdot)$ is upper bounded by some constant $\bar \Value$ uniformly in $t$, a similar goal reaching property is preserved under $\policy_t$ \ie
+			$
+			\forall \state_0 \in \states \spc \PP{\goaldist(\State^{\policy_t}_t(\state_0)) \xrightarrow{t \ra \infty} 0} \ge 1 - \eps.
+			$
 	}	
 	\end{block}
 	
@@ -1584,43 +1594,54 @@ We may relax the terminal constraint $\state_{t+\tfin-1} = 0$ if we require know
 	
 	\begin{block}{Theorem (uniform stabilization)}
 		{\tiny
-		Let $\policy_{0}$ have the following strengthened goal reaching property for $\G \subset \states$:
+		\begin{itemize} 
+		\item Let $\policy_{0}$ have the following strengthened goal reaching property for $\G \subset \states$:
 %		\begin{equation}
 			$\exists \beta \in \KL \spc \forall \state_0 \in \states \spc \PP{\goaldist(\State^{\policy_0}_{t}(\state_0)) \leq 	\beta(\goaldist(\state_0), t)} \geq 1 - \eps$.
 %		\end{equation}
 		%where the convergence in limit is assumed compact in $\state_0$ and $\delta$ is unbounded as a function of $\eps$.	
 		
-		Let $\policy_t$ satisfy the following modification. Whenever $\Value^{w_t}(\State_t) < \Value^{w_t}(\State_0)$ we apply action from $\hat \policy_0$ instead of $\policy^{\theta_t}$ no matter what.
-		Let also suppose that $\goaldist(\State_{0}) < d^{\circ}$ for some $d^{\circ} > 0$. 
-		Assume that $-v^{w_t}(\cdot)$ is radially unbounded.
-		Then, $\policy_t$ ensures the strengthened goal reaching property, has an uniform overshoot bound \ie
-		\begin{equation}
-			\forall d^\circ > 0  \spc \exists \delta(d^\circ) > 0 \spc \forall \state \in \states \ \goaldist(\state) < \delta(d^\circ) \implies \PP{\goaldist(\State_{t}) \xrightarrow{t \ra \infty} 0, \spc \sup\limits_{t} \goaldist(\State_{t}) \leq d^\circ} \geq 1 - \eps.
-		\end{equation}
-		and there exists an almost surely finite reaching time $T(d^{\circ}, \delta)$ such that for all $t \ge \mathcal{T}$ all actions are applied from $\hat \policy_0$.
-		}	
-	\end{block}
+		\item Consider an environment that never resets and starts from an arbitrary initial state $\state_0$ with $\goaldist(\State_{0}) < d^{\circ}$, where $d^{\circ}>0$ is a predefined constant. 
+		\item Let $\policy_t$ be modified such that whenever $\Value^{w_t}(\State_t) < \Value^{w_t}(\State_0)$, we apply actions from $\hat \policy_0$ instead of $\policy^{\theta_t}$ regardless of other conditions.
+		\item Assume the critic $\Value^{w_t}(\cdot)$ is bounded by continuous functions $\Value_{\low}(\cdot)$ and $\Value_{\up}(\cdot)$ uniformly in time: $\Value_{\low}(\state) \le  \Value^{w_t}(\state) \le \Value_{\up}(\state) \quad \forall \state \in \states, \forall t \in \Z_{\geq 0}$. Furthermore, let the negative of these bounds be radially unbounded: $\lim_{\|\state\| \ra \infty} -\Value_{\low}(\state) = \lim_{\|\state\| \ra \infty} -\Value_{\up}(\state) \ra \infty$.
+		\end{itemize}
 	
-	\begin{block}{Proof idea}
-		{\tiny
-		It is known that any $\KL$ function can be bounded in the following way \footfullcite{Sontag1998Commentsintegr}:
-%		\begin{equation}
-		$\beta(d, t) \leq \kappa_{\text{dist}}(d)\kappa_{\text{time}}(e^{-t}), \text{where }\kappa_{\text{dist}}, \kappa_{\text{time}} \in \Kinf$.
-%		\end{equation}
-		Therefore, $\goaldist(\State_{t}(\state_0)) \leq \beta(\delta(d^\circ), t)\leq$ $ \kappa_{\text{dist}}(\delta(d^\circ))\kappa_{\text{time}}(1)$, which in turn means that
-		\begin{equation}
-			\delta(d^\circ) < \min\left(\kappa_{\text{dist}}^{-1}\left(\frac{d^\circ}{\kappa_{\text{time}}(1)}\right), \bar d \right) \implies \forall t \geq 0 \spc \goaldist(\State_{t}(\state_0)) < d^\circ,
-		\end{equation}
-		where we assumed w.l.o.g. $\delta(d^\circ) \leq \hat\kappa_{\up}^{-1}(\bar \nu) - \diam(\G) =: \bar d$.
+		Under these conditions, we can constructively derive:
+		\begin{itemize}
+		\item A uniform overshoot bound $\delta(d^{\circ})$ \\ 
+		$
+			\PP{\goaldist(\State^{\policy_t}_{t}(\state_0)) \leq \delta(d^{\circ})} \ge 1 - \eps
+		$
+		\item An almost surely finite reaching time $T(d^{\circ}, d^{*})$ such that for arbitrary $d^{*} \in (0, d^{\circ})$ follows \\
+			$\PP{\goaldist(\State^{\policy_t}_{t}(\state_0)) \leq d^{*} \text{ for all } t \ge T(d^{\circ}, d^{*})} \ge 1 - \eps$ \\
+			with the following distribution
+			$
+				\PP{T(d^{\circ}, d^{*}) \leq (\tau(d^{\circ}) + t) \tau_0(d^{\circ}, d^{*})} = \prod_{k = t}^{\infty}(1 - \relprob \relfact^k),
+			$ \\
+			where $\tau(d^{\circ})$, $\tau_0(d^{\circ}, d^{*})$ are constructively derived natural numbers and $t \in \Z_{\geq 0}$ is a time index.
+		\end{itemize}
 		}
 	\end{block}
 	
 \end{frame}
 
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%  
+\begin{frame}[label=calfuniformproofoutline]
+\frametitle{CALF Uniformity: proof outline}
+
+The proof proceeds in three key steps:
+
+{
+\footnotesize
+\begin{itemize}
+	\item First, we establish the existence of a bounded set of states within which actions from $\policy^{\theta_t}$ are applied. This result relies on the assumptions about the critic's properties.
+	\item Second, we prove that the number of such actions is finite almost surely. The proof follows the same approach as in the previous theorem, with the total number bounded by $\tau(d^{\circ}) + \cal{T}_{\text{relax}}$, where $\cal{T}_{\text{relax}}$ denotes the time of the last relaxation event ${U_t < \relprob \relfact^{t}}$ and $\tau(d^{\circ})$ represents the upper bound on the number of $\Value^{\dagger}$ updates.
+	\item Finally, we demonstrate that the system will eventually switch to $\hat \policy_0$ and remain there indefinitely. The state at which this transition occurs is bounded, allowing us to derive both the finite overshoot bound $\delta(d^{\circ})$ and the reaching time $T(d^{\circ}, d^{*})$ which is a product of $\tau(d^{\circ}) + \cal{T}_{\text{relax}}$ and the number of steps $\tau_0(d^{\circ}, d^{*})$ required by $\hat \policy_0$ to reach the target distance $d^{*}$ to the goal set $\G$.
+\end{itemize}
+}
+\end{frame}
+
 \begin{frame}[label=calfresult]
 \frametitle{Some results with CALF}
-
 \centerline{\includegraphics[width=\textwidth]{calf/calf6envslearning__relative2nom.pdf}}
 
 \blfootnote{
@@ -1634,6 +1655,29 @@ We may relax the terminal constraint $\state_{t+\tfin-1} = 0$ if we require know
 }
 
 \end{frame}
+
+\begin{frame}[label=calfresulttd3calf]
+\frametitle{CALF results: TD3 version of CALF}
+
+The TD3 version of CALF demonstrates improved performance through a gradual relaxation strategy. During training, we systematically increase both the relaxation factor $\relfact$ and the relaxation probability $\relprob$ until they reach unity. This approach allows the algorithm to transition from a conservative, stability-guaranteed policy to a more aggressive learning policy. The resulting policy achieves superior performance compared to both the baseline policy and the standard TD3 reinforcement learning approach, while maintaining stability during the learning phase.
+
+\end{frame}
+
+\begin{frame}[label=calfresultmcalf]
+	\frametitle{CALF results: Multi-CALF}
+
+The Multi-CALF approach extends the core CALF methodology to a policy mixing framework. In this extension, we eliminate the need for a nominal stabilizing policy $\hat \policy_0$ by replacing it with an additional reinforcement learning policy. 
+
+\end{frame}
+
+\begin{frame}[label=calfresultcalfwrapper]
+	\frametitle{CALF results: CALF wrapper}
+
+	Consider a deployment scenario where policy training is not permitted during operation. In this setting, we have access to 2 policies: a suboptimal nominal policy $\hat \policy_0$ and a reinforcement learning policy $\policy_b$. The challenge is to construct a new policy that combines the stability guarantees of the nominal policy with the performance benefits of the learning policy, while ensuring the resulting policy outperforms both individual policies. The CALF wrapper provides an effective solution to this problem by implementing a carefully designed policy switching mechanism.
+
+\end{frame}
+
+% \begin{frame}[label=calfresult]
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -1749,5 +1793,4 @@ We may relax the terminal constraint $\state_{t+\tfin-1} = 0$ if we require know
 
 \end{frame}
 
-}% Frame background command end
 \end{document}
