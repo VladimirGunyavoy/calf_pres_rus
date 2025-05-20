@@ -406,7 +406,7 @@
 %\includeonlyframes{titlepage,toc,agentenv,congoal,mdpexm,reinforce,pgdemo,dp,vi,td,hjb,stability,safety,whysafety,mpc,mpcstab,locclf,mpcclf,sota1,sota2,calf,calfthm,calfresult,prelest,prelestresult,outlook,conclusion}
 
 % Selection for defense (full)
-\includeonlyframes{titlepage,toc,agentenv,congoal,mdpexm,reinforce,pgdemo,dp,vi,hjb,td,rlguarantee,stability,discrclf,safety,whysafety,mpc,mpcstab,locclf,mpcclf,sota1,sota2,sota3,calf,calf_with_q,calfthm,calfthmformal,calfthmunifformal,calfuniformproofoutline,calfresult,calfresulttd3calf,calfresultmcalf,calfresultcalfwrapper,prelest,prelestresult,outlook,conclusion}
+\includeonlyframes{titlepage,toc,agentenv,congoal,mdpexm,reinforce,pgdemo,dp,vi,hjb,td,rlguarantee,critconv,stability,discrclf,safety,whysafety,mpc,mpcclf,sota1,sota2,sota3,calf,calfq,calfthm,calfthmformal,calfthmunifformal,calfuniformproofoutline,calfresult,calfresulttd3calf,calfresultmcalf,calfresultcalfwrapper,prelest,prelestresult,outlook,conclusion,publs}
 
 % Selection for students
 %\includeonlyframes{titlepage,agentenv,congoal,mdpexm,reinforce,pgdemo,vi,acvalue,acdemo,stability,safety,whysafety,calf,calfthm,calfresult,prelest,prelestresult,conclusion,tasks}
@@ -1170,11 +1170,11 @@
 	\begin{itemize}
 		\item Policy gradient: ``standard'' stochastic optimization guarantees (convergence to a local optimum): 
 		\[
-		\theta_i \ra \theta^* \text{ , where } \nabla_\theta \Value^\policy \vert_{\theta = \theta^*} = 0
+		\theta_i \xrightarrow{\sim} \theta^* \text{ , where } \nabla_\theta \Value^\policy \vert_{\theta = \theta^*} = 0
 		\]
 		\item Guarantees of TD-learning under backed by universal approximation theorems:
 		\[
-		w_i \ra w^* \text{ , where } w^* = \argmin_w \nrm{ \hat \Value^w - \Value^* }_{\sup}
+		w_i \xrightarrow{\sim} w^* \text{ , where } w^* = \argmin_w \nrm{ \hat \Value^w - \Value^* }_{\sup}
 		\]		
 		\item Guarantees of tabular RL \eg in VI, $\policy_i \ra \policy^*$ and $\Value_i \ra \Value^*$ 
 		\item Value improvement results (cf. trust-region policy optimization): $\Value^{\theta_{i+1}} \ge \Value^{\theta_{i}}$
@@ -1182,6 +1182,41 @@
 	
 	
 	\blfootnote{Author's lecture script on value improvement for continuous state and action spaces: \href{https://colab.research.google.com/drive/16hcWAjpPIhCQYwYoKeGXuln_hWkaqQmw}{\fullcite{Osinenko2025Policygradient}}}	
+	\blfootnote{The symbol $\xrightarrow{\sim}$ means convergence into a vicinity}
+	
+\end{frame}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%  
+\begin{frame}[label=critconv]
+	\frametitle{Critic Convergence}
+	
+	\begin{block}{Theorem: convergence of critic}
+		Consider the problem
+		\vspace*{-0.25\baselineskip}
+		\[
+		\max_\policy \Value^\policy = \E[\transit, \policy]{ \sum \limits_{t=0}^{\tfin-1} \gamma^t \Reward_t }
+		\]
+		under online actor critic (on-policy or off-policy)\footnote{The result for value learning is essentially the same}.
+		Let $d_t := (\state_t, \action_t, \state_{t+1}, \action_{t+1})$ be a data vector.
+		Let the TD-loss be batch-normalized:
+		\vspace*{-0.25\baselineskip}
+		\[
+		\loss^c(w \vert w_\old, \replay ) := \frac {1} {2 \tfin_\replay} \sum_{k=t}^{t+\tfin_\replay-1} \frac {\left( \TD_{k}(w \vert w_\old) \right)^2} { \left( d_{k}\transp d_{k} + 1 \right)^2 }
+		\]
+		Then, $w_t$ converges into a vicinity of the optimal weights $w^*$, which are defined as:
+		\vspace*{-0.5\baselineskip}
+		\[
+		w^* := \argmin_w \sup_{\state \in \states} \abs{ q^\policy(\state) - \hat q^w(\state) }
+		\]
+		% I am assuming here learning a policy-dependent Q-function, not the optimal one.
+		% There is one error term that falls out	
+		provided \textit{persistence of excitation}:
+		\vspace*{-\baselineskip}
+		\[
+		\exists \eps>0 \spc \forall t \spc \mathcal E_t := \sum_{k=t}^{t+\tfin_\replay-1} \frac {d_{k} d_{k}\transp} { \left( d_{k}\transp d_{k} + 1 \right)^2 } \succcurlyeq \eps I
+		\]
+		\vspace*{-\baselineskip}
+	\end{block}
 	
 \end{frame}
 
@@ -1191,7 +1226,7 @@
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%  
 \begin{frame}[label=stability]
-	\frametitle{Stability notions}
+	\frametitle{Stability Notions}
 	
 	\begin{alertblock}{Environment stability}
 		During learning and control, the environment might behave unstably and unsafely.
@@ -1287,7 +1322,7 @@
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%  
 \begin{frame}[label=whysafety]
-	\frametitle{Why stability and safety matter}
+	\frametitle{Why Stability and Safety Matter}
 	
 	%{\scriptsize
 	\begin{itemize}
@@ -1297,40 +1332,6 @@
 		\item Also in RL specifically, without stability there is no learning
 	\end{itemize}
 	%}
-	
-\end{frame}
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%  
-\begin{frame}[label=critconv]
-	\frametitle{Critic convergence}
-	
-	\begin{block}{Theorem: convergence of critic}
-		Consider the problem
-		\vspace*{-0.25\baselineskip}
-		\[
-			\max_\policy \Value^\policy = \E[\transit, \policy]{ \sum \limits_{t=0}^{\tfin-1} \gamma^t \Reward_t }
-		\]
-		under online actor critic (on-policy or off-policy)\footnote{The result for value learning is essentially the same}.
-		Let $d_t := (\state_t, \action_t, \state_{t+1}, \action_{t+1})$ be a data vector.
-		Let the TD-loss be batch-normalized:
-		\vspace*{-0.25\baselineskip}
-		\[
-			\loss^c(w \vert w_\old, \replay ) := \frac {1} {2 \tfin_\replay} \sum_{k=t}^{t+\tfin_\replay-1} \frac {\left( \TD_{k}(w \vert w_\old) \right)^2} { \left( d_{k}\transp d_{k} + 1 \right)^2 }
-		\]
-		Then, $w_t$ converges into a vicinity of the optimal weights $w^*$, which are defined as:
-		\vspace*{-0.5\baselineskip}
-		\[
-			w^* := \argmin_w \sup_{\state \in \states} \abs{ q^\policy(\state) - \hat q^w(\state) }
-		\]
-		% I am assuming here learning a policy-dependent Q-function, not the optimal one.
-		% There is one error term that falls out	
-		provided \textit{persistence of excitation}:
-		\vspace*{-\baselineskip}
-		\[
-			\exists \eps>0 \spc \forall t \spc \mathcal E_t := \sum_{k=t}^{t+\tfin_\replay-1} \frac {d_{k} d_{k}\transp} { \left( d_{k}\transp d_{k} + 1 \right)^2 } \succcurlyeq \eps I
-		\]
-		\vspace*{-\baselineskip}
-	\end{block}
 	
 \end{frame}
 
@@ -1379,11 +1380,11 @@
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%  
 \begin{frame}[label=mpc]
-	\frametitle{Model-predictive control}
+	\frametitle{Model-Predictive Control}
 	
 	Up to date, arguably the best way to ensure safety is to use model-predictive control (MPC).
 	
-	Let the environment be deterministic for a moment \ie
+	Let the environment be deterministic for simplicity \ie
 	\[
 		\state_{t+1} = \transit(\state_{t}, \action_{t})
 	\]
@@ -1411,7 +1412,7 @@
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%  
 \begin{frame}[label=mpcstab]
-	\frametitle{MPC can ensure safety and stability}
+	\frametitle{MPC Can Ensure Safety and Stability}
 	
 	If we augment MPC with a terminal constraint, we can guarantee environment stabilization\footnote{Asymptotically into the origin \ie $\lim_{t \ra \infty} \state_t = 0$ assuming it is contained in the safe set} and safety constraint satisfaction at all times
 	
@@ -1457,7 +1458,7 @@
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%  
 \begin{frame}[label=mpcclf]
-	\frametitle{Relaxing terminal constraint}
+	\frametitle{MPC with Terminal Machinery}
 	
 	\begin{block}{Model-predictive control (MPC) with local CLF}
 		\begin{algorithmic}
@@ -1466,7 +1467,7 @@
 			\STATE Solve 
 			\[
 				\begin{array}{ll}
-					\min \limits_{\action_t, \dots, \action_{t+\tfin-1}} & \sum \limits_{k=t}^{t+\tfin-2} \cost( \state_{k}, \action_{k} ) + \red{ \underbrace{L(\state_{t+\tfin-1})}_{\text{Terminal cost}} } \\
+					\min \limits_{\action_t, \dots, \action_{t+\tfin-1}} & \sum \limits_{k=t}^{t+\tfin-2} \cost( \state_{k}, \action_{k} ) + \red{ \underbrace{\lyap(\state_{t+\tfin-1})}_{\text{Terminal cost}} } \\
 					                                                     & \sut \forall k \in [t:t+\tfin] \spc \state_{k} \in \states_\safe                                                                  \\
 					                                                     & \hphantom{\sut} \forall k \in [t:t+\tfin] \spc \action_{k} \in \actions_\safe                                                     \\
 					                                                     & \red{\text{Stabilizing constraint: } \state_{t+\tfin-1} \in \B }
@@ -1485,7 +1486,7 @@
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%  
 \begin{frame}[label=sota1]
-	\frametitle{RL + safety and stability (part 1)}
+	\frametitle{Related Work I}
 	
 	\begin{itemize}
 		\item Introducing a human overseer\footfullcite{Saunders2017TrialerrorTow}. Needs manual work
@@ -1493,32 +1494,38 @@
 		\item Approaches that require \eg global Lipschitzness of $\transit$ (hence no state blow-up can occur, restrictive)\footfullcite{Vrabie2012OptimalAdaptiv}
 	\end{itemize}
 	
+	\red{Either unreliable (human involved), not applicable for real time or require stability right from the start}
+	
 \end{frame}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%  
 \begin{frame}[label=sota2]
-	\frametitle{RL + safety and stability (part 2)}
+	\frametitle{Related Work II}
 	
 	\begin{itemize}
 		\item Formally verified safe RL\footfullcite{Fulton2018Safereinforcem}. Elaborate action filter design in formal verification software.
-		\item Approaches which are essentially variations of adaptive MPC\footfullcite{Zanon2019Practicalreinf}, although fusion with MPC seems a viable route (more on this later)
-		\item Robustifying controls to augment the agent\footfullcite{Vamvoudakis2015Asymptotically}. Troubles with proving environment stabilization, interference with the agent's base policy
+		\item Approaches which are essentially variations of adaptive MPC\footfullcite{Zanon2019Practicalreinf}, although fusion with MPC seems a viable route
+		\item Robustifying controls to augment the agent\footfullcite{Vamvoudakis2015Asymptotically,Shi2023SafeReinforcem}. Troubles with proving environment stabilization, interference with the agent's base policy
 	\end{itemize}
 	
-	\red{Currently either well-calibrated environment models are needed, or approaches implicitly require stability from the start}
+	\red{Need well-calibrated environment models or elaborate and not user-friendly formal designs}
+	
+	\blfootnote{\red{In 2025, a paper showing \cite{Vamvoudakis2015Asymptotically} was mathematically wrong was accepted for an IEEE conference}}
 	
 \end{frame}
 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%  
 \begin{frame}[label=sota3]
-	\frametitle{RL + safety and stability (part 3)}
+	\frametitle{Related Work III}
 	
 	\begin{itemize}
-		\item Safety architectures \footfullcite{Seto1998Simplexarchite} enable safe online controller tuning through switching between safety and experimental controllers
-		\item Control barrier function frameworks\footfullcite{Ames2019ControlBarrier} provide theoretical foundations but face computational challenges
-		\item Runtime safety supervisors\footfullcite{Alshiekh2018SafeReinforcema} implement action filtering mechanisms\footfullcite{Cheng2019EndEndSafe}
+		\item Control barrier function for RL to promote exploration in high-reward areas \footfullcite{Emam2022SafeReinforcem}
+		\item Projection-Based Constrained Policy Optimization (PCPO) \footfullcite{Yang2020ProjectionBase} to optimize reward functions while ensuring that certain state constraints are respected through a projection step
+		\item Model-free neural Lyapunov control \footfullcite{Xiong2022ModelfreeNeur}.
+		Not entirely risk-free and is suitable only for a specific set of navigation tasks
 	\end{itemize}
 	
-	\red{These approaches require explicit system dynamics knowledge and often rely on online optimization for action correction}
+	\red{Design of Lyapunov and control barrier functions is quite involved. Policy gradient and optimization methods are not suitable for real time}
 	
 \end{frame}
 
@@ -1549,11 +1556,8 @@
 \end{frame}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%  
-
-
-
 \begin{frame}[label=calf]
-	\frametitle{CALF algorithm}
+	\frametitle{CALF Algorithm}
 	
 	\begin{block}{CALF}
 		{\tiny
@@ -1562,7 +1566,7 @@
 				\begin{itemize}
 					\item actor loss function $\loss_\act$, actor policy $\policy^{\theta}$ with parameters $\theta$
 					\item critic loss function $\loss_\crit$, critic $\Value^w$ function estimate with weights $w \in \W$
-					\item $\hat \policy_0 \text{ --- stabilizer}$
+					\item $\hat \policy_0 \text{ --- fallback}$
 					\item ${\bar \nu} > 0$ - minimal improvement threshold for updating of the best critic value $\Value^{\dagger}_t$
 					\item $\text{relaxation factor }1 \geq \relfact \geq 0, \text{ relaxation probability } \relprob \in [0, 1]$ with their non-decreasing update rules $f_{\relfact}: \Z_{\geq 0} \ra [0, 1]$ and $f_{\relprob}: \Z_{\geq 0} \ra [0, 1]$
 				\end{itemize}
@@ -1584,11 +1588,11 @@
 				$
 					w_{t+1} \gets w_t - \eta_{\text{crit}} \nabla_w \loss_\crit(w) \big|_{\substack{w = w_t}}
 				$
-				\STATE If reset happens, then 
-				\begin{itemize}
-					\item get reset state and save it as $\State_{t+1}$
-					\item Set $\relprob \gets f_{\relprob}(t + 1)$, $\relfact \gets f_{\relfact}(t + 1)$, $\Value^{\dagger}_{t+1} \gets \Value^{w_t}(\State_{t+1})$
-				\end{itemize}
+%				\STATE If reset happens, then 
+%				\begin{itemize}
+%					\item get reset state and save it as $\State_{t+1}$
+%					\item Set $\relprob \gets f_{\relprob}(t + 1)$, $\relfact \gets f_{\relfact}(t + 1)$, $\Value^{\dagger}_{t+1} \gets \Value^{w_t}(\State_{t+1})$
+%				\end{itemize}
 				\ENDFOR		 
 			\end{algorithmic}
 			%	\caption{Critic as Lyapunov function (CALF) algorithm, model-free, action-value based.}
@@ -1598,17 +1602,18 @@
 	
 \end{frame}
 
-
-\begin{frame}[label=calf_with_q]
-	\frametitle{Reformulating CALF for critic representation by Q-function}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%  
+\begin{frame}[label=calfq]
+	\frametitle{CALF on Q-Function}
 	
-	The CALF algorithm can be extended to use Q-functions instead of value functions. This extension involves replacing the value function estimates $\Value^{w_t}(\State_t)$ with Q-function estimates $Q^{w_t}(\State_t, \Action_t)$, where the action $\Action_t$ is sampled from the current policy $\policy^{\theta_t}(\bullet \mid \State_t)$.
+	The CALF algorithm can be extended to use Q-functions instead of value functions.
+	This extension involves replacing the value function estimates $\Value^{w_t}(\State_t)$ with Q-function estimates $q^{w_t}(\State_t, \Action_t)$, where the action $\Action_t$ is sampled from the current policy $\policy^{\theta_t}(\bullet \mid \State_t)$.
 	
 \end{frame}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%  
 \begin{frame}[label=calfthmformal]
-	\frametitle{CALF ensures environment stability}
+	\frametitle{CALF Ensures Stability}
 	
 	\begin{block}{Theorem (pathwise stabilization)}
 		{\tiny
@@ -1617,7 +1622,7 @@
 				\forall \state_0 \in \states \spc \PP{\goaldist(\State^{\policy_0}_t(\state_0)) \xrightarrow{t \ra \infty} 0} \ge 1 - \eps, \eps	\in [0,1).
 			$
 			\\
-			Let $\policy_t$ be produced by CALF for all $t \ge 0$ and environment never resets.
+			Let $\policy_t$ be produced by CALF for all $t \ge 0$.
 			Then, if $\lambda < 1$ and $\Value^{w_t}(\cdot)$ is upper bounded by some constant $\bar \Value$ uniformly in $t$, a similar goal reaching property is preserved under $\policy_t$ \ie
 			$
 				\forall \state_0 \in \states \spc \PP{\goaldist(\State^{\policy_t}_t(\state_0)) \xrightarrow{t \ra \infty} 0} \ge 1 - \eps.
@@ -1637,30 +1642,35 @@
 		}
 	\end{block}
 	
+	\blfootnote{The notation $\State^{\policy_0}_t(\state_0)$ means state at $t$ originating from $\state_0$ under $\policy_0$}
+	
 \end{frame}
-
-
-
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%  
 \begin{frame}[label=calfthmunifformal]
-	\frametitle{CALF ensures environment stability}
+	\frametitle{CALF: Uniform Stabilization}
+	
+%	Uniform stabilization: computable overshoot, reaching time
 	
 	\begin{block}{Theorem (uniform stabilization)}
 		{\tiny
 			\begin{itemize} 
 				\item Let $\policy_{0}$ have the following strengthened goal reaching property for $\G \subset \states$:
 				      %		\begin{equation}
-				      $\exists \beta \in \KL \spc \forall \state_0 \in \states \spc \PP{\goaldist(\State^{\policy_0}_{t}(\state_0)) \leq 	\beta(\goaldist(\state_0), t)} \geq 1 - \eps$.
+				      $\exists \beta \in \KL \spc \forall \state_0 \in \states \spc \PP{\goaldist(\State^{\policy_0}_{t}(\state_0)) \leq 	\beta(\goaldist(\state_0), t)} \geq 1 - \eps$
 				      %		\end{equation}
 				      %where the convergence in limit is assumed compact in $\state_0$ and $\delta$ is unbounded as a function of $\eps$.	
 				      
-				\item Consider an environment that never resets and starts from an arbitrary initial state $\state_0$ with $\goaldist(\State_{0}) < d^{\circ}$, where $d^{\circ}>0$ is a predefined constant.
-				\item Let $\policy_t$ be modified such that whenever $\Value^{w_t}(\State_t) < \Value^{w_t}(\State_0)$, we apply actions from $\hat \policy_0$ instead of $\policy^{\theta_t}$ regardless of other conditions.
-				\item Assume the critic $\Value^{w_t}(\cdot)$ is bounded by continuous functions $\Value_{\low}(\cdot)$ and $\Value_{\up}(\cdot)$ uniformly in time: $\Value_{\low}(\state) \le  \Value^{w_t}(\state) \le \Value_{\up}(\state) \quad \forall \state \in \states, \forall t \in \Z_{\geq 0}$. Furthermore, let the negative of these bounds be radially unbounded: $\lim_{\|\state\| \ra \infty} -\Value_{\low}(\state) = \lim_{\|\state\| \ra \infty} -\Value_{\up}(\state) \ra \infty$.
+				\item Consider an environment that starts from an arbitrary initial state $\state_0$ with $\goaldist(\State_{0}) < d^{\circ}$, where $d^{\circ}>0$ is a predefined constant				    
+				%\item Consider an environment that never resets and starts from an arbitrary initial state $\state_0$ with $\goaldist(\State_{0}) < d^{\circ}$, where $d^{\circ}>0$ is a predefined constant				
+				\item Let $\policy_t$ be modified such that whenever $\Value^{w_t}(\State_t) < \Value^{w_t}(\State_0)$, we apply actions from $\hat \policy_0$ instead of $\policy^{\theta_t}$ regardless of other conditions
+				\item Assume the critic $\Value^{w_t}(\cdot)$ is bounded by continuous functions $\Value_{\low}(\cdot)$ and $\Value_{\up}(\cdot)$ uniformly in time: $\Value_{\low}(\state) \le  \Value^{w_t}(\state) \le \Value_{\up}(\state) \quad \forall \state \in \states, \forall t \in \Z_{\geq 0}$. Furthermore, let the negative of these bounds be radially unbounded:
+				\[
+					- \lim_{\|\state\| \ra \infty} \Value_{\low}(\state) = - \lim_{\|\state\| \ra \infty} \Value_{\up}(\state) = \infty
+				\]
 			\end{itemize}
 			
-			Under these conditions, we can constructively derive:
+			Under these conditions, we can explicitly compute:
 			\begin{itemize}
 				\item A uniform overshoot bound $\delta(d^{\circ})$ \\
 				      $
@@ -1672,30 +1682,40 @@
 				      $
 					      \PP{T(d^{\circ}, d^{*}) \leq (\tau(d^{\circ}) + t) \tau_0(d^{\circ}, d^{*})} = \prod_{k = t}^{\infty}(1 - \relprob \relfact^k),
 				      $ \\
-				      where $\tau(d^{\circ})$, $\tau_0(d^{\circ}, d^{*})$ are constructively derived natural numbers and $t \in \Z_{\geq 0}$ is a time index.
+				      where $\tau(d^{\circ})$, $\tau_0(d^{\circ}, d^{*})$ are explicitly computable natural numbers and $t \in \Z_{\geq 0}$ is a time index.
+				      If $\lambda_{\text{relax}} \in (0,1)$ and $P_{\text{relax}} \in [0,1]$,
+				      then for all $t \ge 1$ we have
+				      \begin{equation*}
+				      	\PP{T(d^{\circ},d^{*}) \le (\tau(d^{\circ}) + t)\, \tau_{0}(d^{\circ},d^{*})} \geq				      	\exp\left(\tfrac{-\lambda_{\text{relax}}^t P_{\text{relax}}}{(1 - \lambda_{\text{relax}})(1 - \lambda_{\text{relax}}^t P_{\text{relax}})}\right)
+				      \end{equation*}
 			\end{itemize}
 		}
 	\end{block}
-	
+
 \end{frame}
 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%  
 \begin{frame}[label=calfuniformproofoutline]
-	\frametitle{CALF Uniformity: proof outline}
+	\frametitle{CALF Uniform Stab.: Proof Outline}
 	
-	The proof proceeds in three key steps:
+	The proof proceeds in three key steps
 	
 	{
 	\footnotesize
 	\begin{itemize}
-		\item First, we establish the existence of a bounded set of states within which actions from $\policy^{\theta_t}$ are applied. This result relies on the assumptions about the critic's properties.
-		\item Second, we prove that the number of such actions is finite almost surely. The proof follows the same approach as in the previous theorem, with the total number bounded by $\tau(d^{\circ}) + \cal{T}_{\text{relax}}$, where $\cal{T}_{\text{relax}}$ denotes the time of the last relaxation event ${U_t < \relprob \relfact^{t}}$ and $\tau(d^{\circ})$ represents the upper bound on the number of $\Value^{\dagger}$ updates.
-		\item Finally, we demonstrate that the system will eventually switch to $\hat \policy_0$ and remain there indefinitely. The state at which this transition occurs is bounded, allowing us to derive both the finite overshoot bound $\delta(d^{\circ})$ and the reaching time $T(d^{\circ}, d^{*})$ which is a product of $\tau(d^{\circ}) + \cal{T}_{\text{relax}}$ and the number of steps $\tau_0(d^{\circ}, d^{*})$ required by $\hat \policy_0$ to reach the target distance $d^{*}$ to the goal set $\G$.
+		\item First, we establish the existence of a bounded set of states within which actions from $\policy^{\theta_t}$ are applied.
+		This result relies on the assumptions about the critic's properties only
+		\item Second, we prove that the number of such actions is finite almost surely.
+		The proof follows the same approach as in the previous theorem, with the total number bounded by $\tau(d^{\circ}) + \cal{T}_{\text{relax}}$, where $\cal{T}_{\text{relax}}$ denotes the time of the last relaxation event ${U_t < \relprob \relfact^{t}}$ and $\tau(d^{\circ})$ represents the upper bound on the number of $\Value^{\dagger}$ updates
+		\item Finally, we demonstrate that the system will eventually switch to $\hat \policy_0$ and remain there indefinitely.
+		The state at which this transition occurs is bounded, allowing us to derive both the finite overshoot bound $\delta(d^{\circ})$ and the reaching time $T(d^{\circ}, d^{*})$ which is a product of $\tau(d^{\circ}) + \cal{T}_{\text{relax}}$ and the number of steps $\tau_0(d^{\circ}, d^{*})$ required by $\hat \policy_0$ to reach the target distance $d^{*}$ to the goal set $\G$
 	\end{itemize}
 	}
 \end{frame}
 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%  
 \begin{frame}[label=calfresult]
-	\frametitle{Some results with CALF}
+	\frametitle{CALF Results I}
 	\centerline{\includegraphics[width=\textwidth]{calf/calf6envslearning__relative2nom.pdf}}
 	
 	\blfootnote{
@@ -1710,22 +1730,31 @@
 	
 \end{frame}
 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%  
 \begin{frame}[label=calfresulttd3calf]
-	\frametitle{CALF results: TD3 version of CALF}
+	\frametitle{CALF Results II}
 	
 	{\tiny
-		The TD3 version of CALF demonstrates improved performance through a gradual relaxation strategy. During training, we systematically increase both the relaxation factor $\relfact$ and the relaxation probability $\relprob$ until they reach unity. This approach allows the algorithm to transition from a conservative, stability-guaranteed policy to a more aggressive learning policy. The resulting policy achieves superior performance compared to both the baseline policy and the standard TD3 reinforcement learning approach, while maintaining stability during the learning phase. Link to the repo: \url{https://github.com/aidagroup/calf-enhance}
+		The Twin-Delayed DDPG (TD3) version of CALF demonstrates improved performance through a gradual relaxation strategy.
+		During training, we systematically increase both the relaxation factor $\relfact$ and the relaxation probability $\relprob$ until they reach unity.
+		This approach allows the algorithm to transition from a conservative, stability-guaranteed policy to a more aggressive learning policy.
+		The resulting policy achieves superior performance compared to both the baseline policy and the standard TD3 reinforcement learning approach, while maintaining stability during the learning phase.
+		Link to the code: \url{https://github.com/aidagroup/calf-enhance}
 	}
 	
 	\begin{center}
 		\includegraphics[width=0.55\textwidth]{episode_return_calf_td3_vs_td3.pdf}
 	\end{center}
+	
 \end{frame}
 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%  
 \begin{frame}[label=calfresultmcalf]
-	\frametitle{CALF results: Multi-CALF}
+	\frametitle{CALF Results III: Multi-model CALF}
 	
-	The Multi-CALF approach extends the core CALF methodology to a policy mixing framework. In this extension, we eliminate the need for a nominal stabilizing policy $\hat \policy_0$ by replacing it with an additional reinforcement learning policy. Link to the repo: \url{https://github.com/aidagroup/multi-calf}
+	The Multi-CALF approach extends the core CALF methodology to a policy mixing framework.
+	In this extension, we eliminate the need for a fallback $\hat \policy_0$ by replacing it with an alternative reinforcement learning policy (or policies).
+	Link to the repo: \url{https://github.com/aidagroup/multi-calf}
 	
 	\begin{center}
 		\includegraphics[width=\textwidth]{Multi-calf.png}
@@ -1733,20 +1762,23 @@
 	
 \end{frame}
 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%  
 \begin{frame}[label=calfresultcalfwrapper]
-	\frametitle{CALF results: CALF wrapper}
+	\frametitle{CALF Results IV: CALF Wrapper}
 	
 	
 	{\tiny
-		Consider a deployment scenario where policy training is not permitted during operation. In this setting, we have access to 2 policies: a suboptimal nominal policy $\hat \policy_0$ and a reinforcement learning policy $\policy_b$. The challenge is to construct a new policy that combines the stability guarantees of the nominal policy with the performance benefits of the learning policy, while ensuring the resulting policy outperforms both individual policies. Link to the repo: \url{https://github.com/aidagroup/calf-wrapper}
+		Consider a deployment scenario where policy training is not permitted during operation.
+		In this setting, we have access to 2 policies: a suboptimal nominal policy $\hat \policy_0$ and a reinforcement learning policy $\policy_b$.
+		The challenge is to construct a new policy that combines the stability guarantees of the nominal policy with the performance benefits of the learning policy, while ensuring the resulting policy outperforms both individual policies.
+		Link to the repo: \url{https://github.com/aidagroup/calf-wrapper}
 	}
 	\begin{center}
 		\includegraphics[width=0.55\textwidth]{cartpole.pdf}
 		\includegraphics[width=0.55\textwidth]{pendulum.pdf}
 	\end{center}
+	
 \end{frame}
-
-% \begin{frame}[label=calfresult]
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -1754,7 +1786,7 @@
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%  
 \begin{frame}[label=prelest]
-	\frametitle{MPC-inspired. ``Stacked RL''}
+	\frametitle{MPC-Inspired. ``Stacked RL''}
 	
 	%\begin{alertblock}{CALF needs no model, but a stabilizer}
 	%	Can we do without a stabilizer?
@@ -1768,7 +1800,7 @@
 				\STATE Solve 
 				\[
 					\begin{array}{rl}
-						\min \limits_{\action_t, \dots, \action_{t+\tfin-1}} & \sum \limits_{k=t}^{t+\tfin-2} \hat \cost^{w_{t,k}}( \state_{k}, \action_{k} ) + \red{ \underbrace{\hat L^{v_t}(\state_{t+\tfin-1})}_{\text{Learned terminal cost}} } \\
+						\min \limits_{\action_t, \dots, \action_{t+\tfin-1}} & \sum \limits_{k=t}^{t+\tfin-2} \hat \cost^{w_{t,k}}( \state_{k}, \action_{k} ) + \red{ \underbrace{\hat \lyap^{v_t}(\state_{t+\tfin-1})}_{\text{Learned terminal cost}} } \\
 						\sut                                                 & \forall k \in [t:t+\tfin] \spc \state_{k} \in \states_\safe                                                                                                         \\
 						                                                     & \forall k \in [t:t+\tfin] \spc \action_{k} \in \actions_\safe                                                                                                       \\
 						                                                     & \red{\text{Stabilizing constraint: } \state_{t+\tfin-1} \in \B }
@@ -1782,7 +1814,7 @@
 						\min \limits_{w_{t+1,t}, \dots, w_{t+1,t+\tfin-2}, \action_{\text{term}}, v_{t+1}} & \text{User-defined loss}                                                                                                                                    \\
 						\sut                                                                               & \action_{\text{term}} \in \actions_\safe, \transit( \state^*_{t+\tfin-1}, \action_{\text{term}} ) \in \B                                                  \\
 						                                                                                   & \sum \limits_{k=t+1}^{t+\tfin-2} \left( \hat \cost^{w_{t+1,k-1}}( \state^*_{k}, \action_{k} ) - \hat \cost^{w_{t,k}}( \state^*_{k}, \action_{k} ) \right) + \\
-						                                                                                   & \qquad \hat L^{v_{t+1}}( \transit( \state^*_{t+\tfin-1}, \action_{\text{term}} ) ) - \hat L^{v_t}(\state^*_{t+\tfin-1}) +                                   \\
+						                                                                                   & \qquad \hat \lyap^{v_{t+1}}( \transit( \state^*_{t+\tfin-1}, \action_{\text{term}} ) ) - \hat \lyap^{v_t}(\state^*_{t+\tfin-1}) +                                   \\
 						                                                                                   & \qquad \qquad \cost^{w_{t+1,t+\tfin-2}} ( \state^*_{t+\tfin-1}, \action_{\text{term}} )) \le 0
 						%					\sum \limits_{t^\prime=t}^{t+\tfin-2} \hat \cost^{w_{t,t^\prime}}( \state_{t^\prime}, \action_{t^\prime} ) + \red{ \underbrace{\hat L^{v_t}(\state_{t+\tfin-1})}_{\text{Learned terminal cost}} }
 						%					& \sut \forall t^\prime \in [t:t+\tfin] \spc \state_{t^\prime} \in \states_\safe \\
@@ -1800,7 +1832,7 @@
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%  
 \begin{frame}[label=prelestresult]
-	\frametitle{Results with predictive learning agents}
+	\frametitle{Results of Predictive Learning Agents}
 	
 	{\scriptsize
 		\begin{itemize}
@@ -1839,12 +1871,13 @@
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%  
 \begin{frame}[label=outlook]
-	\frametitle{Research outlook}
+	\frametitle{Research Outlook}
 	
 	\begin{itemize}
-		\item CALF-wrapper (submitted to L-CSS!)
-		\item Multi-CALF (submitted to L-CSS!)
+		\item CALF-wrapper
+		\item Multi-CALF
 		\item CALF-modified online SARSA\footfullcite{Osinenko2024CriticasLyapua}
+		\item CALF for LLMs and ChatBots (DeepSeek)\footnote{Alignment, reward optimization for ``good chat'' -- PPO and derivatives, GRPO -- TBD as it is value-networks-less}: incorporation of formal logical fallback engines into LLMs in CALF-like manner
 	\end{itemize}
 	
 \end{frame}
@@ -1857,7 +1890,21 @@
 		\item Apart from various restrictive assumptions such as no state blow-up, and apart from tedious offline learning methods, CALF and predictive learning agents seem, to the best of the author's understanding, the only viable routes to guarantee stability (and possibly safety) via learning-based control
 		\item Known stabilizer, but no model $\implies$ use CALF or its derivatives
 		\item No known stabilizer, but available model $\implies$ use predictive learning agents or their derivatives
-		\item No known stabilizer \textbf{and} no known model $\implies$ use multi-CALF or CALF-modified online SARSA
+		\item No known stabilizer \textbf{and} no known model $\implies$ use multi-CALF or CALF-modified online SARSA\footfullcite{Osinenko2024CriticasLyapua}
+	\end{itemize}
+	
+\end{frame}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%  
+\begin{frame}[label=publs]
+	\frametitle{Key Publication Count}
+	
+	The dissertation features work highlighted in publications ranked as follows:
+	
+	\begin{itemize}
+		\item 12 Q1 journal papers (7 as 1st author, 1 as single author)
+		\item 1 Q2 journal paper
+		\item 2 CORE A/ERA A conference papers 
 	\end{itemize}
 	
 \end{frame}

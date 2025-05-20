@@ -85,7 +85,8 @@ This method constructs a Lyapunov function during policy evaluation to provide s
 However, this method only offers probabilistic safety constraints.
 
 Further advancements were made by \cite{Xiong2022ModelfreeNeur}, who presented a model-free neural Lyapunov control approach that merges the flexibility of deep reinforcement learning with the rigorous guarantees of Lyapunov functions.
-This method, which co-learns a Twin Neural Lyapunov Function (TNLF) alongside a control policy, offers real-time safety monitoring for robot navigation by guiding robots along collision-free trajectories using raw sensor data, such as LiDAR. Yet, this approach is not entirely risk-free and is suitable only for a specific set of navigation tasks.
+This method, which co-learns a Twin Neural Lyapunov Function (TNLF) alongside a control policy, offers real-time safety monitoring for robot navigation by guiding robots along collision-free trajectories using raw sensor data, such as LiDAR.
+Yet, this approach is not entirely risk-free and is suitable only for a specific set of navigation tasks.
 
 One important category of reinforcement learning with guarantees is the so-called shield-based reinforcement learning.
 This involves filtering out unsafe actions using a mechanism referred to as a shield, overseer, supervisor, or similar, depending on the context.
