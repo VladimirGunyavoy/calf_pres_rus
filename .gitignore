@@ -23,3 +23,8 @@
 *.run.xml
 *.xdv
 *.bbl-SAVE-ERROR
+
+.vscode
+
+Osinenko2025habil.pdf
+Osinenko2025habil__slides.pdf
