@@ -279,7 +279,6 @@
 	]{biblatex}
 \addbibresource{../bib/AIDA__Apr2025.bib}
 \addbibresource{../bib/Osinenko__Apr2025.bib}
-\addbibresource{../bib/calfwrapper.bib}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% PREAMBLE 
@@ -427,16 +426,16 @@
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \begin{frame}[plain,label=titlepage]
-%	\titlepage
+	%	\titlepage
 	\maketitle
 \end{frame}
 
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \begin{frame}[label=toc]
-\frametitle{Content}
-    \tableofcontents
-    % You might wish to add the option [pausesections]
+	\frametitle{Content}
+	\tableofcontents
+	% You might wish to add the option [pausesections]
 \end{frame}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -445,122 +444,122 @@
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%  
 \begin{frame}[label=agentenv]
-\frametitle{Agent-environment}
-
-\hspace*{-\beamerleftmargin}
-\includesvg[width=\paperwidth]{quadrob-city-RL-simple}
-
-\begin{tikzpicture}[remember picture, overlay]
-    \node[anchor=west] at (4.8, 4.2) {\blue{$\bm{\State_t}$}};
-    \node at (9, 5.5)
-    	{\blue{$\begin{array}{l}
-	    	\bm{\State_{t+1} \sim \transit( \bullet \vert \state_t, \action_t)} \\
-	    	\bm{\Obs_t \sim h(\bullet \vert \state_t)}
-    	\end{array}$}};
-    \node[anchor=west] at (6.2, 2.75) {\blue{$\bm{\Obs_t}$}};    	
-%    \node[anchor=west] at (5.7, 2.07) {\red{$\bm{\Cost_t}$}};
-    \node[anchor=west] at (6.05, 2.07) {\red{$\bm{\Reward_t}$}};
-    \node[anchor=west] at (9.0, 3.65) {\green{$\bm{\Action_t \sim \policy(\bullet \vert \obs_t)}$}};
-\end{tikzpicture}
-
+	\frametitle{Agent-environment}
+	
+	\hspace*{-\beamerleftmargin}
+	\includesvg[width=\paperwidth]{quadrob-city-RL-simple}
+	
+	\begin{tikzpicture}[remember picture, overlay]
+		\node[anchor=west] at (4.8, 4.2) {\blue{$\bm{\State_t}$}};
+		\node at (9, 5.5)
+		{\blue{$\begin{array}{l}
+						\bm{\State_{t+1} \sim \transit( \bullet \vert \state_t, \action_t)} \\
+						\bm{\Obs_t \sim h(\bullet \vert \state_t)}
+					\end{array}$}};
+		\node[anchor=west] at (6.2, 2.75) {\blue{$\bm{\Obs_t}$}};    	
+		%    \node[anchor=west] at (5.7, 2.07) {\red{$\bm{\Cost_t}$}};
+		\node[anchor=west] at (6.05, 2.07) {\red{$\bm{\Reward_t}$}};
+		\node[anchor=west] at (9.0, 3.65) {\green{$\bm{\Action_t \sim \policy(\bullet \vert \obs_t)}$}};
+	\end{tikzpicture}
+	
 \end{frame}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%  
 \begin{frame}[label=congoal]
-\frametitle{Agent-environment and control goal}
-
-%\hspace*{-\beamerleftmargin}
-\centering
-\input{HMM-control-schematic-reward.pdf_tex}
-
-\vspace*{-1.3\baselineskip}
-\begin{columns}[t]
-\begin{column}{0.5\textwidth}
-	\begin{block}{Dynamics}
-	{\scriptsize
-		\begin{itemize}
-			\item State transition $\State_{t+1} \sim \transit(\bullet \vert \state_t, \action_t), \state_t \in \states, \action_t \in \actions$
-			\item Observation map $\Obs_t \sim h(\bullet \vert \state_t), \obs_t \in \obses$
-			\item Policy $\Action_t \sim \policy(\bullet \vert \obs_t)$ or $\action_t = \policy(\obs_t)$
-		\end{itemize}
-	}
-	\end{block}
-\end{column}
-\begin{column}{0.5\textwidth}
-	\begin{block}{Control goal}
-	{\scriptsize
-		$
-		\begin{array}{l}
-			\Value^\policy = \E[\transit, \policy]{\sum \limits_{t=0}^{\tfin-1} \gamma^t \Reward_t} \ra \max \\
-			\Reward_t = \reward(\Obs_t, \Action_t), \\
-			\tfin < \infty \text{ or } \tfin = \infty
-		\end{array}
-		$
-	}
-	\end{block}
-	\blfootnote{The observation map is often taken as an identity \ie full state is measured. We do so}
-\end{column}
-\end{columns}
-
-%\blfootnote{The observation map is often taken as an identity \ie full state is measured}
-
+	\frametitle{Agent-environment and control goal}
+	
+	%\hspace*{-\beamerleftmargin}
+	\centering
+	\input{HMM-control-schematic-reward.pdf_tex}
+	
+	\vspace*{-1.3\baselineskip}
+	\begin{columns}[t]
+		\begin{column}{0.5\textwidth}
+			\begin{block}{Dynamics}
+				{\scriptsize
+					\begin{itemize}
+						\item State transition $\State_{t+1} \sim \transit(\bullet \vert \state_t, \action_t), \state_t \in \states, \action_t \in \actions$
+						\item Observation map $\Obs_t \sim h(\bullet \vert \state_t), \obs_t \in \obses$
+						\item Policy $\Action_t \sim \policy(\bullet \vert \obs_t)$ or $\action_t = \policy(\obs_t)$
+					\end{itemize}
+				}
+			\end{block}
+		\end{column}
+		\begin{column}{0.5\textwidth}
+			\begin{block}{Control goal}
+				{\scriptsize
+					$
+						\begin{array}{l}
+							\Value^\policy = \E[\transit, \policy]{\sum \limits_{t=0}^{\tfin-1} \gamma^t \Reward_t} \ra \max \\
+							\Reward_t = \reward(\Obs_t, \Action_t),                                                          \\
+							\tfin < \infty \text{ or } \tfin = \infty
+						\end{array}
+					$
+				}
+			\end{block}
+			\blfootnote{The observation map is often taken as an identity \ie full state is measured. We do so}
+		\end{column}
+	\end{columns}
+	
+	%\blfootnote{The observation map is often taken as an identity \ie full state is measured}
+	
 \end{frame}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%  
 \begin{frame}[label=mdpexm]
-\frametitle{Markov decision process example}
-
-\begin{columns}[T]
-\begin{column}{0.5\textwidth}
-	Three-wheel robot with differential drive
-	\input{3wrobot-Cartesian-plane.pdf_tex} \\
-	$
-		\state = 
-		\begin{pmatrix}
-			x \\ y \\ \vartheta
-		\end{pmatrix}, 
-		\action =
-		\begin{pmatrix}
-			v \\ \omega
-		\end{pmatrix}
-	$	
-	\blfootnote{The dot-notation refers to differentiation \wrt physical time, whereas $t$ is the time step index after discretization.
-	The respective action time step size is denoted $\Delta t$}
-\end{column}
-\begin{column}{0.6\textwidth}
-	Physical equations \\[0.25\baselineskip]
-	$
-	\begin{aligned}
-		& \dot x = v \cos \vartheta, \\
-		& \dot y = v \sin \vartheta, \\
-		& \dot \vartheta = \omega
-	\end{aligned}
-	$ \\[0.25\baselineskip]
-	Markov decision dynamics \\[0.25\baselineskip]
-	$
-	\begin{aligned}
-	& \State_{t+1} \sim \normpdf\left( F_t \state_t + G_t \action_t, \Sigma^\state \right), \\
-	& \Obs_t \sim \normpdf\left( \state_t, \Sigma^\obs \right)
-	\end{aligned}		
-	$ \\[0.25\baselineskip]
-	$
-	F_t = 
-	\begin{pmatrix}
-	1 & 0 & - \Delta t \sin \vartheta_t \\
-	0 & 1 & \Delta t \cos \vartheta_t \\
-	0 & 0 & 1
-	\end{pmatrix}	
-	$
-	$
-	G_t = 
-	\begin{pmatrix}
-	\Delta t \cos \vartheta_t & 0 \\
-	\Delta t \sin \vartheta_t & 0 \\
-	\end{pmatrix}	
-	$ \\[0.25\baselineskip]	
-	$\reward_t = - \underbrace{\nrm{\state_t-\state_{\text{goal}}}^2 }_{\text{State reward}} - \underbrace{ \nrm{\action_t}^2 }_{\text{Action reward}}$		
-\end{column}
-\end{columns}
+	\frametitle{Markov decision process example}
+	
+	\begin{columns}[T]
+		\begin{column}{0.5\textwidth}
+			Three-wheel robot with differential drive
+			\input{3wrobot-Cartesian-plane.pdf_tex} \\
+			$
+				\state = 
+				\begin{pmatrix}
+					x \\ y \\ \vartheta
+				\end{pmatrix}, 
+				\action =
+				\begin{pmatrix}
+					v \\ \omega
+				\end{pmatrix}
+			$
+			\blfootnote{The dot-notation refers to differentiation \wrt physical time, whereas $t$ is the time step index after discretization.
+				The respective action time step size is denoted $\Delta t$}
+		\end{column}
+		\begin{column}{0.6\textwidth}
+			Physical equations \\[0.25\baselineskip]
+			$
+				\begin{aligned}
+					 & \dot x = v \cos \vartheta, \\
+					 & \dot y = v \sin \vartheta, \\
+					 & \dot \vartheta = \omega
+				\end{aligned}
+			$ \\[0.25\baselineskip]
+			Markov decision dynamics \\[0.25\baselineskip]
+			$
+				\begin{aligned}
+					 & \State_{t+1} \sim \normpdf\left( F_t \state_t + G_t \action_t, \Sigma^\state \right), \\
+					 & \Obs_t \sim \normpdf\left( \state_t, \Sigma^\obs \right)
+				\end{aligned}
+			$ \\[0.25\baselineskip]
+			$
+				F_t = 
+				\begin{pmatrix}
+					1 & 0 & - \Delta t \sin \vartheta_t \\
+					0 & 1 & \Delta t \cos \vartheta_t   \\
+					0 & 0 & 1
+				\end{pmatrix}
+			$
+			$
+				G_t = 
+				\begin{pmatrix}
+					\Delta t \cos \vartheta_t & 0 \\
+					\Delta t \sin \vartheta_t & 0 \\
+				\end{pmatrix}
+			$ \\[0.25\baselineskip]	
+			$\reward_t = - \underbrace{\nrm{\state_t-\state_{\text{goal}}}^2 }_{\text{State reward}} - \underbrace{ \nrm{\action_t}^2 }_{\text{Action reward}}$
+		\end{column}
+	\end{columns}
 \end{frame}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -569,144 +568,144 @@
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \begin{frame}[label=reinforce]
-\frametitle{Policy gradient methods: REINFORCE}
-
-\begin{columns}[t]
-\begin{column}{0.45\textwidth}
-	\begin{alertblock}{Problem}
-		\[
-			\max_\policy \Value^\policy = \E[\transit, \policy]{ \sum \limits_{t=0}^{\tfin-1} \gamma^t \Reward_t }
-		\]
-		under stochastic policy model $\policy^\theta(\bullet \vert \state_t)$ with weights $\theta$
-	\end{alertblock}
+	\frametitle{Policy gradient methods: REINFORCE}
 	
-	\begin{block}{Solution idea}
-		Stochastic gradient descent on value (cf. stochastic optimization in classical data science)
-	\end{block}	
-	\blfootnote{\textbf{Notation}: $\Reward^\gamma_{0:\tfin} := \sum \limits_{t=0}^{\tfin-1} \gamma^t \Reward_t$ is the (discounted) \textit{outcome}; \\
-	$\Traj_{0:\tfin} := \{ (\State_0, \Action_0), \dots, (\State_{\tfin-1}, \Action_{\tfin-1}) \}$ is the state-action \textit{trajectory}; \\
-	$\trajpdf^\policy$ is the probability density of state-action \textit{trajectory} under policy $\policy$; \\
-	$\Es{\bullet}$ is the sample mean}		
-\end{column}
-\begin{column}{0.62\textwidth}
-	\begin{block}{Policy gradient theorem}
-		\[
-		\begin{array}{l}
-			\nabla_\theta \Value^\policy \vert_{\theta = \theta^\prime} = \\
-			\quad \E[\trajpdf^{\policy^{\theta^\prime}}]{ \Reward^\gamma_{0:\tfin} \sum \limits_{t=0}^{\tfin-1} \nabla_\theta \log \policy^\theta ( \Traj_t ) \vert_{\theta = \theta^\prime} }
-		\end{array}
-		\]
-	\end{block}			
-	\begin{block}{Algorithm (REINFORCE)}
-	\begin{algorithmic}
-	\STATE {\bfseries Input:} $\theta_0$
-	\FOR {Learning iteration $i := 0 \dots $}
-		\STATE Policy weight update
-		{\tiny
-		\STATE $\theta_{i+1} \la \theta_i + \alpha_i \Es[\trajpdf^{\policy^{\theta_i}}]{ \Reward^\gamma_{0:\tfin} \sum \limits_{t=0}^{\tfin-1} \nabla_\theta \log \policy^{\theta_i} ( \Traj_t ) }$
-		}
-		\STATE $\alpha_i > 0$, learning rate
-	\ENDFOR
-	\vspace*{-0.5\baselineskip}
-	\STATE \RETURN Near-optimal policy $\policy^{\theta_i}$
-	\end{algorithmic}
-	\end{block}
-	\blfootnote{\textbf{Notation}: $\policy(z) = \policy(\action, \state)$}
-\end{column}
-\end{columns}
-
+	\begin{columns}[t]
+		\begin{column}{0.45\textwidth}
+			\begin{alertblock}{Problem}
+				\[
+					\max_\policy \Value^\policy = \E[\transit, \policy]{ \sum \limits_{t=0}^{\tfin-1} \gamma^t \Reward_t }
+				\]
+				under stochastic policy model $\policy^\theta(\bullet \vert \state_t)$ with weights $\theta$
+			\end{alertblock}
+			
+			\begin{block}{Solution idea}
+				Stochastic gradient descent on value (cf. stochastic optimization in classical data science)
+			\end{block}
+			\blfootnote{\textbf{Notation}: $\Reward^\gamma_{0:\tfin} := \sum \limits_{t=0}^{\tfin-1} \gamma^t \Reward_t$ is the (discounted) \textit{outcome}; \\
+				$\Traj_{0:\tfin} := \{ (\State_0, \Action_0), \dots, (\State_{\tfin-1}, \Action_{\tfin-1}) \}$ is the state-action \textit{trajectory}; \\
+				$\trajpdf^\policy$ is the probability density of state-action \textit{trajectory} under policy $\policy$; \\
+				$\Es{\bullet}$ is the sample mean}
+		\end{column}
+		\begin{column}{0.62\textwidth}
+			\begin{block}{Policy gradient theorem}
+				\[
+					\begin{array}{l}
+						\nabla_\theta \Value^\policy \vert_{\theta = \theta^\prime} = \\
+						\quad \E[\trajpdf^{\policy^{\theta^\prime}}]{ \Reward^\gamma_{0:\tfin} \sum \limits_{t=0}^{\tfin-1} \nabla_\theta \log \policy^\theta ( \Traj_t ) \vert_{\theta = \theta^\prime} }
+					\end{array}
+				\]
+			\end{block}
+			\begin{block}{Algorithm (REINFORCE)}
+				\begin{algorithmic}
+					\STATE {\bfseries Input:} $\theta_0$
+					\FOR {Learning iteration $i := 0 \dots $}
+					\STATE Policy weight update
+						{\tiny
+							\STATE $\theta_{i+1} \la \theta_i + \alpha_i \Es[\trajpdf^{\policy^{\theta_i}}]{ \Reward^\gamma_{0:\tfin} \sum \limits_{t=0}^{\tfin-1} \nabla_\theta \log \policy^{\theta_i} ( \Traj_t ) }$
+						}
+					\STATE $\alpha_i > 0$, learning rate
+					\ENDFOR
+					\vspace*{-0.5\baselineskip}
+					\STATE \RETURN Near-optimal policy $\policy^{\theta_i}$
+				\end{algorithmic}
+			\end{block}
+			\blfootnote{\textbf{Notation}: $\policy(z) = \policy(\action, \state)$}
+		\end{column}
+	\end{columns}
+	
 \end{frame}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \begin{frame}[label=npg]
-\frametitle{A tweak: natural policy gradient}
-
-\vspace*{-1.2\baselineskip}
-\begin{columns}[t]
-\begin{column}{0.45\textwidth}
-	\begin{alertblock}{Problem}
-		\vspace*{-0.7\baselineskip}
-		\[
-			\max_\policy \Value^\policy = \E[\transit, \policy]{ \sum \limits_{t=0}^{\tfin-1} \gamma^t \Reward_t }
-		\]
-		under stochastic policy model $\policy^\theta(\bullet \vert \state_t)$ with weights $\theta$
-	\end{alertblock}
-\end{column}
-\begin{column}{0.62\textwidth}
-	\begin{block}{Idea}
-		Get smoother policy updates.
-		Use \eg Kullback-Leibler (KL) divergence \ie
-		\[
-			\kldiv{\policy}{\policy^\prime} = \int \limits_{\actions} \policy(\action \mid \state) \log\left(\frac{\policy(\action \mid \state)}{\policy^\prime( \action \mid \state )} \right) \diff \action
-		\]
-		\vspace*{-0.8\baselineskip}
-	\end{block}			
-\end{column}
-\end{columns}
-\vspace*{-0.3\baselineskip}
-\begin{block}{Algorithm (NPG)}
-\begin{algorithmic}
-\vspace*{-0.5\baselineskip}
-\STATE {\bfseries Input:} $\theta_0$
-\FOR {Learning iteration $i := 0 \dots $}
-	\STATE Policy weight update
-	\STATE $\theta_{i+1} \la \theta_i + \alpha_i \Es[\trajpdf^{\policy^{\theta_i}}]{ \nabla_\theta \Value^{\policy^{\theta_i}} \frac{\sqrt{2 \eps} \mathcal F\inv(\policy^{\theta_i})}{\nrm{ \nabla_\theta \Value^{\policy^{\theta_i}}  }}_{ \mathcal F\inv(\policy^{\theta_i}) } }$
-	\STATE $\alpha_i > 0$, learning rate, $\eps > 0$ tuning parameter
-\ENDFOR
-\vspace*{-\baselineskip}
-\STATE \RETURN Near-optimal policy $\policy^{\theta_i}$
-\end{algorithmic}
-\end{block}
-
-\blfootnote{\textbf{Notation}: $\mathcal F(\policy^\theta) \triangleq \int \limits_{\actions} \policy^\theta(\action \mid \state) \nabla^2_\theta \log\policy^\theta(\action \mid \state) \diff \action$ is the Fisher information matrix (notice state is generally regarded random in NPG and is sampled from $\transit^{\policy^{\theta_i}}$), $\nrm{v}_M = v\transp M v$}
-
+	\frametitle{A tweak: natural policy gradient}
+	
+	\vspace*{-1.2\baselineskip}
+	\begin{columns}[t]
+		\begin{column}{0.45\textwidth}
+			\begin{alertblock}{Problem}
+				\vspace*{-0.7\baselineskip}
+				\[
+					\max_\policy \Value^\policy = \E[\transit, \policy]{ \sum \limits_{t=0}^{\tfin-1} \gamma^t \Reward_t }
+				\]
+				under stochastic policy model $\policy^\theta(\bullet \vert \state_t)$ with weights $\theta$
+			\end{alertblock}
+		\end{column}
+		\begin{column}{0.62\textwidth}
+			\begin{block}{Idea}
+				Get smoother policy updates.
+				Use \eg Kullback-Leibler (KL) divergence \ie
+				\[
+					\kldiv{\policy}{\policy^\prime} = \int \limits_{\actions} \policy(\action \mid \state) \log\left(\frac{\policy(\action \mid \state)}{\policy^\prime( \action \mid \state )} \right) \diff \action
+				\]
+				\vspace*{-0.8\baselineskip}
+			\end{block}
+		\end{column}
+	\end{columns}
+	\vspace*{-0.3\baselineskip}
+	\begin{block}{Algorithm (NPG)}
+		\begin{algorithmic}
+			\vspace*{-0.5\baselineskip}
+			\STATE {\bfseries Input:} $\theta_0$
+			\FOR {Learning iteration $i := 0 \dots $}
+			\STATE Policy weight update
+			\STATE $\theta_{i+1} \la \theta_i + \alpha_i \Es[\trajpdf^{\policy^{\theta_i}}]{ \nabla_\theta \Value^{\policy^{\theta_i}} \frac{\sqrt{2 \eps} \mathcal F\inv(\policy^{\theta_i})}{\nrm{ \nabla_\theta \Value^{\policy^{\theta_i}}  }}_{ \mathcal F\inv(\policy^{\theta_i}) } }$
+			\STATE $\alpha_i > 0$, learning rate, $\eps > 0$ tuning parameter
+			\ENDFOR
+			\vspace*{-\baselineskip}
+			\STATE \RETURN Near-optimal policy $\policy^{\theta_i}$
+		\end{algorithmic}
+	\end{block}
+	
+	\blfootnote{\textbf{Notation}: $\mathcal F(\policy^\theta) \triangleq \int \limits_{\actions} \policy^\theta(\action \mid \state) \nabla^2_\theta \log\policy^\theta(\action \mid \state) \diff \action$ is the Fisher information matrix (notice state is generally regarded random in NPG and is sampled from $\transit^{\policy^{\theta_i}}$), $\nrm{v}_M = v\transp M v$}
+	
 \end{frame}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \begin{frame}[label=pgdemo]
-\frametitle{Policy gradient demo}
-
-\centering
-\hspace*{-0.5\beamerleftmargin}
-\begin{tikzpicture}[remember picture, overlay]
-	\node[anchor=south west, inner sep=0] (image) at (-4,-4) {\includegraphics[height=0.9\frametextheight]{vis_pendulum_ppo__bright.png}};
+	\frametitle{Policy gradient demo}
 	
-	% Shifted all coordinates by (-4, -4)
-	\draw[<-, thick, dred] (-1.4,1.4) -- (-2.9,2.8) node[above left, text=dgreen, fill=white, inner sep=1pt] {Learning curve};
+	\centering
+	\hspace*{-0.5\beamerleftmargin}
+	\begin{tikzpicture}[remember picture, overlay]
+		\node[anchor=south west, inner sep=0] (image) at (-4,-4) {\includegraphics[height=0.9\frametextheight]{vis_pendulum_ppo__bright.png}};
+		
+		% Shifted all coordinates by (-4, -4)
+		\draw[<-, thick, dred] (-1.4,1.4) -- (-2.9,2.8) node[above left, text=dgreen, fill=white, inner sep=1pt] {Learning curve};
+		
+		\draw[<-, thick, dred] (2.5,0.5) -- (3.5,2.75) node[below, text=dgreen, fill=white, inner sep=1pt] {Image of the pendulum system};
+		
+		\draw[<-, thick, dred] (-1.1,-2.9) -- (-2.2,-1.4) node[below, text=dgreen, fill=white, inner sep=1pt] {Convolution net features};
+	\end{tikzpicture}
 	
-	\draw[<-, thick, dred] (2.5,0.5) -- (3.5,2.75) node[below, text=dgreen, fill=white, inner sep=1pt] {Image of the pendulum system};
+	\blfootnote{Proximal policy optimization (advanced policy gradient) for pendulum upswing-and-balance learning using only images of the pendulum! Read more here: \href{https://github.com/aidagroup/vis-pendulum}{github.com/aidagroup/vis-pendulum}}
 	
-	\draw[<-, thick, dred] (-1.1,-2.9) -- (-2.2,-1.4) node[below, text=dgreen, fill=white, inner sep=1pt] {Convolution net features};
-\end{tikzpicture}
-
-\blfootnote{Proximal policy optimization (advanced policy gradient) for pendulum upswing-and-balance learning using only images of the pendulum! Read more here: \href{https://github.com/aidagroup/vis-pendulum}{github.com/aidagroup/vis-pendulum}}
-
 \end{frame}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \begin{frame}[label=pgtweaks]
-\frametitle{Policy gradient tweaks}
-
-\begin{block}{Do not let the past distract you}
+	\frametitle{Policy gradient tweaks}
+	
+	\begin{block}{Do not let the past distract you}
 		\[
-%		\begin{array}{l}
+			%		\begin{array}{l}
 			\nabla_\theta \Value^\policy \vert_{\theta = \theta^\prime} = \E[\trajpdf^{\policy^{\theta^\prime}}]{ \sum_{t=0}^{\tfin-1} \nabla_\theta \log \policy^\theta ( \Traj_t ) \vert_{\theta = \theta^\prime} \Reward^\gamma_{\red{t}:\tfin} }
-%		\end{array}
-		\]	
-\end{block}
-
-\begin{block}{Baseline}
+			%		\end{array}
+		\]
+	\end{block}
+	
+	\begin{block}{Baseline}
 		\[
-%		\begin{array}{l}
+			%		\begin{array}{l}
 			\nabla_\theta \Value^\policy \vert_{\theta = \theta^\prime} = \E[\trajpdf^{\policy^{\theta^\prime}}]{ \sum_{t=0}^{\tfin-1} \nabla_\theta \log \policy^\theta ( \Traj_t ) \vert_{\theta = \theta^\prime} \left( \Reward^\gamma_{t:\tfin} - \red{B_t} \right) },
-%		\end{array}
-		\]	
+			%		\end{array}
+		\]
 		where $B_t$ is a baseline.
 		Must be independent of $\Action_t$ conditioned on $\State_t$.
 		Helps reduce variance.
 		Common choice: statistical estimate of value $\Value^{\policy^{\theta\prime}}$ under the old policy, \textbf{estimated from different sample trajectories than the ones used to estimate the above $\E[\trajpdf^{\policy^{\theta^\prime}}]{ \bullet }$!}
-\end{block}
-
+	\end{block}
+	
 \end{frame}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -715,150 +714,150 @@
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%  
 \begin{frame}[label=dp]
-\frametitle{Tabular methods: dynamic programming}
-
-\begin{alertblock}{Problem}
-	\[
-		\max_\policy \Value^\policy = \E[\transit]{ \sum \limits_{t=0}^{\infty} \gamma^t \Reward_t }
-	\]
-	under Markov policy $\policy = \policy(\state)$
-\end{alertblock}
-
-\begin{block}{A look into the problem reveals}
-	Optimal value function $\Value^*$ satisfies
-	\[
-		\forall \state_t \in \states \spc \Value^*(\state_t) = \reward(\state_t, \action^*_t) + \gamma \E[\transit^{\action^*_t}]{ \Value^*(\State_{t+1}) },
-	\]
-	where $\action^*_t = \policy^*(\state_t) = \argmax_\policy \Value^\policy( \state_t) $, optimal policy.
-	\red{Dynamic programming (DP) principle! Optimal tail policy is the tail of the total optimal policy}
-\end{block}
-
-\blfootnote{The above equation is called the Hamilton-Jacobi-Bellman (HJB) equation}
-
+	\frametitle{Tabular methods: dynamic programming}
+	
+	\begin{alertblock}{Problem}
+		\[
+			\max_\policy \Value^\policy = \E[\transit]{ \sum \limits_{t=0}^{\infty} \gamma^t \Reward_t }
+		\]
+		under Markov policy $\policy = \policy(\state)$
+	\end{alertblock}
+	
+	\begin{block}{A look into the problem reveals}
+		Optimal value function $\Value^*$ satisfies
+		\[
+			\forall \state_t \in \states \spc \Value^*(\state_t) = \reward(\state_t, \action^*_t) + \gamma \E[\transit^{\action^*_t}]{ \Value^*(\State_{t+1}) },
+		\]
+		where $\action^*_t = \policy^*(\state_t) = \argmax_\policy \Value^\policy( \state_t) $, optimal policy.
+		\red{Dynamic programming (DP) principle! Optimal tail policy is the tail of the total optimal policy}
+	\end{block}
+	
+	\blfootnote{The above equation is called the Hamilton-Jacobi-Bellman (HJB) equation}
+	
 \end{frame}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%  
 \begin{frame}[label=vi]
-\frametitle{Tabular methods: value iteration}
-
-\begin{columns}[T]
-\begin{column}{0.55\textwidth}
-	{\scriptsize
-	\red{\textbf{Problem}}: \\[0.25\baselineskip]
-	$\max_\policy \Value^\policy = \E[\transit]{ \sum \limits_{t=0}^{\infty} \gamma^t \Reward_t }$ \\
-	under Markov policy $\policy = \policy(\state)$ \\[0.25\baselineskip]
-	\green{\textbf{Value iteration}}: \\[0.25\baselineskip]
-	}
-	{\scriptsize
-	\begin{algorithmic}
-	\STATE {\bfseries Input:} optimal value guess $\Value_0 \equiv 0$
-	\FOR {Learning iteration $i := 0 \dots $}
-		\FOR {State $\state_t \in \states$}
-		\STATE Policy update
-		\STATE $\policy_i(\state_t) \la \argmax_{\action_t \in \actions}$ \\ $\quad \qquad \left\{ \reward(\state_t, \action_t) + \gamma \E[\transit^{\action_t}]{\Value_i(\State_{t+1})} \right\}$
-		\STATE Value update
-		$\Value_{i+1}(\state_t) \la$ \\ $\quad \reward(\state_t, \policy_i(\state_t)) + \gamma \E[\transit^{\policy_i(\state_t)}]{\Value_i(\State_{t+1})}$
-		\ENDFOR
-	\ENDFOR
-	\STATE \RETURN Near-optimal policy $\policy_i$
-	\end{algorithmic}
-	}
-	\blfootnote{Shorthand notation: $\transit^{\action_t}(\bullet \vert \state_t) := \transit(\bullet \vert \state_t, \action_t)$ , the probability distribution under a fixed action $\action_t$}	
-\end{column}
-\begin{column}{0.45\textwidth}
-	\hspace*{-0.8cm}
-	{\tiny
-	\input{gridworld-value-iter-example.pdf_tex}
-	}
-\end{column}
-\end{columns}
+	\frametitle{Tabular methods: value iteration}
+	
+	\begin{columns}[T]
+		\begin{column}{0.55\textwidth}
+			{\scriptsize
+				\red{\textbf{Problem}}: \\[0.25\baselineskip]
+				$\max_\policy \Value^\policy = \E[\transit]{ \sum \limits_{t=0}^{\infty} \gamma^t \Reward_t }$ \\
+				under Markov policy $\policy = \policy(\state)$ \\[0.25\baselineskip]
+				\green{\textbf{Value iteration}}: \\[0.25\baselineskip]
+			}
+			{\scriptsize
+				\begin{algorithmic}
+					\STATE {\bfseries Input:} optimal value guess $\Value_0 \equiv 0$
+					\FOR {Learning iteration $i := 0 \dots $}
+					\FOR {State $\state_t \in \states$}
+					\STATE Policy update
+					\STATE $\policy_i(\state_t) \la \argmax_{\action_t \in \actions}$ \\ $\quad \qquad \left\{ \reward(\state_t, \action_t) + \gamma \E[\transit^{\action_t}]{\Value_i(\State_{t+1})} \right\}$
+					\STATE Value update
+					$\Value_{i+1}(\state_t) \la$ \\ $\quad \reward(\state_t, \policy_i(\state_t)) + \gamma \E[\transit^{\policy_i(\state_t)}]{\Value_i(\State_{t+1})}$
+					\ENDFOR
+					\ENDFOR
+					\STATE \RETURN Near-optimal policy $\policy_i$
+				\end{algorithmic}
+			}
+			\blfootnote{Shorthand notation: $\transit^{\action_t}(\bullet \vert \state_t) := \transit(\bullet \vert \state_t, \action_t)$ , the probability distribution under a fixed action $\action_t$}
+		\end{column}
+		\begin{column}{0.45\textwidth}
+			\hspace*{-0.8cm}
+			{\tiny
+				\input{gridworld-value-iter-example.pdf_tex}
+			}
+		\end{column}
+	\end{columns}
 \end{frame}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%  
 \begin{frame}[label=pi]
-\frametitle{Tabular methods: policy iteration}
-
-\begin{columns}[T]
-\begin{column}{0.58\textwidth}
-	{\scriptsize
-	\red{\textbf{Problem}}: \\[0.25\baselineskip]
-	$\max_\policy \Value^\policy = \E[\transit]{ \sum \limits_{t=0}^{\infty} \gamma^t \Reward_t }$ \\
-	under Markov policy $\policy = \policy(\state)$ \\[0.25\baselineskip]
-	\green{\textbf{Policy iteration}}: \\[0.25\baselineskip]
-	}
-	{\scriptsize
-	\begin{algorithmic}
-	\STATE {\bfseries Input:} admissible$^*$ policy $\policy_0$
-	\FOR {Learning iteration $i := 0 \dots $}
-		\FOR {State $\state_t \in \states$}
-		\STATE Value update
-		\FOR {Inner iteration $j := 0...\mathcal J$}
-			\STATE $\Value_{i,j+1}(\state_t) \la$ \\ $\quad \reward(\state_t, \policy_i(\state_t)) + \gamma \E[\transit^{\policy_i(\state_t)}]{\Value_j(\State_{t+1})}$
-		\ENDFOR
-		\STATE Policy update
-		\STATE $\policy_{i+1}(\state_t) \la \argmax_{\action_t \in \actions}$ \\ $\quad \qquad \left\{ \reward(\state_t, \action_t) + \gamma \E[\transit^{\action_t}]{\Value_i(\State_{t+1})} \right\}$
-		\ENDFOR
-	\ENDFOR
-	\STATE \RETURN Near-optimal policy $\policy_i$
-	\blfootnote{$^*$An admissible policy is a one that yields a finite value}
-	\end{algorithmic}
-	}	
-\end{column}
-\begin{column}{0.45\textwidth}
-	\hspace*{-0.6cm}
-	{\tiny
-	\input{gridworld-policy-iter-example.pdf_tex}
-	}
-	{\scriptsize
-	\textbf{Conclusion}
-	\begin{itemize}
-		\item PI converges faster
-		\item PI needs admissible policy for start (however: discounting)
-		\item VI is less demanding
-	\end{itemize}
-	}
-\end{column}
-\end{columns}
+	\frametitle{Tabular methods: policy iteration}
+	
+	\begin{columns}[T]
+		\begin{column}{0.58\textwidth}
+			{\scriptsize
+				\red{\textbf{Problem}}: \\[0.25\baselineskip]
+				$\max_\policy \Value^\policy = \E[\transit]{ \sum \limits_{t=0}^{\infty} \gamma^t \Reward_t }$ \\
+				under Markov policy $\policy = \policy(\state)$ \\[0.25\baselineskip]
+				\green{\textbf{Policy iteration}}: \\[0.25\baselineskip]
+			}
+			{\scriptsize
+				\begin{algorithmic}
+					\STATE {\bfseries Input:} admissible$^*$ policy $\policy_0$
+					\FOR {Learning iteration $i := 0 \dots $}
+					\FOR {State $\state_t \in \states$}
+					\STATE Value update
+					\FOR {Inner iteration $j := 0...\mathcal J$}
+					\STATE $\Value_{i,j+1}(\state_t) \la$ \\ $\quad \reward(\state_t, \policy_i(\state_t)) + \gamma \E[\transit^{\policy_i(\state_t)}]{\Value_j(\State_{t+1})}$
+					\ENDFOR
+					\STATE Policy update
+					\STATE $\policy_{i+1}(\state_t) \la \argmax_{\action_t \in \actions}$ \\ $\quad \qquad \left\{ \reward(\state_t, \action_t) + \gamma \E[\transit^{\action_t}]{\Value_i(\State_{t+1})} \right\}$
+					\ENDFOR
+					\ENDFOR
+					\STATE \RETURN Near-optimal policy $\policy_i$
+					\blfootnote{$^*$An admissible policy is a one that yields a finite value}
+				\end{algorithmic}
+			}
+		\end{column}
+		\begin{column}{0.45\textwidth}
+			\hspace*{-0.6cm}
+			{\tiny
+				\input{gridworld-policy-iter-example.pdf_tex}
+			}
+			{\scriptsize
+				\textbf{Conclusion}
+				\begin{itemize}
+					\item PI converges faster
+					\item PI needs admissible policy for start (however: discounting)
+					\item VI is less demanding
+				\end{itemize}
+			}
+		\end{column}
+	\end{columns}
 \end{frame}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%  
 \begin{frame}[label=ql]
-\frametitle{Tabular methods: Q-learning}
-
-\begin{columns}[T]
-%	\begin{column}{0.55\textwidth}
-	\begin{column}{0.95\textwidth}
-		{\scriptsize
-			\red{\textbf{Problem}}: \\[0.25\baselineskip]
-			$\max_\policy \Value^\policy = \E[\transit]{ \sum \limits_{t=0}^{\infty} \gamma^t \Reward_t }$ \\
-			under Markov policy $\policy = \policy(\state)$ \\[0.25\baselineskip]
-			Q-function: $q(\state, \action) \triangleq \reward(\state, \action) + \E[\transit^\action]{\Value^*(\State)}$ \\[0.25\baselineskip]
-			\green{\textbf{Q-learning (value iteration format)}}: \\[0.25\baselineskip]
-		}
-		{\scriptsize
-			\begin{algorithmic}
-				\STATE {\bfseries Input:} Q-function guess $q_0 \equiv 0$
-				\FOR {Learning iteration $i := 0 \dots $}
-				\FOR {State $\state_t \in \states$ and $\action_t \in \actions$}
-				\STATE Policy update
-				\STATE $\policy_i(\state_t) \la \argmax\limits_{\action_t \in \actions} q_i(\state_t, \action_t) $
-				\STATE Value update
-				$q_{i+1}(\state_t, \action_t) \la \quad \reward(\state_t, \action_t) + \gamma \max\limits_\action \E[\transit^{\action_t}]{q_i(\State_{t+1}, \action)}$
-				\ENDFOR
-				\ENDFOR
-				\STATE \RETURN Near-optimal policy $\policy_i$
-			\end{algorithmic}
-		}
-		\blfootnote{Alternative update (with a learning rate $\lrcrit$): $q_{i+1} \la (1 - \lrcrit) q_i + \lrcrit (\Reward_+ + \gamma \min_\action \E{q_i(\State_+, \action)}) $}	
-	\end{column}
-%	\begin{column}{0.45\textwidth}
-%		\hspace*{-0.8cm}
-%		{\tiny
-%			\input{gridworld-value-iter-example.pdf_tex}
-%		}
-%	\end{column}
-\end{columns}
-
+	\frametitle{Tabular methods: Q-learning}
+	
+	\begin{columns}[T]
+		%	\begin{column}{0.55\textwidth}
+		\begin{column}{0.95\textwidth}
+			{\scriptsize
+				\red{\textbf{Problem}}: \\[0.25\baselineskip]
+				$\max_\policy \Value^\policy = \E[\transit]{ \sum \limits_{t=0}^{\infty} \gamma^t \Reward_t }$ \\
+				under Markov policy $\policy = \policy(\state)$ \\[0.25\baselineskip]
+				Q-function: $q(\state, \action) \triangleq \reward(\state, \action) + \E[\transit^\action]{\Value^*(\State)}$ \\[0.25\baselineskip]
+				\green{\textbf{Q-learning (value iteration format)}}: \\[0.25\baselineskip]
+			}
+			{\scriptsize
+				\begin{algorithmic}
+					\STATE {\bfseries Input:} Q-function guess $q_0 \equiv 0$
+					\FOR {Learning iteration $i := 0 \dots $}
+					\FOR {State $\state_t \in \states$ and $\action_t \in \actions$}
+					\STATE Policy update
+					\STATE $\policy_i(\state_t) \la \argmax\limits_{\action_t \in \actions} q_i(\state_t, \action_t) $
+					\STATE Value update
+					$q_{i+1}(\state_t, \action_t) \la \quad \reward(\state_t, \action_t) + \gamma \max\limits_\action \E[\transit^{\action_t}]{q_i(\State_{t+1}, \action)}$
+					\ENDFOR
+					\ENDFOR
+					\STATE \RETURN Near-optimal policy $\policy_i$
+				\end{algorithmic}
+			}
+			\blfootnote{Alternative update (with a learning rate $\lrcrit$): $q_{i+1} \la (1 - \lrcrit) q_i + \lrcrit (\Reward_+ + \gamma \min_\action \E{q_i(\State_+, \action)}) $}
+		\end{column}
+		%	\begin{column}{0.45\textwidth}
+		%		\hspace*{-0.8cm}
+		%		{\tiny
+		%			\input{gridworld-value-iter-example.pdf_tex}
+		%		}
+		%	\end{column}
+	\end{columns}
+	
 \end{frame}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -867,319 +866,319 @@
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%  
 \begin{frame}[label=hjb]
-\frametitle{Trouble with tabular methods}
-
-\begin{alertblock}{Problem}
-	\[
-		\max_\policy \Value^\policy = \E[\transit]{ \sum \limits_{t=0}^{\infty} \gamma^t \Reward_t }
-	\]
-	under Markov policy $\policy = \policy(\state)$
-\end{alertblock}
-
-\begin{block}{HJB}
-	\[
-		\forall \state_t \in \states \spc \Value^*(\state_t) = \reward(\state_t, \action^*_t) + \gamma \E[\transit^{\action^*_t}]{ \Value^*(\State_{t+1 })}
-	\]
-	\textbf{\red{Trouble:}} the table may be huge, curse of dimensionality!
-\end{block}
-
-\begin{block}{Idea}
-	Model the (optimal) value function via a neural net $\hat \Value^w$ with weights $w \in \W$ and solve the HJB approximately over $w \in \W$.
-	This model is called \textit{critic}
-\end{block}
-
+	\frametitle{Trouble with tabular methods}
+	
+	\begin{alertblock}{Problem}
+		\[
+			\max_\policy \Value^\policy = \E[\transit]{ \sum \limits_{t=0}^{\infty} \gamma^t \Reward_t }
+		\]
+		under Markov policy $\policy = \policy(\state)$
+	\end{alertblock}
+	
+	\begin{block}{HJB}
+		\[
+			\forall \state_t \in \states \spc \Value^*(\state_t) = \reward(\state_t, \action^*_t) + \gamma \E[\transit^{\action^*_t}]{ \Value^*(\State_{t+1 })}
+		\]
+		\textbf{\red{Trouble:}} the table may be huge, curse of dimensionality!
+	\end{block}
+	
+	\begin{block}{Idea}
+		Model the (optimal) value function via a neural net $\hat \Value^w$ with weights $w \in \W$ and solve the HJB approximately over $w \in \W$.
+		This model is called \textit{critic}
+	\end{block}
+	
 \end{frame}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%  
 \begin{frame}[label=td]
-\frametitle{Temporal difference learning}
-
-\begin{block}{HJB}
-	\[
-		\forall \state_t \in \states \spc \Value^*(\state_t) = \reward(\state_t, \action^*_t) + \gamma \E[\transit^{\action^*_t}]{ \Value^*(\State_{t+1 } ) }
-	\]
-\end{block}
-
-\begin{block}{TD}
-	Value iteration format
-	\[
-		\TD_t(w \vert w_\old) := \hat \Value^w(\state_t) - \reward(\state_t, \action_t) - \gamma \Value^{w_\old} (\state_{t+1})  
-	\]
-	Policy iteration format: $w$ instead of $w_\old$
-\end{block}
-
-\begin{block}{Critic loss example}
-	Over a data buffer (\textit{experience replay}) $\replay = z_{t:t + \tfin_\replay}$
-	\[
-		\loss^c(w \vert w_\old, \replay) := \frac {1} {2 \tfin_\replay} \sum_{k=t}^{t+\tfin_\replay-1} \left( \TD_{k}(w \vert w_\old) \right)^2
-	\]
-	Policy iteration format: $w$ instead of $w_\old$
-\end{block}
-
+	\frametitle{Temporal difference learning}
+	
+	\begin{block}{HJB}
+		\[
+			\forall \state_t \in \states \spc \Value^*(\state_t) = \reward(\state_t, \action^*_t) + \gamma \E[\transit^{\action^*_t}]{ \Value^*(\State_{t+1 } ) }
+		\]
+	\end{block}
+	
+	\begin{block}{TD}
+		Value iteration format
+		\[
+			\TD_t(w \vert w_\old) := \hat \Value^w(\state_t) - \reward(\state_t, \action_t) - \gamma \Value^{w_\old} (\state_{t+1})
+		\]
+		Policy iteration format: $w$ instead of $w_\old$
+	\end{block}
+	
+	\begin{block}{Critic loss example}
+		Over a data buffer (\textit{experience replay}) $\replay = z_{t:t + \tfin_\replay}$
+		\[
+			\loss^c(w \vert w_\old, \replay) := \frac {1} {2 \tfin_\replay} \sum_{k=t}^{t+\tfin_\replay-1} \left( \TD_{k}(w \vert w_\old) \right)^2
+		\]
+		Policy iteration format: $w$ instead of $w_\old$
+	\end{block}
+	
 \end{frame}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%  
 \begin{frame}[label=tdextra]
-\frametitle{Temporal difference: extras}
-
-\begin{block}{TD(N)}
-	\[
-		\TD^N_t(w \vert w_\old) := \hat \Value^w(\state_t) \underbrace{- \sum_{k=t}^{t+N-1} \reward(\state_{k}, \action_{k}) - \gamma \Value^{w_\old} (\state_{t+N})}_{=: -g^N_t, \text{ TD}(N)\text{ update target}}  
-	\]
-\end{block}
-
-\begin{block}{TD($\lambda$)}
-	\[
-		\TD^\lambda_t(w \vert w_\old) := \hat \Value^w(\state_t) - (1 - \lambda) \sum_{j=1}^{N-1} \lambda^{j-1} g^j_t + \lambda^{N-1} \sum_{j=1}^{N} \gamma^{j-1} \reward(\state_{t+j}, \action_{t+j})
-	\]
-\end{block}
-
+	\frametitle{Temporal difference: extras}
+	
+	\begin{block}{TD(N)}
+		\[
+			\TD^N_t(w \vert w_\old) := \hat \Value^w(\state_t) \underbrace{- \sum_{k=t}^{t+N-1} \reward(\state_{k}, \action_{k}) - \gamma \Value^{w_\old} (\state_{t+N})}_{=: -g^N_t, \text{ TD}(N)\text{ update target}}
+		\]
+	\end{block}
+	
+	\begin{block}{TD($\lambda$)}
+		\[
+			\TD^\lambda_t(w \vert w_\old) := \hat \Value^w(\state_t) - (1 - \lambda) \sum_{j=1}^{N-1} \lambda^{j-1} g^j_t + \lambda^{N-1} \sum_{j=1}^{N} \gamma^{j-1} \reward(\state_{t+j}, \action_{t+j})
+		\]
+	\end{block}
+	
 \end{frame}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%  
 \begin{frame}[label=acpg]
-\frametitle{Back to policy gradient}
-
-\begin{block}{Action-value function (or Q-function)}
-	\[
-		\forall \state_t \in \states, \action_t \in \actions \spc q^{\policy}(\state_t, \action_t) := \reward( \state_t, \action_t ) + \E[\transit, \policy]{ \sum_{k=t}^{\tfin-1} \Reward_{k} } 
-	\]
-\end{block}
-
-\begin{block}{Introducing critic into PG}
+	\frametitle{Back to policy gradient}
+	
+	\begin{block}{Action-value function (or Q-function)}
 		\[
-		\begin{split}
-			\nabla_\theta \Value^\policy \vert_{\theta = \theta^\prime} = \E[\trajpdf^{\policy^{\theta^\prime}}]{ \sum_{t=0}^{\tfin-1} \nabla_\theta \log \policy^\theta ( \Traj_t ) \vert_{\theta = \theta^\prime} \Reward^\gamma_{t:\tfin} } = \\
-			\E[\trajpdf^{\policy^{\theta^\prime}}]{ \sum_{t=0}^{\tfin-1} \nabla_\theta \log \policy^\theta (\Traj_t) \vert_{\theta = \theta^\prime} \red{q^{\policy^{\theta^\prime}}(\State_t, \Action_t)} }
-		\end{split}
-		\]	
+			\forall \state_t \in \states, \action_t \in \actions \spc q^{\policy}(\state_t, \action_t) := \reward( \state_t, \action_t ) + \E[\transit, \policy]{ \sum_{k=t}^{\tfin-1} \Reward_{k} }
+		\]
+	\end{block}
+	
+	\begin{block}{Introducing critic into PG}
+		\[
+			\begin{split}
+				\nabla_\theta \Value^\policy \vert_{\theta = \theta^\prime} = \E[\trajpdf^{\policy^{\theta^\prime}}]{ \sum_{t=0}^{\tfin-1} \nabla_\theta \log \policy^\theta ( \Traj_t ) \vert_{\theta = \theta^\prime} \Reward^\gamma_{t:\tfin} } = \\
+				\E[\trajpdf^{\policy^{\theta^\prime}}]{ \sum_{t=0}^{\tfin-1} \nabla_\theta \log \policy^\theta (\Traj_t) \vert_{\theta = \theta^\prime} \red{q^{\policy^{\theta^\prime}}(\State_t, \Action_t)} }
+			\end{split}
+		\]
 		\vspace*{-0.75\baselineskip}
-\end{block}
-
-\begin{block}{Actor-critic PG!}
-{\scriptsize
-	\begin{itemize}
-		\item Model the Q-function via a model $q^w$ with weights $w \in \W$
-		\item The policy $\policy^\theta$ now plays the role of actor
-		\item The critic $q^w$ assesses the actor $\implies$ AC interplay
-	\end{itemize}
-}	
-\end{block}
-
+	\end{block}
+	
+	\begin{block}{Actor-critic PG!}
+		{\scriptsize
+			\begin{itemize}
+				\item Model the Q-function via a model $q^w$ with weights $w \in \W$
+				\item The policy $\policy^\theta$ now plays the role of actor
+				\item The critic $q^w$ assesses the actor $\implies$ AC interplay
+			\end{itemize}
+		}
+	\end{block}
+	
 \end{frame}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%  
 \begin{frame}[label=tdq]
-\frametitle{Q-function learning}
-
-\begin{block}{TD}
-	On-policy (value iteration format)
-	\[
-		\TD^q_t(w \vert w_\old) := \hat q^w(\state_t, \action_t) - \reward(\state_t, \action_t) - \gamma q^{w_\old} (\state_{t+1}, \action_{t+1})  
-	\]
-\end{block}
-
-\begin{block}{TD}
-	Off-policy (value iteration format)
-	\[
-		\TD^q_t(w \vert w_\old) := \hat q^w(\state_t, \action_t) - \reward(\state_t, \action_t) - \max_{ \action_{t+1} \in \actions } \gamma q^{w_\old} (\state_{t+1}, \action_{t+1})  
-	\]
-\end{block}
-
+	\frametitle{Q-function learning}
+	
+	\begin{block}{TD}
+		On-policy (value iteration format)
+		\[
+			\TD^q_t(w \vert w_\old) := \hat q^w(\state_t, \action_t) - \reward(\state_t, \action_t) - \gamma q^{w_\old} (\state_{t+1}, \action_{t+1})  
+		\]
+	\end{block}
+	
+	\begin{block}{TD}
+		Off-policy (value iteration format)
+		\[
+			\TD^q_t(w \vert w_\old) := \hat q^w(\state_t, \action_t) - \reward(\state_t, \action_t) - \max_{ \action_{t+1} \in \actions } \gamma q^{w_\old} (\state_{t+1}, \action_{t+1})  
+		\]
+	\end{block}
+	
 \end{frame}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%  
 \begin{frame}[label=pgadvan]
-\frametitle{Policy gradient via advantage}
-
-\begin{block}{Advantage}
-	\[
-		\begin{aligned}
-			& \Advan^\policy (\state_t, \action_t) := q^\policy(\state_t, \action_t) - \Value^\policy(\state_t) %\\
-%			& \Advan^{\policy, \policy_\old} (\state_t, \action_t) := q^\policy(\state_t, \action_t) - \Value^{\policy_\old}(\state_t) \\
-		\end{aligned}
-	\]
-\end{block}
-
-\begin{block}{Using baseline mechanism}
+	\frametitle{Policy gradient via advantage}
+	
+	\begin{block}{Advantage}
 		\[
-%		\begin{split}
-			\nabla_\theta \Value^\policy \vert_{\theta = \theta^\prime} = \E[\trajpdf^{\policy^{\theta^\prime}}]{ \sum_{t=0}^{\tfin-1} \nabla_\theta \log \policy^\theta (\Traj_t) \vert_{\theta = \theta^\prime} \red{\Advan^{\policy^{\theta^\prime}}(\State_t, \Action_t)} },
-%		\end{split}
+			\begin{aligned}
+				 & \Advan^\policy (\state_t, \action_t) := q^\policy(\state_t, \action_t) - \Value^\policy(\state_t) %\\
+				%			& \Advan^{\policy, \policy_\old} (\state_t, \action_t) := q^\policy(\state_t, \action_t) - \Value^{\policy_\old}(\state_t) \\
+			\end{aligned}
 		\]
-%		where $\policy^{\theta_\old}$ is \eg from the previous iteration
-\end{block}
-
+	\end{block}
+	
+	\begin{block}{Using baseline mechanism}
+		\[
+			%		\begin{split}
+			\nabla_\theta \Value^\policy \vert_{\theta = \theta^\prime} = \E[\trajpdf^{\policy^{\theta^\prime}}]{ \sum_{t=0}^{\tfin-1} \nabla_\theta \log \policy^\theta (\Traj_t) \vert_{\theta = \theta^\prime} \red{\Advan^{\policy^{\theta^\prime}}(\State_t, \Action_t)} },
+			%		\end{split}
+		\]
+		%		where $\policy^{\theta_\old}$ is \eg from the previous iteration
+	\end{block}
+	
 \end{frame}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%  
 \begin{frame}[label=trpo]
-\frametitle{Trust-region policy optimization}
-
-Using the advantage and NPG ideas allows deriving \textit{trust-region policy optimization} whose update rule reads:
-
-\begin{block}{TRPO}
+	\frametitle{Trust-region policy optimization}
+	
+	Using the advantage and NPG ideas allows deriving \textit{trust-region policy optimization} whose update rule reads:
+	
+	\begin{block}{TRPO}
 		\[
-%		\begin{split}
+			%		\begin{split}
 			\theta_{i+1} \la \argmax_\theta \E[\trajpdf^{\policy^{\theta_i}}]{ \sum_{t=0}^{\tfin-1} \gamma^t \Advan^{\policy^{\theta_i}}(\Traj_t) \frac {\policy^\theta (\Traj_t) } {\policy^{\theta_i} (\Traj_t)} - \beta \barkldiv{ \policy^{\theta_i} } { \policy^{\theta}} },
-%		\end{split}
+			%		\end{split}
 		\]
 		where $\beta$ is a tuning parameter and 
 		\[
 			\barkldiv{\policy^{\theta_i} }{ \policy^{\theta}} := \sum_{t=0}^{\tfin-1} \gamma^t \int_\states \transit^{\policy^\theta}_t( \state_t ) \kldiv{\policy^{\theta_i}(\bullet \vert \state_t )}{\policy^{\theta}(\bullet \vert \state_t )} \diff \state_t
-		\]		
+		\]
 		is the average KL-divergence (to substitute the original one for computational simplicity)
-\end{block}
-
-\blfootnote{Full exposition of the theory behind TRPO can be found in \href{https://colab.research.google.com/drive/16hcWAjpPIhCQYwYoKeGXuln_hWkaqQmw}{\fullcite{Osinenko2025Policygradient}}}
-
+	\end{block}
+	
+	\blfootnote{Full exposition of the theory behind TRPO can be found in \href{https://colab.research.google.com/drive/16hcWAjpPIhCQYwYoKeGXuln_hWkaqQmw}{\fullcite{Osinenko2025Policygradient}}}
+	
 \end{frame}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%  
 \begin{frame}[label=ppo]
-\frametitle{Proximal policy optimization}
-
-PPO allows to get rid of $\beta$ tuning parameter and uses clipping.
-Its update rule reads:
-
-\begin{block}{PPO}
+	\frametitle{Proximal policy optimization}
+	
+	PPO allows to get rid of $\beta$ tuning parameter and uses clipping.
+	Its update rule reads:
+	
+	\begin{block}{PPO}
 		\[
 			\begin{aligned}
-				& \theta_{i+1} \la \argmax_\theta \\
-				& \qquad \E[\trajpdf^{\policy^{\theta_i}}]{ \sum_{t=0}^{\tfin-1} \gamma^t \min \bigg\{  \Advan^{\policy^{\theta_i}}(\Traj_t) \frac {\policy^\theta (\Traj_t) } {\policy^{\theta_i} (\Traj_t)}, \Advan^{\policy^{\theta_i}}(\Traj_t) \clip_{1-\eps}^{1+\eps} \left( \frac {\policy^\theta (\Traj_t) } {\policy^{\theta_i} (\Traj_t)} \right) \bigg\} } ,
+				 & \theta_{i+1} \la \argmax_\theta                                                                                                                                                                                                                                                                                                                        \\
+				 & \qquad \E[\trajpdf^{\policy^{\theta_i}}]{ \sum_{t=0}^{\tfin-1} \gamma^t \min \bigg\{  \Advan^{\policy^{\theta_i}}(\Traj_t) \frac {\policy^\theta (\Traj_t) } {\policy^{\theta_i} (\Traj_t)}, \Advan^{\policy^{\theta_i}}(\Traj_t) \clip_{1-\eps}^{1+\eps} \left( \frac {\policy^\theta (\Traj_t) } {\policy^{\theta_i} (\Traj_t)} \right) \bigg\} } ,
 			\end{aligned}
 		\]
 		where $\eps$ is a tuning parameter
-\end{block}
-
-This is currently one of the most efficient baselines in RL
-
+	\end{block}
+	
+	This is currently one of the most efficient baselines in RL
+	
 \end{frame}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%  
 \begin{frame}[label=acvalue]
-\frametitle{Online actor-critic}
-
-In policy gradients, we updated the actor weights after full episodes of the environment (Monte-Carlo updates).
-We can do updates at every time step using \eg $\eps$-greedy policy as follows:
-
-\begin{block}{Algorithm (value-learning online actor-critic)}
-\begin{algorithmic}
-\STATE {\bfseries Input:} $w_0$, empty experience replay $\replay$
-\STATE With probability $\eps$ get a random action, otherwise, greedy action from $\hat \Value^{w_0}$:
-\STATE $\action_0 \la \argmax_{\action} \left\{ \reward(\state_0, \action) + \gamma \E[\transit^\action]{\hat \Value^{w_0} ( \State_{1} ) } \right\}$	
-\STATE Push $\state_0$ into $\replay$ 
-\FOR {Time step $t := 0 \dots \tfin-2$}
-	\STATE Push $\action_{t}$ into $\replay$
-	\STATE Take action $\action_{t}$, get state $\state_{t+1}$
-	\STATE Push $\state_{t+1}$ into $\replay$
-	\STATE Critic update $w_{t+1} \la \argmin_w \loss^c(w \vert w_{t}, \replay )$
-	\STATE With probability $\eps$ get a random action, otherwise, greedy action $\action_{t+1}$ from $\hat \Value^{w_{t+1}}$:
-	\STATE $\action_{t+1} \la \argmax_{\action} \left\{ \reward(\state_{t+1}, \action) + \gamma \E[\transit^\action]{\hat \Value^{w_{t+1}} ( \State_{t+2} ) } \right\}$	
-\ENDFOR
-\end{algorithmic}
-\end{block}
-
+	\frametitle{Online actor-critic}
+	
+	In policy gradients, we updated the actor weights after full episodes of the environment (Monte-Carlo updates).
+	We can do updates at every time step using \eg $\eps$-greedy policy as follows:
+	
+	\begin{block}{Algorithm (value-learning online actor-critic)}
+		\begin{algorithmic}
+			\STATE {\bfseries Input:} $w_0$, empty experience replay $\replay$
+			\STATE With probability $\eps$ get a random action, otherwise, greedy action from $\hat \Value^{w_0}$:
+			\STATE $\action_0 \la \argmax_{\action} \left\{ \reward(\state_0, \action) + \gamma \E[\transit^\action]{\hat \Value^{w_0} ( \State_{1} ) } \right\}$
+			\STATE Push $\state_0$ into $\replay$
+			\FOR {Time step $t := 0 \dots \tfin-2$}
+			\STATE Push $\action_{t}$ into $\replay$
+			\STATE Take action $\action_{t}$, get state $\state_{t+1}$
+			\STATE Push $\state_{t+1}$ into $\replay$
+			\STATE Critic update $w_{t+1} \la \argmin_w \loss^c(w \vert w_{t}, \replay )$
+			\STATE With probability $\eps$ get a random action, otherwise, greedy action $\action_{t+1}$ from $\hat \Value^{w_{t+1}}$:
+			\STATE $\action_{t+1} \la \argmax_{\action} \left\{ \reward(\state_{t+1}, \action) + \gamma \E[\transit^\action]{\hat \Value^{w_{t+1}} ( \State_{t+2} ) } \right\}$
+			\ENDFOR
+		\end{algorithmic}
+	\end{block}
+	
 \end{frame}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \begin{frame}[label=acdemo]
-\frametitle{Online actor-critic demo}
-
-\begin{columns}[T]
-\begin{column}{0.55\textwidth}
-	\hspace*{-0.5\beamerleftmargin}
-	\includesvg[height=0.9\frametextheight]{rcognita-3wrobot-AC-demo}
-\end{column}
-\begin{column}{0.45\textwidth}
-	\begin{itemize}
-	\item Need to park in the center oriented to the left under high penalty for the $y$-axis
-	\item Online value-learning actor-critic
-	\item $\eps$-greedy policy
-%	\item Left: [video]
-	\end{itemize}
-\end{column}
-\end{columns}
-
+	\frametitle{Online actor-critic demo}
+	
+	\begin{columns}[T]
+		\begin{column}{0.55\textwidth}
+			\hspace*{-0.5\beamerleftmargin}
+			\includesvg[height=0.9\frametextheight]{rcognita-3wrobot-AC-demo}
+		\end{column}
+		\begin{column}{0.45\textwidth}
+			\begin{itemize}
+				\item Need to park in the center oriented to the left under high penalty for the $y$-axis
+				\item Online value-learning actor-critic
+				\item $\eps$-greedy policy
+				      %	\item Left: [video]
+			\end{itemize}
+		\end{column}
+	\end{columns}
+	
 \end{frame}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%  
 \begin{frame}[label=acsarsa]
-\frametitle{On-policy actor-critic}
-
-Can do Q-function learning AC as well
-
-\begin{block}{Algorithm (online on-policy actor-critic, cf. SARSA)}
-\begin{algorithmic}
-\STATE {\bfseries Input:} $w_0$, empty experience replay $\replay$
-\STATE With probability $\eps$ get a random action, otherwise, greedy action from $\hat q^{w_0}$:
-\STATE $\action_0 \la \argmax_{\action} \hat q^{w_0} ( \state_0, \action )$	
-\STATE Push $\state_0$ into $\replay$ 
-\FOR {Time step $t := 0 \dots \tfin-2$}
-	\STATE Push $\action_{t}$ into $\replay$
-	\STATE Take action $\action_{t}$, get state $\state_{t+1}$
-	\STATE With probability $\eps$ get a random action, otherwise, greedy action $\action_{t+1}$ from $\hat q^{w_{t+1}}$:
-	\STATE $\action_{t+1} \la \argmax_{\action} \hat q^{w_t} (\state_{t+1}, \action)$	
-	\STATE Push $\state_{t+1}$ into $\replay$
-	\STATE Critic update $w_{t+1} \la \argmin_w \loss^c(w \vert w_{t}, \replay )$	
-\ENDFOR
-\end{algorithmic}
-\end{block}
-
-This one is model-free!
-
+	\frametitle{On-policy actor-critic}
+	
+	Can do Q-function learning AC as well
+	
+	\begin{block}{Algorithm (online on-policy actor-critic, cf. SARSA)}
+		\begin{algorithmic}
+			\STATE {\bfseries Input:} $w_0$, empty experience replay $\replay$
+			\STATE With probability $\eps$ get a random action, otherwise, greedy action from $\hat q^{w_0}$:
+			\STATE $\action_0 \la \argmax_{\action} \hat q^{w_0} ( \state_0, \action )$
+			\STATE Push $\state_0$ into $\replay$
+			\FOR {Time step $t := 0 \dots \tfin-2$}
+			\STATE Push $\action_{t}$ into $\replay$
+			\STATE Take action $\action_{t}$, get state $\state_{t+1}$
+			\STATE With probability $\eps$ get a random action, otherwise, greedy action $\action_{t+1}$ from $\hat q^{w_{t+1}}$:
+			\STATE $\action_{t+1} \la \argmax_{\action} \hat q^{w_t} (\state_{t+1}, \action)$
+			\STATE Push $\state_{t+1}$ into $\replay$
+			\STATE Critic update $w_{t+1} \la \argmin_w \loss^c(w \vert w_{t}, \replay )$
+			\ENDFOR
+		\end{algorithmic}
+	\end{block}
+	
+	This one is model-free!
+	
 \end{frame}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%  
 \begin{frame}[label=acql]
-\frametitle{Off-policy actor-critic}
-
-SARSA learns the Q-function using the trajectory generated by the policy used.
-Off-policy refers to learning on some other policy.
-
-\begin{block}{Algorithm (online off-policy actor-critic, cf. DQN)}
-\begin{algorithmic}
-\STATE {\bfseries Input:} $w_0$, empty experience replay $\replay$
-%\STATE With probability $\eps$ get a random action, otherwise, greedy action from $\hat Q^{w_0}$:
-%\STATE $\action_0 \la \argmin_{\action} \hat Q^{w_0} ( \state_0, \action )$	
-%\STATE Push $\state_0$ into $\replay$ 
-\FOR {Time step $t := 0 \dots \tfin-2$}
-	\STATE With probability $\eps$ get a random action, otherwise, greedy action $\action_{t}$ from $\hat q^{w_{t}}$:
-	\STATE $\action_{t} \la \argmax_{\action} \hat q^{w_t} (\state_{t}, \action)$
-	\STATE Take action $\action_{t}$, get state $\state_{t+1}$
-	\STATE Push $\action_{t}, \state_t, \state_{t+1}, \red{\argmax_{\action} \hat q^{w_t} (\state_{t+1}, \action)} $ into $\replay$	
-	\STATE Critic update $w_{t+1} \la \argmin_w \loss^c(w \vert w_{t}, \replay )$	
-\ENDFOR
-\end{algorithmic}
-\end{block}
-
+	\frametitle{Off-policy actor-critic}
+	
+	SARSA learns the Q-function using the trajectory generated by the policy used.
+	Off-policy refers to learning on some other policy.
+	
+	\begin{block}{Algorithm (online off-policy actor-critic, cf. DQN)}
+		\begin{algorithmic}
+			\STATE {\bfseries Input:} $w_0$, empty experience replay $\replay$
+			%\STATE With probability $\eps$ get a random action, otherwise, greedy action from $\hat Q^{w_0}$:
+			%\STATE $\action_0 \la \argmin_{\action} \hat Q^{w_0} ( \state_0, \action )$	
+			%\STATE Push $\state_0$ into $\replay$ 
+			\FOR {Time step $t := 0 \dots \tfin-2$}
+			\STATE With probability $\eps$ get a random action, otherwise, greedy action $\action_{t}$ from $\hat q^{w_{t}}$:
+			\STATE $\action_{t} \la \argmax_{\action} \hat q^{w_t} (\state_{t}, \action)$
+			\STATE Take action $\action_{t}$, get state $\state_{t+1}$
+			\STATE Push $\action_{t}, \state_t, \state_{t+1}, \red{\argmax_{\action} \hat q^{w_t} (\state_{t+1}, \action)} $ into $\replay$
+			\STATE Critic update $w_{t+1} \la \argmin_w \loss^c(w \vert w_{t}, \replay )$
+			\ENDFOR
+		\end{algorithmic}
+	\end{block}
+	
 \end{frame}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%  
 \begin{frame}[label=actweaks]
-\frametitle{Actor-critic tweaks}
-
-\begin{block}{Multiple actors}
-	A2C: synched actor updates, 
-	A3C: asynchronous updates
-\end{block}
-
-\begin{block}{Soft actor-critic (SAC)}
-	Learn ``soft'' value and Q-function:
-	\[
-		\begin{aligned}
-			& \Value^\policy_{\text{soft}}(\state_0) := \E[\trajpdf^\policy]{ \sum \limits_{t=0}^{\tfin-1} \gamma^t \underbrace{\Reward_t + \beta H[ \policy(\bullet \vert \State_t) ] }_{ \text{Soft reward } \Reward_{\text{soft},t} } } ,\\
-%			\text{Soft cost } \Cost^{\text{soft},t} }
-			& q^\policy_{\text{soft}}(\state_0, \action_0) := \reward(\state_0, \action_0) + \gamma \E[\trajpdf^\policy]{ \Value^\policy_{\text{soft}}(\State_1) } ,\\
-		\end{aligned}
-	\]
-	where $\beta$ is the (temperature) tuning parameter and $H[ \policy(\bullet \vert \state) := -\E[\policy]{\log \policy( \Action, \state ) }$ is the entropy. \\
-	Actor update:
-	\[
-		\policy_{\text{new}}(\bullet \vert \state) \la \argmax_\policy \kldiv*{\policy(\bullet \vert \state)}{ \frac { \exp (q^{\policy_{\text{old}}}_{\text{soft}} (\bullet, \state) ) }{\text{partition function of } \state} }
-	\]
-\end{block}
-
+	\frametitle{Actor-critic tweaks}
+	
+	\begin{block}{Multiple actors}
+		A2C: synched actor updates, 
+		A3C: asynchronous updates
+	\end{block}
+	
+	\begin{block}{Soft actor-critic (SAC)}
+		Learn ``soft'' value and Q-function:
+		\[
+			\begin{aligned}
+				 & \Value^\policy_{\text{soft}}(\state_0) := \E[\trajpdf^\policy]{ \sum \limits_{t=0}^{\tfin-1} \gamma^t \underbrace{\Reward_t + \beta H[ \policy(\bullet \vert \State_t) ] }_{ \text{Soft reward } \Reward_{\text{soft},t} } } , \\
+				%			\text{Soft cost } \Cost^{\text{soft},t} }
+				 & q^\policy_{\text{soft}}(\state_0, \action_0) := \reward(\state_0, \action_0) + \gamma \E[\trajpdf^\policy]{ \Value^\policy_{\text{soft}}(\State_1) } ,                                                                         \\
+			\end{aligned}
+		\]
+		where $\beta$ is the (temperature) tuning parameter and $H[ \policy(\bullet \vert \state) := -\E[\policy]{\log \policy( \Action, \state ) }$ is the entropy. \\
+		Actor update:
+		\[
+			\policy_{\text{new}}(\bullet \vert \state) \la \argmax_\policy \kldiv*{\policy(\bullet \vert \state)}{ \frac { \exp (q^{\policy_{\text{old}}}_{\text{soft}} (\bullet, \state) ) }{\text{partition function of } \state} }
+		\]
+	\end{block}
+	
 \end{frame}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -1188,149 +1187,149 @@ Off-policy refers to learning on some other policy.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%  
 \begin{frame}[label=stability]
-\frametitle{Stability notions}
-
-\begin{alertblock}{Environment stability}
-During learning and control, the environment might behave unstably and unsafely.
-It is important to study under which conditions safety and stability are ensured
-\end{alertblock}
-
-\begin{columns}[T]
-\begin{column}{0.5\textwidth}
-	\begin{block}{Stability}
-		\[
-			\forall \eps \spc \exists \delta \spc \sut \state_0 \in \ball_\eps \implies \forall \tau \in \R_{\ge 0} \state_\tau \in \ball_\delta
-		\]
-	\end{block}
-	\begin{block}{Attraction}
-		\[
-			\exists \tau_r \spc \sut \state_0 \in \B \implies \forall \tau \ge \tau_r \spc \state_\tau \in \G
-		\]
-	\end{block}	
-	\blfootnote{In stochastic case: stability in probability, in mean etc.}
-\end{column}
-\begin{column}{0.6\textwidth}
-	\input{stability.pdf_tex}
-\end{column}
-\end{columns}
-
+	\frametitle{Stability notions}
+	
+	\begin{alertblock}{Environment stability}
+		During learning and control, the environment might behave unstably and unsafely.
+		It is important to study under which conditions safety and stability are ensured
+	\end{alertblock}
+	
+	\begin{columns}[T]
+		\begin{column}{0.5\textwidth}
+			\begin{block}{Stability}
+				\[
+					\forall \eps \spc \exists \delta \spc \sut \state_0 \in \ball_\eps \implies \forall \tau \in \R_{\ge 0} \state_\tau \in \ball_\delta
+				\]
+			\end{block}
+			\begin{block}{Attraction}
+				\[
+					\exists \tau_r \spc \sut \state_0 \in \B \implies \forall \tau \ge \tau_r \spc \state_\tau \in \G
+				\]
+			\end{block}
+			\blfootnote{In stochastic case: stability in probability, in mean etc.}
+		\end{column}
+		\begin{column}{0.6\textwidth}
+			\input{stability.pdf_tex}
+		\end{column}
+	\end{columns}
+	
 \end{frame}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%  
 \begin{frame}[label=safety]
-\frametitle{Safety}
-
-\begin{columns}[T]
-\begin{column}{0.5\textwidth}
-	\begin{block}{State safety}
-		\begin{itemize}
-			\item (sure constraint, only in deterministic environments): $\forall \tau \ge 0 \spc \state_\tau \in \safeset_\state$ 
-			\item (chance constraint): $\forall \tau \ge 0 \spc \PP{\State_\tau \in \safeset_\state} \ge 1-\eps$ 
-			\item (average constraint): $\forall \tau \ge 0 \spc \E{\State_\tau} \in \safeset_\state$ 
-		\end{itemize}
-	\end{block}
-	\begin{block}{Action safety}
-		\begin{itemize}
-			\item (sure constraint, if Markov policy): $\forall t \in \Z_{\ge 0} \spc \action_t \in \safeset_\action$ 
-			\item (chance constraint): $\forall t \in \Z_{\ge 0} \spc \PP{\Action_t \in \safeset_\action} \ge 1-\eps$ 
-			\item (average constraint): $\forall t \in \Z_{\ge 0} \spc \E{\Action_t} \in \safeset_\action$ 
-		\end{itemize}
-	\end{block}	
-\end{column}
-\begin{column}{0.6\textwidth}
-	\input{safety.pdf_tex}
-	\blfootnote{Notice actions are discrete in time whereas the states are generally not, hence the distinction between the physical time $\tau$ and action time step $t$}
-\end{column}
-\end{columns}
-
+	\frametitle{Safety}
+	
+	\begin{columns}[T]
+		\begin{column}{0.5\textwidth}
+			\begin{block}{State safety}
+				\begin{itemize}
+					\item (sure constraint, only in deterministic environments): $\forall \tau \ge 0 \spc \state_\tau \in \safeset_\state$
+					\item (chance constraint): $\forall \tau \ge 0 \spc \PP{\State_\tau \in \safeset_\state} \ge 1-\eps$
+					\item (average constraint): $\forall \tau \ge 0 \spc \E{\State_\tau} \in \safeset_\state$
+				\end{itemize}
+			\end{block}
+			\begin{block}{Action safety}
+				\begin{itemize}
+					\item (sure constraint, if Markov policy): $\forall t \in \Z_{\ge 0} \spc \action_t \in \safeset_\action$
+					\item (chance constraint): $\forall t \in \Z_{\ge 0} \spc \PP{\Action_t \in \safeset_\action} \ge 1-\eps$
+					\item (average constraint): $\forall t \in \Z_{\ge 0} \spc \E{\Action_t} \in \safeset_\action$
+				\end{itemize}
+			\end{block}
+		\end{column}
+		\begin{column}{0.6\textwidth}
+			\input{safety.pdf_tex}
+			\blfootnote{Notice actions are discrete in time whereas the states are generally not, hence the distinction between the physical time $\tau$ and action time step $t$}
+		\end{column}
+	\end{columns}
+	
 \end{frame}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%  
 \begin{frame}[label=whysafety]
-\frametitle{Why stability and safety matter}
-
-%{\scriptsize
-\begin{itemize}
-	\item Safety means the state and action not entering unsafe regions in their respective spaces where danger can occur
-	\item Unstable environments, in turn, may result in disasters (say, a nuclear reactor) 
-	\item Safety alone does not mean reaching a goal (say, a parking automate not hitting obstacles, but failing to actually park the car)
-	\item Also in RL specifically, without stability there is no learning
-\end{itemize}
-%}
-
+	\frametitle{Why stability and safety matter}
+	
+	%{\scriptsize
+	\begin{itemize}
+		\item Safety means the state and action not entering unsafe regions in their respective spaces where danger can occur
+		\item Unstable environments, in turn, may result in disasters (say, a nuclear reactor)
+		\item Safety alone does not mean reaching a goal (say, a parking automate not hitting obstacles, but failing to actually park the car)
+		\item Also in RL specifically, without stability there is no learning
+	\end{itemize}
+	%}
+	
 \end{frame}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%  
 \begin{frame}[label=critconv]
-\frametitle{Critic convergence}
-
-\begin{block}{Theorem: convergence of critic}
-	Consider the problem
-	\vspace*{-0.25\baselineskip}
-	\[
-	 	\max_\policy \Value^\policy = \E[\transit, \policy]{ \sum \limits_{t=0}^{\tfin-1} \gamma^t \Reward_t }
-	\]
-	under online actor critic (on-policy or off-policy)\footnote{The result for value learning is essentially the same}.
-	Let $d_t := (\state_t, \action_t, \state_{t+1}, \action_{t+1})$ be a data vector.
-	Let the TD-loss be batch-normalized:
-	\vspace*{-0.25\baselineskip}
-	\[
-		\loss^c(w \vert w_\old, \replay ) := \frac {1} {2 \tfin_\replay} \sum_{k=t}^{t+\tfin_\replay-1} \frac {\left( \TD_{k}(w \vert w_\old) \right)^2} { \left( d_{k}\transp d_{k} + 1 \right)^2 }
-	\]
-	Then, $w_t$ converges into a vicinity of the optimal weights $w^*$, which are defined as:
-	\vspace*{-0.5\baselineskip}
-	\[
-		w^* := \argmin_w \sup_{\state \in \states} \abs{ q^\policy(\state) - \hat q^w(\state) }
-	\]
-	% I am assuming here learning a policy-dependent Q-function, not the optimal one.
-	% There is one error term that falls out	
-	provided \textit{persistence of excitation}:
-	\vspace*{-\baselineskip}
-	\[
-		\exists \eps>0 \spc \forall t \spc \mathcal E_t := \sum_{k=t}^{t+\tfin_\replay-1} \frac {d_{k} d_{k}\transp} { \left( d_{k}\transp d_{k} + 1 \right)^2 } \succcurlyeq \eps I
-	\]
-	\vspace*{-\baselineskip}
-\end{block}
-
+	\frametitle{Critic convergence}
+	
+	\begin{block}{Theorem: convergence of critic}
+		Consider the problem
+		\vspace*{-0.25\baselineskip}
+		\[
+			\max_\policy \Value^\policy = \E[\transit, \policy]{ \sum \limits_{t=0}^{\tfin-1} \gamma^t \Reward_t }
+		\]
+		under online actor critic (on-policy or off-policy)\footnote{The result for value learning is essentially the same}.
+		Let $d_t := (\state_t, \action_t, \state_{t+1}, \action_{t+1})$ be a data vector.
+		Let the TD-loss be batch-normalized:
+		\vspace*{-0.25\baselineskip}
+		\[
+			\loss^c(w \vert w_\old, \replay ) := \frac {1} {2 \tfin_\replay} \sum_{k=t}^{t+\tfin_\replay-1} \frac {\left( \TD_{k}(w \vert w_\old) \right)^2} { \left( d_{k}\transp d_{k} + 1 \right)^2 }
+		\]
+		Then, $w_t$ converges into a vicinity of the optimal weights $w^*$, which are defined as:
+		\vspace*{-0.5\baselineskip}
+		\[
+			w^* := \argmin_w \sup_{\state \in \states} \abs{ q^\policy(\state) - \hat q^w(\state) }
+		\]
+		% I am assuming here learning a policy-dependent Q-function, not the optimal one.
+		% There is one error term that falls out	
+		provided \textit{persistence of excitation}:
+		\vspace*{-\baselineskip}
+		\[
+			\exists \eps>0 \spc \forall t \spc \mathcal E_t := \sum_{k=t}^{t+\tfin_\replay-1} \frac {d_{k} d_{k}\transp} { \left( d_{k}\transp d_{k} + 1 \right)^2 } \succcurlyeq \eps I
+		\]
+		\vspace*{-\baselineskip}
+	\end{block}
+	
 \end{frame}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%  
 \begin{frame}[label=sdeenv]
-\frametitle{Stabilization (part 1)}
-
-\begin{block}{Let the environment be time-continuous just for a moment}
-	\[
-		\begin{aligned}
-			& \diff \State_\tau = \transit(\State_\tau, \Action_\tau) \dt + \underbrace{\sigma( \State_\tau, \Action_\tau )}_{\text{Mixing matrix}} \diff \underbrace{B_\tau}_{\text{Noise}} \\
-			& \Action_\tau \equiv \policy(\State_{\tau - \tau \mod \deltau}) \qquad \qquad \text{(sample-and-hold actions)}
-		\end{aligned}
-	\]
-	All physical control systems are such!
-\end{block}
-
-\centering \input{sample-and-hold.pdf_tex}
-
+	\frametitle{Stabilization (part 1)}
+	
+	\begin{block}{Let the environment be time-continuous just for a moment}
+		\[
+			\begin{aligned}
+				 & \diff \State_\tau = \transit(\State_\tau, \Action_\tau) \dt + \underbrace{\sigma( \State_\tau, \Action_\tau )}_{\text{Mixing matrix}} \diff \underbrace{B_\tau}_{\text{Noise}} \\
+				 & \Action_\tau \equiv \policy(\State_{\tau - \tau \mod \deltau}) \qquad \qquad \text{(sample-and-hold actions)}
+			\end{aligned}
+		\]
+		All physical control systems are such!
+	\end{block}
+	
+	\centering \input{sample-and-hold.pdf_tex}
+	
 \end{frame}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%  
 \begin{frame}[label=clf]
-\frametitle{Stabilization (part 2)}
-
-\begin{block}{Theorem: environment stabilization = existence of a control Lyapunov function (CLF)}
-	Let there exist a function $L: \states \ra \R_{\ge 0}$ with the properties:
-	\begin{itemize}
-		\item there exist two functions $\kappa_\low, \kappa_\up \in \Kinf \sut \forall \state \in \states \spc \kappa_\low(\nrm{\state}) \le L(x) \le \kappa_\up(\nrm{\state})$
-		\item there exists a function $\dkappa \in \Kinf \spc \forall \state \in \states \spc \inf_{\action \in \actions} \D_{\transit( \state, \action )} L( \state ) \le -\dkappa(\nrm{\state}) $
-	\end{itemize}
-	Let, furthermore, the noise $B$ be a Lipschitz continuous random process and the mixing matrix be uniformly bounded.
-	Then, the environment can be stabilized\footfullcite{Osinenko2022stochasticstab} \ie there exists a policy $\eta$ which, when applied in sample-and-hold mode with a sufficiently small $\deltau$, ensures stability and attraction of the state\footnote{The basin $\B$ can be chosen arbitrarily, whereas the goal set $\G$ in general depends on the noise Lipschitz constant and mixing matrix bounds}.
-	Such a policy is called a (sampled) \textit{stabilizer}
-\end{block}
-
-\blfootnote{The operator $\D$ is a suitable generalized derivative, $\Kinf$ means the class of scalar, unbounded, strictly increasing, non-negative functions.
-Why $\D$?
-Because the CLF may well be nonsmooth}
-
+	\frametitle{Stabilization (part 2)}
+	
+	\begin{block}{Theorem: environment stabilization = existence of a control Lyapunov function (CLF)}
+		Let there exist a function $L: \states \ra \R_{\ge 0}$ with the properties:
+		\begin{itemize}
+			\item there exist two functions $\kappa_\low, \kappa_\up \in \Kinf \sut \forall \state \in \states \spc \kappa_\low(\nrm{\state}) \le L(x) \le \kappa_\up(\nrm{\state})$
+			\item there exists a function $\dkappa \in \Kinf \spc \forall \state \in \states \spc \inf_{\action \in \actions} \D_{\transit( \state, \action )} L( \state ) \le -\dkappa(\nrm{\state}) $
+		\end{itemize}
+		Let, furthermore, the noise $B$ be a Lipschitz continuous random process and the mixing matrix be uniformly bounded.
+		Then, the environment can be stabilized\footfullcite{Osinenko2022stochasticstab} \ie there exists a policy $\eta$ which, when applied in sample-and-hold mode with a sufficiently small $\deltau$, ensures stability and attraction of the state\footnote{The basin $\B$ can be chosen arbitrarily, whereas the goal set $\G$ in general depends on the noise Lipschitz constant and mixing matrix bounds}.
+		Such a policy is called a (sampled) \textit{stabilizer}
+	\end{block}
+	
+	\blfootnote{The operator $\D$ is a suitable generalized derivative, $\Kinf$ means the class of scalar, unbounded, strictly increasing, non-negative functions.
+		Why $\D$?
+		Because the CLF may well be nonsmooth}
+	
 \end{frame}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -1339,104 +1338,104 @@ Because the CLF may well be nonsmooth}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%  
 \begin{frame}[label=mpc]
-\frametitle{Model-predictive control}
-
-Up to date, arguably the best way to ensure safety is to use model-predictive control (MPC).
-
-Let the environment be deterministic for a moment \ie
-\[
-\state_{t+1} = \transit(\state_{t}, \action_{t})
-\]
-
-\begin{block}{Model-predictive control (MPC)}
-	\begin{algorithmic}
-		\STATE {\bfseries Input:} horizon $\tfin \in \N$		
-		\FOR {Time step $t := 0 \dots \infty$}
+	\frametitle{Model-predictive control}
+	
+	Up to date, arguably the best way to ensure safety is to use model-predictive control (MPC).
+	
+	Let the environment be deterministic for a moment \ie
+	\[
+		\state_{t+1} = \transit(\state_{t}, \action_{t})
+	\]
+	
+	\begin{block}{Model-predictive control (MPC)}
+		\begin{algorithmic}
+			\STATE {\bfseries Input:} horizon $\tfin \in \N$
+			\FOR {Time step $t := 0 \dots \infty$}
 			\STATE Solve 
 			\[
 				\begin{array}{ll}
-					\min \limits_{\action_t, \dots, \action_{t+\tfin-1}} & \sum \limits_{k=t}^{t+\tfin-1} \cost( \state_{k}, \action_{k} ) \\
-					& \sut \forall k \in [t:t+\tfin] \spc \state_{k} \in \safeset_\state \\
-					& \hphantom{\sut} \forall k \in [t:t+\tfin] \spc \action_{k} \in \safeset_\action
+					\min \limits_{\action_t, \dots, \action_{t+\tfin-1}} & \sum \limits_{k=t}^{t+\tfin-1} \cost( \state_{k}, \action_{k} )                  \\
+					                                                     & \sut \forall k \in [t:t+\tfin] \spc \state_{k} \in \safeset_\state               \\
+					                                                     & \hphantom{\sut} \forall k \in [t:t+\tfin] \spc \action_{k} \in \safeset_\action
 				\end{array}
-			\]	
+			\]
 			\STATE Apply $\action_t$, the first action from the solution sequence
-		\ENDFOR
-	\end{algorithmic}	
-\end{block}
-
-\blfootnote{\textbf{Array notation}: $[t:t+\tfin] \triangleq \{ t, t+1, \dots, t+\tfin-1 \}$ in Pythonic style}
-
+			\ENDFOR
+		\end{algorithmic}
+	\end{block}
+	
+	\blfootnote{\textbf{Array notation}: $[t:t+\tfin] \triangleq \{ t, t+1, \dots, t+\tfin-1 \}$ in Pythonic style}
+	
 \end{frame}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%  
 \begin{frame}[label=mpcstab]
-\frametitle{MPC can ensure safety and stability}
-
-If we augment MPC with a terminal constraint, we can guarantee environment stabilization\footnote{Asymptotically into the origin \ie $\lim_{t \ra \infty} \state_t = 0$ assuming it is contained in the safe set} and safety constraint satisfaction at all times
-
-\begin{block}{Model-predictive control (MPC) with terminal constraint}
-	\begin{algorithmic}
-		\STATE {\bfseries Input:} horizon $\tfin \in \N$		
-		\FOR {Time step $t := 0 \dots \infty$}
+	\frametitle{MPC can ensure safety and stability}
+	
+	If we augment MPC with a terminal constraint, we can guarantee environment stabilization\footnote{Asymptotically into the origin \ie $\lim_{t \ra \infty} \state_t = 0$ assuming it is contained in the safe set} and safety constraint satisfaction at all times
+	
+	\begin{block}{Model-predictive control (MPC) with terminal constraint}
+		\begin{algorithmic}
+			\STATE {\bfseries Input:} horizon $\tfin \in \N$
+			\FOR {Time step $t := 0 \dots \infty$}
 			\STATE Solve 
 			\[
 				\begin{array}{ll}
-					\min \limits_{\action_t, \dots, \action_{t+\tfin-1}} & \sum \limits_{k=t}^{t+\tfin-1} \cost( \state_{k}, \action_{k} ) \\
-					& \sut \forall k \in [t:t+\tfin] \spc \state_{k} \in \safeset_\state \\
-					& \hphantom{\sut} \forall k \in [t:t+\tfin] \spc \action_{k} \in \safeset_\action \\
-					& \red{\text{Stabilizing constraint: } \state_{t+\tfin-1} = 0 } 
+					\min \limits_{\action_t, \dots, \action_{t+\tfin-1}} & \sum \limits_{k=t}^{t+\tfin-1} \cost( \state_{k}, \action_{k} )                 \\
+					                                                     & \sut \forall k \in [t:t+\tfin] \spc \state_{k} \in \safeset_\state              \\
+					                                                     & \hphantom{\sut} \forall k \in [t:t+\tfin] \spc \action_{k} \in \safeset_\action \\
+					                                                     & \red{\text{Stabilizing constraint: } \state_{t+\tfin-1} = 0 }
 				\end{array}
-			\]	
+			\]
 			\STATE Apply $\action_t$, the first action from the solution sequence
-		\ENDFOR
-	\end{algorithmic}	
-\end{block}
-
+			\ENDFOR
+		\end{algorithmic}
+	\end{block}
+	
 \end{frame}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%  
 \begin{frame}[label=locclf]
-\frametitle{Local CLF}
-
-We may relax the terminal constraint $\state_{t+\tfin-1} = 0$ if we require knowledge of a local CLF:
-
-\[
-	\begin{aligned}
-		& \exists L: \states \ra \R_{\ge 0}, \eta: \states \ra \actions \spc \exists \B \subset \states \\
-		& \forall \state \in \B \spc \D_{\transit(\state, \eta(\state))} L(\state) \le - \cost(\state, \eta(\state))
-	\end{aligned}	
-\]
-
-\centering
-\input{local-CLF.pdf_tex}
-
-\blfootnote{Here, we mean the first difference under $\D$ \ie $\D_{\transit(\state, \eta(\state))} L(\state) = L(\transit(\state, \eta(\state))) - L(\state)$}
-
+	\frametitle{Local CLF}
+	
+	We may relax the terminal constraint $\state_{t+\tfin-1} = 0$ if we require knowledge of a local CLF:
+	
+	\[
+		\begin{aligned}
+			 & \exists L: \states \ra \R_{\ge 0}, \eta: \states \ra \actions \spc \exists \B \subset \states              \\
+			 & \forall \state \in \B \spc \D_{\transit(\state, \eta(\state))} L(\state) \le - \cost(\state, \eta(\state))
+		\end{aligned}
+	\]
+	
+	\centering
+	\input{local-CLF.pdf_tex}
+	
+	\blfootnote{Here, we mean the first difference under $\D$ \ie $\D_{\transit(\state, \eta(\state))} L(\state) = L(\transit(\state, \eta(\state))) - L(\state)$}
+	
 \end{frame}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%  
 \begin{frame}[label=mpcclf]
-\frametitle{Relaxing terminal constraint}
-
-\begin{block}{Model-predictive control (MPC) with local CLF}
-	\begin{algorithmic}
-		\STATE {\bfseries Input:} horizon $\tfin \in \N$		
-		\FOR {Time step $t := 0 \dots \infty$}
+	\frametitle{Relaxing terminal constraint}
+	
+	\begin{block}{Model-predictive control (MPC) with local CLF}
+		\begin{algorithmic}
+			\STATE {\bfseries Input:} horizon $\tfin \in \N$
+			\FOR {Time step $t := 0 \dots \infty$}
 			\STATE Solve 
 			\[
 				\begin{array}{ll}
-					\min \limits_{\action_t, \dots, \action_{t+\tfin-1}} & \sum \limits_{k=t}^{t+\tfin-2} \cost( \state_{k}, \action_{k} ) + \red{ \underbrace{L(\state_{t+\tfin-1})}_{\text{Terminal cost}} }\\
-					& \sut \forall k \in [t:t+\tfin] \spc \state_{k} \in \safeset_\state \\
-					& \hphantom{\sut} \forall k \in [t:t+\tfin] \spc \action_{k} \in \safeset_\action \\
-					& \red{\text{Stabilizing constraint: } \state_{t+\tfin-1} \in \B } 
+					\min \limits_{\action_t, \dots, \action_{t+\tfin-1}} & \sum \limits_{k=t}^{t+\tfin-2} \cost( \state_{k}, \action_{k} ) + \red{ \underbrace{L(\state_{t+\tfin-1})}_{\text{Terminal cost}} } \\
+					                                                     & \sut \forall k \in [t:t+\tfin] \spc \state_{k} \in \safeset_\state                                                                  \\
+					                                                     & \hphantom{\sut} \forall k \in [t:t+\tfin] \spc \action_{k} \in \safeset_\action                                                     \\
+					                                                     & \red{\text{Stabilizing constraint: } \state_{t+\tfin-1} \in \B }
 				\end{array}
-			\]	
+			\]
 			\STATE Apply $\action_t$, the first action from the solution sequence
-		\ENDFOR
-	\end{algorithmic}	
-\end{block}
-
+			\ENDFOR
+		\end{algorithmic}
+	\end{block}
+	
 \end{frame}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -1445,41 +1444,41 @@ We may relax the terminal constraint $\state_{t+\tfin-1} = 0$ if we require know
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%  
 \begin{frame}[label=sota1]
-\frametitle{RL + safety and stability (part 1)}
-
-\begin{itemize}
-	\item Introducing a human overseer\footfullcite{Saunders2017TrialerrorTow}. Needs manual work
-	\item Offline approaches \footfullcite{Chow2018Lyapunovbased}$^,$\footfullcite{Berkenkamp2017SafeModelbase}. Need extensive environment runs
-	\item Approaches that require \eg global Lipschitzness of $\transit$ (hence no state blow-up can occur, restrictive)\footfullcite{Vrabie2012OptimalAdaptiv}
-\end{itemize}
-
+	\frametitle{RL + safety and stability (part 1)}
+	
+	\begin{itemize}
+		\item Introducing a human overseer\footfullcite{Saunders2017TrialerrorTow}. Needs manual work
+		\item Offline approaches \footfullcite{Chow2018Lyapunovbased}$^,$\footfullcite{Berkenkamp2017SafeModelbase}. Need extensive environment runs
+		\item Approaches that require \eg global Lipschitzness of $\transit$ (hence no state blow-up can occur, restrictive)\footfullcite{Vrabie2012OptimalAdaptiv}
+	\end{itemize}
+	
 \end{frame}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%  
 \begin{frame}[label=sota2]
-\frametitle{RL + safety and stability (part 2)}
-
-\begin{itemize}
-	\item Formally verified safe RL\footfullcite{Fulton2018Safereinforcem}. Elaborate action filter design in formal verification software.
-	\item Approaches which are essentially variations of adaptive MPC\footfullcite{Zanon2019Practicalreinf}, although fusion with MPC seems a viable route (more on this later)
-	\item Robustifying controls to augment the agent\footfullcite{Vamvoudakis2015Asymptotically}. Troubles with proving environment stabilization, interference with the agent's base policy
-\end{itemize}
-
-\red{Currently either well-calibrated environment models are needed, or approaches implicitly require stability from the start}
-
+	\frametitle{RL + safety and stability (part 2)}
+	
+	\begin{itemize}
+		\item Formally verified safe RL\footfullcite{Fulton2018Safereinforcem}. Elaborate action filter design in formal verification software.
+		\item Approaches which are essentially variations of adaptive MPC\footfullcite{Zanon2019Practicalreinf}, although fusion with MPC seems a viable route (more on this later)
+		\item Robustifying controls to augment the agent\footfullcite{Vamvoudakis2015Asymptotically}. Troubles with proving environment stabilization, interference with the agent's base policy
+	\end{itemize}
+	
+	\red{Currently either well-calibrated environment models are needed, or approaches implicitly require stability from the start}
+	
 \end{frame}
 
 \begin{frame}[label=sota3]
 	\frametitle{RL + safety and stability (part 3)}
-
-\begin{itemize}
-\item Safety architectures\footfullcite{seto1998} enable safe online controller tuning through switching between safety and experimental controllers
-\item Control barrier function frameworks\footfullcite{ames2019} provide theoretical foundations but face computational challenges
-\item Runtime safety supervisors\footfullcite{alshiekh2018shielding} implement action filtering mechanisms\footfullcite{dalal2018continuous, cheng2019endtoend}
-\end{itemize}
-
-\red{These approaches require explicit system dynamics knowledge and often rely on online optimization for action correction}
-
+	
+	\begin{itemize}
+		\item Safety architectures \footfullcite{Seto1998Simplexarchite} enable safe online controller tuning through switching between safety and experimental controllers
+		\item Control barrier function frameworks\footfullcite{Ames2019ControlBarrier} provide theoretical foundations but face computational challenges
+		\item Runtime safety supervisors\footfullcite{Alshiekh2018SafeReinforcema} implement action filtering mechanisms\footfullcite{Cheng2019EndEndSafe}
+	\end{itemize}
+	
+	\red{These approaches require explicit system dynamics knowledge and often rely on online optimization for action correction}
+	
 \end{frame}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -1488,24 +1487,24 @@ We may relax the terminal constraint $\state_{t+\tfin-1} = 0$ if we require know
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%  
 \begin{frame}[label=calfthm]
-\frametitle{Critic as Lyapunov Function (CALF)}
-
-\begin{block}{Idea schematic}
-	{\tiny
-		\begin{itemize}
-			\item Use base policy when reverse critic decays (ideally it should! \red{Why?} By the virtue of HJB)
-			\item Use a fallback otherwise, memorize last critic value, state, action
-		\end{itemize}
-	}
-	\centering
-	\input{calf/CALF-LF-schematic-lambda.pdf_tex} \\
-	CALF reverse critic is a multi-step Lyapunov function!
-\end{block}
-
-\begin{block}{Theorem (informal)}
-	CALF generates a stabilizer\footfullcite{Osinenko2024CriticasLyapua}
-\end{block}
-
+	\frametitle{Critic as Lyapunov Function (CALF)}
+	
+	\begin{block}{Idea schematic}
+		{\tiny
+			\begin{itemize}
+				\item Use base policy when reverse critic decays (ideally it should! \red{Why?} By the virtue of HJB)
+				\item Use a fallback otherwise, memorize last critic value, state, action
+			\end{itemize}
+		}
+		\centering
+		\input{calf/CALF-LF-schematic-lambda.pdf_tex} \\
+		CALF reverse critic is a multi-step Lyapunov function!
+	\end{block}
+	
+	\begin{block}{Theorem (informal)}
+		CALF generates a stabilizer\footfullcite{Osinenko2024CriticasLyapua}
+	\end{block}
+	
 \end{frame}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%  
@@ -1518,7 +1517,7 @@ We may relax the terminal constraint $\state_{t+\tfin-1} = 0$ if we require know
 	\begin{block}{CALF}
 		{\tiny
 			\begin{algorithmic}
-				\STATE {\bfseries Setup:} 
+				\STATE {\bfseries Setup:}
 				\begin{itemize}
 					\item actor loss function $\loss_\act$, actor policy $\policy^{\theta}$ with parameters $\theta$
 					\item critic loss function $\loss_\crit$, critic $\Value^w$ function estimate with weights $w \in \W$
@@ -1538,11 +1537,11 @@ We may relax the terminal constraint $\state_{t+\tfin-1} = 0$ if we require know
 				\STATE $\relprob \gets \relprob \cdot \relfact$
 				\STATE If it is time to update the policy, then make the gradient update(s):
 				$
-				\theta_{t+1} \gets \theta_t - \eta_{\text{act}} \nabla_\theta \loss_\act(\theta) \big|_{\substack{\theta = \theta_t}}
-				$	
+					\theta_{t+1} \gets \theta_t - \eta_{\text{act}} \nabla_\theta \loss_\act(\theta) \big|_{\substack{\theta = \theta_t}}
+				$
 				\STATE If it is time to update the critic, then make the gradient update(s):
 				$
-				w_{t+1} \gets w_t - \eta_{\text{crit}} \nabla_w \loss_\crit(w) \big|_{\substack{w = w_t}}
+					w_{t+1} \gets w_t - \eta_{\text{crit}} \nabla_w \loss_\crit(w) \big|_{\substack{w = w_t}}
 				$
 				\STATE If reset happens, then 
 				\begin{itemize}
@@ -1553,17 +1552,17 @@ We may relax the terminal constraint $\state_{t+\tfin-1} = 0$ if we require know
 			\end{algorithmic}
 			%	\caption{Critic as Lyapunov function (CALF) algorithm, model-free, action-value based.}
 			\label{alg_calfq}
-		}	
+		}
 	\end{block}
 	
 \end{frame}
 
 
 \begin{frame}[label=calf_with_q]
-\frametitle{Reformulating CALF for critic representation by Q-function}
-
-The CALF algorithm can be extended to use Q-functions instead of value functions. This extension involves replacing the value function estimates $\Value^{w_t}(\State_t)$ with Q-function estimates $Q^{w_t}(\State_t, \Action_t)$, where the action $\Action_t$ is sampled from the current policy $\policy^{\theta_t}(\bullet \mid \State_t)$.
-
+	\frametitle{Reformulating CALF for critic representation by Q-function}
+	
+	The CALF algorithm can be extended to use Q-functions instead of value functions. This extension involves replacing the value function estimates $\Value^{w_t}(\State_t)$ with Q-function estimates $Q^{w_t}(\State_t, \Action_t)$, where the action $\Action_t$ is sampled from the current policy $\policy^{\theta_t}(\bullet \mid \State_t)$.
+	
 \end{frame}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%  
@@ -1572,29 +1571,29 @@ The CALF algorithm can be extended to use Q-functions instead of value functions
 	
 	\begin{block}{Theorem (pathwise stabilization)}
 		{\tiny
-		Let $\policy_0$ have the following goal reaching property for $\G \subset \states$ \ie
+			Let $\policy_0$ have the following goal reaching property for $\G \subset \states$ \ie
 			$
-			\forall \state_0 \in \states \spc \PP{\goaldist(\State^{\policy_0}_t(\state_0)) \xrightarrow{t \ra \infty} 0} \ge 1 - \eps, \eps	\in [0,1).
+				\forall \state_0 \in \states \spc \PP{\goaldist(\State^{\policy_0}_t(\state_0)) \xrightarrow{t \ra \infty} 0} \ge 1 - \eps, \eps	\in [0,1).
 			$
-		\\
-		Let $\policy_t$ be produced by CALF for all $t \ge 0$ and environment never resets.
-		Then, if $\lambda < 1$ and $\Value^{w_t}(\cdot)$ is upper bounded by some constant $\bar \Value$ uniformly in $t$, a similar goal reaching property is preserved under $\policy_t$ \ie
+			\\
+			Let $\policy_t$ be produced by CALF for all $t \ge 0$ and environment never resets.
+			Then, if $\lambda < 1$ and $\Value^{w_t}(\cdot)$ is upper bounded by some constant $\bar \Value$ uniformly in $t$, a similar goal reaching property is preserved under $\policy_t$ \ie
 			$
-			\forall \state_0 \in \states \spc \PP{\goaldist(\State^{\policy_t}_t(\state_0)) \xrightarrow{t \ra \infty} 0} \ge 1 - \eps.
+				\forall \state_0 \in \states \spc \PP{\goaldist(\State^{\policy_t}_t(\state_0)) \xrightarrow{t \ra \infty} 0} \ge 1 - \eps.
 			$
-	}	
+		}
 	\end{block}
 	
 	\begin{block}{Proof outline}
 		{\tiny
-%		\centering
-		The total number of applied actions from $\policy^{\theta_t}$ is finite almost surely, since it is upper bounded by
-		\[
-			\sum_{t=0}^{\infty} \mathbf{1}\{\Value^{\dagger}_t + \bar \nu < \Value^{w_t}(\State_t)\} + \sum_{t=0}^{\infty} \mathbf{1}\{U_t < \relfact^t\}
-		\]
-		which is finite by the assumptions. Indeed, the first term can be upper bounded by $[(\bar \Value - \Value(\State_0)) / \bar \nu]$, and the second term is finite by Borel-Cantelli lemma since $\sum_{t=0}^{\infty} \relfact^t < \infty$. Thus, there exists an almost surely finite stopping time $\mathcal{T}$ such that for all $t \ge \mathcal{T}$ all actions are applied from $\hat \policy_0$. 
-		Therefore, the goal reaching property for $\policy_t$ is preserved, since it is preserved for $\hat \policy_0$.
-	}
+			%		\centering
+			The total number of applied actions from $\policy^{\theta_t}$ is finite almost surely, since it is upper bounded by
+			\[
+				\sum_{t=0}^{\infty} \mathbf{1}\{\Value^{\dagger}_t + \bar \nu < \Value^{w_t}(\State_t)\} + \sum_{t=0}^{\infty} \mathbf{1}\{U_t < \relfact^t\}
+			\]
+			which is finite by the assumptions. Indeed, the first term can be upper bounded by $[(\bar \Value - \Value(\State_0)) / \bar \nu]$, and the second term is finite by Borel-Cantelli lemma since $\sum_{t=0}^{\infty} \relfact^t < \infty$. Thus, there exists an almost surely finite stopping time $\mathcal{T}$ such that for all $t \ge \mathcal{T}$ all actions are applied from $\hat \policy_0$. 
+			Therefore, the goal reaching property for $\policy_t$ is preserved, since it is preserved for $\hat \policy_0$.
+		}
 	\end{block}
 	
 \end{frame}
@@ -1608,101 +1607,101 @@ The CALF algorithm can be extended to use Q-functions instead of value functions
 	
 	\begin{block}{Theorem (uniform stabilization)}
 		{\tiny
-		\begin{itemize} 
-		\item Let $\policy_{0}$ have the following strengthened goal reaching property for $\G \subset \states$:
-%		\begin{equation}
-			$\exists \beta \in \KL \spc \forall \state_0 \in \states \spc \PP{\goaldist(\State^{\policy_0}_{t}(\state_0)) \leq 	\beta(\goaldist(\state_0), t)} \geq 1 - \eps$.
-%		\end{equation}
-		%where the convergence in limit is assumed compact in $\state_0$ and $\delta$ is unbounded as a function of $\eps$.	
-		
-		\item Consider an environment that never resets and starts from an arbitrary initial state $\state_0$ with $\goaldist(\State_{0}) < d^{\circ}$, where $d^{\circ}>0$ is a predefined constant. 
-		\item Let $\policy_t$ be modified such that whenever $\Value^{w_t}(\State_t) < \Value^{w_t}(\State_0)$, we apply actions from $\hat \policy_0$ instead of $\policy^{\theta_t}$ regardless of other conditions.
-		\item Assume the critic $\Value^{w_t}(\cdot)$ is bounded by continuous functions $\Value_{\low}(\cdot)$ and $\Value_{\up}(\cdot)$ uniformly in time: $\Value_{\low}(\state) \le  \Value^{w_t}(\state) \le \Value_{\up}(\state) \quad \forall \state \in \states, \forall t \in \Z_{\geq 0}$. Furthermore, let the negative of these bounds be radially unbounded: $\lim_{\|\state\| \ra \infty} -\Value_{\low}(\state) = \lim_{\|\state\| \ra \infty} -\Value_{\up}(\state) \ra \infty$.
-		\end{itemize}
-	
-		Under these conditions, we can constructively derive:
-		\begin{itemize}
-		\item A uniform overshoot bound $\delta(d^{\circ})$ \\ 
-		$
-			\PP{\goaldist(\State^{\policy_t}_{t}(\state_0)) \leq \delta(d^{\circ})} \ge 1 - \eps
-		$
-		\item An almost surely finite reaching time $T(d^{\circ}, d^{*})$ such that for arbitrary $d^{*} \in (0, d^{\circ})$ follows \\
-			$\PP{\goaldist(\State^{\policy_t}_{t}(\state_0)) \leq d^{*} \text{ for all } t \ge T(d^{\circ}, d^{*})} \ge 1 - \eps$ \\
-			with the following distribution
-			$
-				\PP{T(d^{\circ}, d^{*}) \leq (\tau(d^{\circ}) + t) \tau_0(d^{\circ}, d^{*})} = \prod_{k = t}^{\infty}(1 - \relprob \relfact^k),
-			$ \\
-			where $\tau(d^{\circ})$, $\tau_0(d^{\circ}, d^{*})$ are constructively derived natural numbers and $t \in \Z_{\geq 0}$ is a time index.
-		\end{itemize}
+			\begin{itemize} 
+				\item Let $\policy_{0}$ have the following strengthened goal reaching property for $\G \subset \states$:
+				      %		\begin{equation}
+				      $\exists \beta \in \KL \spc \forall \state_0 \in \states \spc \PP{\goaldist(\State^{\policy_0}_{t}(\state_0)) \leq 	\beta(\goaldist(\state_0), t)} \geq 1 - \eps$.
+				      %		\end{equation}
+				      %where the convergence in limit is assumed compact in $\state_0$ and $\delta$ is unbounded as a function of $\eps$.	
+				      
+				\item Consider an environment that never resets and starts from an arbitrary initial state $\state_0$ with $\goaldist(\State_{0}) < d^{\circ}$, where $d^{\circ}>0$ is a predefined constant.
+				\item Let $\policy_t$ be modified such that whenever $\Value^{w_t}(\State_t) < \Value^{w_t}(\State_0)$, we apply actions from $\hat \policy_0$ instead of $\policy^{\theta_t}$ regardless of other conditions.
+				\item Assume the critic $\Value^{w_t}(\cdot)$ is bounded by continuous functions $\Value_{\low}(\cdot)$ and $\Value_{\up}(\cdot)$ uniformly in time: $\Value_{\low}(\state) \le  \Value^{w_t}(\state) \le \Value_{\up}(\state) \quad \forall \state \in \states, \forall t \in \Z_{\geq 0}$. Furthermore, let the negative of these bounds be radially unbounded: $\lim_{\|\state\| \ra \infty} -\Value_{\low}(\state) = \lim_{\|\state\| \ra \infty} -\Value_{\up}(\state) \ra \infty$.
+			\end{itemize}
+			
+			Under these conditions, we can constructively derive:
+			\begin{itemize}
+				\item A uniform overshoot bound $\delta(d^{\circ})$ \\
+				      $
+					      \PP{\goaldist(\State^{\policy_t}_{t}(\state_0)) \leq \delta(d^{\circ})} \ge 1 - \eps
+				      $
+				\item An almost surely finite reaching time $T(d^{\circ}, d^{*})$ such that for arbitrary $d^{*} \in (0, d^{\circ})$ follows \\
+				      $\PP{\goaldist(\State^{\policy_t}_{t}(\state_0)) \leq d^{*} \text{ for all } t \ge T(d^{\circ}, d^{*})} \ge 1 - \eps$ \\
+				      with the following distribution
+				      $
+					      \PP{T(d^{\circ}, d^{*}) \leq (\tau(d^{\circ}) + t) \tau_0(d^{\circ}, d^{*})} = \prod_{k = t}^{\infty}(1 - \relprob \relfact^k),
+				      $ \\
+				      where $\tau(d^{\circ})$, $\tau_0(d^{\circ}, d^{*})$ are constructively derived natural numbers and $t \in \Z_{\geq 0}$ is a time index.
+			\end{itemize}
 		}
 	\end{block}
 	
 \end{frame}
 
 \begin{frame}[label=calfuniformproofoutline]
-\frametitle{CALF Uniformity: proof outline}
-
-The proof proceeds in three key steps:
-
-{
-\footnotesize
-\begin{itemize}
-	\item First, we establish the existence of a bounded set of states within which actions from $\policy^{\theta_t}$ are applied. This result relies on the assumptions about the critic's properties.
-	\item Second, we prove that the number of such actions is finite almost surely. The proof follows the same approach as in the previous theorem, with the total number bounded by $\tau(d^{\circ}) + \cal{T}_{\text{relax}}$, where $\cal{T}_{\text{relax}}$ denotes the time of the last relaxation event ${U_t < \relprob \relfact^{t}}$ and $\tau(d^{\circ})$ represents the upper bound on the number of $\Value^{\dagger}$ updates.
-	\item Finally, we demonstrate that the system will eventually switch to $\hat \policy_0$ and remain there indefinitely. The state at which this transition occurs is bounded, allowing us to derive both the finite overshoot bound $\delta(d^{\circ})$ and the reaching time $T(d^{\circ}, d^{*})$ which is a product of $\tau(d^{\circ}) + \cal{T}_{\text{relax}}$ and the number of steps $\tau_0(d^{\circ}, d^{*})$ required by $\hat \policy_0$ to reach the target distance $d^{*}$ to the goal set $\G$.
-\end{itemize}
-}
+	\frametitle{CALF Uniformity: proof outline}
+	
+	The proof proceeds in three key steps:
+	
+	{
+	\footnotesize
+	\begin{itemize}
+		\item First, we establish the existence of a bounded set of states within which actions from $\policy^{\theta_t}$ are applied. This result relies on the assumptions about the critic's properties.
+		\item Second, we prove that the number of such actions is finite almost surely. The proof follows the same approach as in the previous theorem, with the total number bounded by $\tau(d^{\circ}) + \cal{T}_{\text{relax}}$, where $\cal{T}_{\text{relax}}$ denotes the time of the last relaxation event ${U_t < \relprob \relfact^{t}}$ and $\tau(d^{\circ})$ represents the upper bound on the number of $\Value^{\dagger}$ updates.
+		\item Finally, we demonstrate that the system will eventually switch to $\hat \policy_0$ and remain there indefinitely. The state at which this transition occurs is bounded, allowing us to derive both the finite overshoot bound $\delta(d^{\circ})$ and the reaching time $T(d^{\circ}, d^{*})$ which is a product of $\tau(d^{\circ}) + \cal{T}_{\text{relax}}$ and the number of steps $\tau_0(d^{\circ}, d^{*})$ required by $\hat \policy_0$ to reach the target distance $d^{*}$ to the goal set $\G$.
+	\end{itemize}
+	}
 \end{frame}
 
 \begin{frame}[label=calfresult]
-\frametitle{Some results with CALF}
-\centerline{\includegraphics[width=\textwidth]{calf/calf6envslearning__relative2nom.pdf}}
-
-\blfootnote{
-	The plots show smoothed learning curves, representing accumulated episodic reward versus the number of environment
-	steps. 
-	The plots represent median performance over 10 random seeds relative to the baseline policy $\policy_0$, with the accumulated
-	reward of $\policy_0$ subtracted for clarity. 
-	Each plot is smoothed using a rolling median followed by Bezier interpolation. 
-	Plots are truncated starting when policy gradient algorithms (PPO, DDPG, VPG, REINFORCE, SAC, TD3) reach $\policy_0$ performance in value, while for CALF, full learning plots are shown. 
-	%		Full plots for all agents are located in \Cref{sec_rawresults}.
-}
-
+	\frametitle{Some results with CALF}
+	\centerline{\includegraphics[width=\textwidth]{calf/calf6envslearning__relative2nom.pdf}}
+	
+	\blfootnote{
+		The plots show smoothed learning curves, representing accumulated episodic reward versus the number of environment
+		steps. 
+		The plots represent median performance over 10 random seeds relative to the baseline policy $\policy_0$, with the accumulated
+		reward of $\policy_0$ subtracted for clarity. 
+		Each plot is smoothed using a rolling median followed by Bezier interpolation. 
+		Plots are truncated starting when policy gradient algorithms (PPO, DDPG, VPG, REINFORCE, SAC, TD3) reach $\policy_0$ performance in value, while for CALF, full learning plots are shown. 
+		%		Full plots for all agents are located in \Cref{sec_rawresults}.
+	}
+	
 \end{frame}
 
 \begin{frame}[label=calfresulttd3calf]
-\frametitle{CALF results: TD3 version of CALF}
-
-{\tiny
-The TD3 version of CALF demonstrates improved performance through a gradual relaxation strategy. During training, we systematically increase both the relaxation factor $\relfact$ and the relaxation probability $\relprob$ until they reach unity. This approach allows the algorithm to transition from a conservative, stability-guaranteed policy to a more aggressive learning policy. The resulting policy achieves superior performance compared to both the baseline policy and the standard TD3 reinforcement learning approach, while maintaining stability during the learning phase. Link to the repo: \url{https://github.com/aidagroup/calf-enhance}
-}
-
-\begin{center}
-\includegraphics[width=0.55\textwidth]{episode_return_calf_td3_vs_td3.pdf}
-\end{center}
+	\frametitle{CALF results: TD3 version of CALF}
+	
+	{\tiny
+		The TD3 version of CALF demonstrates improved performance through a gradual relaxation strategy. During training, we systematically increase both the relaxation factor $\relfact$ and the relaxation probability $\relprob$ until they reach unity. This approach allows the algorithm to transition from a conservative, stability-guaranteed policy to a more aggressive learning policy. The resulting policy achieves superior performance compared to both the baseline policy and the standard TD3 reinforcement learning approach, while maintaining stability during the learning phase. Link to the repo: \url{https://github.com/aidagroup/calf-enhance}
+	}
+	
+	\begin{center}
+		\includegraphics[width=0.55\textwidth]{episode_return_calf_td3_vs_td3.pdf}
+	\end{center}
 \end{frame}
 
 \begin{frame}[label=calfresultmcalf]
 	\frametitle{CALF results: Multi-CALF}
-
-The Multi-CALF approach extends the core CALF methodology to a policy mixing framework. In this extension, we eliminate the need for a nominal stabilizing policy $\hat \policy_0$ by replacing it with an additional reinforcement learning policy. Link to the repo: \url{https://github.com/aidagroup/multi-calf}
-
-\begin{center}
-\includegraphics[width=\textwidth]{Multi-calf.png}
-\end{center}
-
+	
+	The Multi-CALF approach extends the core CALF methodology to a policy mixing framework. In this extension, we eliminate the need for a nominal stabilizing policy $\hat \policy_0$ by replacing it with an additional reinforcement learning policy. Link to the repo: \url{https://github.com/aidagroup/multi-calf}
+	
+	\begin{center}
+		\includegraphics[width=\textwidth]{Multi-calf.png}
+	\end{center}
+	
 \end{frame}
 
 \begin{frame}[label=calfresultcalfwrapper]
 	\frametitle{CALF results: CALF wrapper}
-
+	
 	
 	{\tiny
-	Consider a deployment scenario where policy training is not permitted during operation. In this setting, we have access to 2 policies: a suboptimal nominal policy $\hat \policy_0$ and a reinforcement learning policy $\policy_b$. The challenge is to construct a new policy that combines the stability guarantees of the nominal policy with the performance benefits of the learning policy, while ensuring the resulting policy outperforms both individual policies. Link to the repo: \url{https://github.com/aidagroup/calf-wrapper}
+		Consider a deployment scenario where policy training is not permitted during operation. In this setting, we have access to 2 policies: a suboptimal nominal policy $\hat \policy_0$ and a reinforcement learning policy $\policy_b$. The challenge is to construct a new policy that combines the stability guarantees of the nominal policy with the performance benefits of the learning policy, while ensuring the resulting policy outperforms both individual policies. Link to the repo: \url{https://github.com/aidagroup/calf-wrapper}
 	}
 	\begin{center}
-	\includegraphics[width=0.55\textwidth]{cartpole.pdf}
-	\includegraphics[width=0.55\textwidth]{pendulum.pdf}
+		\includegraphics[width=0.55\textwidth]{cartpole.pdf}
+		\includegraphics[width=0.55\textwidth]{pendulum.pdf}
 	\end{center}
 \end{frame}
 
@@ -1714,87 +1713,87 @@ The Multi-CALF approach extends the core CALF methodology to a policy mixing fra
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%  
 \begin{frame}[label=prelest]
-\frametitle{MPC-inspired. ``Stacked RL''}
-
-%\begin{alertblock}{CALF needs no model, but a stabilizer}
-%	Can we do without a stabilizer?
-%\end{alertblock}
-
-\begin{block}{Predictive learning agents (with terminal constraints)}
-{\tiny
-	\begin{algorithmic}
-		\STATE {\bfseries Input:} horizon $\tfin \in \N$, arbitrary decay function $\dkappa \in \Kinf$		
-		\FOR {Time step $t := 0 \dots \infty$}
-			\STATE Solve 
-			\[
-				\begin{array}{rl}
-					\min \limits_{\action_t, \dots, \action_{t+\tfin-1}} & \sum \limits_{k=t}^{t+\tfin-2} \hat \cost^{w_{t,k}}( \state_{k}, \action_{k} ) + \red{ \underbrace{\hat L^{v_t}(\state_{t+\tfin-1})}_{\text{Learned terminal cost}} }\\
-					\sut & \forall k \in [t:t+\tfin] \spc \state_{k} \in \safeset_\state \\
-					& \forall k \in [t:t+\tfin] \spc \action_{k} \in \safeset_\action \\
-					& \red{\text{Stabilizing constraint: } \state_{t+\tfin-1} \in \B } 
-				\end{array}
-			\]	
-			\STATE Get optimal predicted state sequence $\state^*_{t:t+\tfin-1}$
-			\STATE Learning weights: solve
-			\[
-				\hspace*{-1cm}
-				\begin{array}{rl}
-					\min \limits_{w_{t+1,t}, \dots, w_{t+1,t+\tfin-2}, \action_{\text{term}}, v_{t+1}} & \text{User-defined loss} \\
-					\sut & \action_{\text{term}} \in \safeset_\action, \transit( \state^*_{t+\tfin-1}, \action_{\text{term}} ) \in \B \\
-					& \sum \limits_{k=t+1}^{t+\tfin-2} \left( \hat \cost^{w_{t+1,k-1}}( \state^*_{k}, \action_{k} ) - \hat \cost^{w_{t,k}}( \state^*_{k}, \action_{k} ) \right) + \\
-					& \qquad \hat L^{v_{t+1}}( \transit( \state^*_{t+\tfin-1}, \action_{\text{term}} ) ) - \hat L^{v_t}(\state^*_{t+\tfin-1}) + \\
-					& \qquad \qquad \cost^{w_{t+1,t+\tfin-2}} ( \state^*_{t+\tfin-1}, \action_{\text{term}} )) \le 0
-%					\sum \limits_{t^\prime=t}^{t+\tfin-2} \hat \cost^{w_{t,t^\prime}}( \state_{t^\prime}, \action_{t^\prime} ) + \red{ \underbrace{\hat L^{v_t}(\state_{t+\tfin-1})}_{\text{Learned terminal cost}} }
-%					& \sut \forall t^\prime \in [t:t+\tfin] \spc \state_{t^\prime} \in \safeset_\state \\
-%					& \hphantom{\sut} \forall t^\prime \in [t:t+\tfin] \spc \action_{t^\prime} \in \safeset_\action \\
-%					& \red{\text{Stabilizing constraint: } \state_{t+\tfin-1} \in \B } 
-				\end{array}
-			\]			
-			\STATE Apply $\action_t$, the first action from the solution sequence
-		\ENDFOR
-	\end{algorithmic}
-}		
-\end{block}
- 
+	\frametitle{MPC-inspired. ``Stacked RL''}
+	
+	%\begin{alertblock}{CALF needs no model, but a stabilizer}
+	%	Can we do without a stabilizer?
+	%\end{alertblock}
+	
+	\begin{block}{Predictive learning agents (with terminal constraints)}
+		{\tiny
+			\begin{algorithmic}
+				\STATE {\bfseries Input:} horizon $\tfin \in \N$, arbitrary decay function $\dkappa \in \Kinf$
+				\FOR {Time step $t := 0 \dots \infty$}
+				\STATE Solve 
+				\[
+					\begin{array}{rl}
+						\min \limits_{\action_t, \dots, \action_{t+\tfin-1}} & \sum \limits_{k=t}^{t+\tfin-2} \hat \cost^{w_{t,k}}( \state_{k}, \action_{k} ) + \red{ \underbrace{\hat L^{v_t}(\state_{t+\tfin-1})}_{\text{Learned terminal cost}} } \\
+						\sut                                                 & \forall k \in [t:t+\tfin] \spc \state_{k} \in \safeset_\state                                                                                                         \\
+						                                                     & \forall k \in [t:t+\tfin] \spc \action_{k} \in \safeset_\action                                                                                                       \\
+						                                                     & \red{\text{Stabilizing constraint: } \state_{t+\tfin-1} \in \B }
+					\end{array}
+				\]
+				\STATE Get optimal predicted state sequence $\state^*_{t:t+\tfin-1}$
+				\STATE Learning weights: solve
+				\[
+					\hspace*{-1cm}
+					\begin{array}{rl}
+						\min \limits_{w_{t+1,t}, \dots, w_{t+1,t+\tfin-2}, \action_{\text{term}}, v_{t+1}} & \text{User-defined loss}                                                                                                                                    \\
+						\sut                                                                               & \action_{\text{term}} \in \safeset_\action, \transit( \state^*_{t+\tfin-1}, \action_{\text{term}} ) \in \B                                                  \\
+						                                                                                   & \sum \limits_{k=t+1}^{t+\tfin-2} \left( \hat \cost^{w_{t+1,k-1}}( \state^*_{k}, \action_{k} ) - \hat \cost^{w_{t,k}}( \state^*_{k}, \action_{k} ) \right) + \\
+						                                                                                   & \qquad \hat L^{v_{t+1}}( \transit( \state^*_{t+\tfin-1}, \action_{\text{term}} ) ) - \hat L^{v_t}(\state^*_{t+\tfin-1}) +                                   \\
+						                                                                                   & \qquad \qquad \cost^{w_{t+1,t+\tfin-2}} ( \state^*_{t+\tfin-1}, \action_{\text{term}} )) \le 0
+						%					\sum \limits_{t^\prime=t}^{t+\tfin-2} \hat \cost^{w_{t,t^\prime}}( \state_{t^\prime}, \action_{t^\prime} ) + \red{ \underbrace{\hat L^{v_t}(\state_{t+\tfin-1})}_{\text{Learned terminal cost}} }
+						%					& \sut \forall t^\prime \in [t:t+\tfin] \spc \state_{t^\prime} \in \safeset_\state \\
+						%					& \hphantom{\sut} \forall t^\prime \in [t:t+\tfin] \spc \action_{t^\prime} \in \safeset_\action \\
+						%					& \red{\text{Stabilizing constraint: } \state_{t+\tfin-1} \in \B } 
+					\end{array}
+				\]
+				\STATE Apply $\action_t$, the first action from the solution sequence
+				\ENDFOR
+			\end{algorithmic}
+		}
+	\end{block}
+	
 \end{frame}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%  
 \begin{frame}[label=prelestresult]
-\frametitle{Results with predictive learning agents}
-
-{\scriptsize
-\begin{itemize}
-	\item Optimal control for mobile robot parking\footfullcite{Osinenko2023generalizedsta}
-	\item Nominal cost: quadratic in distance and target orientation error
-\end{itemize}
-}
-
-%%{\scriptsize
-%\[
-%\begin{aligned}
-%\dot \state_{1, \tau}= & \state_{2, \tau} \\
-%\dot\state_{2, \tau}= & -\state_{1, \tau}\left(\frac{\pi}{2}+\arctan \left(5 \state_{1, \tau}\right)\right)-\frac{5 \state_{1, \tau}^2}{2\left(1+25 \state_{1, \tau}^2\right)} + 4 \state_{2, \tau} + 3 \action_\tau
-%\end{aligned}
-%\]
-%%}
-%under nominal cost $\cost(\state_t, \action_t) = \state_{2, t}^2 + \action^2$
-
-%\vspace*{\baselineskip}
-
-\begin{columns}[T]
-\begin{column}{0.6\textwidth}
-\centering
-%\includegraphics[width=\textwidth]{Prelest-2dsys-demo-scalar-shaping.png}	
-\includegraphics[width=\textwidth]{stackrl/contour-short-RQLV.pdf}
-{\scriptsize Total cost ratio: stacked RL agent / MPC}
-\end{column}
-\begin{column}{0.5\textwidth}
-\includegraphics[width=\textwidth]{stackrl/tb3-scene.jpg}
-{\scriptsize Experimental test bed with TurtleBot3}
-%Plot: total cost by \textbf{our agent} (scalar learned cost\footfullcite{Beckenbach2019Modelpredictiv}) minus the one by nominal MPC
-\end{column}
-\end{columns}
- 
+	\frametitle{Results with predictive learning agents}
+	
+	{\scriptsize
+		\begin{itemize}
+			\item Optimal control for mobile robot parking\footfullcite{Osinenko2023generalizedsta}
+			\item Nominal cost: quadratic in distance and target orientation error
+		\end{itemize}
+	}
+	
+	%%{\scriptsize
+	%\[
+	%\begin{aligned}
+	%\dot \state_{1, \tau}= & \state_{2, \tau} \\
+	%\dot\state_{2, \tau}= & -\state_{1, \tau}\left(\frac{\pi}{2}+\arctan \left(5 \state_{1, \tau}\right)\right)-\frac{5 \state_{1, \tau}^2}{2\left(1+25 \state_{1, \tau}^2\right)} + 4 \state_{2, \tau} + 3 \action_\tau
+	%\end{aligned}
+	%\]
+	%%}
+	%under nominal cost $\cost(\state_t, \action_t) = \state_{2, t}^2 + \action^2$
+	
+	%\vspace*{\baselineskip}
+	
+	\begin{columns}[T]
+		\begin{column}{0.6\textwidth}
+			\centering
+			%\includegraphics[width=\textwidth]{Prelest-2dsys-demo-scalar-shaping.png}	
+			\includegraphics[width=\textwidth]{stackrl/contour-short-RQLV.pdf}
+			{\scriptsize Total cost ratio: stacked RL agent / MPC}
+		\end{column}
+		\begin{column}{0.5\textwidth}
+			\includegraphics[width=\textwidth]{stackrl/tb3-scene.jpg}
+			{\scriptsize Experimental test bed with TurtleBot3}
+			%Plot: total cost by \textbf{our agent} (scalar learned cost\footfullcite{Beckenbach2019Modelpredictiv}) minus the one by nominal MPC
+		\end{column}
+	\end{columns}
+	
 \end{frame}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%  
@@ -1807,19 +1806,19 @@ The Multi-CALF approach extends the core CALF methodology to a policy mixing fra
 		\item CALF-modified online SARSA\footfullcite{Osinenko2024CriticasLyapua}
 	\end{itemize}
 	
-\end{frame}	
+\end{frame}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%  
 \begin{frame}[label=conclusion]
-\frametitle{Conclusion}
-
-\begin{itemize}
-\item Apart from various restrictive assumptions such as no state blow-up, and apart from tedious offline learning methods, CALF and predictive learning agents seem, to the best of the author's understanding, the only viable routes to guarantee stability (and possibly safety) via learning-based control
-\item Known stabilizer, but no model $\implies$ use CALF or its derivatives
-\item No known stabilizer, but available model $\implies$ use predictive learning agents or their derivatives
-\item No known stabilizer \textbf{and} no known model $\implies$ use multi-CALF or CALF-modified online SARSA
-\end{itemize}
-
+	\frametitle{Conclusion}
+	
+	\begin{itemize}
+		\item Apart from various restrictive assumptions such as no state blow-up, and apart from tedious offline learning methods, CALF and predictive learning agents seem, to the best of the author's understanding, the only viable routes to guarantee stability (and possibly safety) via learning-based control
+		\item Known stabilizer, but no model $\implies$ use CALF or its derivatives
+		\item No known stabilizer, but available model $\implies$ use predictive learning agents or their derivatives
+		\item No known stabilizer \textbf{and} no known model $\implies$ use multi-CALF or CALF-modified online SARSA
+	\end{itemize}
+	
 \end{frame}
 
 \end{document}
