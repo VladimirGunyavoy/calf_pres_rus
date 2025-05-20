@@ -406,7 +406,7 @@
 %\includeonlyframes{titlepage,toc,agentenv,congoal,mdpexm,reinforce,pgdemo,dp,vi,td,hjb,stability,safety,whysafety,mpc,mpcstab,locclf,mpcclf,sota1,sota2,calf,calfthm,calfresult,prelest,prelestresult,outlook,conclusion}
 
 % Selection for defense (full)
-\includeonlyframes{titlepage,toc,agentenv,congoal,mdpexm,reinforce,pgdemo,dp,vi,td,hjb,stability,safety,whysafety,mpc,mpcstab,locclf,mpcclf,sota1,sota2,sota3,calf,calf_with_q,calfthm,calfthmformal,calfthmunifformal,calfuniformproofoutline,calfresult,calfresulttd3calf,calfresultmcalf,calfresultcalfwrapper,prelest,prelestresult,outlook,conclusion}
+\includeonlyframes{titlepage,toc,agentenv,congoal,mdpexm,reinforce,pgdemo,dp,vi,hjb,td,rlguarantee,stability,discrclf,safety,whysafety,mpc,mpcstab,locclf,mpcclf,sota1,sota2,sota3,calf,calf_with_q,calfthm,calfthmformal,calfthmunifformal,calfuniformproofoutline,calfresult,calfresulttd3calf,calfresultmcalf,calfresultcalfwrapper,prelest,prelestresult,outlook,conclusion}
 
 % Selection for students
 %\includeonlyframes{titlepage,agentenv,congoal,mdpexm,reinforce,pgdemo,vi,acvalue,acdemo,stability,safety,whysafety,calf,calfthm,calfresult,prelest,prelestresult,conclusion,tasks}
@@ -444,7 +444,7 @@
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%  
 \begin{frame}[label=agentenv]
-	\frametitle{Agent-environment}
+	\frametitle{Agent-Environment}
 	
 	\hspace*{-\beamerleftmargin}
 	\includesvg[width=\paperwidth]{quadrob-city-RL-simple}
@@ -466,7 +466,7 @@
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%  
 \begin{frame}[label=congoal]
-	\frametitle{Agent-environment and control goal}
+	\frametitle{Markov Decision Processes}
 	
 	%\hspace*{-\beamerleftmargin}
 	\centering
@@ -486,7 +486,7 @@
 			\end{block}
 		\end{column}
 		\begin{column}{0.5\textwidth}
-			\begin{block}{Control goal}
+			\begin{block}{Control problem}
 				{\scriptsize
 					$
 						\begin{array}{l}
@@ -497,7 +497,7 @@
 					$
 				}
 			\end{block}
-			\blfootnote{The observation map is often taken as an identity \ie full state is measured. We do so}
+			\blfootnote{The observation map is often taken as an identity \ie full state is measured}
 		\end{column}
 	\end{columns}
 	
@@ -507,7 +507,7 @@
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%  
 \begin{frame}[label=mdpexm]
-	\frametitle{Markov decision process example}
+	\frametitle{MDP Example}
 	
 	\begin{columns}[T]
 		\begin{column}{0.5\textwidth}
@@ -568,7 +568,7 @@
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \begin{frame}[label=reinforce]
-	\frametitle{Policy gradient methods: REINFORCE}
+	\frametitle{Policy Gradient: REINFORCE}
 	
 	\begin{columns}[t]
 		\begin{column}{0.45\textwidth}
@@ -663,7 +663,7 @@
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \begin{frame}[label=pgdemo]
-	\frametitle{Policy gradient demo}
+	\frametitle{Policy Gradient Demo}
 	
 	\centering
 	\hspace*{-0.5\beamerleftmargin}
@@ -714,7 +714,7 @@
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%  
 \begin{frame}[label=dp]
-	\frametitle{Tabular methods: dynamic programming}
+	\frametitle{Tabular RL \& Dynamic Programming}
 	
 	\begin{alertblock}{Problem}
 		\[
@@ -738,7 +738,7 @@
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%  
 \begin{frame}[label=vi]
-	\frametitle{Tabular methods: value iteration}
+	\frametitle{Value Iteration}
 	
 	\begin{columns}[T]
 		\begin{column}{0.55\textwidth}
@@ -866,7 +866,7 @@
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%  
 \begin{frame}[label=hjb]
-	\frametitle{Trouble with tabular methods}
+	\frametitle{Problems of Tabular Methods}
 	
 	\begin{alertblock}{Problem}
 		\[
@@ -891,7 +891,7 @@
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%  
 \begin{frame}[label=td]
-	\frametitle{Temporal difference learning}
+	\frametitle{Temporal Difference Learning}
 	
 	\begin{block}{HJB}
 		\[
@@ -918,26 +918,8 @@
 \end{frame}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%  
-\begin{frame}[label=tdextra]
-	\frametitle{Temporal difference: extras}
-	
-	\begin{block}{TD(N)}
-		\[
-			\TD^N_t(w \vert w_\old) := \hat \Value^w(\state_t) \underbrace{- \sum_{k=t}^{t+N-1} \reward(\state_{k}, \action_{k}) - \gamma \Value^{w_\old} (\state_{t+N})}_{=: -g^N_t, \text{ TD}(N)\text{ update target}}
-		\]
-	\end{block}
-	
-	\begin{block}{TD($\lambda$)}
-		\[
-			\TD^\lambda_t(w \vert w_\old) := \hat \Value^w(\state_t) - (1 - \lambda) \sum_{j=1}^{N-1} \lambda^{j-1} g^j_t + \lambda^{N-1} \sum_{j=1}^{N} \gamma^{j-1} \reward(\state_{t+j}, \action_{t+j})
-		\]
-	\end{block}
-	
-\end{frame}
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%  
 \begin{frame}[label=acpg]
-	\frametitle{Back to policy gradient}
+	\frametitle{Back to Policy Gradient}
 	
 	\begin{block}{Action-value function (or Q-function)}
 		\[
@@ -969,7 +951,7 @@
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%  
 \begin{frame}[label=tdq]
-	\frametitle{Q-function learning}
+	\frametitle{Q-Function Learning}
 	
 	\begin{block}{TD}
 		On-policy (value iteration format)
@@ -989,7 +971,7 @@
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%  
 \begin{frame}[label=pgadvan]
-	\frametitle{Policy gradient via advantage}
+	\frametitle{Policy Gradient via Advantage}
 	
 	\begin{block}{Advantage}
 		\[
@@ -1013,7 +995,7 @@
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%  
 \begin{frame}[label=trpo]
-	\frametitle{Trust-region policy optimization}
+	\frametitle{Trust-Region Policy Optimization}
 	
 	Using the advantage and NPG ideas allows deriving \textit{trust-region policy optimization} whose update rule reads:
 	
@@ -1036,7 +1018,7 @@
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%  
 \begin{frame}[label=ppo]
-	\frametitle{Proximal policy optimization}
+	\frametitle{Proximal Policy Optimization}
 	
 	PPO allows to get rid of $\beta$ tuning parameter and uses clipping.
 	Its update rule reads:
@@ -1057,7 +1039,7 @@
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%  
 \begin{frame}[label=acvalue]
-	\frametitle{Online actor-critic}
+	\frametitle{Online Actor-Critic}
 	
 	In policy gradients, we updated the actor weights after full episodes of the environment (Monte-Carlo updates).
 	We can do updates at every time step using \eg $\eps$-greedy policy as follows:
@@ -1083,7 +1065,7 @@
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \begin{frame}[label=acdemo]
-	\frametitle{Online actor-critic demo}
+	\frametitle{Online Actor-Critic Demo}
 	
 	\begin{columns}[T]
 		\begin{column}{0.55\textwidth}
@@ -1104,7 +1086,7 @@
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%  
 \begin{frame}[label=acsarsa]
-	\frametitle{On-policy actor-critic}
+	\frametitle{On-Policy Actor-Critic}
 	
 	Can do Q-function learning AC as well
 	
@@ -1131,7 +1113,7 @@
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%  
 \begin{frame}[label=acql]
-	\frametitle{Off-policy actor-critic}
+	\frametitle{Off-Policy Actor-Critic}
 	
 	SARSA learns the Q-function using the trajectory generated by the policy used.
 	Off-policy refers to learning on some other policy.
@@ -1156,7 +1138,7 @@
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%  
 \begin{frame}[label=actweaks]
-	\frametitle{Actor-critic tweaks}
+	\frametitle{Actor-Critic Tweaks}
 	
 	\begin{block}{Multiple actors}
 		A2C: synched actor updates, 
@@ -1181,6 +1163,28 @@
 	
 \end{frame}
 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%  
+\begin{frame}[label=rlguarantee]
+	\frametitle{Common Guarantees in RL}
+	
+	\begin{itemize}
+		\item Policy gradient: ``standard'' stochastic optimization guarantees (convergence to a local optimum): 
+		\[
+		\theta_i \ra \theta^* \text{ , where } \nabla_\theta \Value^\policy \vert_{\theta = \theta^*} = 0
+		\]
+		\item Guarantees of TD-learning under backed by universal approximation theorems:
+		\[
+		w_i \ra w^* \text{ , where } w^* = \argmin_w \nrm{ \hat \Value^w - \Value^* }_{\sup}
+		\]		
+		\item Guarantees of tabular RL \eg in VI, $\policy_i \ra \policy^*$ and $\Value_i \ra \Value^*$ 
+		\item Value improvement results (cf. trust-region policy optimization): $\Value^{\theta_{i+1}} \ge \Value^{\theta_{i}}$
+	\end{itemize}
+	
+	
+	\blfootnote{Author's lecture script on value improvement for continuous state and action spaces: \href{https://colab.research.google.com/drive/16hcWAjpPIhCQYwYoKeGXuln_hWkaqQmw}{\fullcite{Osinenko2025Policygradient}}}	
+	
+\end{frame}
+
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{Environment Stability and Safety}
@@ -1198,20 +1202,57 @@
 		\begin{column}{0.5\textwidth}
 			\begin{block}{Stability}
 				\[
-					\forall \eps \spc \exists \delta \spc \sut \state_0 \in \ball_\eps \implies \forall \tau \in \R_{\ge 0} \state_\tau \in \ball_\delta
+					\forall \eps \spc \exists \delta \spc \sut \state_0 \in \ball_\eps \implies \forall t \in \R_{\ge 0} \state_t \in \ball_\delta
 				\]
 			\end{block}
 			\begin{block}{Attraction}
 				\[
-					\exists \tau_r \spc \sut \state_0 \in \B \implies \forall \tau \ge \tau_r \spc \state_\tau \in \G
+					\exists \tau_R \spc \sut \state_0 \in \B \implies \forall t \ge \tau_R \spc \state_t \in \G
 				\]
 			\end{block}
 			\blfootnote{In stochastic case: stability in probability, in mean etc.}
 		\end{column}
 		\begin{column}{0.6\textwidth}
+			
+			Let the environment be deterministic for a moment \ie
+			\[
+			\state_{t+1} = \transit(\state_t, \action_t)
+			\]
+			
 			\input{stability.pdf_tex}
 		\end{column}
 	\end{columns}
+	
+\end{frame}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%  
+\begin{frame}[label=discrclf]
+	\frametitle{Control Lyapunov Functions}
+	
+	Let there exist a function $\lyap: \states \ra \R_{\ge 0}$ with the properties:
+	{\scriptsize	
+	\begin{itemize}
+			\item there exist two functions $\kappa_\low, \kappa_\up \in \Kinf \sut \forall \state \in \states \spc \kappa_\low(\nrm{\state}) \le \lyap(x) \le \kappa_\up(\nrm{\state})$
+			\item there exists a function $\dkappa \in \Kinf \spc \forall \state \in \states (\text{or in some compact } \B \subset \states ) \spc \inf_{\action \in \actions} \D_{\transit( \state, \action )} \lyap( \state ) \le -\dkappa(\nrm{\state}) $
+	\end{itemize}	
+	}
+
+	\begin{columns}[onlytextwidth]
+	\begin{column}{0.4\textwidth}
+		Then, there exists a policy $\eta: \states \ra \actions$ \sut 
+		\[
+		\forall \state \in \B \spc \D_{\transit(\state, \eta(\state))} \lyap(\state) \le -\dkappa(\nrm{\state})
+		\]
+	\end{column}
+	\begin{column}{0.45\textwidth}
+		\centering
+		\input{local-CLF.pdf_tex}
+	\end{column}
+	\end{columns}
+	
+	\blfootnote{Here, we mean the first difference under $\D$ \ie $\D_{\transit(\state, \action)} \lyap(\state) = \lyap(\transit(\state, \action)) - \lyap(\state)$.}	
+	\blfootnote{$\Kinf$ means the class of scalar, unbounded, strictly increasing, non-negative functions.}
+	\blfootnote{For simplicity, $\G$ here was replaced for $\state=0$.}
 	
 \end{frame}
 
@@ -1223,22 +1264,22 @@
 		\begin{column}{0.5\textwidth}
 			\begin{block}{State safety}
 				\begin{itemize}
-					\item (sure constraint, only in deterministic environments): $\forall \tau \ge 0 \spc \state_\tau \in \safeset_\state$
-					\item (chance constraint): $\forall \tau \ge 0 \spc \PP{\State_\tau \in \safeset_\state} \ge 1-\eps$
-					\item (average constraint): $\forall \tau \ge 0 \spc \E{\State_\tau} \in \safeset_\state$
+					\item (sure constraint, only in deterministic environments): $\forall t \ge 0 \spc \state_t \in \states_\safe$
+					\item (chance constraint): $\forall t \ge 0 \spc \PP{\State_t \in \states_\safe} \ge 1-\eps$
+					\item (average constraint): $\forall t \ge 0 \spc \E{\State_t} \in \states_\safe$
 				\end{itemize}
 			\end{block}
 			\begin{block}{Action safety}
 				\begin{itemize}
-					\item (sure constraint, if Markov policy): $\forall t \in \Z_{\ge 0} \spc \action_t \in \safeset_\action$
-					\item (chance constraint): $\forall t \in \Z_{\ge 0} \spc \PP{\Action_t \in \safeset_\action} \ge 1-\eps$
-					\item (average constraint): $\forall t \in \Z_{\ge 0} \spc \E{\Action_t} \in \safeset_\action$
+					\item (sure constraint, if Markov policy): $\forall t \in \Z_{\ge 0} \spc \action_t \in \actions_\safe$
+					\item (chance constraint): $\forall t \in \Z_{\ge 0} \spc \PP{\Action_t \in \actions_\safe} \ge 1-\eps$
+					\item (average constraint): $\forall t \in \Z_{\ge 0} \spc \E{\Action_t} \in \actions_\safe$
 				\end{itemize}
 			\end{block}
 		\end{column}
 		\begin{column}{0.6\textwidth}
 			\input{safety.pdf_tex}
-			\blfootnote{Notice actions are discrete in time whereas the states are generally not, hence the distinction between the physical time $\tau$ and action time step $t$}
+%			\blfootnote{Notice actions are discrete in time whereas the states are generally not, hence the distinction between the physical time $\tau$ and action time step $t$}
 		\end{column}
 	\end{columns}
 	
@@ -1316,10 +1357,10 @@
 	\frametitle{Stabilization (part 2)}
 	
 	\begin{block}{Theorem: environment stabilization = existence of a control Lyapunov function (CLF)}
-		Let there exist a function $L: \states \ra \R_{\ge 0}$ with the properties:
+		Let there exist a function $\lyap: \states \ra \R_{\ge 0}$ with the properties:
 		\begin{itemize}
-			\item there exist two functions $\kappa_\low, \kappa_\up \in \Kinf \sut \forall \state \in \states \spc \kappa_\low(\nrm{\state}) \le L(x) \le \kappa_\up(\nrm{\state})$
-			\item there exists a function $\dkappa \in \Kinf \spc \forall \state \in \states \spc \inf_{\action \in \actions} \D_{\transit( \state, \action )} L( \state ) \le -\dkappa(\nrm{\state}) $
+			\item there exist two functions $\kappa_\low, \kappa_\up \in \Kinf \sut \forall \state \in \states \spc \kappa_\low(\nrm{\state}) \le \lyap(x) \le \kappa_\up(\nrm{\state})$
+			\item there exists a function $\dkappa \in \Kinf \spc \forall \state \in \states \spc \inf_{\action \in \actions} \D_{\transit( \state, \action )} \lyap( \state ) \le -\dkappa(\nrm{\state}) $
 		\end{itemize}
 		Let, furthermore, the noise $B$ be a Lipschitz continuous random process and the mixing matrix be uniformly bounded.
 		Then, the environment can be stabilized\footfullcite{Osinenko2022stochasticstab} \ie there exists a policy $\eta$ which, when applied in sample-and-hold mode with a sufficiently small $\deltau$, ensures stability and attraction of the state\footnote{The basin $\B$ can be chosen arbitrarily, whereas the goal set $\G$ in general depends on the noise Lipschitz constant and mixing matrix bounds}.
@@ -1355,8 +1396,8 @@
 			\[
 				\begin{array}{ll}
 					\min \limits_{\action_t, \dots, \action_{t+\tfin-1}} & \sum \limits_{k=t}^{t+\tfin-1} \cost( \state_{k}, \action_{k} )                  \\
-					                                                     & \sut \forall k \in [t:t+\tfin] \spc \state_{k} \in \safeset_\state               \\
-					                                                     & \hphantom{\sut} \forall k \in [t:t+\tfin] \spc \action_{k} \in \safeset_\action
+					                                                     & \sut \forall k \in [t:t+\tfin] \spc \state_{k} \in \states_\safe               \\
+					                                                     & \hphantom{\sut} \forall k \in [t:t+\tfin] \spc \action_{k} \in \actions_\safe
 				\end{array}
 			\]
 			\STATE Apply $\action_t$, the first action from the solution sequence
@@ -1382,8 +1423,8 @@
 			\[
 				\begin{array}{ll}
 					\min \limits_{\action_t, \dots, \action_{t+\tfin-1}} & \sum \limits_{k=t}^{t+\tfin-1} \cost( \state_{k}, \action_{k} )                 \\
-					                                                     & \sut \forall k \in [t:t+\tfin] \spc \state_{k} \in \safeset_\state              \\
-					                                                     & \hphantom{\sut} \forall k \in [t:t+\tfin] \spc \action_{k} \in \safeset_\action \\
+					                                                     & \sut \forall k \in [t:t+\tfin] \spc \state_{k} \in \states_\safe              \\
+					                                                     & \hphantom{\sut} \forall k \in [t:t+\tfin] \spc \action_{k} \in \actions_\safe \\
 					                                                     & \red{\text{Stabilizing constraint: } \state_{t+\tfin-1} = 0 }
 				\end{array}
 			\]
@@ -1402,15 +1443,15 @@
 	
 	\[
 		\begin{aligned}
-			 & \exists L: \states \ra \R_{\ge 0}, \eta: \states \ra \actions \spc \exists \B \subset \states              \\
-			 & \forall \state \in \B \spc \D_{\transit(\state, \eta(\state))} L(\state) \le - \cost(\state, \eta(\state))
+			 & \exists \lyap: \states \ra \R_{\ge 0}, \eta: \states \ra \actions \spc \exists \B \subset \states              \\
+			 & \forall \state \in \B \spc \D_{\transit(\state, \eta(\state))} \lyap(\state) \le - \cost(\state, \eta(\state))
 		\end{aligned}
 	\]
 	
 	\centering
 	\input{local-CLF.pdf_tex}
 	
-	\blfootnote{Here, we mean the first difference under $\D$ \ie $\D_{\transit(\state, \eta(\state))} L(\state) = L(\transit(\state, \eta(\state))) - L(\state)$}
+	\blfootnote{Here, we mean the first difference under $\D$ \ie $\D_{\transit(\state, \eta(\state))} \lyap(\state) = \lyap(\transit(\state, \eta(\state))) - \lyap(\state)$}
 	
 \end{frame}
 
@@ -1426,8 +1467,8 @@
 			\[
 				\begin{array}{ll}
 					\min \limits_{\action_t, \dots, \action_{t+\tfin-1}} & \sum \limits_{k=t}^{t+\tfin-2} \cost( \state_{k}, \action_{k} ) + \red{ \underbrace{L(\state_{t+\tfin-1})}_{\text{Terminal cost}} } \\
-					                                                     & \sut \forall k \in [t:t+\tfin] \spc \state_{k} \in \safeset_\state                                                                  \\
-					                                                     & \hphantom{\sut} \forall k \in [t:t+\tfin] \spc \action_{k} \in \safeset_\action                                                     \\
+					                                                     & \sut \forall k \in [t:t+\tfin] \spc \state_{k} \in \states_\safe                                                                  \\
+					                                                     & \hphantom{\sut} \forall k \in [t:t+\tfin] \spc \action_{k} \in \actions_\safe                                                     \\
 					                                                     & \red{\text{Stabilizing constraint: } \state_{t+\tfin-1} \in \B }
 				\end{array}
 			\]
@@ -1728,8 +1769,8 @@
 				\[
 					\begin{array}{rl}
 						\min \limits_{\action_t, \dots, \action_{t+\tfin-1}} & \sum \limits_{k=t}^{t+\tfin-2} \hat \cost^{w_{t,k}}( \state_{k}, \action_{k} ) + \red{ \underbrace{\hat L^{v_t}(\state_{t+\tfin-1})}_{\text{Learned terminal cost}} } \\
-						\sut                                                 & \forall k \in [t:t+\tfin] \spc \state_{k} \in \safeset_\state                                                                                                         \\
-						                                                     & \forall k \in [t:t+\tfin] \spc \action_{k} \in \safeset_\action                                                                                                       \\
+						\sut                                                 & \forall k \in [t:t+\tfin] \spc \state_{k} \in \states_\safe                                                                                                         \\
+						                                                     & \forall k \in [t:t+\tfin] \spc \action_{k} \in \actions_\safe                                                                                                       \\
 						                                                     & \red{\text{Stabilizing constraint: } \state_{t+\tfin-1} \in \B }
 					\end{array}
 				\]
@@ -1739,13 +1780,13 @@
 					\hspace*{-1cm}
 					\begin{array}{rl}
 						\min \limits_{w_{t+1,t}, \dots, w_{t+1,t+\tfin-2}, \action_{\text{term}}, v_{t+1}} & \text{User-defined loss}                                                                                                                                    \\
-						\sut                                                                               & \action_{\text{term}} \in \safeset_\action, \transit( \state^*_{t+\tfin-1}, \action_{\text{term}} ) \in \B                                                  \\
+						\sut                                                                               & \action_{\text{term}} \in \actions_\safe, \transit( \state^*_{t+\tfin-1}, \action_{\text{term}} ) \in \B                                                  \\
 						                                                                                   & \sum \limits_{k=t+1}^{t+\tfin-2} \left( \hat \cost^{w_{t+1,k-1}}( \state^*_{k}, \action_{k} ) - \hat \cost^{w_{t,k}}( \state^*_{k}, \action_{k} ) \right) + \\
 						                                                                                   & \qquad \hat L^{v_{t+1}}( \transit( \state^*_{t+\tfin-1}, \action_{\text{term}} ) ) - \hat L^{v_t}(\state^*_{t+\tfin-1}) +                                   \\
 						                                                                                   & \qquad \qquad \cost^{w_{t+1,t+\tfin-2}} ( \state^*_{t+\tfin-1}, \action_{\text{term}} )) \le 0
 						%					\sum \limits_{t^\prime=t}^{t+\tfin-2} \hat \cost^{w_{t,t^\prime}}( \state_{t^\prime}, \action_{t^\prime} ) + \red{ \underbrace{\hat L^{v_t}(\state_{t+\tfin-1})}_{\text{Learned terminal cost}} }
-						%					& \sut \forall t^\prime \in [t:t+\tfin] \spc \state_{t^\prime} \in \safeset_\state \\
-						%					& \hphantom{\sut} \forall t^\prime \in [t:t+\tfin] \spc \action_{t^\prime} \in \safeset_\action \\
+						%					& \sut \forall t^\prime \in [t:t+\tfin] \spc \state_{t^\prime} \in \states_\safe \\
+						%					& \hphantom{\sut} \forall t^\prime \in [t:t+\tfin] \spc \action_{t^\prime} \in \actions_\safe \\
 						%					& \red{\text{Stabilizing constraint: } \state_{t+\tfin-1} \in \B } 
 					\end{array}
 				\]
