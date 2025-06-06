@@ -1,0 +1,70 @@
+%% Creator: Inkscape 1.2.2 (b0a8486541, 2022-12-01), www.inkscape.org
+%% PDF/EPS/PS + LaTeX output extension by Johan Engelen, 2010
+%% Accompanies image file 'safety.pdf' (pdf, eps, ps)
+%%
+%% To include the image in your LaTeX document, write
+%%   \input{<filename>.pdf_tex}
+%%  instead of
+%%   \includegraphics{<filename>.pdf}
+%% To scale the image, write
+%%   \def\svgwidth{<desired width>}
+%%   \input{<filename>.pdf_tex}
+%%  instead of
+%%   \includegraphics[width=<desired width>]{<filename>.pdf}
+%%
+%% Images with a different path to the parent latex file can
+%% be accessed with the `import' package (which may need to be
+%% installed) using
+%%   \usepackage{import}
+%% in the preamble, and then including the image with
+%%   \import{<path to file>}{<filename>.pdf_tex}
+%% Alternatively, one can specify
+%%   \graphicspath{{<path to file>/}}
+%% 
+%% For more information, please see info/svg-inkscape on CTAN:
+%%   http://tug.ctan.org/tex-archive/info/svg-inkscape
+%%
+\begingroup%
+  \makeatletter%
+  \providecommand\color[2][]{%
+    \errmessage{(Inkscape) Color is used for the text in Inkscape, but the package 'color.sty' is not loaded}%
+    \renewcommand\color[2][]{}%
+  }%
+  \providecommand\transparent[1]{%
+    \errmessage{(Inkscape) Transparency is used (non-zero) for the text in Inkscape, but the package 'transparent.sty' is not loaded}%
+    \renewcommand\transparent[1]{}%
+  }%
+  \providecommand\rotatebox[2]{#2}%
+  \newcommand*\fsize{\dimexpr\f@size pt\relax}%
+  \newcommand*\lineheight[1]{\fontsize{\fsize}{#1\fsize}\selectfont}%
+  \ifx\svgwidth\undefined%
+    \setlength{\unitlength}{184.04095747bp}%
+    \ifx\svgscale\undefined%
+      \relax%
+    \else%
+      \setlength{\unitlength}{\unitlength * \real{\svgscale}}%
+    \fi%
+  \else%
+    \setlength{\unitlength}{\svgwidth}%
+  \fi%
+  \global\let\svgwidth\undefined%
+  \global\let\svgscale\undefined%
+  \makeatother%
+  \begin{picture}(1,0.49328402)%
+    \lineheight{1}%
+    \setlength\tabcolsep{0pt}%
+    \put(0,0){\includegraphics[width=\unitlength,page=1]{safety.pdf}}%
+    \put(0.1012292,0.45145733){\color[rgb]{0,0,0}\makebox(0,0)[lt]{\lineheight{0}\smash{\begin{tabular}[t]{l}State safety\end{tabular}}}}%
+    \put(0.61582017,0.45198724){\color[rgb]{0,0,0}\makebox(0,0)[lt]{\lineheight{0}\smash{\begin{tabular}[t]{l}Action safety\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=2]{safety.pdf}}%
+    \put(0.20769889,0.24675047){\color[rgb]{0.07843137,0.34901961,0.49411765}\makebox(0,0)[lt]{\lineheight{0}\smash{\begin{tabular}[t]{l}$\state_0$\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=3]{safety.pdf}}%
+    \put(0.34639981,0.37772706){\color[rgb]{0.07843137,0.34901961,0.49411765}\makebox(0,0)[lt]{\lineheight{0}\smash{\begin{tabular}[t]{l}$\states$\end{tabular}}}}%
+    \put(0.16971056,0.32267116){\color[rgb]{0.07843137,0.34901961,0.49411765}\makebox(0,0)[lt]{\lineheight{0}\smash{\begin{tabular}[t]{l}$\states_\safe$\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=4]{safety.pdf}}%
+    \put(0.70569952,0.24905229){\color[rgb]{0.41176471,0.44705882,0.22352941}\makebox(0,0)[lt]{\lineheight{0}\smash{\begin{tabular}[t]{l}$\action_0$\end{tabular}}}}%
+    \put(0.84440067,0.38002888){\color[rgb]{0.41176471,0.44705882,0.22352941}\makebox(0,0)[lt]{\lineheight{0}\smash{\begin{tabular}[t]{l}$\actions$\end{tabular}}}}%
+    \put(0.66771101,0.32497298){\color[rgb]{0.41176471,0.44705882,0.22352941}\makebox(0,0)[lt]{\lineheight{0}\smash{\begin{tabular}[t]{l}$\actions_\safe$\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=5]{safety.pdf}}%
+  \end{picture}%
+\endgroup%
