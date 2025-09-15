@@ -1,0 +1,43 @@
+% Слайд 27: CALF: Равномерная стабилизация
+\begin{frame}[label=calfthmunifformal]
+	\frametitle{CALF: Равномерная стабилизация}
+	
+	\begin{block}{Теорема (равномерная стабилизация)}
+		{\fontsize{5}{6}\selectfont
+			\begin{itemize} 
+				\item Пусть $\policy_{0}$ имеет следующее усиленное свойство достижения цели для $\G \subset \states$:
+				      $\exists \beta \in \KL \spc \forall \state_0 \in \states \spc \PP{\goaldist(\State^{\policy_0}_{t}(\state_0)) \leq 	\beta(\goaldist(\state_0), t)} \geq 1 - \eps$
+				      
+				\item Рассмотрим среду, которая начинается из произвольного начального состояния $\state_0$ с $\goaldist(\State_{0}) < d^{\circ}$, где $d^{\circ}>0$ --- заданная константа				    
+				
+				\item Пусть $\policy_t$ модифицирована так, что когда $\Value^{w_t}(\State_t) < \Value^{w_t}(\State_0)$, мы применяем действия из $\hat \policy_0$ вместо $\policy^{\theta_t}$ независимо от других условий
+				
+				\item Предположим, что критик $\Value^{w_t}(\cdot)$ ограничен непрерывными функциями $\Value_{\low}(\cdot)$ и $\Value_{\up}(\cdot)$ равномерно по времени: $\Value_{\low}(\state) \le  \Value^{w_t}(\state) \le \Value_{\up}(\state) \quad \forall \state \in \states, \forall t \in \Z_{\geq 0}$. Кроме того, пусть отрицание этих границ радиально неограничено:
+				\[
+					- \lim_{\|\state\| \ra \infty} \Value_{\low}(\state) = - \lim_{\|\state\| \ra \infty} \Value_{\up}(\state) = \infty
+				\]
+			\end{itemize}
+			
+			При этих условиях мы можем явно вычислить:
+			\begin{itemize}
+				\item Равномерную границу перерегулирования $\delta(d^{\circ})$ \\
+				      $
+					      \PP{\goaldist(\State^{\policy_t}_{t}(\state_0)) \leq \delta(d^{\circ})} \ge 1 - \eps
+				      $
+				\item Почти наверное конечное время достижения $T(d^{\circ}, d^{*})$ такое, что для произвольного $d^{*} \in (0, d^{\circ})$ выполняется \\
+				      $\PP{\goaldist(\State^{\policy_t}_{t}(\state_0)) \leq d^{*} \text{ для всех } t \ge T(d^{\circ}, d^{*})} \ge 1 - \eps$ \\
+				      со следующим распределением
+				      $
+					      \PP{T(d^{\circ}, d^{*}) \leq (\tau(d^{\circ}) + t) \tau_0(d^{\circ}, d^{*})} = \prod_{k = t}^{\infty}(1 - \relprob \relfact^k),
+				      $ \\
+				      где $\tau(d^{\circ})$, $\tau_0(d^{\circ}, d^{*})$ --- явно вычислимые натуральные числа, а $t \in \Z_{\geq 0}$ --- индекс времени.
+				      Если $\lambda_{\text{relax}} \in (0,1)$ и $P_{\text{relax}} \in [0,1]$,
+				      то для всех $t \ge 1$ имеем
+				      \begin{equation*}
+				      	\PP{T(d^{\circ},d^{*}) \le (\tau(d^{\circ}) + t)\, \tau_{0}(d^{\circ},d^{*})} \geq				      	\exp\left(\tfrac{-\lambda_{\text{relax}}^t P_{\text{relax}}}{(1 - \lambda_{\text{relax}})(1 - \lambda_{\text{relax}}^t P_{\text{relax}})}\right)
+				      \end{equation*}
+			\end{itemize}
+		}
+	\end{block}
+	
+\end{frame} 

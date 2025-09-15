@@ -1,0 +1,23 @@
+% Слайд 23: Критик как функция Ляпунова (CALF)
+\begin{frame}[label=calfthm]
+    \frametitle{Критик как функция Ляпунова (CALF)}
+    \begin{block}{Схема идеи}
+        {\tiny
+            \begin{itemize}
+                \item Использовать базовую политику, когда обратный критик убывает (в идеале так и должно быть! \red{Почему?} По аналогии с HJB)
+                \item В противном случае использовать запасной вариант, запоминать последнее значение критика, состояние и действие
+            \end{itemize}
+        }
+        \centering
+        \def\svgwidth{0.5\linewidth}
+        \input{gfx/CALF-LF-schematic-lambda.pdf_tex} \\
+        {\scriptsize Обратный критик CALF — это многошаговая функция Ляпунова!}
+    \end{block}
+    \begin{block}{Теорема (неформально)}
+        {\scriptsize
+        CALF порождает стабилизатор$^1$
+        }
+    \end{block}
+    
+    \blfootnote{$^1$ P. Osinenko и др. "Critic as Lyapunov function (CALF): a model-free, stability-ensuring agent". In: Conference on Decision and Control (CDC). To appear in Proceedings of 63rd IEEE Conference on Decision and Control. 2024.}
+\end{frame} 

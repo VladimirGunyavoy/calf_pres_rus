@@ -1,0 +1,30 @@
+\begin{frame}[label=safety]
+	\frametitle{Безопасность}
+	
+	\begin{columns}[T]
+		\begin{column}{0.5\textwidth}
+			\begin{block}{Безопасность состояния}
+\scriptsize
+				\begin{itemize}
+					\item (детерминированное ограничение, только в детерминированных средах): $\forall t \ge 0 \spc \state_t \in \states_\safe$
+					\item (вероятностное ограничение): $\forall t \ge 0 \spc \PP{\State_t \in \states_\safe} \ge 1-\eps$
+					\item (ограничение по среднему): $\forall t \ge 0 \spc \E{\State_t} \in \states_\safe$
+				\end{itemize}
+\normalsize
+			\end{block}
+			\begin{block}{Безопасность управления}
+\scriptsize
+				\begin{itemize}
+					\item (детерминированное ограничение, если марковская политика): $\forall t \in \Z_{\ge 0} \spc \action_t \in \actions_\safe$
+					\item (вероятностное ограничение): $\forall t \in \Z_{\ge 0} \spc \PP{\Action_t \in \actions_\safe} \ge 1-\eps$
+					\item (ограничение по среднему): $\forall t \in \Z_{\ge 0} \spc \E{\Action_t} \in \actions_\safe$
+				\end{itemize}
+\normalsize
+			\end{block}
+		\end{column}
+		\begin{column}{0.6\textwidth}
+			\input{gfx/safety.pdf_tex}
+		\end{column}
+	\end{columns}
+	
+\end{frame} 

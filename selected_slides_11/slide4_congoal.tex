@@ -1,0 +1,39 @@
+% Слайд 4: Марковские процессы принятия решений
+
+\begin{frame}[label=congoal]
+    \frametitle{Марковские процессы принятия решений}
+    
+    %\hspace*{-\beamerleftmargin}
+    \centering
+    \input{gfx/HMM-control-schematic-reward.pdf_tex}
+    
+    \vspace*{-1.3\baselineskip}
+    \begin{columns}[t]
+        \begin{column}{0.5\textwidth}
+            \begin{block}{Динамика}
+                {\scriptsize
+                    \begin{itemize}
+                        \item Переход состояния $\State_{t+1} \sim \transit(\bullet \vert \state_t, \action_t), \state_t \in \states, \action_t \in \actions$
+                        \item Функция наблюдений $\Obs_t \sim h(\bullet \vert \state_t), \obs_t \in \obses$
+                        \item Политика $\Action_t \sim \policy(\bullet \vert \obs_t)$ или $\action_t = \policy(\obs_t)$
+                    \end{itemize}
+                }
+            \end{block}
+        \end{column}
+        \begin{column}{0.5\textwidth}
+            \begin{block}{Задача управления}
+                {\scriptsize
+                    $
+                        \begin{array}{l}
+                            \Value^\policy = \E[\transit, \policy]{\sum \limits_{t=0}^{\tfin-1} \gamma^t \Reward_t} \ra \max \\
+                            \Reward_t = \reward(\Obs_t, \Action_t),                                                          \\
+                            \tfin < \infty \text{ или } \tfin = \infty
+                        \end{array}
+                    $
+                }
+            \end{block}
+            \vspace{-0.5em}
+            {\tiny\parbox{\linewidth}{\color{gray} Карта наблюдений часто принимается как тождественная функция, т.е. полное состояние измеряется}}
+        \end{column}
+    \end{columns}
+\end{frame} 

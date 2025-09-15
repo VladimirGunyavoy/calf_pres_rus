@@ -1,0 +1,51 @@
+% !TeX document-id = {57c142f4-e0e5-4c96-92b3-c51e4d6e8255}
+%!BIB program = biber
+%!TEX TS-program = xelatex
+%!TEX encoding = UTF-8 Unicode
+
+\documentclass[xcolor=table]{beamer}
+
+% Подключаем преамбулу
+\input{preamble}
+
+% Настройка титульного листа
+\title{\uppercase{\textbf{Reinforcement learning}}}
+\subtitle{with guarantees}
+\date{\today}
+\author{Pavel Osinenko}
+
+\begin{document}
+
+% Титульный слайд
+\begin{frame}
+  \titlepage
+\end{frame}
+
+% Импорт слайда 4
+\input{slide4_congoal.tex}
+
+% Пример слайда
+\begin{frame}{Введение}
+  \begin{itemize}
+    \item Обучение с подкреплением (RL) - это метод машинного обучения, в котором агент обучается принимать решения на основе взаимодействия с окружающей средой
+    \item Основная проблема: как обеспечить гарантии стабильности и производительности при обучении?
+    \item Наш подход: интеграция методов теории управления с современными алгоритмами RL
+  \end{itemize}
+\end{frame}
+
+% Пример слайда с блоком
+\begin{frame}{Основные результаты}
+  \begin{block}{Critic as Lyapunov Function (CALF)}
+    Объединение функции ценности (critic) и функции Ляпунова для обеспечения устойчивости и сходимости
+  \end{block}
+  
+  \begin{alertblock}{Преимущества подхода}
+    \begin{itemize}
+      \item Теоретические гарантии сходимости
+      \item Устойчивость системы во время обучения
+      \item Улучшенная безопасность для критических приложений
+    \end{itemize}
+  \end{alertblock}
+\end{frame}
+
+\end{document} 

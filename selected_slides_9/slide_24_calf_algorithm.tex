@@ -1,0 +1,40 @@
+% Слайд 24: Алгоритм CALF
+\begin{frame}[label=calf]
+	\frametitle{Алгоритм CALF}
+	
+	\begin{block}{CALF}
+		{\fontsize{5}{6}\selectfont
+			\begin{algorithmic}
+				\STATE {\bfseries Настройка:}
+				\begin{itemize}
+					\item функция потерь актора $\loss_\act$, политика актора $\policy^{\theta}$ с параметрами $\theta$
+					\item функция потерь критика $\loss_\crit$, оценка функции критика $\Value^w$ с весами $w \in \W$
+					\item $\hat \policy_0 \text{ --- запасная политика}$
+					\item ${\bar \nu} > 0$ - минимальный порог улучшения для обновления лучшего значения критика $\Value^{\dagger}_t$
+					\item $\text{фактор релаксации }1 \geq \relfact \geq 0, \text{ вероятность релаксации } \relprob \in [0, 1]$ с их неубывающими правилами обновления $f_{\relfact}: \Z_{\geq 0} \ra [0, 1]$ и $f_{\relprob}: \Z_{\geq 0} \ra [0, 1]$
+				\end{itemize}
+				\STATE \textbf{Инициализация}: $\State_0 \gets \state_0, w \gets w_0, \theta \gets \theta_0, \relprob \gets f_{\relprob}(0) , \relfact \gets f_{\relfact}(0), \Value^{\dagger}_0 \gets \Value^{w_0}(\State_0)$
+				\FOR {$t := 0, \dots \infty$}
+				\STATE Выборка $U_t$ из $\text{Uniform}[0, 1]$
+				\IF{ $\Value^{\dagger}_t + \bar \nu < \Value^{w_t}(\State_t)$ \textbf{ или } $U_t < \relprob$}
+				\STATE Применение действия $\Action_t \sim \policy^{\theta_t}(\bullet \mid \State_t)$ к среде и получение $\State_{t+1}$
+				\ELSE 
+				\STATE Применение действия $\Action_t \sim \hat \policy_0(\bullet \mid \State_t)$ к среде и получение $\State_{t+1}$
+				\ENDIF
+				\STATE \textbf{если} $\Value^{\dagger}_t + \bar \nu < \Value^{w_t}(\State_t)$ \textbf{то} $\Value^{\dagger}_{t+1} \gets \Value^{w_t}(\State_t)$ \textbf{иначе} $\Value^{\dagger}_{t+1} \gets \Value^{\dagger}_t$
+				\STATE $\relprob \gets \relprob \cdot \relfact$
+				\STATE Если пришло время обновить политику, то делаем градиентное обновление:
+				$
+					\theta_{t+1} \gets \theta_t - \eta_{\text{act}} \nabla_\theta \loss_\act(\theta) \big|_{\substack{\theta = \theta_t}}
+				$
+				\STATE Если пришло время обновить критика, то делаем градиентное обновление:
+				$
+					w_{t+1} \gets w_t - \eta_{\text{crit}} \nabla_w \loss_\crit(w) \big|_{\substack{w = w_t}}
+				$
+				\ENDFOR		 
+			\end{algorithmic}
+			\label{alg_calfq}
+		}
+	\end{block}
+	
+\end{frame} 

@@ -1,0 +1,55 @@
+\begin{frame}[label=mdpexm]
+	\frametitle{Пример МДП}
+	\small
+	\begin{columns}[T]
+		\begin{column}{0.45\textwidth}
+			Трехколесный робот с дифференциальным приводом
+			\input{gfx/3wrobot-Cartesian-plane.pdf_tex} \\
+			$
+				\state = 
+				\begin{pmatrix}
+					x \\ y \\ \vartheta
+				\end{pmatrix}, 
+				\action =
+				\begin{pmatrix}
+					v \\ \omega
+				\end{pmatrix}
+			$
+			\blfootnote{\tiny Точка над переменной означает дифференцирование по физическому времени, тогда как $t$ -- индекс временного шага после дискретизации.
+				Размер шага действия обозначается как $\Delta t$}
+		\end{column}
+		\begin{column}{0.55\textwidth}
+			Физические уравнения \\[0.25\baselineskip]
+			$
+				\begin{aligned}
+					 & \dot x = v \cos \vartheta, \\
+					 & \dot y = v \sin \vartheta, \\
+					 & \dot \vartheta = \omega
+				\end{aligned}
+			$ \\[0.25\baselineskip]
+			Динамика марковского процесса принятия решений \\[0.25\baselineskip]
+			$
+				\begin{aligned}
+					 & \State_{t+1} \sim \normpdf\left( F_t \state_t + G_t \action_t, \Sigma^\state \right), \\
+					 & \Obs_t \sim \normpdf\left( \state_t, \Sigma^\obs \right)
+				\end{aligned}
+			$ \\[0.25\baselineskip]
+			$
+				F_t = 
+				\begin{pmatrix}
+					1 & 0 & - \Delta t \sin \vartheta_t \\
+					0 & 1 & \Delta t \cos \vartheta_t   \\
+					0 & 0 & 1
+				\end{pmatrix}
+			$
+			$
+				G_t = 
+				\begin{pmatrix}
+					\Delta t \cos \vartheta_t & 0 \\
+					\Delta t \sin \vartheta_t & 0 \\
+				\end{pmatrix}
+			$ \\[0.25\baselineskip]	
+			$\reward_t = - \underbrace{\nrm{\state_t-\state_{\text{цель}}}^2 }_{\text{Награда за состояние}} - \underbrace{ \nrm{\action_t}^2 }_{\text{Награда за действие}}$
+		\end{column}
+	\end{columns}
+\end{frame} 

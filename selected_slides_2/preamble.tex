@@ -1,0 +1,366 @@
+% !TeX document-id = {57c142f4-e0e5-4c96-92b3-c51e4d6e8255}
+%!BIB program = biber
+%!TEX TS-program = xelatex
+%!TEX encoding = UTF-8 Unicode
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% IMPORTS
+
+% The load order of these is crucial
+\usepackage{amsmath}
+\usepackage{mathtools}
+\usepackage[no-math]{fontspec}
+\usepackage{nccmath}
+\usepackage{mathspec}
+
+% Настройки для русского языка
+\usepackage{polyglossia}
+\setmainlanguage{russian}
+\setotherlanguage{english}
+
+% Настройка шрифтов
+\defaultfontfeatures{Ligatures=TeX}
+\newfontfamily{\cyrillicfont}{PT Serif}
+\newfontfamily{\cyrillicfontsf}{PT Sans}
+\newfontfamily{\cyrillicfonttt}{PT Mono}
+
+\setmainfont{PT Serif}
+\setsansfont{PT Sans}
+\setmonofont{PT Mono}
+
+\usepackage{hyperref}
+\usepackage{textpos} 
+%\usepackage{graphicx}						% Already on beamer
+\usepackage{tikz}
+\usepackage[inkscapelatex=false]{svg}
+\usepackage{tabularx}
+\usepackage{hhline}
+\usepackage{booktabs}
+\usepackage{colortbl}
+\usepackage{perpage}
+\usepackage{hanging}
+\usepackage{bm}
+\usepackage{wasysym}
+\usepackage{algorithmic}
+%\usepackage{algorithm}
+\usepackage{etoolbox}						% Provides \iftoggle
+\usepackage{xspace}							% Provides \xspace 
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% COLOR SETUP
+
+% Color definitions
+\definecolor{dgrey}{HTML}{5D6163}
+\definecolor{mgrey}{HTML}{6E6E6E}
+\definecolor{lgrey}{HTML}{E5E5E3}
+\definecolor{llgrey}{HTML}{F0F0F0}
+
+\definecolor{ddgreen}{HTML}{2A2D16}
+\definecolor{dgreen}{HTML}{697239}
+\definecolor{mgreen}{HTML}{A5B42D}
+\definecolor{lgreen}{HTML}{BFDF14}
+
+\definecolor{ddred}{HTML}{421806}
+\definecolor{dred}{HTML}{ca4712}
+\definecolor{mred}{HTML}{ff4900}
+\definecolor{lred}{HTML}{ffa17b}
+
+\definecolor{dblue}{HTML}{14597e}
+\definecolor{mblue}{HTML}{1a85bf}
+\definecolor{lblue}{HTML}{78d0ff}
+
+\definecolor{ddyellow}{HTML}{6e6012}
+\definecolor{dyellow}{HTML}{979700}
+\definecolor{myellow}{HTML}{d2d200}
+\definecolor{lyellow}{HTML}{ffff00}
+
+% Texts
+\setbeamercolor{normal text}{fg=ddgreen}
+\setbeamercolor{alerted text}{fg=dred}
+\setbeamercolor{example text}{fg=dyellow}
+
+% Titles
+\setbeamercolor{title}{fg=dgreen}
+\setbeamercolor{frametitle}{fg=white, bg=dgreen}
+
+\setbeamercolor{title separator}{fg=mgreen}
+\setbeamercolor{progress bar}{fg=dgreen, bg=lgreen}
+\setbeamercolor{progress bar in head/foot}{fg=dgreen, bg=lgreen}
+\setbeamercolor{progress bar in section page}{fg=dgreen, bg=lgreen}
+
+% Blocks
+\setbeamercolor{block title}{use=structure,fg=black,bg=mgrey!50!white}
+\setbeamercolor{block body}{use=structure,fg=black,bg=mgrey!25!white}
+
+\setbeamercolor{block title alerted}{use=structure,fg=ddred,bg=dred!50!white}
+\setbeamercolor{block body alerted}{use=structure,fg=ddred,bg=dred!25!white}
+
+\setbeamercolor{block title example}{use=structure,fg=ddyellow,bg=myellow!50!white}
+\setbeamercolor{block body example}{use=structure,fg=ddyellow,bg=myellow!25!white}
+
+% Links
+\hypersetup{colorlinks,linkcolor=dblue,urlcolor=dblue,citecolor=dblue}
+
+% Citations
+\setbeamercolor{bibliography entry title}{fg=dblue}
+\setbeamercolor{bibliography entry author}{fg=dblue}
+\setbeamercolor{bibliography entry location}{fg=dblue}
+\setbeamercolor{bibliography entry note}{fg=dblue}
+
+% Lists
+\setbeamertemplate{itemize item}{\color{black}$\newmoon$}
+\setbeamertemplate{itemize subitem}{\color{black}$\textopenbullet$}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% GRAPHICS SETUP
+
+% Пути к изображениям
+\graphicspath{{../gfx/}}
+\svgpath{{../gfx/}}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% FOOTNOTE SETUP
+
+% Footnote numbers restart on each page
+\MakePerPage{footnote}
+
+\newcommand\blfootnote[1]{%
+    \begingroup%
+\let\thefootnote\relax\footnotetext{\hspace{-11pt}#1}%
+\endgroup}%
+
+\setbeamerfont{footnote}{size=\tiny} % Reduce the size of the footnote citation
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% FONT SETUP
+
+% Set up fonts
+\usefonttheme{professionalfonts}
+\usefonttheme{serif}
+\usepackage{nunito}		% If \set...font commands cause error 
+\usepackage[T1]{fontenc}
+
+\newcommand{\blockfontsize}{\fontsize{8}{12}\selectfont}
+
+\setbeamerfont{block title}{size=\normalsize}
+\setbeamerfont{block body}{size=\blockfontsize}
+
+\setbeamerfont{block title example}{size=\normalsize}
+\setbeamerfont{block body example}{size=\blockfontsize}
+
+\setbeamerfont{block title alerted}{size=\normalsize}
+\setbeamerfont{block body alerted}{size=\blockfontsize}
+
+\setbeamerfont{date}{size=\tiny}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% TABLE SETUP
+
+\newlength{\tablewidth}
+\setlength{\tablewidth}{0.95\textwidth}
+
+\setlength{\lightrulewidth}{-0.2em}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% FRAME SETUP
+
+\beamertemplatenavigationsymbolsempty
+
+% Настройка нижнего колонтитула
+\setbeamertemplate{footline}{%
+	\hspace{1em} % Add space to the left
+	\hfill%
+	\raisebox{0.5em}{\insertpagenumber{} / \insertdocumentendpage{}} % Move the numbers up
+	\hspace{2em} % Add space to the right
+}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% BACKGROUND SETUP
+
+\usetikzlibrary{calc}
+
+\newcommand{\mygrid}{%
+\tikz{\draw[step=.3cm,mgreen!10,line width=0.005cm] (-10,-5) grid (5,5);} 
+}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% BLOCK SETUP
+
+% This solves the block title/aligment issue
+\setbeamertemplate{block begin}
+{
+  \par\vskip\medskipamount%
+  \begin{beamercolorbox}[colsep*=1mm]{block title}
+    \usebeamerfont*{block title}\insertblocktitle%
+  \end{beamercolorbox}%
+  {\parskip0pt\par}%
+  \ifbeamercolorempty[bg]{block title}
+  {}
+  {\ifbeamercolorempty[bg]{block body}{}{\nointerlineskip\vskip-0.5pt}}%
+  \usebeamerfont{block body}%
+  \begin{beamercolorbox}[colsep*=1mm,vmode]{block body}%
+    \ifbeamercolorempty[bg]{block body}{\vskip-.25ex}{\vskip-.75ex}\vbox{}%
+}
+
+\setbeamertemplate{block alerted begin}
+{
+  \par\vskip\medskipamount%
+  \begin{beamercolorbox}[colsep*=1mm]{block title alerted}
+    \usebeamerfont*{block title alerted}\insertblocktitle%
+  \end{beamercolorbox}%
+  {\parskip0pt\par}%
+  \ifbeamercolorempty[bg]{block title alerted}
+  {}
+  {\ifbeamercolorempty[bg]{block body alerted}{}{\nointerlineskip\vskip-0.5pt}}%
+  \usebeamerfont{block body alerted}%
+  \begin{beamercolorbox}[colsep*=1mm,vmode]{block body alerted}%
+	\ifbeamercolorempty[bg]{block body}{\vskip-.25ex}{\vskip-.75ex}\vbox{}%
+} 
+
+\setbeamertemplate{block example begin}
+{
+  \par\vskip\medskipamount%
+  \begin{beamercolorbox}[colsep*=1mm]{block title example}
+    \usebeamerfont*{block title example}\insertblocktitle%
+  \end{beamercolorbox}%
+  {\parskip0pt\par}%
+  \ifbeamercolorempty[bg]{block title example}
+  {}
+  {\ifbeamercolorempty[bg]{block body example}{}{\nointerlineskip\vskip-0.5pt}}%
+  \usebeamerfont{block body example}%
+  \begin{beamercolorbox}[colsep*=1mm,vmode]{block body example}%
+    \ifbeamercolorempty[bg]{block body}{\vskip-.25ex}{\vskip-.75ex}\vbox{}%  
+} 
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% VARIABLES
+
+\makeatletter
+\newlength\beamerleftmargin
+\setlength\beamerleftmargin{\dimexpr \Gm@lmargin+2pt \relax}
+\makeatother
+
+\newlength\frametextheight
+\setlength\frametextheight{\dimexpr \textheight-20pt \relax}
+
+% Математические символы и команды
+% Эти команды уже определены в preambleAIDA_ML__May2025.tex
+%\newcommand{\state}{\mathbf{x}}
+%\newcommand{\State}{\mathbf{X}}
+%\newcommand{\Obs}{\mathbf{Y}}
+%\newcommand{\reward}{r}
+%\newcommand{\normpdf}[2]{\mathcal{N}\left(#1,#2\right)}
+%\newcommand{\inv}{\ensuremath{^{-1}}}
+%\newcommand{\tovec}[1]{\ensuremath{\text{vec}}\left(#1\right)}
+%\newcommand{\diag}[1]{{\text{diag}}\left(#1\right)}
+
+%\newcommand{\wrt}{w.r.t.}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% TITLE PAGE SETUP
+
+\makeatletter
+\setbeamertemplate{title page}{%
+  \vbox{}
+  \begingroup
+    \begin{center}
+	    \begin{beamercolorbox}[sep=8pt,center]{title}
+	      \usebeamerfont{title}\inserttitle\par%
+	      \ifx\insertsubtitle\@empty%
+	      \else%
+	        {\usebeamerfont{subtitle}\usebeamercolor[fg]{subtitle}\insertsubtitle\par}%
+	      \fi%     
+	    \end{beamercolorbox}%
+	\end{center}   
+    \begin{beamercolorbox}[sep=1pt,left]{author}
+      \usebeamerfont{author}\insertauthor
+    \end{beamercolorbox}
+    \begin{beamercolorbox}[sep=1pt,left]{institute}
+      \usebeamerfont{institute}\insertinstitute
+    \end{beamercolorbox}
+    \begin{beamercolorbox}[sep=1pt,left]{date}
+      \usebeamerfont{date}\insertdate
+    \end{beamercolorbox}
+    {\usebeamercolor[fg]{titlegraphic}\inserttitlegraphic\par}
+  \endgroup
+  \vfill
+}
+\makeatother 
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% BIBLIOGRAPHY SETUP
+
+% Эти настройки уже определены в preambleAIDA_ML__May2025.tex
+%\usepackage[
+%	backend=biber,
+%	maxnames=5,
+%	style=alphabetic,
+%	sorting=ydnt,
+%	giveninits=true,
+%	doi=false,
+%	url=false,
+%	isbn=false	
+%]{biblatex}
+%\addbibresource{../bib/AIDA__Apr2025.bib}
+%\addbibresource{../bib/Osinenko__Apr2025.bib}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% PREAMBLE 
+
+% This removes the \action command to get the preamble working properly. Has to do with beamer, probably
+\let\action\undefined
+
+\newtoggle{mlnotation}	% True: use ML notation, false: use control theory notation
+\toggletrue{mlnotation}
+
+% Включаем основной файл с математическими определениями
+\input{preambleAIDA_ML}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% DOCUMENT-SPECIFIC COMMANDS
+
+\newcommand{\almostsurely}{\text{\xspace a.\,s.}\xspace}				% Almost surely
+\newcommand{\atantwo}{\operatorname{atan2}}
+\newcommand{\sign}{\operatorname{sign}}
+\newcommand{\Tpred}{\tfin_{\text{pred}}}								% Prediction horizon
+\newcommand{\Treplay}{{\tfin_\replay}}									% Replay buffer size
+\newcommand{\lrcrit}{\alpha_\crit}										% Critic learning rate
+\newcommand{\lract}{\alpha_\act}										% Policy learning rate
+\newcommand{\eplen}{T}													% Episode length in steps
+
+\newcommand{\drift}{f}													% Drift dynamics model
+\newcommand{\Noise}{B}													% Noise as random variable
+\newcommand{\noise}{b}													% Noise as realized value
+\newcommand{\noisepdf}{\xi}												% Noise probability density
+
+\newcommand{\TT}{\mathbb T}												% Time set
+\DeclareMathOperator*{\esssup}{ess\,sup}								% Essential supremum
+\newcommand{\robj}{\cost}												% Running objective of optimal control
+\newcommand{\Robj}{\Cost}												% Running objective of optimal control (as random variable)
+\newcommand{\goaldist}[1][{}]{d_{\G#1}}									% Distance to goal set
+
+\newcommand{\relprob}{P_{\text{relax}}}									% Relax probability
+\newcommand{\relfact}{\lambda_{\text{relax}}} 							% Relaxation (fading) factor
+
+% Colored text
+\newcommand{\red}[1]{\textcolor{dred}{#1}}
+\newcommand{\blue}[1]{\textcolor{dblue}{#1}}
+\newcommand{\green}[1]{\textcolor{dgreen}{#1}}
+
+% Custom line label command for algorithms that should work properly unlike \label
+\newcommand{\alglinelabel}{%
+	\addtocounter{ALC@line}{-1}% Reduce line counter by 1
+	\refstepcounter{ALC@line}% Increment line counter with reference capability
+	\label% Regular \label
+}
+
+\makeatletter
+\newcommand{\pushright}[1]{\ifmeasuring@#1\else\omit\hfill$\displaystyle#1$\fi\ignorespaces}
+\newcommand{\pushleft}[1]{\ifmeasuring@#1\else\omit$\displaystyle#1$\hfill\fi\ignorespaces}
+\makeatother
+
+\newcommand{\mquad}[1]{%
+	\foreach \n in {1,...,#1} {%
+		\qquad%
+	}%
+} 

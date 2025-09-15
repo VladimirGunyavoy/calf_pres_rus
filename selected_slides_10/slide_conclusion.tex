@@ -1,0 +1,22 @@
+% Слайд: Заключение
+\begin{frame}[label=conclusion]
+	\frametitle{Заключение}
+	
+	{\fontsize{9}{10.8}\selectfont
+	\begin{itemize}
+		\item За исключением различных ограничительных предположений, таких как отсутствие взрыва состояний, и помимо утомительных методов обучения в автономном режиме, CALF и предиктивные агенты обучения представляются, насколько можно судить, единственными жизнеспособными путями для гарантирования стабильности (и, возможно, безопасности) посредством управления на основе обучения
+		\vspace{0.8em}
+		\item Известный стабилизатор, но нет модели $\implies$ используйте CALF или его производные
+		\vspace{0.8em}
+		\item Нет известного стабилизатора, но есть модель $\implies$ используйте предиктивные агенты обучения или их производные
+		\vspace{0.8em}
+		\item Нет известного стабилизатора \textbf{и} нет известной модели $\implies$ используйте multi-CALF или CALF-модифицированный онлайн SARSA
+	\end{itemize}
+	}
+	
+	\vspace{1.5em}
+	{\tiny
+	\textbf{[1]} P. Osinenko et al. “Critic as Lyapunov function (CALF): a model-free, stability-ensuring agent”. In: \textit{Conference on Decision and Control (CDC)}. To appear in Proceedings of 63rd IEEE Conference on Decision and Control. 2024.
+	}
+
+\end{frame} 

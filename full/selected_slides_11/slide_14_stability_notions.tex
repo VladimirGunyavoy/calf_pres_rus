@@ -1,0 +1,34 @@
+\begin{frame}[label=stability]
+	\frametitle{Понятия устойчивости}
+	
+	\begin{alertblock}{Устойчивость среды}
+		Во время обучения и управления среда может вести себя нестабильно и небезопасно.
+		Важно изучить, при каких условиях обеспечиваются безопасность и устойчивость
+	\end{alertblock}
+	
+	\begin{columns}[T]
+		\begin{column}{0.5\textwidth}
+			\begin{block}{Устойчивость}
+				\[
+					\forall \eps \spc \exists \delta \spc \sut \state_0 \in \ball_\eps \implies \forall t \in \R_{\ge 0} \state_t \in \ball_\delta
+				\]
+			\end{block}
+			\begin{block}{Притяжение}
+				\[
+					\exists \tau_R \spc \sut \state_0 \in \B \implies \forall t \ge \tau_R \spc \state_t \in \G
+				\]
+			\end{block}
+			\blfootnote{В стохастическом случае: устойчивость по вероятности, в среднем и т.д.}
+		\end{column}
+		\begin{column}{0.6\textwidth}
+			
+			Рассмаотрим детерминированную среду
+			\[
+			\state_{t+1} = \transit(\state_t, \action_t)
+			\]
+			
+			\input{stability.pdf_tex}
+		\end{column}
+	\end{columns}
+	
+\end{frame} 

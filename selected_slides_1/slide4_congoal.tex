@@ -1,0 +1,39 @@
+% Слайд 4: Markov Decision Processes
+
+\begin{frame}[label=congoal]
+    \frametitle{Markov Decision Processes}
+    
+    %\hspace*{-\beamerleftmargin}
+    \centering
+    \input{gfx/HMM-control-schematic.pdf_tex}
+    
+    \vspace*{-1.3\baselineskip}
+    \begin{columns}[t]
+        \begin{column}{0.5\textwidth}
+            \begin{block}{Dynamics}
+                {\scriptsize
+                    \begin{itemize}
+                        \item State transition $\State_{t+1} \sim \transit(\bullet \vert \state_t, \action_t), \state_t \in \states, \action_t \in \actions$
+                        \item Observation map $\Obs_t \sim h(\bullet \vert \state_t), \obs_t \in \obses$
+                        \item Policy $\Action_t \sim \policy(\bullet \vert \obs_t)$ or $\action_t = \policy(\obs_t)$
+                    \end{itemize}
+                }
+            \end{block}
+        \end{column}
+        \begin{column}{0.5\textwidth}
+            \begin{block}{Control problem}
+                {\scriptsize
+                    $
+                        \begin{array}{l}
+                            \Value^\policy = \E[\transit, \policy]{\sum \limits_{t=0}^{\tfin-1} \gamma^t \Reward_t} \ra \max \\
+                            \Reward_t = \reward(\Obs_t, \Action_t),                                                          \\
+                            \tfin < \infty \text{ or } \tfin = \infty
+                        \end{array}
+                    $
+                }
+            \end{block}
+        \end{column}
+    \end{columns}
+    
+    \blfootnote{The observation map is often taken as an identity \ie full state is measured}
+\end{frame} 

@@ -1,0 +1,33 @@
+% Слайд 26: CALF обеспечивает стабильность
+\begin{frame}[label=calfthmformal]
+	\frametitle{CALF обеспечивает стабильность}
+	
+	\begin{block}{Теорема (стабилизация по траекториям)}
+		{\fontsize{5}{6}\selectfont
+			Пусть $\policy_0$ имеет следующее свойство достижения цели для $\G \subset \states$:
+			$
+				\forall \state_0 \in \states \spc \PP{\goaldist(\State^{\policy_0}_t(\state_0)) \xrightarrow{t \ra \infty} 0} \ge 1 - \eps, \eps	\in [0,1).
+			$
+			\\
+			Пусть $\policy_t$ порождается алгоритмом CALF для всех $t \ge 0$.
+			Тогда, если $\lambda < 1$ и $\Value^{w_t}(\cdot)$ ограничена сверху некоторой константой $\bar \Value$ равномерно по $t$, то аналогичное свойство достижения цели сохраняется для $\policy_t$:
+			$
+				\forall \state_0 \in \states \spc \PP{\goaldist(\State^{\policy_t}_t(\state_0)) \xrightarrow{t \ra \infty} 0} \ge 1 - \eps.
+			$
+		}
+	\end{block}
+	
+	\begin{block}{Схема доказательства}
+		{\fontsize{5}{6}\selectfont
+			Общее число примененных действий из $\policy^{\theta_t}$ конечно почти наверное, так как оно ограничено сверху величиной
+			\[
+				\sum_{t=0}^{\infty} \mathbf{1}\{\Value^{\dagger}_t + \bar \nu < \Value^{w_t}(\State_t)\} + \sum_{t=0}^{\infty} \mathbf{1}\{U_t < \relfact^t\}
+			\]
+			которая конечна по предположениям. Действительно, первое слагаемое ограничено сверху величиной $[(\bar \Value - \Value(\State_0)) / \bar \nu]$, а второе слагаемое конечно по лемме Бореля-Кантелли, так как $\sum_{t=0}^{\infty} \relfact^t < \infty$. Таким образом, существует почти наверное конечный момент остановки $\mathcal{T}$ такой, что для всех $t \ge \mathcal{T}$ все действия применяются из $\hat \policy_0$. 
+			Следовательно, свойство достижения цели для $\policy_t$ сохраняется, так как оно сохраняется для $\hat \policy_0$.
+		}
+	\end{block}
+	
+	\blfootnote{Обозначение $\State^{\policy_0}_t(\state_0)$ означает состояние в момент $t$, возникающее из $\state_0$ под действием $\policy_0$}
+	
+\end{frame} 
